@@ -1,0 +1,20 @@
+Revision: cxml--devel--1.0--patch-43
+Archive: david@knowledgetools.de--cxml
+Creator: David Lichteblau <david@knowledgetools.de>
+Date: Wed Feb  4 22:26:39 CET 2004
+Standard-date: 2004-02-04 21:26:39 GMT
+Modified-files: xml/dom-builder.lisp xml/dom-impl.lisp
+    xml/xml-parse.lisp
+New-patches: david@knowledgetools.de--cxml/cxml--devel--1.0--patch-43
+Summary: hack: implemented CHILD-NODES for ENTITY-REFERENCE
+Keywords: 
+
+Wir muessen die CHILD-NODES einer ENTITY-REFERENCE berechnen.
+Allerdings alles noch etwas unausgereift.
+  - Dazu die *ENTITIES* im Dokument vermerken...
+  - und bei Bedarf parsen.
+
+Ausserdem:
+  - Die Entities muessen ausserdem mit EQUALP herausgesucht werden, denn sie
+    sind ja durch rods benannt, daher reicht EQUAL nicht.
+  - IMPORT-NODE fuer PROCESSING-INSTRUCTION korrigiert.

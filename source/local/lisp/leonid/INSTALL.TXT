@@ -1,0 +1,48 @@
+
+To compile and run:
+
+STEP 0: WINDOWS USERS: Do the stuff marked "Windows Users" below.
+
+STEP 1: EVERYONE: Start lisp, change to this directory and do (load "load")
+
+STEP 2: EVERYONE: If STEP 1 didn't go well, look at the settings of 
+        *gtk-lib-path* in file ./root/gtk-ffi/gtk-ffi.asd
+
+STEP 3: EVERYONE: (test-gtk::gtk-demo)
+
+STEP 4: ANYONE (optional) make libcellsgtk: 
+         4a) In ./root/gtk-ffi 'make' 
+         4b) Move the library created to whatever *gtk-lib-path* is set to.
+         4c) Uncomment the line (pushnew :libcellsgtk *features*) in ./root/gtk-ffi/gtk-ffi.asd
+         4d) Recompile the distribution (remove fasls and type (load "load") again.
+
+
+TESTED ON:
+    Windows XP: (with gtk 2.4.10) AllegroCL 6.2 Enterprise, and Lispworks 4.3 Personal
+    ---> 2005-05-29 tarball not tested on Windows.
+    Linux: Lispworks 4.4 Pro, CMUCL 19a, and AllegroCL. 
+
+    Probably does not work on SBCL (There is currently an issue with callbacks to lisp that 
+    needs to be resolved).
+
+;;; --------   Windows Users ---------------
+
+
+Get GTK and Install
+
+   http://gimp-win.sourceforge.net/stable.html
+   
+   Executing the setup.exe should add "C:\Program Files\Common Files\GTK\2.0\bin"
+   to your path. You can verify that it has:
+
+   Start>Settings>Control Panel>System>Advanced>Environment Variables>
+
+   (I had to reboot after this, but then I don't know anything about Win32).
+
+Note: On windows under emacs with slime, the gtk window does not popup. 
+      You must start the application from a dos prompt. 
+
+Known bugs:
+    On Windows: Clisp crashes if    
+    [My Computer]-> [Properties]-> [Advanced]-> [Perfomance Settings]-> [Show windows contents while dragging] 
+    is set and resize the window while viewing a listbox or treebox.

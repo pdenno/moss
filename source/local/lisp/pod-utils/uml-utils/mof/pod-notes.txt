@@ -1,0 +1,370 @@
+
+ToDo:
+    - Enumerations can have subtypes. I'm not recording them.
+    - DONE (enum-p) It isn't sufficient to distinguish an enumeration form a class by the latter
+           having enum values -- you can define an enum that doesn't have them. 
+    - Rethink the design of having everything MOF in the MOF package. It may be better
+      to put the Exposed mof classes (Element, Operation, etc) in their own package. 
+      (The problem is, it is too late to call this MOF!) 
+    - Consider moving mapped-slots from Model to the class. 
+    - SBCL package locks are a good thing (e.g. apply to MOF). I wonder if there is a way
+      to implement them in LW.
+
+2007-11-25: I've been stuck on a package error for 2.5 hours:
+
+- Symptoms: 
+  * Model.classes hashtable of MOF and SimpleUML are showing values from each other's classes, depending
+    on which one was run most recently. 
+  * Early on in debugging MOF was getting clobbered by SimpleUML. 
+    Now SimpleUML is not getting its own named classes (it is redefining the class).
+ 
+
+==> I have checked that two classes with same symbol-name
+   
+
+2007-12-20: 
+
+When doing mexico-start, mof:|Element| gets clobbered: it's name slot is set
+to the symbol uml:|Element|, and its direct-subclasses slot is set to uml:|NamedElement|.
+This might also be the problem with not having all the subtypes of NamedElement (e.g.
+not having MessageEnd). 
+
+... I SPENT ALL DAY ON THIS. I narrowed it down to the defclass on uml|Element|, replaced
+that with ensure-class-using-class and it still didn't go away. uml isn't even using
+the mof package anymore (and I separated out mof from mof implementation (called mofi).
+A bug in lispworks??? ... that manifests in both defclass and ensure-class ? I doubt it.
+I have tried examples with defclass in other packages. 
+
+Is it all the screwy shadowing stuff???  ... No.
+
+2007-12-21:
+
+Well... It looks OK on SBCL! (Though I'm not quite finished with the port).
+The SBCL port at least revealed an error with mof.lisp making the writer methods
+(slot variable was unbound). 
+
+
+2007-12-22: 
+
+Yup, that fixed it in LispWorks too!  
+Two: small bugs (I think) remain:
+(1) Some things aren't getting mm-root-supertype as a superclass... this
+    is due to my :none bewilderment, no doubt.
+(2) Things in mof aren't going through model epilogue. ... aren't part 
+    of model 
+
+;;;============================
+;;; "2008-08-09 14:09:21"
+;;;============================
+
+I'm adding namespace awareness. This uses the model-package slot, which
+previously has not really been used (passed in defmacro, but not useful).
+
+I moved things around in MOSScm, placing classes etc in packages.
+Now instead of ownedMember, I need packagedElement (in uml2clos.lisp). 
+Of course the latter subsets the former....
+
+;;;============================
+;;; "2008-12-25 "14:23:00"
+;;;============================
+
+I'm trying to create the uml 2.2 lisp, and get a grip on where I left things.
+I'm running cmof2clos-uml2.2.lisp. I'm not sure it has the best solution to 
+namespace awareness. I should never have touched it before noting the date!
+
+uml2lisp already has an enclosing-package. cmof2clos-uml2.2.lisp says its copy
+is entirely different:
+;;; A key difference between CMOF du jour, uml-2.2-08-05-12.xmi and other CMOF
+;;; is that names have package qualifiers.
+
+"A PackageImport is a relationship that allows the use of unqualified names to refer 
+to package members from other namespaces."
+
+"A PackageMerge defines how the contents of one package are extended by the 
+contents of another package."
+
+Even after browing the 2.2 ("beta 1" BTW) infrastructure spec, I can't tell
+what the ordering of packages is in names. But the XML structure is:
+
+UML
+ Actions (imports Activities)
+   CompleteActions (imports StateMachines::BehaviorStateMachines Classes::AssociationClasses Classes::Kernel 
+                            CommonBehaviour::BasicBehaviors)
+   IntermediateActions 
+   BasicActions
+   StructuredActions (imports Activities::StructuredActivities
+ Activities
+   BasicActivities
+   IntermediateActivities
+   CompleteActivities
+   StructuredActivities
+   ExtraStructuredActivities
+   CompleteStructuredActivities
+   FundamentalActivities
+ AuxiliaryConstructs
+   Profiles
+   InformationFlows
+   Models
+   Templates
+ Classes
+   Kernel
+   Interfaces
+   Dependencies
+   PowerTypes
+   AssociationClasses
+ CommonBehaviors
+   Communications
+   BasicBehaviors
+   SimpleTime
+ Components
+   PackagingComponents
+   BasicComponents
+ CompositeStructures
+   Collaborations
+   Ports
+   InvocationActions
+   InternalStructures
+   StructuredActivities
+ Deployments
+   ComponentDeployments
+   Nodes
+   Artifacts
+ Interactions
+   BasicInteractions
+   Fragments
+ StateMachines
+   ProtocolStateMachines
+ UseCases
+
+There really does seem to be as many reuses of the same name as the program indicates.
+Warning: Naming collision |LinkEndData| ("Actions" "IntermediateActions") with: 
+   ("Actions" "CompleteActions")
+
+Warning: Naming collision |Pin| ("Activities" "BasicActivities") with: 
+   ("Actions" "BasicActions")
+
+        <ownedMember xmi:type="cmof:Class" xmi:id="Actions-BasicActions-Pin" name="Pin" isAbstract="true" 
+         superClass="Classes-Kernel-TypedElement Classes-Kernel-MultiplicityElement">
+        <ownedMember xmi:type="cmof:Class" xmi:id="Activities-BasicActivities-Pin" name="Pin" 
+         superClass="Activities-BasicActivities-ObjectNode">
+... That's two disparate classes, I suppose, since that have differing super classes.
+
+((PACKAGE-IMPORTS-PACKAGE |Actions| |Activities|)) 
+  ... That alone says that the name "Pin" in each refers to the same object.
+
+Rule (?) : Same name if any package along the path of one imports or merges the other.
+The problem is that the package names need not be 'atomic'. Must look at all partial names
+starting with the root: Check whether w-x-y-z, w-x-y, w-x, w, imports or merges any
+of a-b-c-d, a-b-c, a-b, a. 
+
+
+
+
+
+
+
+
+
+((PACKAGE-MERGES-PACKAGE
+  |Actions-BasicActions|
+  |CompositeStructures-InvocationActions|)
+ (PACKAGE-MERGES-PACKAGE
+  |Actions-BasicActions|
+  |Activities-FundamentalActivities|))
+
+
+        <ownedMember xmi:type="cmof:Class" xmi:id="Actions-CompleteActions-LinkEndData" name="LinkEndData">
+        <ownedMember xmi:type="cmof:Class" xmi:id="Actions-IntermediateActions-LinkEndData" name="LinkEndData" 
+         superClass="Classes-Kernel-Element">
+... That's two disparate classes. I don't think so, but without studying the packageMerge and packageImport,
+I cannot tell. 
+
+
+Page 28 of 08-05-04:
+"In general, if metaclasses with the same name occur in multiple packages, they are meant to represent the same
+metaclass, and each package where it is defined (specialized) represents a specific factorization. This same
+pattern of partial definitions also occurs in Superstructure, where some aspects of, for example, the metaclass Classs
+are factored out into separate packages to form compliance points (see below)" sic
+
+... These guys are so confident that they are explaining things, when, in fact, there making a fucking 
+garbage heap of pointless verbiage.
+(0) The first sentence is not worded logically. 
+   Rather: "The occurrences of a name in the various packages all refer to the same object"
+   Once you re-write it, you see that it isn't generally true! You would instead say:
+   "When a metaobject is present in multiple packages, its is either referred to without motification
+   or specialized for purposes specific to the package that makes the reference." ... 
+   and if that's the case, then what if two packages included in the same namespace
+   define contradictory specializations?
+
+(1) Is there a rule here? If so, don't start with "In general," 
+    If so, tell us under what conditions it applies. 
+    If you can't do that, then don't say anything! 
+(2) What is the meaning of "(specialized)"? I thought it was "meant to represent the same metaclass"
+(3) Define "factorization" in this context!
+(4) "This same pattern of partial definitions" ? What does that mean? Where are there "partial definitions"
+    and why are you telling us what is in the Superstructure spec?
+
+From MOF:
+
+Packages in UML2 Constructs can be used for two purposes. The first is package import; a mechanism for 
+grouping related model elements together in order to manage complexity and facilitate reuse. 
+Since a Package is also a Namespace, model elements referenced across package boundaries must be qualified 
+by their full package name.
+Package import relaxes this constraint by making model elements in the imported package directly visible 
+in the importing package where they may be used in associations with other model elements, specialized 
+with sub-classes that provide additional features, etc. The second use of packages is to facilitate combining 
+new or reusable metamodeling features to create extended modeling languages. Package merging combines the 
+features of the merged package with the merging package to define new integrated language capabilities. 
+After package merge, classes in the merging package contain all the features of similarly named classes 
+in the merged package.
+
+It sounds like Package Import makes the names visible and Package Merge brings into the merging package 
+all objects (classes, constraints, operators) from the merged package. 
+
+;;;=======================================
+;;; "2008-12-30 14:53:36"
+;;;=======================================
+
+Here are all the package problems that make the (perhaps correctly implemented) cmof-unique-name
+a waste of time. 
+
+Warning: long name= IntermediateActions::LinkEndData pack = ("Actions" "IntermediateActions") used-pack = ("Actions" "CompleteActions")
+Warning: long name= IntermediateActivities::ActivityEdge pack = ("Activities" "IntermediateActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= IntermediateActivities::ActivityNode pack = ("Activities" "IntermediateActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= IntermediateActivities::ActivityFinalNode pack = ("Activities" "IntermediateActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= IntermediateActivities::ActivityGroup pack = ("Activities" "IntermediateActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= IntermediateActivities::Activity pack = ("Activities" "IntermediateActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::JoinNode pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "IntermediateActivities")
+Warning: long name= CompleteActivities::ObjectFlow pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::ActivityEdge pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::ObjectNode pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::Activity pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::ActivityNode pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteActivities::ActivityGroup pack = ("Activities" "CompleteActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= StructuredActivities::Activity pack = ("Activities" "StructuredActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= StructuredActivities::ActivityNode pack = ("Activities" "StructuredActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= StructuredActivities::ActivityGroup pack = ("Activities" "StructuredActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= ExtraStructuredActivities::ExecutableNode pack = ("Activities" "ExtraStructuredActivities") used-pack = ("Activities" "StructuredActivities")
+Warning: long name= CompleteStructuredActivities::ConditionalNode pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "StructuredActivities")
+Warning: long name= CompleteStructuredActivities::StructuredActivityNode pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "StructuredActivities")
+Warning: long name= CompleteStructuredActivities::LoopNode pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "StructuredActivities")
+Warning: long name= CompleteStructuredActivities::Clause pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "StructuredActivities")
+Warning: long name= CompleteStructuredActivities::ActivityEdge pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= CompleteStructuredActivities::ActivityGroup pack = ("Activities" "CompleteStructuredActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= FundamentalActivities::Activity pack = ("Activities" "FundamentalActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= FundamentalActivities::ActivityGroup pack = ("Activities" "FundamentalActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= FundamentalActivities::ActivityNode pack = ("Activities" "FundamentalActivities") used-pack = ("Activities" "BasicActivities")
+Warning: long name= PowerTypes::Generalization pack = ("Classes" "PowerTypes") used-pack = ("Classes" "Kernel")
+Warning: long name= Communications::Operation pack = ("CommonBehaviors" "Communications") used-pack = ("AuxiliaryConstructs" "Templates")
+Warning: long name= SimpleTime::TimeEvent pack = ("CommonBehaviors" "SimpleTime") used-pack = ("CommonBehaviors" "Communications")
+Warning: long name= BasicComponents::Component pack = ("Components" "BasicComponents") used-pack = ("Components" "PackagingComponents")
+Warning: long name= Collaborations::Classifier pack = ("CompositeStructures" "Collaborations") used-pack = ("AuxiliaryConstructs" "Templates")
+Warning: long name= InvocationActions::InvocationAction pack = ("CompositeStructures" "InvocationActions") used-pack = ("Actions" "BasicActions")
+Warning: long name= InvocationActions::Trigger pack = ("CompositeStructures" "InvocationActions") used-pack = ("CommonBehaviors" "Communications")
+Warning: long name= InternalStructures::ConnectorEnd pack = ("CompositeStructures" "InternalStructures") used-pack = ("CompositeStructures" "Ports")
+Warning: long name= Nodes::Deployment pack = ("Deployments" "Nodes") used-pack = ("Deployments" "ComponentDeployments")
+Warning: long name= Nodes::Property pack = ("Deployments" "Nodes") used-pack = ("AuxiliaryConstructs" "Templates")
+Warning: long name= Nodes::InstanceSpecification pack = ("Deployments" "Nodes") used-pack = ("Classes" "Kernel")
+Warning: long name= Artifacts::Artifact pack = ("Deployments" "Artifacts") used-pack = ("Deployments" "Nodes")
+Warning: long name= Fragments::Interaction pack = ("Interactions" "Fragments") used-pack = ("Interactions" "BasicInteractions")
+Warning: long name= Fragments::Lifeline pack = ("Interactions" "Fragments") used-pack = ("Interactions" "BasicInteractions")
+Warning: long name= Fragments::InteractionFragment pack = ("Interactions" "Fragments") used-pack = ("Interactions" "BasicInteractions")
+Warning: long name= ProtocolStateMachines::Interface pack = ("StateMachines" "ProtocolStateMachines") used-pack = ("Classes" "Interfaces")
+Warning: long name= ProtocolStateMachines::State pack = ("StateMachines" "ProtocolStateMachines") used-pack = ("StateMachines" "BehaviorStateMachines")
+Warning: long name= ProtocolStateMachines::Region pack = ("StateMachines" "ProtocolStateMachines") used-pack = ("StateMachines" "BehaviorStateMachines")
+Warning: long name= UseCases::Classifier pack = ("UseCases") used-pack = ("AuxiliaryConstructs" "Templates")
+
+
+
+Now the problem :
+
+(def-mm-class |LinkEndData| (:UML |Actions| |CompleteActions| ) NIL
+   ""
+  ((|qualifier| :range |QualifierValue| :multiplicity (0 -1 ) :is-composite-p t 
+  :opposite (|_ownedEnd.0| NIL) 
+    :documentation
+   "  List of qualifier values")))
+
+
+(def-mm-class |LinkEndData| (:UML |Actions| |IntermediateActions| ) (|Element|)
+"  A link end data is not an action. It is an element that identifies links.
+  It identifies one end of a link to be read or written by the children of
+  a link action. A link cannot be passed as a runtime value to or from an
+  action. Instead, a link is identified by its end objects and qualifier
+  values, if any. This requires more than one piece of data, namely, the
+  statically-specified end in the user model, the object on the end, and
+  the qualifier values for that end, if any. These pieces are brought together
+  around a link end data. Each association end is identified separately with
+  an instance of the LinkEndData class."
+  ((|end| :range |Property| :multiplicity (1 1 )
+  :opposite (|_ownedEnd.0| NIL) 
+    :documentation
+   "  Association end for which this link-end data specifies values.")
+   (|value| :range |InputPin| :multiplicity (0 1 )
+  :opposite (|_ownedEnd.0| NIL) 
+    :documentation
+   "  Input pin that provides the specified object for the given end. This pin
+  is omitted if the link-end data specifies an 'open' end for reading.")))
+
+;;; And it gets worse. What are the superclasses of Action?
+
+<ownedMember xmi:type="cmof:Class" xmi:id="Actions-BasicActions-Action" name="Action" isAbstract="true" 
+             superClass="Classes-Kernel-NamedElement">
+<ownedMember xmi:type="cmof:Class" xmi:id="Activities-CompleteActivities-Action" name="Action" isAbstract="true" 
+             superClass="Classes-Kernel-NamedElement">
+<ownedMember xmi:type="cmof:Class" xmi:id="Activities-StructuredActivities-Action" name="Action" isAbstract="true" 
+             superClass="Activities-StructuredActivities-ExecutableNode"/>
+<ownedMember xmi:type="cmof:Class" xmi:id="Activities-FundamentalActivities-Action" name="Action" isAbstract="true" 
+             superClass="Activities-FundamentalActivities-ActivityNode">
+
+In my UML 2.1 implementation, the one superclass is ExecutableNode, and ActivityNode is a superclass of EN. 
+
+So I'm going to forget UML 2.2 until they can get this straightened out. I'm renaming my
+current cmof2clos and ppclos to -uml2.2 and bringing back the old ones. 
+
+;;;=======================================
+;;; "2009-01-23 16:02:49"
+;;;=======================================
+
+"merged" in the file names means that the package mess above has resolved.
+The new file I received from Kenn Hussey doesn't contain *any* package-merge or 
+package-import objects.
+
+Using the original cmof2clos.lisp and ppclos.lisp gets me in the ball park,
+but there were only 23 operations printed ( vs 120 in uml 2.1)
+When I fix a bug in trying to distinguish operations from preconditions, I get 88.
+When I remove that code entirely, I get 135, but there are indeed some duplicates here:
+
+
+Classifier.hasVisibilityOf is an example. 
+
+
+ <ownedOperation xmi:type="cmof:Operation" xmi:id="Classifier-hasVisibilityOf" name="hasVisibilityOf" 
+                 class="Classifier" isQuery="true" 
+                 precondition="Classifier-hasVisibilityOf-_ownedRule.0" 
+                 bodyCondition="Classifier-hasVisibilityOf-spec">
+
+I think I want the bodyCondition.
+
+        <ownedRule xmi:type="cmof:Constraint" xmi:id="Classifier-hasVisibilityOf-_ownedRule.0" 
+                   constrainedElement="Classifier-hasVisibilityOf" namespace="Classifier-hasVisibilityOf">
+          <specification xmi:type="cmof:OpaqueExpression" xmi:id="Classifier-hasVisibilityOf-_ownedRule.0-_specification">
+            <language>OCL</language>
+            <body>self.allParents()->collect(c | c.member)->includes(n)</body>
+          </specification>
+        </ownedRule>
+
+
+        <ownedRule xmi:type="cmof:Constraint" xmi:id="Classifier-hasVisibilityOf-spec" name="spec" 
+                   constrainedElement="Classifier-hasVisibilityOf" namespace="Classifier-hasVisibilityOf">
+          <specification xmi:type="cmof:OpaqueExpression" xmi:id="Classifier-hasVisibilityOf-spec-_specification">
+            <language>OCL</language>
+            <body>result = if (self.inheritedMember->includes(n)) then (n.visibility &lt;> #private) else true</body>
+          </specification>
+        </ownedRule>
+
+
+Fixed, I get 121, one more than in UML 2.1
+
+
+MAKE OPERATIONS and CONSTRAINTS PRINT IN ALPHABETICAL ORDER!!!

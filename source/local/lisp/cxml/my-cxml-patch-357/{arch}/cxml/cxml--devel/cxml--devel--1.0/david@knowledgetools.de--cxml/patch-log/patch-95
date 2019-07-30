@@ -1,0 +1,19 @@
+Revision: cxml--devel--1.0--patch-95
+Archive: david@knowledgetools.de--cxml
+Creator: David Lichteblau <david@knowledgetools.de>
+Date: Mon Feb  9 16:30:34 CET 2004
+Standard-date: 2004-02-09 15:30:34 GMT
+Modified-files: xml/dom-impl.lisp
+New-patches: david@knowledgetools.de--cxml/cxml--devel--1.0--patch-95
+Summary: ENSURE-VALID-INSERTION-REQUEST korrigiert
+Keywords: 
+
+In ENSURE-VALID-INSERTION-REQUEST ist zu pruefen, dass kein zyklische
+bzw. nicht zusammenhaengende Graph entstehen wuerde, sonst gibt es einen
+HIERARCHY_REQUEST_ERR.
+
+Zweitens muss der Kinderknoten ausgehaengt werden, falls es schon in
+Verwendung ist.  Und zwar aus beliebigen Knoten.
+
+GB_INTEGRITY_ERR war so meines Verstaendnisses nach so nicht richtig,
+es entfaellt hiermit.

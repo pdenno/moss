@@ -1,0 +1,7 @@
+;;;   -*- Mode: LISP; Package: CL-USER; BASE: 10; Syntax: ANSI-Common-Lisp;-*-
+;; BNF PARSER GENERATOR
+
+(unless (fs:get-logical-pathname-host "BNFP" t)
+  (fs:make-logical-pathname-host "BNFP"))
+
+(sct:set-system-source-file "BNFP" "BNFP:CODE;SYSDCL")

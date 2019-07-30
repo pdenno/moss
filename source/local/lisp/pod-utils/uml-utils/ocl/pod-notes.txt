@@ -1,0 +1,177 @@
+
+ToDo:
+  - Implement allInstances (2007.02.27)
+  - Find a solution for VariableId, VariableRef and constants (constantp).
+  - Find a solution for OperatorIDs and collision with lisp.
+    Note that the above two are not high priority because nobody is throwing OCL at us,
+    there is just the MM. 
+  - Note that Bran Selic says that OCL ignores navigability.
+  - My implementation of checking whether something is TRUE is not sufficient
+    (It doesn't check for boolean, of course type checking will catch this). 
+
+
+Things to show the faults of the current grammar:
+ 1) Set values to variable in VariableDeclaration used in collection operations.
+
+
+;;;===========================
+;;; "2006-09-19  17:11:04"
+;;;===========================
+
+Problem: The OCL grammar is shit. 
+  (1) It misses opportunities to specify what subset of simpleNamceCS is actually required
+      (for example in OperationCallCS all references to simpleNameCS name an operation. Why
+      not point that out?). Probably many strings that are nonsense with respect to the 
+      defined operators, attributes and named association ends still pass the OCL grammar.
+      In effect, you might as well say that OCL ::== ASCII-character (ASCII-character)+ 
+      
+  (2) It provides no clues as to what look-aheads can be used to descriminate among
+      a collection of productions that have the same LHS. (An example of this done
+      better are the W3C specifications. See the XPATH specification, for example).
+      
+  (3) It probably doesn't reflect OCL precedence rules. (An example of this done 
+      better is the EXPRESS grammar.)
+
+  (4) I can't find any reason not to put = and <> at the same precedence level as
+      the other relational operators (< > <= >=) so I implemented these together.
+       [But I'll do it] Ten levels of precedence rules is ridiculous!
+
+  (4.1) Likewise, I can't find any reason not to group 'implies' with the other logical operators.
+       [But I'll do it]
+
+  (5) Is it really intended that LetExp be allowed in the middle of more execution-oriented syntax? 
+    [POD Give an example of how ugly this is going to look.]
+ 
+ 
+The consequence of this is that working implementations don't resemble the 
+specified grammar very well. The grammar doesn't provide the guidance that it could.
+ 
+
+;216 expression = simple_expression [ rel_op_extended simple_expression ] .
+;305 simple_expression = term { add_like_op term } .
+;325 term = factor { multiplication_like_op factor } .
+;217 factor = simple_factor [ '**' simple_factor ] .
+;306 simple_factor = aggregate_initializer | entity_constructor | enumeration_reference
+;		   | interval | query_expression | ( [ unary_op ] ( '(' expression ')' | primary ) ) .
+;269 primary = literal | ( qualifiable_factor { qualifier } ) .
+;274 qualifiable_factor = attribute_ref | constant_factor | function_call | general_ref | population .
+
+;;; OCL Precedence:                EXPRESS Precedence:
+;;;    @Pre                              [] . \                "component reference"
+;;;    .  ->                             unary - NOT           "unary operators"
+;;;    not unary -                       **                 
+;;;    * /                               * / DIV MOD AND ||
+;;;    + binary -                        + binary - OR XOR      "Addition/Substraction"
+;;;    if-then-else-endif
+;;;    < > <= >=                         = <> <= >= < > :=:     "relational"
+;;;    = <>
+;;;    and or xor
+;;;    implies
+
+OCLExpression := LogicalTerm ('implies' LogicalTerm)?
+LogicalTerm := EqTerm { LogicalOp RelTerm }
+EqTerm :=  RelTerm { EqOp RelTerm }
+RelTerm :=  SimpleExpression { RelOp SimpleExpression }
+SimpleExpression := Term { AddLikeOp Term}
+Term := Factor { MultLikeOp Factor }
+Factor :=  LetExp | OclMessageExp | IfExp | UnaryOp? ( '(' OCLExpression ')'| Primary )
+Primary = PropertyCallExp | VariableExp | LiteralExp 
+
+          = 'implies'
+LogicalOp = 'and' | 'or' | 'xor'
+EqOp := '=' | '<>'
+RelOp :=  '<' | '>' | '<=' | '>='
+AddLikeOp := '+' | '-'
+MultLikeOp := '*' | '/' 
+UnaryOp := 'not' | '-'
+
+
+;;; POD This exemplifies the odd nature of their expression of the grammar. 
+;;; What I think should be going on here is simply ".simpleNameCS" the other stuff
+;;; is already processed. Thus ignore these:
+;;; (a1) AttributeCallExpCS ::= OclExpressionCS '.' simpleNameCS isMarkedPreCS?
+;;; (a2) AttributeCallExpCS ::= simpleNameCS isMarkedPreCS?
+;;; (a3) AttributeCallExpCS ::= pathNameCS
+;;; ... and instead do:
+;;; AttributeCallExpcCS ::= '.' simpleNamceCS isMarkedPreCS? (and I'm even skipping isMarkedPreCS
+#|
+(defparse |AttributeCallExpCS| ()
+  (unless (attribute-p (peek-token stream))
+    (error 'ocl-parse-error 
+	   :tag "AttributeCallExpCS"
+	   :expected "Attribute" 
+	   :actual (peek-token stream)))
+  (intern (strcat "%" (string-upcase (string (read-token stream)))) :oclu))
+|#
+
+
+;;;============================
+;;; "2006-10-11  16:49:36"
+;;;============================
+
+Problem: 
+(ocl2lisp "let otherEnd = (association.memberEnd - self)->any() in true" :class-context '|Property|)
+
+Exits early from oclExpression because things in '()' aren't the qualifiable factor
+of the ->any qualifier.  Do I dare make the change? here is the old stuff:
+
+;;; Factor :=  LetExp | OclMessageExp | IfExp | UnaryOp? ( '(' OclExpression ')' | Primary )
+(defparse |Factor| () ; POD OclMessageExp NYI.
+  (let ((tkn (peek-token stream))
+	un-op exp)
+   (case tkn
+     (|let| (parse |LetExp|))
+     (|if|  (parse |IfExp|))
+     (otherwise
+      (when (member tkn '(#\- |not|)) (setf un-op (parse |UnaryOp|)))
+      (if (eql #\( (peek-token stream))
+	  (progn (read-token stream)
+		 (setf exp (parse |OclExpression|))
+		 (assert-token #\) stream))
+	(setf exp (parse |Primary|)))
+      (if un-op `(,un-op ,exp) exp)))))
+
+;;; BTW Section 7.5.3: "A property of the collection itself is accessed by using an arrow ‘->’ 
+;;; followed by the name of the property."
+;;; Primary :=  PrimitiveLiteral | EnumLiteral | ( QualifiableFactor { Qualifier } )
+(defparse |Primary| ()
+  (let ((tkn (peek-token stream)))
+   (cond ((or (member tkn '( |true| |false|)) (stringp tkn) (numberp tkn))
+	  (parse |PrimitiveLiteralExp|))
+	 ((eql :colon-colon (peek-token stream 2))
+	  (parse |EnumLiteralExp|))
+	 (t  
+	  (loop with primary = (parse |QualifiableFactor|)
+		while (member (peek-token stream) '(#\. :point-right)) do
+		(read-token stream)
+		(setf primary (parse |Qualifier| :operand primary))
+		finally return primary)))))
+
+;;; QualifiableFactor := ConstantRef | VariableRef | AttributeRef | OperatorRef OperatorArgs
+;;;                      CollectionLiteralExp | TupleLiteralExp
+(defparse |QualifiableFactor| ()
+  (let ((tkn (peek-token stream)))
+    (cond ((constant-p tkn)
+	   (parse |ConstantRef|))
+	  ((and (attribute-p tkn) (operator-p tkn) (eql #\( (peek-token stream 2)))
+	   `(,(parse |OperatorRef|) self ,@(parse |OperatorArgs|)))
+	  ((attribute-p tkn) ; implicit self
+	   `(,(parse |AttributeRef|) self))
+	  ((operator-p tkn) ; implicit self
+	   `(,(parse |OperatorRef|) self ,@(parse |OperatorArgs|)))
+	  ((variable-p tkn)
+	   (parse |VariableRef|))
+	  ((member tkn '(|Set| |Bag| |Sequence| |Collection| |OrderedSet|))
+	   (parse |CollectionLiteralExp|))
+	  ((eql tkn '|Tuple|)
+	   (parse |TupleLiteralExp|))
+	  (t (error 'ocl-parse-error 
+		    :expected (strcat "ConstantRef, VariableRef, CollectionLiteral, TupleLiteral"
+				      " or (with implicit self) AttributeRef or OpertionCall")
+		    :actual tkn)))))
+
+
+Good Hit! got errors from 39 to 37.
+
+
+

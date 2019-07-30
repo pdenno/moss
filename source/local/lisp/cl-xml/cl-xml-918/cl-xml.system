@@ -1,0 +1,153 @@
+;;; -*- Mode: lisp; Syntax: ansi-common-lisp; Base: 10; Package: cl-user; -*-
+
+
+;;; Author: Peter Denno
+;;; Date: 2002-08-07
+;;; Purpose: MK:Defsystem type system declaration based on James Anderson's sysdcl.lisp in this directory.
+
+(in-package "CL-USER")
+
+(unless (find-package "MAKE")
+  (error "cl-xml requires the MK:DEFSYSTEM package."))
+
+;;; POD This one compiles/loads without problem.
+(mk:defsystem "cl-xml"
+  :source-pathname #p"xml:code"
+  :binary-pathname #p"xml:bin;"
+  :source-extension "lisp"
+  :depends-on ("xutil" "bnfp" "xqdm" "xparser" "xpath" "xquery" )
+  :components
+  ((:module "xutil")
+   (:module "bnfp")
+   (:module "xqdm")	
+   (:module "xparser")  
+   (:module "xpath")    
+   (:module "xquery")))
+
+(mk:defsystem "xutil"
+  :source-pathname #p"xml:code;base"
+  :binary-pathname #p"xml:bin;base"
+  :source-extension "lisp"
+  :components
+  ((:file "package")
+   (:file "parameters"                 :depends-on ("package"))
+   (:file "cllib"                      :depends-on ("package"))
+   #+CL-HTTP (:file "cl-http-utils"    :depends-on ("package"))
+   (:file "utils"                      :depends-on ("package"))
+   (:file "parsetable"                 :depends-on ("package"))
+   (:file "vector-stream"              :depends-on ("package"))
+   #-CL-HTTP (:file "www-utils-ersatz" :depends-on ("package"))
+   #-CL-HTTP (:file "tokenizer"        :depends-on ("package"))))
+
+;;; POD This one compiles/loads with only the "name" problem.
+(mk:defsystem "xqdm"
+    :source-pathname #p"xml:code;xquerydatamodel;"
+    :binary-pathname #p"xml:bin;xquerydatamodel;"
+    :source-extension "lisp"
+    :depends-on ("xutil" "bnfp")
+    :components
+    ((:file "xqdm-namespaces")
+     (:file "xqdm-parameters")
+     (:file "xqdm-character-classes")
+     (:file "xqdm-classes")
+     (:file "xsd-types")
+     (:file "xqdm-conditions")
+     (:file "xqdm-operators")
+     (:file "xqdm-qnames")
+     (:file "xqdm-validation")
+     (:file "xqdm-graph")))
+
+;;; POD CMU NG!
+(mk:defsystem "xparser"
+    :source-pathname #p"xml:code;xparser;"
+    :binary-pathname #p"xml:bin;xparser;"
+    :source-extension "lisp"
+    :depends-on ("xutil")
+    :components
+    ((:file "xml-parameters")
+     (:file "xml-stream-coding")
+     (:file "xml-operators")
+     (:file "xml-readers")
+     (:file "xml-tokenizer")
+     (:file "xml-processing-instruction")
+     (:file "xml-constructors")
+     (:file "pod-defvars")
+     (:file "xml-parser") 
+     (:file "xml-printer")
+     (:file "xml-writer")))
+
+(mk:defsystem "xpath"
+    :source-pathname #p"xml:code;xpath;"
+    :binary-pathname #p"xml:bin;xpath;"
+    :source-extension "lisp"
+    :depends-on ("xutil")
+    :components
+    ((:file "xpath-parameters")
+     (:file "xpath-tokenizer")
+     (:file "xpath-classes")
+     (:file "xpath-operators")
+     (:file "xpath-constructors")
+     #-CMU (:file "xpath-parser") ; problem here with "#() can't be converted to type SIMPLE-ARRAY."
+     (:file "xpath-printer")
+     (:file "xpath-library")))
+
+(mk:defsystem "xquery"
+    :source-pathname #p"xml:code;xquery;"
+    :binary-pathname #p"xml:bin;xquery;"
+    :source-extension "lisp"
+    :depends-on ("xutil")
+    :components
+    ((:file "xq-parameters")
+     (:file "xqa-classes")
+     (:file "xqa-operators")
+     (:file "xql-operators")
+     (:file "xqa-library")
+     (:file "xql-library")
+     (:file "xql-tokenizer") ; problem here with "SIMPLE-CONDITION-FORMAT-ARGUMENTS already names an ordinary function or a macro."
+     (:file "xql-constructors")
+     (:file "xql-parser")
+     (:file "xq-printer")))
+
+(mk:defsystem "clifs"
+  :source-pathname #p"bnfp:atn-parser;code;clifs"
+  :binary-pathname #p"bnfp:bin;bnfp;clifs"
+  :source-extension "lisp"
+  :components
+  ((:file "inference-system-classes")
+   (:file "inference-units")))
+
+;;; POD This one compiles/loads without problem.
+(mk:defsystem "bnfp"
+  :source-pathname #p"bnfp:atn-parser;code"
+  :binary-pathname #p"bnfp:bin;bnfp"
+  :source-extension "lisp"
+  :depends-on ("clifs")
+  :components
+  ((:file "atn-parameters")
+   (:file "atn-classes")
+   (:file "atn-macros")
+   (:file "ebnf-tokenizer")
+   (:file "ebnf-to-atn-translator")
+   (:file "atn-macro-to-canonic-form")
+   (:file "ebnf-grammar" :source-extension "atn") ;; the bnf grammar is coded in a "atn" syntax lisp file.
+   (:file "atn-runtime")
+   (:file "atn-lisp-compiler")
+   (:file "atn-regex")
+   ;; the java translator is present here as documentation, as of 20010208 it has
+   ;; not been reintegrated with the changes to compile to lisp.
+   #+bnfp-java (:file "atn-java-compiler")))
+
+
+;; to specify the instance names should use tokenizers
+ (pushnew :nameset-tokenizer *features*)
+
+;; to indicate that all name and string characters are to be checked for legality
+;; (pushnew :xml-check-char-codes *features*)
+#+Allegro
+(when (< excl:real-char-code-limit 65535)
+  (pushnew :xml-check-char-codes *features*))
+
+#+LispWorks
+(lw:set-default-character-element-type 'lw:simple-char)
+
+:EOF

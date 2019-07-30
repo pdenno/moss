@@ -1,0 +1,50 @@
+
+;;; ------------2004-11-16: (USING SBCL) c ------------------
+xml.asd check whether or not wide characters can be supported,
+
+and if so:
+  " Building cxml with (UNSIGNED-BYTE 16) RUNES"
+otherwise
+  " Building cxml with CHARACTER RUNES" " 
+
+The documentation says:
+
+If your Lisp supports 16 bit unicode strings, use feature :rune-is-character 
+and forget about runes and rods. CXML will use ordinary Lisp characters and strings 
+both internally and externally. 
+
+The first time I ran it, it used :rune-is-octet and gave me vectors with
+integers in them where I expected a character string. I commented out the
+code in cxml.asd which selects :rune-is-octet and pushed :rune-is-character
+onto *features* and it now uses regular strings.
+
+HOWEVER, my lisp DOESN'T support 16 bit unicode strings:
+CL-USER> char-code-limit
+256
+
+The documentation says:
+
+If your Lisp does not support such strings and your application does not need Unicode support anyway,
+it will probably be more convenient to let CXML convert rods into strings automatically. 
+To do that, use cxml:make-recoder to chain a special sax handler between the parser and your 
+application handler. The recoder translates all rods using an application defined function, 
+which defaults to runes:rod-string. Although the actual XML parser still uses rods internally,
+you SAX handler will only see ordinary Lisp strings. 
+
+Note that the recoder approach does not work with the DOM builder, since DOM is specified 
+to use UTF-16. 
+
+I'll wait until I hit a bug before I try grab the newer sbcl, which has the
+21-bit characters built in by default. 
+
+;;; ------------2004-12-20 (Using LispWorks) ------------------
+
+1) The parser gets much slower the more times you run it. 
+2) At least by default, comments are not output by unparse
+3) Namespaces are not output. 
+
+(time (cxml:parse-file "/home/pdenno/bbig.xml" (dom:make-dom-builder)))
+
+(with-open-file (s "/home/pdenno/obbig.xml" :direction :output :if-exists :supersede) 
+              (cxml:unparse-document *doc* s :canonical nil))
+

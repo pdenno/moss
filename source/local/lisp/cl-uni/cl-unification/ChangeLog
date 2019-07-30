@@ -1,0 +1,75 @@
+2005-05-19  mantoniotti  <mantoniotti@vault>
+
+	* COPYING: Updated copyright notice.
+
+	* docs/html/downloads.html, docs/html/index.html:
+	Changed the DISCLAIMER parts in the files, in order to clarify the licensing
+	of the code.
+
+2005-04-27  mantoniotti  <mantoniotti@vault>
+
+	* docs/html/control-flow.html: Fixed factorial example.
+
+	* match-block.lisp:
+	Added IGNORABLE declaration to MATCH macro expansion.
+	This is useful in quieting various compilers.
+
+	* match-block.lisp: Added acknowledgement to Peter Scott.
+
+	* match-block.lisp: Fixed bug in condition signaling within MATCH-CASE.
+
+	* templates-hierarchy.lisp:
+	Fixed bugs in COLLECT-TEMPLATE-VARS for NUMBER-TEMPLATEs.
+	If a variable was present, then the method was not returning a list.
+	The treatment of constants like PI was also incorrect, as the numeric
+	value was returned.  Retunrning () seems the right thing to do
+	instead.
+
+	* match-block.lisp:
+	Added MATCH-CASE macro.  Slightly modified from the version provided
+	by Peter Scott.
+
+	* unification.asd: Added unification.asd file.
+
+2005-04-21  mantoniotti  <mantoniotti@vault>
+
+	* docs/html/links.html: Fixed, but not completed, the page.
+
+2005-01-28  mantoniotti  <mantoniotti@vault>
+
+	* docs/html/downloads.html: Added file `downloads.html'.
+
+	* docs/html/index.html:
+	Minor changes to text.  Fixed `download.html' link.
+
+	* lambda-list-parsing.lisp, unifier.lisp:
+	Fixed minor problem in Lambda List parsing.
+	Also VALID-TEMPLATE-P was expanded, and it looks like it should become
+	a generic function.
+
+2004-11-17  mantoniotti  <mantoniotti@vault>
+
+	* docs/html/images/unif-templ-hier.pcl, docs/html/images/unif-templ-hier.ps:
+	Initial import.
+
+	* docs/html/images/unif-templ-hier.pcl, docs/html/images/unif-templ-hier.ps:
+	New file.
+
+	* docs/html/images/Thumbs.db, docs/html/images/Thumbs.db:encryptable, docs/html/images/header_bg.gif, docs/html/images/header_bg_1.gif, docs/html/images/shim.gif, docs/html/images/unif-templ-hier.gif, docs/html/images/unif-templ-hier.pdf, docs/html/images/unif-templ-hier.sxd, docs/html/make-shared-environment-function.html, docs/html/match-case-macro.html, docs/html/standard-object-template-class.html, docs/html/string-template-class.html, docs/html/structure-object-template-class.html, docs/html/subseq-template-class.html:
+	Initial import.
+
+	* docs/html/images/Thumbs.db, docs/html/images/Thumbs.db:encryptable, docs/html/images/header_bg.gif, docs/html/images/header_bg_1.gif, docs/html/images/shim.gif, docs/html/images/unif-templ-hier.gif, docs/html/images/unif-templ-hier.pdf, docs/html/images/unif-templ-hier.sxd, docs/html/make-shared-environment-function.html, docs/html/match-case-macro.html, docs/html/standard-object-template-class.html, docs/html/string-template-class.html, docs/html/structure-object-template-class.html, docs/html/subseq-template-class.html:
+	New file.
+
+	* docs/html/.DS_Store, docs/html/aref-template-class.html, docs/html/array-template-class.html, docs/html/control-flow.html, docs/html/dictionary.html, docs/html/element-template-class.html, docs/html/elt-template-class.html, docs/html/expression-template-class.html, docs/html/find-variable-value-function.html, docs/html/hash-t-read-macro.html, docs/html/index.html, docs/html/links.html, docs/html/list-template-class.html, docs/html/main.css, docs/html/make-empty-environment-function.html, docs/html/match-macro.html, docs/html/matching-macro.html, docs/html/nil-template-class.html, docs/html/nth-template-class.html, docs/html/nthcdr-template-class.html, docs/html/number-template-class.html, docs/html/sequence-template-class.html, docs/html/symbol-template-class.html, docs/html/template-class.html, docs/html/template-p-function.html, docs/html/template-spec-accessor.html, docs/html/templates.html, docs/html/type-template-class.html, docs/html/unification-dictionary.html, docs/html/unify-function.html, docs/html/unify-package.html, docs/html/unifying-substitutions.html, docs/html/usci-variable.html, docs/html/vector-template-class.html, unification-package.lisp, unification.system, unifier.lisp, variables.lisp:
+	Initial import.
+
+	* docs/html/.DS_Store, docs/html/aref-template-class.html, docs/html/array-template-class.html, docs/html/control-flow.html, docs/html/dictionary.html, docs/html/element-template-class.html, docs/html/elt-template-class.html, docs/html/expression-template-class.html, docs/html/find-variable-value-function.html, docs/html/hash-t-read-macro.html, docs/html/index.html, docs/html/links.html, docs/html/list-template-class.html, docs/html/main.css, docs/html/make-empty-environment-function.html, docs/html/match-macro.html, docs/html/matching-macro.html, docs/html/nil-template-class.html, docs/html/nth-template-class.html, docs/html/nthcdr-template-class.html, docs/html/number-template-class.html, docs/html/sequence-template-class.html, docs/html/symbol-template-class.html, docs/html/template-class.html, docs/html/template-p-function.html, docs/html/template-spec-accessor.html, docs/html/templates.html, docs/html/type-template-class.html, docs/html/unification-dictionary.html, docs/html/unify-function.html, docs/html/unify-package.html, docs/html/unifying-substitutions.html, docs/html/usci-variable.html, docs/html/vector-template-class.html, unification-package.lisp, unification.system, unifier.lisp, variables.lisp:
+	New file.
+
+	* COPYING, INSTALLATION, README, lambda-list-parsing.lisp, match-block.lisp, substitutions.lisp, templates-hierarchy-saved.lisp, templates-hierarchy.lisp:
+	Initial import.
+
+	* COPYING, INSTALLATION, README, lambda-list-parsing.lisp, match-block.lisp, substitutions.lisp, templates-hierarchy-saved.lisp, templates-hierarchy.lisp:
+	New file.
+

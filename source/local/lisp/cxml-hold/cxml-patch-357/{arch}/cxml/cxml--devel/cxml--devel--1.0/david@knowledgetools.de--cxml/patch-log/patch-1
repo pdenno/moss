@@ -1,0 +1,20 @@
+Revision: cxml--devel--1.0--patch-1
+Archive: david@knowledgetools.de--cxml
+Creator: David Lichteblau <david@knowledgetools.de>
+Date: Wed Jan  7 16:31:19 CET 2004
+Standard-date: 2004-01-07 15:31:19 GMT
+Removed-files: glisp/.arch-ids/gendep.lisp.id
+    glisp/gendep.lisp
+Modified-files: cxml.asd glisp/dep-acl.lisp
+    glisp/dep-acl5.lisp glisp/match.lisp glisp/package.lisp
+    glisp/runes.lisp glisp/util.lisp xml/dom-impl.lisp
+    xml/package.lisp xml/xml-name-rune-p.lisp
+    xml/xml-parse.lisp
+New-patches: david@knowledgetools.de--cxml/cxml--devel--1.0--patch-1
+Summary: ACL port aktualisiert
+Keywords: 
+
+  - #+(and allegro-version>= (version>= 5.0)) statt #+ALLEGRO-V5.0
+  - mlisp port. :-(
+
+Kompiliert jetzt und kann <test>foo</test> parsen!

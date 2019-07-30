@@ -1,0 +1,296 @@
+#0Y |CHARSET|::|UTF-8|
+(|SYSTEM|::|%IN-PACKAGE| "CFFI-SYS" :|NICKNAMES| '|COMMON-LISP|::|NIL| :|USE|
+ '|COMMON-LISP|::|NIL| :|CASE-SENSITIVE| |COMMON-LISP|::|NIL| :|CASE-INVERTED|
+ |COMMON-LISP|::|NIL|)
+(|COMMON-LISP|::|USE-PACKAGE| '("COMMON-LISP" "CFFI-UTILS") "CFFI-SYS")
+(|SYSTEM|::|INTERN-EXPORT|
+ '("POINTERP" "POINTER-EQ" "NULL-POINTER" "NULL-POINTER-P" "INC-POINTER"
+   "MAKE-POINTER" "POINTER-ADDRESS" "%FOREIGN-ALLOC" "FOREIGN-FREE"
+   "WITH-FOREIGN-POINTER" "%FOREIGN-FUNCALL" "%FOREIGN-FUNCALL-POINTER"
+   "%FOREIGN-TYPE-ALIGNMENT" "%FOREIGN-TYPE-SIZE" "%LOAD-FOREIGN-LIBRARY"
+   "%CLOSE-FOREIGN-LIBRARY" "%MEM-REF" "%MEM-SET" "FOREIGN-SYMBOL-POINTER"
+   "%DEFCALLBACK")
+ "CFFI-SYS" |COMMON-LISP|::|NIL|)
+(|COMMON-LISP|::|FIND-PACKAGE| "CFFI-SYS")
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CFFI-SYS"))
+(|COMMON-LISP|::|PUSHNEW| :|CFFI/NO-LONG-LONG| |COMMON-LISP|::|*FEATURES*|)
+(|COMMON-LISP|::|WHEN|
+ (|COMMON-LISP|::|EQUALP| (|COMMON-LISP|::|MACHINE-TYPE|) "POWER MACINTOSH")
+ (|COMMON-LISP|::|PUSHNEW| :|PPC32| |COMMON-LISP|::|*FEATURES*|))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|CONVERT-FOREIGN-TYPE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|COMMON-LISP|::|TYPE|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%FOREIGN-TYPE-SIZE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|COMMON-LISP|::|TYPE|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%FOREIGN-TYPE-ALIGNMENT|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|COMMON-LISP|::|TYPE|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|POINTERP|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|PTR|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|POINTER-EQ|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|CFFI-SYS|::|PTR1| |CFFI-SYS|::|PTR2|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|NULL-POINTER|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '|COMMON-LISP|::|NIL|))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|NULL-POINTER-P|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|PTR|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|INC-POINTER|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|CFFI-SYS|::|PTR| |CFFI-SYS|::|OFFSET|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|MAKE-POINTER|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|ADDRESS|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|POINTER-ADDRESS|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|PTR|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%FOREIGN-ALLOC|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|SIZE|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|FOREIGN-FREE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|PTR|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-SYS|::|WITH-FOREIGN-POINTER|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-SYS|::|WITH-FOREIGN-POINTER|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Bind VAR to a pointer to SIZE bytes of foreign-addressable
+memory during BODY.  Both PTR and the memory block pointed to
+have dynamic extent and may be stack allocated if supported by
+the implementation.  If SIZE-VAR is supplied, it will be bound to
+SIZE during BODY.")
+(|SYSTEM|::|%PUTD| '|CFFI-SYS|::|WITH-FOREIGN-POINTER|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|WITH-FOREIGN-POINTER|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Bind VAR to a pointer to SIZE bytes of foreign-addressable
+memory during BODY.  Both PTR and the memory block pointed to
+have dynamic extent and may be stack allocated if supported by
+the implementation.  If SIZE-VAR is supplied, it will be bound to
+SIZE during BODY."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G19945| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G19946|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|NOT|
+          (|COMMON-LISP|::|<=| 2. (|EXT|::|LIST-LENGTH-DOTTED| #1#) 3.))
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CFFI-SYS|::|WITH-FOREIGN-POINTER| #1#
+          '(|CFFI-SYS|::|VAR| |CFFI-SYS|::|SIZE| |COMMON-LISP|::|&OPTIONAL|
+            |CFFI-SYS|::|SIZE-VAR|))
+         #1#))
+       (|CFFI-SYS|::|VAR| (|COMMON-LISP|::|CAR| #3#))
+       (|CFFI-SYS|::|SIZE| (|COMMON-LISP|::|CADR| . #4=(#3#)))
+       (|CFFI-SYS|::|SIZE-VAR| (|COMMON-LISP|::|CADDR| . #4#))
+       (|CFFI-SYS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|WITH-FOREIGN-POINTER|
+       (|COMMON-LISP|::|UNLESS| |CFFI-SYS|::|SIZE-VAR|
+        (|COMMON-LISP|::|SETF| |CFFI-SYS|::|SIZE-VAR|
+         (|COMMON-LISP|::|GENSYM|)))
+       (|COMMON-LISP|::|LET|
+        ((|CFFI-SYS|::|OBJ-VAR| (|COMMON-LISP|::|GENSYM|)))
+        `(|COMMON-LISP|::|LET| ((,|CFFI-SYS|::|SIZE-VAR| ,|CFFI-SYS|::|SIZE|))
+          (|FFI|::|WITH-FOREIGN-OBJECT|
+           (,|CFFI-SYS|::|OBJ-VAR|
+            `(|FFI|::|C-ARRAY| |FFI|::|UINT8| ,,|CFFI-SYS|::|SIZE-VAR|))
+           (|COMMON-LISP|::|LET|
+            ((,|CFFI-SYS|::|VAR|
+              (|FFI|::|FOREIGN-ADDRESS| ,|CFFI-SYS|::|OBJ-VAR|)))
+            ,@|CFFI-SYS|::|BODY|)))))))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%MEM-REF|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|CFFI-SYS|::|PTR| |COMMON-LISP|::|TYPE| |COMMON-LISP|::|&OPTIONAL|
+    (|CFFI-SYS|::|OFFSET| 0.))))
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-SYS|::|%MEM-REF|
+ '|COMMON-LISP|::|COMPILER-MACRO|
+ "Compiler macro to open-code when TYPE is constant.")
+(|COMMON-LISP|::|SETF|
+ (|COMMON-LISP|::|COMPILER-MACRO-FUNCTION| '|CFFI-SYS|::|%MEM-REF|)
+ (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|%MEM-REF|
+  (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+   (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+   (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+   "Compiler macro to open-code when TYPE is constant."
+   (|COMMON-LISP|::|SETQ| |SYSTEM|::|<MACRO-FORM>|
+    (|SYSTEM|::|STRIP-FUNCALL-FORM| |SYSTEM|::|<MACRO-FORM>|))
+   (|COMMON-LISP|::|IF|
+    (|COMMON-LISP|::|NOT|
+     (|COMMON-LISP|::|<=| 3.
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 4.))
+    (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+    (|COMMON-LISP|::|LET*|
+     ((|CFFI-SYS|::|FORM| |SYSTEM|::|<MACRO-FORM>|)
+      (|CFFI-SYS|::|PTR|
+       (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+      (|COMMON-LISP|::|TYPE| (|COMMON-LISP|::|CADDR| . #1#))
+      (|CFFI-SYS|::|OFFSET|
+       (|COMMON-LISP|::|IF| (|COMMON-LISP|::|CDDDR| . #1#)
+        (|COMMON-LISP|::|CADDDR| . #1#) 0.)))
+     (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|%MEM-REF|
+      (|COMMON-LISP|::|IF| (|COMMON-LISP|::|CONSTANTP| |COMMON-LISP|::|TYPE|)
+       `(|FFI|::|MEMORY-AS| ,|CFFI-SYS|::|PTR|
+         ',(|CFFI-SYS|::|CONVERT-FOREIGN-TYPE|
+            (|COMMON-LISP|::|EVAL| |COMMON-LISP|::|TYPE|))
+         ,|CFFI-SYS|::|OFFSET|)
+       |CFFI-SYS|::|FORM|)))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%MEM-SET|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|CFFI-SYS|::|VALUE| |CFFI-SYS|::|PTR| |COMMON-LISP|::|TYPE|
+    |COMMON-LISP|::|&OPTIONAL| (|CFFI-SYS|::|OFFSET| 0.))))
+(|COMMON-LISP|::|SETF|
+ (|COMMON-LISP|::|COMPILER-MACRO-FUNCTION| '|CFFI-SYS|::|%MEM-SET|)
+ (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|%MEM-SET|
+  (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+   (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+   (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+   (|COMMON-LISP|::|SETQ| |SYSTEM|::|<MACRO-FORM>|
+    (|SYSTEM|::|STRIP-FUNCALL-FORM| |SYSTEM|::|<MACRO-FORM>|))
+   (|COMMON-LISP|::|IF|
+    (|COMMON-LISP|::|NOT|
+     (|COMMON-LISP|::|<=| 4.
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 5.))
+    (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+    (|COMMON-LISP|::|LET*|
+     ((|CFFI-SYS|::|FORM| |SYSTEM|::|<MACRO-FORM>|)
+      (|CFFI-SYS|::|VALUE|
+       (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+      (|CFFI-SYS|::|PTR| (|COMMON-LISP|::|CADDR| . #1#))
+      (|COMMON-LISP|::|TYPE| (|COMMON-LISP|::|CADDDR| . #1#))
+      (|CFFI-SYS|::|OFFSET|
+       (|COMMON-LISP|::|IF| (|COMMON-LISP|::|CDDDDR| . #1#)
+        (|COMMON-LISP|::|FIFTH| . #1#) 0.)))
+     (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|%MEM-SET|
+      (|COMMON-LISP|::|IF| (|COMMON-LISP|::|CONSTANTP| |COMMON-LISP|::|TYPE|)
+       `(|FFI|::|WRITE-MEMORY-AS| ,|CFFI-SYS|::|VALUE| ,|CFFI-SYS|::|PTR|
+         ',(|CFFI-SYS|::|CONVERT-FOREIGN-TYPE|
+            (|COMMON-LISP|::|EVAL| |COMMON-LISP|::|TYPE|))
+         ,|CFFI-SYS|::|OFFSET|)
+       |CFFI-SYS|::|FORM|)))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|PARSE-FOREIGN-FUNCALL-ARGS|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|ARGS|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-SYS|::|%FOREIGN-FUNCALL|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-SYS|::|%FOREIGN-FUNCALL|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Invoke a foreign function called NAME, taking pairs of
+foreign-type/value pairs from ARGS.  If a single element is left
+over at the end of ARGS, it specifies the foreign return type of
+the function call.")
+(|SYSTEM|::|%PUTD| '|CFFI-SYS|::|%FOREIGN-FUNCALL|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|%FOREIGN-FUNCALL|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Invoke a foreign function called NAME, taking pairs of
+foreign-type/value pairs from ARGS.  If a single element is left
+over at the end of ARGS, it specifies the foreign return type of
+the function call."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-SYS|::|NAME|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-SYS|::|ARGS| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|%FOREIGN-FUNCALL|
+       (|COMMON-LISP|::|MULTIPLE-VALUE-BIND|
+        (|CFFI-SYS|::|TYPES| |CFFI-SYS|::|FARGS| |CFFI-SYS|::|RETTYPE|)
+        (|CFFI-SYS|::|PARSE-FOREIGN-FUNCALL-ARGS| |CFFI-SYS|::|ARGS|)
+        (|COMMON-LISP|::|LET|
+         ((|CFFI-SYS|::|CTYPE|
+           `(|FFI|::|C-FUNCTION| (:|ARGUMENTS| ,@|CFFI-SYS|::|TYPES|)
+             (:|RETURN-TYPE| ,|CFFI-SYS|::|RETTYPE|) (:|LANGUAGE| :|STDC|))))
+         `(|COMMON-LISP|::|FUNCALL|
+           (|COMMON-LISP|::|LOAD-TIME-VALUE|
+            (|FFI|::|FOREIGN-LIBRARY-FUNCTION| ,|CFFI-SYS|::|NAME|
+             (|FFI|::|FOREIGN-LIBRARY| :|DEFAULT|) |COMMON-LISP|::|NIL|
+             (|FFI|::|PARSE-C-TYPE| ',|CFFI-SYS|::|CTYPE|)))
+           ,@|CFFI-SYS|::|FARGS|))))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-SYS|::|%FOREIGN-FUNCALL-POINTER|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-SYS|::|%FOREIGN-FUNCALL-POINTER|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Similar to %foreign-funcall but takes a pointer instead of a string.")
+(|SYSTEM|::|%PUTD| '|CFFI-SYS|::|%FOREIGN-FUNCALL-POINTER|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|%FOREIGN-FUNCALL-POINTER|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Similar to %foreign-funcall but takes a pointer instead of a string."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-SYS|::|PTR|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-SYS|::|ARGS| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|%FOREIGN-FUNCALL-POINTER|
+       (|COMMON-LISP|::|MULTIPLE-VALUE-BIND|
+        (|CFFI-SYS|::|TYPES| |CFFI-SYS|::|FARGS| |CFFI-SYS|::|RETTYPE|)
+        (|CFFI-SYS|::|PARSE-FOREIGN-FUNCALL-ARGS| |CFFI-SYS|::|ARGS|)
+        `(|COMMON-LISP|::|FUNCALL|
+          (|FFI|::|FOREIGN-FUNCTION| ,|CFFI-SYS|::|PTR|
+           (|FFI|::|PARSE-C-TYPE|
+            '(|FFI|::|C-FUNCTION| (:|ARGUMENTS| ,@|CFFI-SYS|::|TYPES|)
+              (:|RETURN-TYPE| ,|CFFI-SYS|::|RETTYPE|) (:|LANGUAGE| :|STDC|))))
+          ,@|CFFI-SYS|::|FARGS|)))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-SYS|::|%DEFCALLBACK|)
+(|SYSTEM|::|%PUTD| '|CFFI-SYS|::|%DEFCALLBACK|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-SYS|::|%DEFCALLBACK|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      5.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-SYS|::|NAME|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-SYS|::|RETTYPE| (|COMMON-LISP|::|CADDR| . #1#))
+       (|CFFI-SYS|::|ARG-NAMES| (|COMMON-LISP|::|CADDDR| . #1#))
+       (|CFFI-SYS|::|ARG-TYPES| (|COMMON-LISP|::|FIFTH| . #1#))
+       (|CFFI-SYS|::|BODY|
+        (|COMMON-LISP|::|CDR| (|COMMON-LISP|::|CDDDDR| . #1#))))
+      (|COMMON-LISP|::|BLOCK| |CFFI-SYS|::|%DEFCALLBACK|
+       (|CFFI-UTILS|::|WITH-UNIQUE-NAMES| (|CFFI-SYS|::|CB-VAR|)
+        `(|FFI|::|WITH-C-VAR|
+          (,|CFFI-SYS|::|CB-VAR|
+           '(|FFI|::|C-FUNCTION|
+             (:|ARGUMENTS|
+              ,@(|COMMON-LISP|::|MAPCAR|
+                 (|COMMON-LISP|::|LAMBDA|
+                  (|CFFI-SYS|::|SYM| |COMMON-LISP|::|TYPE|)
+                  (|COMMON-LISP|::|LIST| |CFFI-SYS|::|SYM|
+                   (|CFFI-SYS|::|CONVERT-FOREIGN-TYPE| |COMMON-LISP|::|TYPE|)))
+                 |CFFI-SYS|::|ARG-NAMES| |CFFI-SYS|::|ARG-TYPES|))
+             (:|RETURN-TYPE|
+              ,(|CFFI-SYS|::|CONVERT-FOREIGN-TYPE| |CFFI-SYS|::|RETTYPE|))
+             (:|LANGUAGE| :|STDC|))
+           (|COMMON-LISP|::|LAMBDA| ,|CFFI-SYS|::|ARG-NAMES|
+            ,@|CFFI-SYS|::|BODY|))
+          (|COMMON-LISP|::|LET|
+           ((|CFFI-SYS|::|CB-FUN|
+             (|COMMON-LISP|::|GET| ',|CFFI-SYS|::|NAME|
+              '|CFFI-SYS|::|CLISP-CALLBACK-FUNCTION|)))
+           (|COMMON-LISP|::|WHEN| |CFFI-SYS|::|CB-FUN|
+            (|FFI|::|FOREIGN-FREE| |CFFI-SYS|::|CB-FUN|)))
+          (|COMMON-LISP|::|SETF|
+           (|COMMON-LISP|::|GET| ',|CFFI-SYS|::|NAME|
+            '|CFFI-SYS|::|CLISP-CALLBACK-FUNCTION|)
+           ,|CFFI-SYS|::|CB-VAR|)
+          (|COMMON-LISP|::|SETF|
+           (|COMMON-LISP|::|GET| ',|CFFI-SYS|::|NAME|
+            '|CFFI-SYS|::|CALLBACK-PTR|)
+           (|FFI|::|FOREIGN-ADDRESS| ,|CFFI-SYS|::|CB-VAR|)))))))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%LOAD-FOREIGN-LIBRARY|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|NAME|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|%CLOSE-FOREIGN-LIBRARY|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-SYS|::|NAME|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-SYS|::|FOREIGN-SYMBOL-POINTER|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|CFFI-SYS|::|NAME| |CFFI-SYS|::|KIND|)))

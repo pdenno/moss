@@ -1,0 +1,41 @@
+
+Hi,
+
+I thought you might like to hear where I am with the CMUCL port.
+
+I have things working, roughly. I can parse the OpenOffice spreadsheet that I was working with earlier. I have verified that a small test case, with tracing turned on, produce the same parse as the LW version. 
+
+I still have some significant things to investigate (e.g. (1) three constraint checks are currently commented out, because they raise xml-errors for mysterious reasons. (2) Parsing only works with xml-grammar is interpreted, not compiled.) 
+
+In the process of doing this port I have learned a few things about CMUCL, most significantly that the condition system is quite a bit different than other lisps:
+
+(1) When you declare a reader for a condition, an ordinary function (not method) is created. Hence clashes between like-named functions and methods are common.
+
+(2) slot-value does not work on conditions
+
+(3) with-slots does not work on conditions.
+
+(4) allocate-instance in not defined on conditions. 
+
+I think at least (3) is in conflict with the ANSI spec. I'll bring it up with the cmucl people.
+
+I worked around these by replacing uses of with-slots in xqdm-conditions.lisp (and I think one or two other places) with a macro to that uses let. (I didn't see any place where you were using with-slots for writing to the slots):
+
+(defmacro with-condition-slots (slot-names object &body body)
+  (let ((obj (gensym)))
+    `(let* ((,obj ,object)
+            ,@(mapcar #'(lambda (n) (list n (list n obj))) slot-names))
+      ,@body)))
+
+In order to avoid name clashes, I added reader methods to slots of conditions. If the slot is called "x" the reader method is called "cond-x".  I suppose I could have the macro make that substitution so that I didn't have to change the code, but I haven't tried that yet.
+
+I also wrote methods for initialize-instance, shared-initialize and allocate-instance for conditions. The allocate-instance does a make-condition. There isn't a way to get an un-initialized condition instance.
+
+When I get things working completely, I'll send you a more complete summary, with code. Unfortunately, I would like to demo something with this code in just two weeks, so I think I am going to have to develop with Lispworks until then. After I get back from a conference first week of September, I'll continue work with cmulisp.
+
+
+
+
+
+
+

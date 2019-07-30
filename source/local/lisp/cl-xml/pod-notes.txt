@@ -1,0 +1,77 @@
+
+2006-10-20: I remove all the POD 'enhancements' (like trying not to load the
+inference stuff) and it compiles and runs fine under lispworks 5.0.
+
+2006-10-17: I have more difficulty compiling, this time with LW 5.0
+
+- I commented out the two eval-when forms doing a compile-atn-system in 
+code/xparser/xml-parser.lisp
+
+- I changed "LISP" to "lisp" and "BIN" to "bin" in library define/system.lisp
+
+- I continue to have commented the load of inference-system-classes and inference-units
+  in sysdcl.lisp. 
+
+
+;;;================
+2004-07-30 I picked up XML-0-949-P20040211-MACOS.tgz and applied it
+("applied it" =  replaced files in the 'current' directory with those in this directory.)
+
+2004-11-15 I cannot compile /local/lisp/cl-xml/current/code/atn-lib/xml-grammar.lisp
+with sbcl 8.16 (I was able to compile with some earlier versions.)
+
+Hi,
+
+I get the following compiling cl-xml with sbcl 0.8.16 on linux x86. I know a short example would be nice, but I don't have one, and this might only happen with this very large file (~ 1MB) compilation. 
+
+If you have some ideas on how I might help track this down better, let me know. If you want to try to reproduce it, it actually isn't too hard, despite having to download cl-xml:
+
+ - download cl-xml at http://pws.prserv.net/James.Anderson/XML/Releases/XML-0-949/XML-0-949-20030409.tgz
+ - (provide 'gray-streams)
+ - (load "load.lisp")
+ - continue through 4 debugger breaks on package lock of SIMPLE-CONDITION-FORMAT-ARGUMENTS
+   and SIMPLE-CONDITION-FORMAT-CONTROL
+ - ...and you are at the bug. It is doing (compile-file "xml:code;atn-lib;xml-grammar.lisp")
+
+
+
+The value NIL is not of type SB-C:COMPONENT.
+   [Condition of type TYPE-ERROR]
+
+Restarts:
+
+  0: [ABORT] Abort handling SLIME request.
+  1: [ABORT] Reduce debugger level (leaving debugger, returning to toplevel).
+  2: [TOPLEVEL] Restart at toplevel READ/EVAL/PRINT loop.
+
+Backtrace:
+  0: (SB-C::FIND-INITIAL-DFO-AUX 2 #<SB-C::CBLOCK NIL :START c1 {9918BB1}> #<SB-C:COMPONENT :NAME "LABELS BNF-PARSER::SUCCEED" {99396C1}>)[:EXTERNAL]
+      Locals:
+        SB-DEBUG::ARG-0 = 2
+        SB-DEBUG::ARG-1 = #<SB-C::CBLOCK NIL :START c1 {9918BB1}>
+        SB-DEBUG::ARG-2 = #<SB-C:COMPONENT :NAME "LABELS BNF-PARSER::SUCCEED" {99396C1}>
+      [No catch-tags]
+  1: (SB-C::FIND-INITIAL-DFO-AUX 2 #<SB-C::CBLOCK NIL :START c2 {9939009}> #<SB-C:COMPONENT :NAME "LABELS BNF-PARSER::SUCCEED" {99396C1}>)[:EXTERNAL]
+
+
+;;;------------- "2004.11.16  17:02:33" ---------------------------
+
+- I give up on cl-xml (though 18 hours after I call in the bug, it is fixed).
+- I am using cxml -- looks just as well made, and developed in sbcl, I suppose.
+- I implemented a few of the xml-utils
+
+- This is how I used to run vampire:
+
+
+<pdenno@bordercollie:/local/vampire/current>./vampire ./sumo2-v.kif
+<query timeLimit='30' bindingsLimit='1'> (holds instance ?X Relation) </query>
+<queryResponse>
+  <answer result='yes' number='1'>
+
+...but now I get:
+<pdenno@bordercollie:/local/sigma/current/Vampire>./vampire sumo2-v.kif
+Error: ANTLR Recognition Exception : line 227: expecting RPAR, found '('
+Error: cannot open input file or syntax error in the file
+
+- It appears to be hosed (just today). Fortunately I have sumo2-v.kif.good
+which isn't hosed.

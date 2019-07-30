@@ -1,0 +1,52 @@
+Log of Changes to the M-SHOP Planning System
+Dana Nau, University of Maryland
+
+M-SHOP 1.1.2 (May 9, 2002):
+
+Revised the copyright notice and the *version* variable, in preparation
+for posting our new software distribution.
+
+M-SHOP 1.1.1 (July 10, 2000):
+
+(1) In M-SHOP 1.1, an error would occur if VERBOSE >= 6 and SHOP tried
+to use an axiom that contained a negation.  This is now fixed.
+
+(2) There are a few new options for the VERBOSE keyword, to try to make
+the debugging printout easier to read.  See the documentation for details.
+
+
+M-SHOP 1.1 (June 26, 2000):
+
+First external release.  Modified by Dana Nau to include the following
+features from SHOP 1.6:
+
+(1) FIND-SATISFIERS now calls #'(LAMBDA ...) instead of (LAMBDA ...).
+This shouldn't make any difference to most Common Lisp compilers
+(Macintosh Common Lisp, Allegro Common Lisp, etc.), but it fixed a
+compilation error that a user reported when trying to run SHOP under
+Kyoto Common Lisp.
+
+(2) When loading a domain representation, SHOP now checks to make sure
+that no two operators have the same name, and prints out an error
+message if this requirement is violated.
+
+(3) I changed the format for M-SHOP's debugging printout, and added
+symbolic names for the values for VERBOSE.
+
+(4) The keyword arguments :PP and :GC are gone, because I don't think
+anyone ever used them.  However, I kept the global variables *PP* and *GC*.
+
+(5) I rewrote the set operations, so that M-SHOP will behave the same on
+different platforms.
+
+(6) I revised the documentation for SHOP to discuss M-SHOP as well.
+
+Features of SHOP 1.6 that I didn't put into M-SHOP 1.1 include the
+*CHECK-FOR-LOOPS* global variable, and the performance improvement
+in the data structure SHOP uses for the current state.
+
+
+M-SHOP 1.0 (Feb 25, 2000):
+
+First internal release.  Implemented by Jason Cao, by modifying the code
+for SHOP 1.5.

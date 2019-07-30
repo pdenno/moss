@@ -1,0 +1,40 @@
+Revision: cxml--devel--1.0--patch-120
+Archive: david@knowledgetools.de--cxml
+Creator: David Lichteblau <david@knowledgetools.de>
+Date: Tue Feb 10 21:08:02 CET 2004
+Standard-date: 2004-02-10 20:08:02 GMT
+Modified-files: domtest.lisp xml/dom-builder.lisp
+    xml/dom-impl.lisp
+New-patches: david@knowledgetools.de--cxml/cxml--devel--1.0--patch-120
+Summary: NodeList reimplementiert
+Keywords: 
+
+NodeList reimplementiert.
+
+	1.1.1. The DOM Structure Model
+
+	NodeLists and NamedNodeMaps in the DOM are "live", that is,
+	changes to the underlying document structure are reflected in
+	all relevant NodeLists and NamedNodeMaps.  For example, if a DOM
+	user gets a NodeList object containing the children of an
+	Element, then subsequently adds more children to that element
+	(or removes children, or modifies them), those changes are
+	automatically reflected in the NodeList without further action
+	on the user's part.
+
+Will heissen, wir koennen NodeList nicht einfach als Lisp-Liste der
+Elemente implementieren.  Dabei haben Listen den Vorteil, mit
+gewoehnlichen Sequenzenfunktionen in Lisp verwendbar zu sein.
+
+Alternativen:
+  - Vor die Liste der Elemente noch einen weiteren Cons kleben.
+    Schlechte Idee, weil es keinen Fehler gaebe, wenn jemand noch die
+    alte Zugriffsmethode verwendete.
+
+  - Um die Liste ein Spezialobjekt wrappen (DEFCLASS NODE-LIST oder so).
+    Dann ist es aber keine Lisp-Sequenz mehr.
+
+  - Vektoren statt Listen nehmen.
+    Muessen dann allerdings extensible mit fill-pointer sein.
+
+Ich hab Vektoren genommen.

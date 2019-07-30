@@ -1,0 +1,1242 @@
+;;;----------------------------------------------
+;;; CMULisp port of cl-xml for SIS UML project...
+;;;----------------------------------------------
+
+I added #+CMU (truename ".") in two sysdcl.lisp files.
+
+;(cd "/home/usr/local/lisp/cl-xml/cl-xml-918/")
+
+;(load "define-system.lisp")
+
+(load "sysdcl.lisp")
+
+(execute-system-operations :xparser '(:compile))
+
+Warning:  file missing: "bnfp:code;atn-package".
+Warning:  file missing: "bnfp:code;clifs;inference-system-classes".
+etc...
+
+The Next day (2002-08-07, mom's birthday)...:
+
+I give up on the native defsys. I use mk:defsystem instead. Good results.
+Run it with (load "load-cl-xml.lisp")
+
+;;;------------------------------------------
+;;; (1) I Get this, which I have seen before:
+;;;------------------------------------------
+
+Error in function PCL::|(FAST-METHOD SHARED-INITIALIZE :AFTER (STD-CLASS T))|:
+   The class #<Standard-Class HORN-CLAUSE {48297295}> was specified as a
+
+		     super-class of the class #<Funcallable-Clause-Metaobject-Class DEFINITE-PROGRAM-CLAUSE
+                                  {48110CD5}>;
+but the meta-classes #<Standard-Class PCL::STANDARD-CLASS {2819FCD5}> and
+#<Standard-Class FUNCALLABLE-CLAUSE-METAOBJECT-CLASS
+  {481C2805}> are incompatible.
+Define a method for PCL:VALIDATE-SUPERCLASS to avoid this error.
+
+---> I build cmucl from source(!) and comment out this error check in pcl/std-class.lisp while
+compiling/loading to make this go away.
+
+
+;;;------------------------------------------
+;;; (2) Then this, which crashes the lisp:
+;;;------------------------------------------
+;; Loading #p"/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xquerydatamodel/xqdm-namespaces.x86f".
+
+Error in function COMMON-LISP::%%TYPEP:  Unknown type specifier: TK1::TOKEN
+
+Restarts:
+  0: [CONTINUE] Return NIL from load of "/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xquerydatamodel/xqdm-namespaces.x86f".
+  1:            Return NIL from load of "load-cl-xml.lisp".
+  2: [ABORT   ] Return to Top-Level.
+
+Debug  (type H for help)
+
+---> These are all due to (declare (values ...)) which are now #-CMU.
+
+
+
+;;;------------------------------------------
+;;; (3)
+;;;------------------------------------------
+;; Loading #p"/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xquerydatamodel/xqdm-namespaces.x86f".
+
+(user::mac (defVC "Attribute Default Legal" ))
+
+(user::mac (DEFEXCEPTION ("Attribute Default Legal" "VC") (VALIDITY-ERROR) NIL)
+
+(PROGN
+ (EVAL-WHEN (:COMPILE-TOPLEVEL :LOAD-TOPLEVEL :EXECUTE)
+   (EXPORT
+    '(|VC: Attribute Default Legal| |XML-ERROR-VC: Attribute Default Legal|)))
+ (DEFINE-CONDITION |VC: Attribute Default Legal| (VALIDITY-ERROR) NIL)
+ (DEFPARAMETER |VC: Attribute Default Legal| '|VC: Attribute Default Legal|)
+ (DEFUN |XML-ERROR-VC: Attribute Default Legal| (&REST ARGS)
+   (APPLY #'XML-ERROR |VC: Attribute Default Legal| ARGS)))
+
+
+.... comes down to the DEFINE-CONDITION
+
+(DEFINE-CONDITION |VC: Attribute Default Legal| (VALIDITY-ERROR) NIL)
+
+In: DEFINE-CONDITION |VC: Attribute Default Legal|
+  (DEFINE-CONDITION |VC: Attribute Default Legal| (VALIDITY-ERROR) NIL)
+Error: (during macroexpansion)
+Type-error in KERNEL::OBJECT-NOT-TYPE-ERROR-HANDLER:
+   18229762 is not of type (OR NULL VECTOR CONS)
+
+
+Error in function NIL:  Execution of a form compiled with errors:
+ (DEFINE-CONDITION |VC: Attribute Default Legal| (VALIDITY-ERROR) NIL)
+
+Restarts:
+  0: [ABORT   ] Return to debug level 1.
+  1: [CONTINUE] Return NIL from load of "/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xquerydatamodel/xqdm-conditions.x86f".
+  2:            Return to Top-Level.
+
+Debug  (type H for help)
+
+(NIL #<unused-arg>)
+Source: (SYMBOL-MACROLET ((C::%BYTE-INTERP-COMPONENT #)
+                          (C::%BYTE-INTERP-FP #)
+                          (C::%BYTE-INTERP-PC #)
+                          (C::CALL-PC #)
+                          (C::NAMED #)
+                          ...)
+          (DEFINE-CONDITION |VC: Attribute Default Legal| (VALIDITY-ERROR) NIL))
+0]] 
+
+---> ANSI (CMU complies) requires that conditions are defined with define-condition, not defclass.
+Some of the superclasses of conditions where defined with defclass. I created #+CMU define-conditions for these.
+
+
+;;;------------------------------------------
+;;; (4)
+;;;------------------------------------------
+
+I am stuck on this one for a LONG time.
+
+;;;------------------------------------------
+;;; (5)
+;;;------------------------------------------
+No matching method for the generic-function #<Standard-Generic-Function ALLOCATE-INSTANCE (4)
+                                              {281B8CB9}>,
+when called with arguments (#<CONDITIONS::CONDITION-CLASS
+                              |DMC: NCName Required| {48032BAD}>).
+
+Restarts:
+  0: [CONTINUE] Retry call to :FUNCTION
+  1:            Return NIL from load of "/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xparser/xml-parameters.x86f".
+  2:            Return NIL from load of "load-cl-xml".
+  3: [ABORT   ] Return to Top-Level.
+
+Or no method for it... 
+Two problems with CMU!!!
+ (1) Break doesn't work inside of PCL code (at least there).
+ (2) printing doesn't work inside of PCL code (at least there).
+
+THis makes it nearly impossible to know whether your methods are being called.
+
+THe class #<CONDITIONS::CONDITION-CLASS |DMC: NCName Required| {48032BAD}>,
+which has a the class CONDITION in its CPL ...(typep * 'condition) --> nil
+
+(typep ccc 'conditions::condition-class) --> t
+(type-of ccc) --> CONDITIONS::CONDITION-CLASS
+
+--> The method should be on the meta-object
+
+I define:
+#+CMU
+(defmethod cl::allocate-instance ((class conditions::condition-class) &rest initargs)
+  (declare (ignore initargs))
+  (make-condition class))
+
+Done.
+
+;;;============================================================================;;;
+;;; (6) It is dying on an assert error:
+;;;============================================================================;;;
+
+0] :error
+Error in function COMMON-LISP::ASSERT-ERROR:
+   The assertion (EQ C::CALLED C::FUN) failed.
+Restarts:
+  0: [CONTINUE] Retry assertion.
+  1:            Return NIL from load of "load-cl-xml".
+  2: [ABORT   ] Return to Top-Level.
+
+0] 
+
+:backtrace ....
+
+12: (C::PROCESS-FORM
+     (C::%DEFUN 'XML-PARSER::|VersionInfo|
+                #'(LAMBDA # # # # ...)
+                "{24} VersionInfo ::= S+ version Eq ((('\"' VersionNumCharData '\"') | ('''
+                                                                     VersionNumCharData
+                                                                     ''')))
+(|VersionNumCharData|)"
+                '(DEFUN XML-PARSER::|VersionInfo| #
+                   "{24} VersionInfo ::= S+ version Eq ((('\"' VersionNumCharData '\"') | ('''
+                                                                     VersionNumCharData
+                                                                     ''')))
+
+
+/usr/local/lisp/cl-xml/current/code/atn-lib/xml-grammar.lisp ....
+
+
+(DEFUN XML-PARSER::|VersionInfo| (INDEX &AUX (XML-PARSER::|VersionNumCharData| NIL))
+  "{24} VersionInfo ::= S+ version Eq ((('\"' VersionNumCharData '\"') | ('''
+                                                                     VersionNumCharData
+                                                                     ''')))
+(|VersionNumCharData|)"
+  (DECLARE (SPECIAL XML-PARSER::|VersionInfo-INDEX|))
+  (DECLARE (TYPE FIXNUM INDEX XML-PARSER::|VersionInfo-INDEX| *ATN-LEVEL))
+  (DECLARE (OPTIMIZE (SPEED 3) (SAFETY 0)))
+  (IF (< XML-PARSER::|VersionInfo-INDEX| INDEX)
+      (LET ((XML-PARSER::|VersionInfo-INDEX| INDEX)
+            (*ATN-LEVEL (1+ *ATN-LEVEL))
+            (*ATN-STACK (CONS 'XML-PARSER::|VersionInfo| *ATN-STACK))
+            (XML-UTILS:*PARSETABLE* XML-PARSER::|VersionInfo-Parsetable|))
+        (DECLARE (SPECIAL XML-PARSER::|VersionInfo-INDEX|))
+        (DECLARE (DYNAMIC-EXTENT *ATN-STACK))
+        (DECLARE (TYPE CONS *ATN-STACK))
+        (SYMBOL-MACROLET ((|item| (XML-PARSER::INPUT-REFERENCE INDEX)))
+          (%ATN-BLOCK XML-PARSER::|VersionInfo|
+                      (LABELS ((SUCCEED (INDEX RESULT)
+                                 (SETF *ATN-TERM* 'XML-PARSER::|VersionInfo|)
+                                 (RETURN-FROM XML-PARSER::|VersionInfo| (VALUES RESULT INDEX T)))
+                               (FAIL (INDEX)
+                                 (RETURN-FROM XML-PARSER::|VersionInfo| (VALUES NIL INDEX NIL)))
+                               (XML-PARSER::|VersionInfo.2| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo.2|
+                                                  (%ATN-EDGE-BLOCK (POP XML-PARSER::|VersionInfo|)
+                                                                   (WHEN T
+                                                                     (SETF *ATN-TERM* 'XML-PARSER::|VersionInfo|)
+                                                                     (%ATN-TRACE " [***/~a @ ~s reduce structure: ~a"
+                                                                                 'XML-PARSER::|VersionInfo|
+                                                                                 INDEX
+                                                                                 (LIST 'XML-PARSER::|VersionNumCharData|
+                                                                                       XML-PARSER::|VersionNumCharData|))
+                                                                     (LET ((RESULT-STRUCTURE
+                                                                            (IF (EQ *ATN-REDUCE* T)
+                                                                                (XML-PARSER::|VersionInfo-Constructor|
+                                                                                 XML-PARSER::|VersionNumCharData|)
+                                                                                (IF (EQ *ATN-REDUCE* 'CONS)
+                                                                                    (CONS 'XML-PARSER::|VersionInfo|
+                                                                                          (DELETE NIL
+                                                                                                  (LIST
+                                                                                                   XML-PARSER::|VersionNumCharData|)))
+                                                                                    'XML-PARSER::|VersionInfo|))))
+                                                                       (SUCCEED INDEX RESULT-STRUCTURE))))))
+                               (XML-PARSER::|VersionInfo.7| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo.7|
+                                                  (%ATN-EDGE-BLOCK (TEST XML-PARSER::S)
+                                                                   (COND
+                                                                    ((XML-PARSER::IS-S |item|) (SETF *ATN-TERM* 'XML-PARSER::S)
+                                                                     (XML-PARSER::|VersionInfo.7| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* 'XML-PARSER::S)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.4| INDEX))))))
+                               (XML-PARSER::|VersionInfo/fail.3| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/fail.3| (PROGN (FAIL INDEX))))
+                               (XML-PARSER::|VersionInfo/start.1| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/start.1|
+                                                  (%ATN-EDGE-BLOCK (TEST XML-PARSER::S)
+                                                                   (COND
+                                                                    ((XML-PARSER::IS-S |item|) (SETF *ATN-TERM* 'XML-PARSER::S)
+                                                                     (XML-PARSER::|VersionInfo.7| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* 'XML-PARSER::S)
+                                                                     (XML-PARSER::|VersionInfo/fail.3| INDEX))))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.10| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.10|
+                                                  (%ATN-EDGE-BLOCK (WORD |xml|:|"|)
+                                                                   (COND
+                                                                    ((EQ |item| '|xml|:|"|) (SETF *ATN-TERM* '|xml|:|"|)
+                                                                     (XML-PARSER::|VersionInfo.2| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* '|xml|:|"|) NIL)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.11| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.11|
+                                                  (%ATN-EDGE-BLOCK (WORD |xml|:|'|)
+                                                                   (COND
+                                                                    ((EQ |item| '|xml|:|'|) (SETF *ATN-TERM* '|xml|:|'|)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.12| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* '|xml|:|'|) NIL)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.12| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.12|
+                                                  (%ATN-EDGE-BLOCK (TEST XML-PARSER::|VersionNumCharData|)
+                                                                   (COND
+                                                                    ((XML-PARSER::|IS-VersionNumCharData| |item|)
+                                                                     (SETF *ATN-TERM* 'XML-PARSER::|VersionNumCharData|)
+                                                                     (SETF XML-PARSER::|VersionNumCharData|
+                                                                             (IF (EQ *ATN-REDUCE* T)
+                                                                                 (ATN-REDUCE-ITEM
+                                                                                  #'XML-PARSER::|VersionNumCharData-Constructor|
+                                                                                  |item|)
+                                                                                 (IF (EQ *ATN-REDUCE* 'CONS)
+                                                                                     (LIST 'XML-PARSER::|VersionNumCharData|
+                                                                                           |item|)
+                                                                                     'XML-PARSER::|VersionNumCharData|)))
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.13| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* 'XML-PARSER::|VersionNumCharData|)
+                                                                     NIL)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.13| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.13|
+                                                  (%ATN-EDGE-BLOCK (WORD |xml|:|'|)
+                                                                   (COND
+                                                                    ((EQ |item| '|xml|:|'|) (SETF *ATN-TERM* '|xml|:|'|)
+                                                                     (XML-PARSER::|VersionInfo.2| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* '|xml|:|'|) NIL)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.4| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.4|
+                                                  (%ATN-EDGE-BLOCK (TEST XML-PARSER::|version|)
+                                                                   (COND
+                                                                    ((XML-PARSER::|IS-versionToken| |item|)
+                                                                     (SETF *ATN-TERM* 'XML-PARSER::|version|)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.5| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* 'XML-PARSER::|version|)
+                                                                     (XML-PARSER::|VersionInfo/fail.3| INDEX))))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.5| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.5|
+                                                  (%ATN-EDGE-BLOCK (PUSH XML-PARSER::|Eq|)
+                                                                   (MULTIPLE-VALUE-BIND
+                                                                       (RESULT RESULT-INDEX SUCCESS)
+                                                                       (XML-PARSER::|Eq| INDEX)
+                                                                     (COND
+                                                                      (SUCCESS (SETF RESULT RESULT)
+                                                                       (XML-PARSER::|VersionInfo/VersionInfo.2.6| RESULT-INDEX))
+                                                                      (T (SETF *ATN-TERM?* 'XML-PARSER::|Eq|)
+                                                                       (XML-PARSER::|VersionInfo/fail.3| INDEX)))))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.6| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.6|
+                                                  (%ATN-EDGE-BLOCK OR
+                                                                   (OR
+                                                                    (%ATN-EDGE-BLOCK
+                                                                     (JUMP XML-PARSER::|VersionInfo/VersionInfo.2.8|)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.8| INDEX))
+                                                                    (%ATN-EDGE-BLOCK
+                                                                     (JUMP XML-PARSER::|VersionInfo/VersionInfo.2.11|)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.11| INDEX))
+                                                                    (XML-PARSER::|VersionInfo/fail.3| INDEX)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.8| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.8|
+                                                  (%ATN-EDGE-BLOCK (WORD |xml|:|"|)
+                                                                   (COND
+                                                                    ((EQ |item| '|xml|:|"|) (SETF *ATN-TERM* '|xml|:|"|)
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.9| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* '|xml|:|"|) NIL)))))
+                               (XML-PARSER::|VersionInfo/VersionInfo.2.9| (INDEX)
+                                 (%ATN-NODE-BLOCK XML-PARSER::|VersionInfo/VersionInfo.2.9|
+                                                  (%ATN-EDGE-BLOCK (TEST XML-PARSER::|VersionNumCharData|)
+                                                                   (COND
+                                                                    ((XML-PARSER::|IS-VersionNumCharData| |item|)
+                                                                     (SETF *ATN-TERM* 'XML-PARSER::|VersionNumCharData|)
+                                                                     (SETF XML-PARSER::|VersionNumCharData|
+                                                                             (IF (EQ *ATN-REDUCE* T)
+                                                                                 (ATN-REDUCE-ITEM
+                                                                                  #'XML-PARSER::|VersionNumCharData-Constructor|
+                                                                                  |item|)
+                                                                                 (IF (EQ *ATN-REDUCE* 'CONS)
+                                                                                     (LIST 'XML-PARSER::|VersionNumCharData|
+                                                                                           |item|)
+                                                                                     'XML-PARSER::|VersionNumCharData|)))
+                                                                     (XML-PARSER::|VersionInfo/VersionInfo.2.10| (1+ INDEX)))
+                                                                    (T (SETF *ATN-TERM?* 'XML-PARSER::|VersionNumCharData|)
+                                                                     NIL))))))
+                        (DECLARE
+                         (INLINE SUCCEED FAIL XML-PARSER::|VersionInfo.2| XML-PARSER::|VersionInfo.7|
+                          XML-PARSER::|VersionInfo/fail.3| XML-PARSER::|VersionInfo/start.1|
+                          XML-PARSER::|VersionInfo/VersionInfo.2.10| XML-PARSER::|VersionInfo/VersionInfo.2.11|
+                          XML-PARSER::|VersionInfo/VersionInfo.2.12| XML-PARSER::|VersionInfo/VersionInfo.2.13|
+                          XML-PARSER::|VersionInfo/VersionInfo.2.4| XML-PARSER::|VersionInfo/VersionInfo.2.5|
+                          XML-PARSER::|VersionInfo/VersionInfo.2.6| XML-PARSER::|VersionInfo/VersionInfo.2.8|
+                          XML-PARSER::|VersionInfo/VersionInfo.2.9|))
+                        (SETF XML-PARSER::*QUOTE-TOKEN* (OR XML-PARSER::*QUOTE-TOKEN* T))
+                        (XML-PARSER::|VersionInfo/start.1| INDEX)
+                        (SETF *ATN-NODE NIL)
+                        NIL
+                        (FAIL INDEX)))))
+      (WARN "recursive grammar: ~s @ position ~s: ~s" 'XML-PARSER::|VersionInfo| INDEX *ATN-STACK)))
+
+
+... It looks like it can be interpreted but not compiled (at the setting in there, at least)
+
+
+;;;============================================================================;;;
+;;; (7) I am STILL working on this (2002-08-14)
+;;;============================================================================;;;
+I get a workaround from JAA for the assert thing. Gets further.
+
+I get further with optimization set to 0. Optimization 1 seems to work and isn't byte-compiles (as is 0).
+
+I try not inlining things (like the lispworks version). This has no affect.
+
+===> In order to regenerate xml-grammar.lisp I try removing it AND bin/cmufasl/xparser/xml-parser.x86f
+
+MANY "Deleting unreachable code" notes. (and we know that deleting unreachable code CAN matter, 
+- compiler does it wrong - see my note to cmucl list.).
+
+Error looks like this:
+
+Type-error in KERNEL::OBJECT-NOT-TYPE-ERROR-HANDLER:
+   NIL is not of type C::TAIL-SET
+
+Restarts:
+  0: [CONTINUE] Return NIL from load of "load-cl-xml".
+  1: [ABORT   ] Return to Top-Level.
+
+Debug  (type H for help)
+
+(C::IR1-OPTIMIZE-RETURN
+ #<RETURN #x483CA5E5
+     LAMBDA= #<LAMBDA #x483B649D
+                 NAME= XML-PARSER::|Choice.9|
+                 TYPE= #
+                 WHERE-FROM= :DEFINED
+                 VARS= #>
+     RESULT-TYPE= #<MEMBER-TYPE NULL>>)
+Source: 
+; File: target:compiler/ir1opt.lisp
+(TAIL-SET-FUNCTIONS TAILS)
+0] :backtrace 5
+
+0: (C::IR1-OPTIMIZE-RETURN
+    #<RETURN #x483CA5E5
+        LAMBDA= #<LAMBDA #x483B649D
+                    NAME= XML-PARSER::|Choice.9|
+                    TYPE= #
+                    WHERE-FROM= :DEFINED
+                    VARS= #>
+        RESULT-TYPE= #<MEMBER-TYPE NULL>>)
+1: (C::IR1-OPTIMIZE
+    #<C:COMPONENT #x483F050D  NAME= "DEFUN XML-PARSER::|Choice|">)
+2: (C::IR1-OPTIMIZE-UNTIL-DONE
+    #<C:COMPONENT #x483F050D  NAME= "DEFUN XML-PARSER::|Choice|">)
+3: (C::IR1-PHASES #<C:COMPONENT #x483F050D  NAME= "DEFUN XML-PARSER::|Choice|">)
+4: (C::COMPILE-COMPONENT
+    #<C:COMPONENT #x483F050D  NAME= "DEFUN XML-PARSER::|Choice|">)
+
+0] 
+
+(compile-file "/home/usr/local/lisp/cl-xml/cl-xml-918/code/atn-lib/xml-grammar.lisp")
+
+- I modify the label workaround further to disguise the identity function --> disguise-identity.
+
+- I change the load of xml-grammar in xml-parser so it doesn't use JAA's conditional-load-file for CMU.
+
+
+
+;;;============================================================================;;;
+;;; (8)
+;;;============================================================================;;;
+;; Loading #p"/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xparser/xml-printer.x86f".
+
+STREAM-ELEMENT-TYPE already names an ordinary function or a macro.
+If you want to replace it with a generic function, you should remove
+the existing definition beforehand.
+
+Restarts:
+  0: [CONTINUE] Discard the existing definition of STREAM-ELEMENT-TYPE.
+
+
+- See (10)
+
+- class writer-stream needs a superclass for #+CMU. I chose "stream" as done ccl.
+
+;;;============================================================================;;;
+;;; (9)
+;;;============================================================================;;;
+
+;; Loading #p"/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xquery/xql-tokenizer.x86f".
+
+
+SIMPLE-CONDITION-FORMAT-ARGUMENTS already names an ordinary function or a macro.
+If you want to replace it with a generic function, you should remove
+the existing definition beforehand.
+
+(define-condition unbalanced-delimiter (simple-error) ;;;  pod was defclass
+
+
+;;;============================================================================;;;
+;;; (10) End of compilation problems (maybe).
+;;;============================================================================;;;
+
+I write methods for stream-reader and stream-writer in xml-stream-encoding.lisp
+
+I add this to defclass vector-input-stream, and to xml-printer: 
+   #+CMU (direction :initarg :direction))
+  (:default-initargs :direction :input
+It is a major hack.
+
+I try this but back off:
+#+CMU(fmakunbound 'cl::stream-element-type)
+#+CMU(defmethod cl:stream-element-type ((stream stream))
+       'character)
+
+... or actually I just 'continue: discard the existing definition' while loading vector-stream 
+
+-- Note optimization notes on lsh/ash can probably be fixed.
+
+
+;;;============================================================================;;;
+;;; (11) 2002-08-15
+;;;============================================================================;;;
+
+I clean up by
+1) loading pcl/std-class.lisp in load-cl-xml.
+2) place (fmakunbound 'name) xqdm-operators.lis
+3) place (fmakeunbound 'stream-element-type) in load-cl-xml (I am really not sure where to put these.)
+4) I write the code cmu-make-condition and the (shared-)initialize(-instance) method.
+5) I add the initargs argument to all the initalize-instance :after methods in xqdm-conditions.
+
+(user::mac (defDMC "NCName Required" ()
+  ((node :initform nil :initarg :node))
+  (:report (lambda (condition stream)
+             (with-slots (node) condition
+               (call-next-method)
+               (print-xml-error-message
+                condition stream
+                "nc-name required for node: ~s." node))))
+  (:check (lambda (constraint (instance ncnamed-node))
+            (with-slots (name) instance
+              (unless (or (typep name 'name) (typep name 'string))
+                (xml-error |DMC: NCName Required| :node instance))))))
+)
+
+
+(PROGN
+ (EVAL-WHEN (:COMPILE-TOPLEVEL :LOAD-TOPLEVEL :EXECUTE)
+   (EXPORT '(|DMC: NCName Required| |XML-ERROR-DMC: NCName Required|)))
+ (DEFINE-CONDITION |DMC: NCName Required|
+                   (DOCUMENT-MODEL-ERROR)
+                   ((NODE :INITFORM NIL :INITARG :NODE)))
+ (DEFPARAMETER |DMC: NCName Required| '|DMC: NCName Required|)
+ (DEFUN |XML-ERROR-DMC: NCName Required| (&REST ARGS)
+   (APPLY #'XML-ERROR |DMC: NCName Required| ARGS))
+ (DEFMETHOD REPORT-XML-CONDITION
+            ((CONDITION |DMC: NCName Required|) STREAM)
+            (FORMAT T "~% doing the report...")
+            (WITH-SLOTS (NODE)
+                        CONDITION
+                        (CALL-NEXT-METHOD)
+                        (PRINT-XML-ERROR-MESSAGE CONDITION
+                                                 STREAM
+                                                 "nc-name required for node: ~s."
+                                                 NODE)))
+ (DEFMETHOD CHECK-CONSTRAINT
+            ((CONSTRAINT |DMC: NCName Required|) (INSTANCE NCNAMED-NODE))
+            (FORMAT T "~% doing the check...")
+            (WITH-SLOTS (NAME)
+                        INSTANCE
+                        (UNLESS (OR (TYPEP NAME 'NAME) (TYPEP NAME 'STRING))
+                          (XML-ERROR |DMC: NCName Required| :NODE INSTANCE)))))
+
+...these are the things that get the warning 
+Warning:  Probable error: no readers for condition slot:
+  NODE
+
+#<Standard-Method CHECK-CONSTRAINT (|DMC: NCName Required| NCNAMED-NODE)
+  {4890658D}>
+
+
+I place :reader options on everything... but it appears they are not necessary.
+
+Comes down to report-xml-condition....  bnfp::*atn-input
+
+
+#<XML-PARSER::XML-INPUT {48595065}>
+0] (inspect *)
+NIL
+
+;;;============================================================================;;;
+;;; (12) 2002-08-16
+;;;============================================================================;;;
+
+It is (error #<XML-PARSER::XML-INPUT {48595065}>) that calls report-xml-condition.
+And it is in error but after report-xml-condition that the error occurs.
+
+Unable to display error condition: No matching method for the generic-function 
+#<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1) {285B7CA9}>,
+when called with arguments (#<INCOMPLETE-PARSE {4859259D}>).
+
+You can't mess with the cmu code called error, perhaps it is elsewhere...
+Found it... but you can get the error even with (princ-to-string condition):
+
+(princ-to-string user::*zippy*)
+ report-xml-condition....
+ report-xml-condition (after call-next-method)....
+ string = NIL
+
+No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1)
+                                              {285B7CA9}>,
+when called with arguments (#<INCOMPLETE-PARSE {4859259D}>).
+
+Restarts:
+  0: [CONTINUE] Retry call to :FUNCTION
+  1: [ABORT   ] Return to Top-Level.
+
+
+---> CMUlisp doesn't show trace of methods called from call-next-method.
+
+It looks to be that the condition does not have a slot named result. This is all it is?!?
+
+Yes, it appears that when an accessor is defined (and has another name?), with-slots doesn't work.
+
+
+
+
+;;;============================================================================;;;
+;;; (13) Parsing!
+;;;============================================================================;;;
+
+The problem is here, where after correctly parsing VersionInfo, the parser state
+looks like it is going back to start over.
+
+
+ (token-reader: in context #<XML-PARSETABLE
+                             VersionInfo[ #\Tab #\Linefeed #\Return #\Space #\" #\' #\= #\> #\? ]
+                             {285E597D}> (|VersionInfo| |XMLDecl|
+                                                        |Prolog|
+                                                        |Document|
+                                                        |Document-Parser|)) ->new/@(6) |xml|:|'|]
+
+        | [peek (VersionInfo/VersionInfo) @(7/6) == NIL]
+        | [.../Prolog/XMLDecl/VersionInfo] (|VersionInfo.2| @ 7 last='NIL')
+        | [peek (VersionInfo/VersionInfo) @(7/6) == NIL]
+        | edge (POP |VersionInfo|) @ 7='NIL' : 
+        | [***/VersionInfo @ 7 reduce structure: (VersionNumCharData 1.0)
+  0: |VersionInfo| returned "1.0" 7 T
+
+         | [input (Comment/Document) @(0/6) -> |xml|:|<?xml|]
+         | [input (Pi/Pi) @(0/6) -> |xml|:|<?xml|]
+        | [input (Misc/Document) @(0/6) -> |xml|:|<?xml|]
+
+
+xml error: INCOMPLETE-PARSE.
+
+;;; The same section in lispworks looks like this:
+
+ (token-reader: in context #<XML-PARSETABLE VersionInfo[ #\Tab #\Newline #\Return #\Space #\" #\' #\= #\> #\? ] 
+                            22591F94> (|VersionInfo| |XMLDecl| 
+                                                     |Prolog| 
+                                                     |Document| 
+                                                     |Document-Parser|)) ->new/@(6) |xml|:\']
+
+        | [peek (VersionInfo/VersionInfo) @(7/6) == NIL]
+        | [.../Prolog/XMLDecl/VersionInfo] (|VersionInfo.2| @ 7 last='NIL')
+        | [peek (VersionInfo/VersionInfo) @(7/6) == NIL]
+        | edge (POP |VersionInfo|) @ 7='NIL' : 
+        | [***/VersionInfo @ 7 reduce structure: (VersionNumCharData 1.0)
+0 |VersionInfo| < ("1.0" 7 T)
+
+        | [input (EncodingDecl/EncodingDecl) @(7/6)
+
+
+;;; I can get pretty far by using xml-grammar.LISP 
+
+
+;;;============================================================================;;;
+;;; (14) I get the idea that maybe a clean rebuild would be nice....
+;;;============================================================================;;;
+
+;; Loading #p"/home/usr/local/lisp/cl-xml/cl-xml-918/bin/cmufasl/xparser/xml-parameters.x86f".
+
+No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|BNF-PARSER STATE slot WRITER| (1)
+                                              {481EF5C9}>,
+when called with arguments ((:SOURCE NIL) #<|DMC: NCName Required| {4811249D}>).
+
+---> I write with-condition-slots macro and apply it everywhere in xqdm-conditions.lisp ... no help.
+
+This will cause it:
+(in-package "xml-parser")
+(make-instance 'def-internal-general-entity :name 'lt :children 60 :extent :static)
+
+If you (trace check-constraint) you won't get the same error.
+
+I captured the variables in an :around method of check-constraint. The second of these
+is and instance of def-internal-general-entity. printing it causes an error (not THE error).
+
+The "AN" error is that the name method isn't defined on this object. Defining one results in:
+
+(defmethod name ((i def-internal-general-entity)) (format t " not gonna print it.~%"))
+#<Standard-Method NAME (DEF-INTERNAL-GENERAL-ENTITY) {483F0A8D}>
+* (second *zippy*)
+ not gonna print it.
+
+
+Type-error in KERNEL::OBJECT-NOT-TYPE-ERROR-HANDLER:
+   60 is not of type (OR NULL VECTOR CONS)
+
+So the problem is the slot 'children' is not declared to have an integer as a value. (sort of...)
+
+--> Fixed initialize-instance and print-object of def-internal-entity which expected children to be a list.
+
+Still get the error, but get it when (trace check-constraints) too.
+
+Replacing the fake name method with a real one yields:
+
+  0: (CHECK-CONSTRAINT |DMC: NCName Required|
+                       #<DEF-INTERNAL-GENERAL-ENTITY LT '' {48AB4355}>)
+
+And this call does not return.
+
+??? solution was ???
+
+;;;============================================================================;;;
+;;; (15) Despite getting rid of conditions:name several times....
+;;;============================================================================;;;
+
+#<ELEM-NODE {}library 1 {483B08F5}>
+* (name *)
+
+Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+   204900906 is not of type LIST
+
+Restarts:
+  0: [ABORT] Return to Top-Level.
+
+Debug  (type H for help)
+
+(CONDITIONS::CONDITION-READER-FUNCTION #<ELEM-NODE {}library 1 {483B08F5}> NAME)
+Source: 
+; File: target:code/error.lisp
+(DOLIST (CSLOT (CONDITION-CLASS-CLASS-SLOTS CLASS))
+  (WHEN (EQ # NAME) (RETURN-FROM CONDITION-READER-FUNCTION #)))
+
+... reload xqdm-classes ... again
+
+
+;;;============================================================================;;;
+
+  *POD*
+(#<ELEM-NODE {}library 1 {480D0095}> "book"
+ ((:ATT-VALUE ("0-312-85172-3") :NAME "isbn")))
+0] (apply #'construct-element-node *pod*)
+
+Warning: This variable is undefined:
+  *POD*
+ diag 4 
+ diag 3 
+
+ allocate-instance (condition)... diag 5 
+
+ allocate-instance (condition)...
+Warning:
+   parse raised condition: Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+                              295303 is not of type LIST: Context (:INPUTS
+                                                                   ((:SOURCE
+                                                                     #<VECTOR-INPUT-STREAM
+                                                                       #(3C 3F
+                                                                         78 6D
+                                                                         6C 20
+                                                                         76 65
+                                                                         72 73
+                                                                         69 6F
+                                                                         6E 3D
+                                                                         27 31
+                                                                         2E 30
+                                                                         27 20
+                                                                         65 6E
+                                                                         63 6F
+                                                                         64 69
+                                                                         6E 67
+                                                                         3D 27
+                                                                         55 54
+                                                                         ...)>
+                                                                     :POSITION
+                                                                     127
+                                                                     :COLUMN 31
+                                                                     :LINE 4))
+                                                                   :INPUT
+                                                                   #\Linefeed
+                                                                   :TOKEN NIL
+                                                                   :CONTEXT
+                                                                   |STag|
+                                                                   :LEXICAL-STACK
+                                                                   (|STag|
+                                                                    |Element|
+                                                                    |Content|
+                                                                    |Element|
+                                                                    |Root|
+                                                                    |Document|
+                                                                    |Document-Parser|)
+                                                                   :TERM |STag|
+                                                                   :TERM? S).
+
+Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:  295303 is not of type LIST
+
+Restarts:
+  0: [ABORT] Return to debug level 1.
+  1:         Return to Top-Level.
+
+Debug  (type H for help)
+
+(CONDITIONS::CONDITION-READER-FUNCTION #<STRING-ATTR-NODE {}isbn {489B62CD}>
+                                       DOCUMENT)
+Source: (DOLIST (CSLOT (CONDITION-CLASS-CLASS-SLOTS CLASS))
+          (WHEN (EQ # NAME) (RETURN-FROM CONDITION-READER-FUNCTION #)))
+
+
+I search this down to stuff in xml-constructors a call to validate?that calls (document x) and then conclude:
+(defmethod document (thing) (slot-value thing 'document))
+
+.... and then it goes further, back up to .... the original problem
+
+I reload xqdm-classes.lisp ... but that wasn't the right thing....
+
+This I thought was related to these. re-evaluate them and back to the document error...
+#-CMU
+(define-condition incomplete-parse (wellformedness-error)
+  ((result :initarg :result :initform nil :accessor condition-result)
+   (document :initarg :document :initform nil :accessor condition-document)))
+
+#+CMU
+(define-condition incomplete-parse (wellformedness-error)
+  ((result :initarg :result :initform nil :reader result)
+   (document :initarg :document :initform nil :reader document)))
+
+.... maybe problem is calling these documents
+
+(defmethod document (thing) (slot-value thing 'document))
+
+...back to the results problem
+
+(define-condition incomplete-parse (wellformedness-error)
+  ((result :initarg :result :initform nil :reader result)
+   (document :initarg :document :initform nil)))
+
+I can't get past this, no matter what I do with the define-condition:
+
+...original problem 
+
+Unable to display error condition: No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1)
+                                              {2851CC99}>,
+when called with arguments (#<INCOMPLETE-PARSE {497FCBC5}>).
+
+Restarts:
+  0: [ABORT] Return to Top-Level.
+
+Debug  (type H for help)
+
+((PCL::FAST-METHOD XML-ERROR (TERMINAL-PARSE-ERROR)) NIL
+ #S(PCL::FAST-METHOD-CALL
+      :FUNCTION #<Interpreted Function # {484A7EA1}>
+      :PV-CELL NIL
+      :NEXT-METHOD-CALL NIL
+      :ARG-INFO (1 . T))
+ #<INCOMPLETE-PARSE {497FCBC5}> (:RESULT #<DOC-NODE <no uri> {49775275}>))
+Source: (ERROR CONDITION)
+0] 
+
+Note that in LW (error #<incomplete-parse>) will put you in the debugger too, but without 
+the "unable to display stuff"...
+
+Doing (with-slots (result) user::*zippy* result)
+
+results in a slot missing error, not this wierd thing.
+
+But:
+
+(princ-to-string user::*zippy*)
+...original problem 
+
+
+No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1)
+                                              {2851CC99}>,
+when called with arguments (#<INCOMPLETE-PARSE {4921440D}>).
+
+Restarts:
+  0: [CONTINUE] Retry call to :FUNCTION
+  1: [ABORT   ] Return to Top-Level.
+
+Debug  (type H for help)
+
+(PCL::|(FAST-METHOD NO-APPLICABLE-METHOD (T))| #<unused-arg>
+                                               #<unused-arg>
+                                               #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1)
+                                                 {2851CC99}>
+                                               (#<INCOMPLETE-PARSE {4921440D}>))
+Source: 
+; File: /home/pdenno/lisp/cmulisp-cvs/src/pcl/braid.lisp
+(CERROR "Retry call to ~S" 'NO-APPLICABLE-METHOD :FUNCTION GENERIC-FUNCTION ...)
+0]
+
+;;;============================================================================;;;
+;;;  (16) 2002-08-17 I continue on...
+;;;============================================================================;;;
+
+From yesterday I learned that if I get stuck early with the following, I 
+need define (defmethod name (i) (slot-value i 'name))
+
+Diag 4
+Warning:
+   parse raised condition: Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+                              204900906 is not of type LIST: Context (:INPUTS
+                                                                      ((:SOURCE
+                                                                        #<VECTOR-INPUT-STREAM
+                  ....etc (many, long)
+                                                                      :TERM? S).
+
+
+Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+   204900906 is not of type LIST
+
+Restarts:
+  0: [ABORT] Return to Top-Level.
+
+Debug  (type H for help)
+
+(CONDITIONS::CONDITION-READER-FUNCTION #<ELEM-NODE {}library 1 {484119B5}> NAME)
+Source: (DOLIST
+            (COMMON-LISP-USER::CSLOT
+             (COMMON-LISP-USER::CONDITION-CLASS-CLASS-SLOTS CLASS))
+          (WHEN (EQ # COMMON-LISP-USER::NAME)
+            (RETURN-FROM COMMON-LISP-USER::CONDITION-READER-FUNCTION #)))
+
+
+;;;;--------------------
+
+That brings us back to:
+
+...original problem 
+
+Unable to display error condition: No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL RESULT slot READER| (1)
+                                              {2851CC99}>,
+when called with arguments (#<INCOMPLETE-PARSE {486316B5}>).
+
+The problem seems to be that regardless of evaluate of (define-condition incomplete-parse...)
+You can't do a (slot-value ip 'result) on it! And it is worse than that! Apparently when
+you do declare a reader for a condition, an ordinary function (not method) is created. 
+Hence there is a clash between thing like "name" in conditions in "name" in "named" node.
+
+
+;;;----- FOR Example -----
+
+(define-condition my-condition () ((my-slot :initform :ms :reader my-slot)))
+
+(defclass my-object ()
+  ((my-slot :initform :ms :reader my-slot)))          
+
+MY-SLOT already names an ordinary function or a macro.
+If you want to replace it with a generic function, you should remove
+the existing definition beforehand.
+
+Restarts:
+  0: [CONTINUE] Discard the existing definition of MY-SLOT.
+  1: [ABORT   ] Return to Top-Level.
+
+Debug  (type H for help)
+
+(PCL::GENERIC-CLOBBERS-FUNCTION MY-SLOT)
+Source: (RESTART-CASE
+         (ERROR 'KERNEL:SIMPLE-PROGRAM-ERROR
+                :FORMAT-CONTROL
+                "~S already names an ordinary function or a macro.~%~
+	If you want to replace it with a generic function, you should remove~%~
+        the existing definition beforehand.~%"
+                :FORMAT-ARGUMENTS
+                ...)
+         (CONTINUE NIL :REPORT (LAMBDA # #) (FMAKUNBOUND FUNCTION-SPECIFIER)))
+0] :a
+
+I rewrite all the conditions slots as cond-<whatever> (xqdm-conditions and atn-runtime (1)).
+
+On recompile I still have a problem with the eval-when code in xml-parameters. I chose
+to comment out the check-contraint "NCname Required" in xqdm-conditions. I simply can't see
+why it is doing this.
+
+NOTE: On clean recompile the only problems are the xml-parameters thing (paragraph above) and
+fmakunbound 'stream-element-type.
+
+
+Still getting errors with check-constraints. I comment out a few until I come to this one:
+
+(defWFC "Unique Att Spec" (wellformedness-cerror)
+  ((attributes :initform nil :initarg :attributes :reader cond-attributes)
+   (continue-format-string :initform "permit duplication." :allocation :class :reader cond-continue-format-string))
+
+Where I think neither of these slots are needed on the condition (the check-condition concerns an elem-node
+(which has attributes). I get rid of these.
+
+.... It goes further... back to an incomplete-parse (but it prints it without complaints!).
+
+
+;;;============================================================================;;;
+;;;  (17) It works! ...
+;;;============================================================================;;;
+
+...Except for raising the "incomplete parse" error, the results from the argument string input 
+test are identical with the LW. 
+
+Review:
+
+(1) this thing    -  It only works when intepreted! 
+(2) validate-superclass
+(3) commented-out check-constraint
+(4) compile optimizations on xml-grammar.lisp
+(5) resolution of stream-element-type
+(6) testing on real files
+(7) clean-up of cmu-compat files, others.
+
+     | edge (POP XML-PARSER::|Document|) @ 87='NIL' : 
+     | [***/Document @ 87 reduce structure: (MiscSequence NIL
+                                                          Prolog
+                                                          (DOCTYPE-PROLOG NIL
+                                                           MISC-SEQUENCE (NIL)
+                                                           XML-DECL
+                                                           (VERSION-INFO 1.0
+                                                            ENCODING-DECL
+                                                            UTF-8))
+                                                          Root
+                                                          #<ELEM-NODE
+                                                            {}library 1
+                                                            {48B0FEBD}>)
+ allocate-instance (condition)...
+...original problem 
+
+xml error: INCOMPLETE-PARSE.
+
+while processing xml stream (:INPUTS
+                             ((:SOURCE
+                               #<XML-UTILS:VECTOR-INPUT-STREAM
+                                 #(3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 27
+                                   31 2E 30 27 20 65 6E 63 6F 64 69 6E 67 3D 27
+                                   55 54 ...)>
+                               :POSITION 323 :COLUMN 11 :LINE 12))
+                             :INPUT NIL :TOKEN NIL :CONTEXT
+                             XML-PARSER::|Document| :LEXICAL-STACK NIL :TERM
+                             XML-PARSER::|Document| :TERM?
+                             XML-PARSER::|MiscSequence|).
+[INCOMPLETE-PARSE] : incomplete parse.
+
+
+;;;============================================================================;;;
+;;;  (18) Working on the spreadsheet dtd...
+;;;============================================================================;;;
+
+Getting stuck on allocate instance. Even test cases can't find allocate-instance.
+
+(pcl::allocate-instance ccc)
+
+No matching method for the generic-function #<Standard-Generic-Function ALLOCATE-INSTANCE (4)
+                                              {281B8CB9}>,
+when called with arguments (#<STANDARD-CLASS MY-CLASS {488D64DD}>).
+
+Restarts:
+  0: [CONTINUE] Retry call to :FUNCTION
+  1: [ABORT   ] Return to Top-Level.
+
+
+---> I write something cheezy using make-instance. Could mean trouble. See pcl/methods.lisp add-real-method.
+
+report-xml-condition (XML-QUERY-DATA-MODEL:|WFC: Unique Att Spec| (macro))...
+Warning:  parse raised condition: xml error: WFC: Unique Att Spec.
+
+while processing xml stream (:INPUTS
+                             ((:SOURCE
+                               #<Stream for file "/home/pdenno/expresso/servers/syseng/code-fragments/spreadsheet/content.xml">
+                               :POSITION 1214 :COLUMN 70 :LINE 17))
+                             :INPUT #\Linefeed :TOKEN NIL :CONTEXT
+                             XML-PARSER::|STag| :LEXICAL-STACK
+                             (XML-PARSER::|STag| XML-PARSER::|Element|
+                                                 XML-PARSER::|Root|
+                                                 XML-PARSER::|Document|
+                                                 XML-PARSER::|Document-Parser|)
+
+
+No matching method for the generic-function #<Standard-Generic-Function SLOT-ACCESSOR-NAME::|XML-QUERY-DATA-MODEL ATTRIBUTES slot READER| (1)
+                                              {2852BC81}>,
+when called with arguments (#<XML-QUERY-DATA-MODEL:|WFC: Unique Att Spec|
+                              {48CC8D1D}>).
+
+I recheck the thing in xqdm-conditions...
+
+Note: In LW it never hits the report-xml-condition. Here it si:
+
+(PROGN
+ (EVAL-WHEN (:COMPILE-TOPLEVEL :LOAD-TOPLEVEL :EXECUTE)
+   (EXPORT '(|WFC: Unique Att Spec| |XML-ERROR-WFC: Unique Att Spec|)))
+ (DEFINE-CONDITION |WFC: Unique Att Spec| (WELLFORMEDNESS-CERROR) NIL)
+ (DEFPARAMETER |WFC: Unique Att Spec| '|WFC: Unique Att Spec|)
+ (DEFUN |XML-ERROR-WFC: Unique Att Spec| (&REST ARGS)
+   (APPLY #'XML-ERROR |WFC: Unique Att Spec| ARGS))
+ (DEFMETHOD REPORT-XML-CONDITION
+            ((CONDITION |WFC: Unique Att Spec|) STREAM)
+            (FORMAT T
+                    "report-xml-condition (~S (macro))...~%"
+                    |WFC: Unique Att Spec|)
+            (VARS CONDITION)
+            (SETF *ZIPPY* CONDITION)
+            (BREAK "POD")
+            (WITH-SLOTS (ATTRIBUTES)
+                        CONDITION
+                        (CALL-NEXT-METHOD)
+                        (PRINT-XML-ERROR-MESSAGE CONDITION
+                                                 STREAM
+                                                 "duplicate attribute~p precluded: ~{~s~^ ~}."
+                                                 (LENGTH ATTRIBUTES)
+                                                 (MAPCAR #'NAME ATTRIBUTES))))
+
+... no look at the first part of this. It really is a condition.
+
+(PROGN
+ (EVAL-WHEN (:COMPILE-TOPLEVEL :LOAD-TOPLEVEL :EXECUTE)
+   (EXPORT '(|WFC: Unique Att Spec| |XML-ERROR-WFC: Unique Att Spec|)))
+ (DEFINE-CONDITION |WFC: Unique Att Spec| (WELLFORMEDNESS-CERROR) NIL)
+ (DEFPARAMETER |WFC: Unique Att Spec| '|WFC: Unique Att Spec|)
+ (DEFUN |XML-ERROR-WFC: Unique Att Spec| (&REST ARGS)
+   (APPLY #'XML-ERROR |WFC: Unique Att Spec| ARGS))
+ (DEFMETHOD REPORT-XML-CONDITION
+            ((CONDITION |WFC: Unique Att Spec|) STREAM)
+            (FORMAT T
+                    "report-xml-condition (~S (macro))...~%"
+                    |WFC: Unique Att Spec|)
+            (VARS CONDITION)
+            (SETF *ZIPPY* CONDITION)
+            (BREAK "POD")
+            (WITH-SLOTS (ATTRIBUTES)
+                        CONDITION
+                        (CALL-NEXT-METHOD)
+                        (PRINT-XML-ERROR-MESSAGE CONDITION
+                                                 STREAM
+                                                 "duplicate attribute~p precluded: ~{~s~^ ~}."
+                                                 (LENGTH ATTRIBUTES)
+                                                 (MAPCAR #'NAME ATTRIBUTES))))
+
+... I fix these (cond-attributes cond-namespaces) still problem there (but different)
+
+node = #<ELEM-NODE {http://openoffice.org/2000/office}document-content 1
+         {4882086D}> 
+Warning:
+   parse raised condition: Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+                              204900906 is not of type LIST: Context (:INPUTS
+                                                                      ((:SOURCE
+                                                                        #<Stream for file "/home/pdenno/expresso/servers/syseng/code-fragments/spreadsheet/content.xml">....etc
+                                                                      XML-PARSER::S).
+
+
+Type-error in KERNEL::OBJECT-NOT-LIST-ERROR-HANDLER:
+   204900906 is not of type LIST
+
+Restarts:
+  0: [ABORT] Return to Top-Level.
+
+Debug  (type H for help)
+
+(CONDITIONS::CONDITION-READER-FUNCTION
+ #<ELEM-NODE {http://openoffice.org/2000/office}document-content 1 {4882086D}>
+ ATTRIBUTES)
+Source: (DOLIST (CSLOT (CONDITION-CLASS-CLASS-SLOTS CLASS))
+          (WHEN (EQ # NAME) (RETURN-FROM CONDITION-READER-FUNCTION #)))
+0] :backtrace 20
+
+0: (CONDITIONS::CONDITION-READER-FUNCTION
+    #<ELEM-NODE {http://openoffice.org/2000/office}document-content 1
+      {4882086D}>
+    ATTRIBUTES)
+1: ((PCL::FAST-METHOD CHECK-CONSTRAINT (|WFC: Unique Att Spec| ELEM-NODE)) NIL
+    #S(PCL::FAST-METHOD-CALL
+         :FUNCTION #<Function |(PCL::FAST-METHOD CHECK-CONSTRAINT (T T))|
+                     {11875689}>
+         :PV-CELL NIL
+         :NEXT-METHOD-CALL NIL
+         :ARG-INFO (2))
+    #<|WFC: Unique Att Spec| {488AF6CD}>
+    #<ELEM-NODE {http://openoffice.org/2000/office}document-content 1
+      {4882086D}>)
+
+.... :report is condition :check is not.
+
+;;; Use this one and it works...
+#+NEVER
+(defWFC "Unique Att Spec" (wellformedness-cerror)
+  ((attributes :initform nil :initarg :attributes :reader cond-attributes)
+   (continue-format-string :initform "permit duplication." :allocation :class :reader cond-continue-format-string))
+  (:report (lambda (condition stream) nil))
+  (:check (lambda (condition (node elem-node) &aux duplicates) nil)))
+
+
+#<DOC-NODE
+  file:///home/pdenno/expresso/servers/syseng/code-fragments/spreadsheet/content.xml
+  {481AC005}>
+6168
+* 
+
+
+;;; --------------- 2002.09.17 --------------------------
+
+A day or two ago I cleaned things up and did a diff, preparing to send the patch to JAA...
+Today I look at the remaining problems.
+
+xqdm-conditions.lisp 
+
+Warning: Probable error: no initargs or initform for condition slot:
+  NAME  ... doing nothing about these.
+
+
+
+Duplicate attr specs: 
+
+(PROGN
+ (EVAL-WHEN (:COMPILE-TOPLEVEL :LOAD-TOPLEVEL :EXECUTE)
+   (EXPORT '(|WFC: Unique Att Spec| |XML-ERROR-WFC: Unique Att Spec|)))
+ (DEFINE-CONDITION |WFC: Unique Att Spec|
+                   (WELLFORMEDNESS-CERROR)
+                   ((ATTRIBUTES :INITFORM
+                                NIL
+                                :INITARG
+                                :ATTRIBUTES
+                                :READER
+                                CONDITION-ATTRIBUTES)
+                    (CONTINUE-FORMAT-STRING :INITFORM "permit duplication."
+                     :ALLOCATION :CLASS)))
+ (DEFPARAMETER |WFC: Unique Att Spec| '|WFC: Unique Att Spec|)
+ (DEFUN |XML-ERROR-WFC: Unique Att Spec| (&REST ARGS)
+   (APPLY #'XML-ERROR |WFC: Unique Att Spec| ARGS))
+ (DEFMETHOD REPORT-XML-CONDITION
+            ((CONDITION |WFC: Unique Att Spec|) STREAM)
+            (WITH-ACCESSORS ((ATTRIBUTES CONDITION-ATTRIBUTES))
+                            CONDITION
+                            (CALL-NEXT-METHOD)
+                            (PRINT-XML-ERROR-MESSAGE CONDITION
+                                                     STREAM
+                                                     "duplicate attribute~p precluded: ~{~s~^ ~}."
+                                                     (LENGTH ATTRIBUTES)
+                                                     (MAPCAR #'NAME
+                                                             ATTRIBUTES))))
+ (DEFMETHOD CHECK-CONSTRAINT
+            ((CONDITION |WFC: Unique Att Spec|) (NODE ELEM-NODE) &AUX
+             DUPLICATES)
+            (FORMAT T "~3%... THE CHECK....")
+            (WITH-SLOTS (ATTRIBUTES NAMESPACES)
+                        NODE
+                        (FLET ((CHECK-NODE (NODE LIST &AUX (NAME (NAME NODE)))
+                                 (MAP NIL
+                                      #'(LAMBDA (TEST)
+                                          (WHEN
+                                              (AND (NOT (EQ TEST NODE))
+                                                   (UNAME-EQUAL (NAME TEST)
+                                                                NAME))
+                                            (PUSH TEST DUPLICATES)))
+                                      LIST)))
+                          (MAPL
+                           #'(LAMBDA (NODES)
+                               (CHECK-NODE (FIRST NODES) (REST NODES)))
+                           ATTRIBUTES)
+                          (MAPL
+                           #'(LAMBDA (NODES)
+                               (CHECK-NODE (FIRST NODES) (REST NODES)))
+                           NAMESPACES))
+                        (WHEN DUPLICATES
+                          (XML-ERROR |WFC: Unique Att Spec|
+                                     :ATTRIBUTES
+                                     DUPLICATES))))
+
+I can't get past this one. 
+(1) The report doesn't occur in LW on the same data
+(2) The attribute is nil in the report, yet non-nil (duplicates) in the call.
+I comment it out.
+
+----
+(declaim (declaration values)) has no effect. Leaving in #-CMU in base/tokenizer.lisp
+

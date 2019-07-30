@@ -1,0 +1,234 @@
+#0Y |CHARSET|::|UTF-8|
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CL-USER"))
+(|SYSTEM|::|%IN-PACKAGE| "CFFI-UTILS" :|NICKNAMES| '|COMMON-LISP|::|NIL| :|USE|
+ '|COMMON-LISP|::|NIL| :|CASE-SENSITIVE| |COMMON-LISP|::|NIL| :|CASE-INVERTED|
+ |COMMON-LISP|::|NIL|)
+(|COMMON-LISP|::|USE-PACKAGE| '("COMMON-LISP") "CFFI-UTILS")
+(|SYSTEM|::|INTERN-EXPORT|
+ '("DISCARD-DOCSTRING" "WITH-UNIQUE-NAMES" "ONCE-ONLY" "MKLIST"
+   "MAKE-GENSYM-LIST" "SYMBOLICATE" "LET-WHEN" "BIF" "POST-INCF")
+ "CFFI-UTILS" |COMMON-LISP|::|NIL|)
+(|COMMON-LISP|::|FIND-PACKAGE| "CFFI-UTILS")
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CFFI-UTILS"))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|POST-INCF|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-UTILS|::|POST-INCF|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Increment PLACE by DELTA and return its previous value.")
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|POST-INCF|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|POST-INCF|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |CFFI-UTILS|::|ENV|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    "Increment PLACE by DELTA and return its previous value."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|NOT|
+      (|COMMON-LISP|::|<=| 2.
+       (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 3.))
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-UTILS|::|PLACE|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-UTILS|::|DELTA|
+        (|COMMON-LISP|::|IF| (|COMMON-LISP|::|CDDR| . #1#)
+         (|COMMON-LISP|::|CADDR| . #1#) 1.)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|POST-INCF|
+       (|COMMON-LISP|::|MULTIPLE-VALUE-BIND|
+        (|CFFI-UTILS|::|DUMMIES| |CFFI-UTILS|::|VALS| |CFFI-UTILS|::|NEW|
+         |CFFI-UTILS|::|SETTER| |CFFI-UTILS|::|GETTER|)
+        (|COMMON-LISP|::|GET-SETF-EXPANSION| |CFFI-UTILS|::|PLACE|
+         |CFFI-UTILS|::|ENV|)
+        `(|COMMON-LISP|::|LET*|
+          (,@(|COMMON-LISP|::|MAPCAR| #'|COMMON-LISP|::|LIST|
+              |CFFI-UTILS|::|DUMMIES| |CFFI-UTILS|::|VALS|)
+           (,(|COMMON-LISP|::|CAR| |CFFI-UTILS|::|NEW|)
+            ,|CFFI-UTILS|::|GETTER|))
+          (|COMMON-LISP|::|PROG1| ,(|COMMON-LISP|::|CAR| |CFFI-UTILS|::|NEW|)
+           (|COMMON-LISP|::|SETQ| ,(|COMMON-LISP|::|CAR| |CFFI-UTILS|::|NEW|)
+            (|COMMON-LISP|::|+| ,(|COMMON-LISP|::|CAR| |CFFI-UTILS|::|NEW|)
+             ,|CFFI-UTILS|::|DELTA|))
+           ,|CFFI-UTILS|::|SETTER|))))))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-UTILS|::|MKLIST|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-UTILS|::|X|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|DISCARD-DOCSTRING|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-UTILS|::|DISCARD-DOCSTRING|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Discards the first element of the list in body-var if it's a string.")
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|DISCARD-DOCSTRING|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|DISCARD-DOCSTRING|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Discards the first element of the list in body-var if it's a string."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|/=|
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-UTILS|::|BODY-VAR|
+        (|COMMON-LISP|::|CADR| |SYSTEM|::|<MACRO-FORM>|)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|DISCARD-DOCSTRING|
+       `(|COMMON-LISP|::|WHEN|
+         (|COMMON-LISP|::|STRINGP|
+          (|COMMON-LISP|::|CAR| ,|CFFI-UTILS|::|BODY-VAR|))
+         (|COMMON-LISP|::|SETQ| ,|CFFI-UTILS|::|BODY-VAR|
+          (|COMMON-LISP|::|CDR| ,|CFFI-UTILS|::|BODY-VAR|))))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|LET-WHEN|)
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|LET-WHEN|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|LET-WHEN|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G19650| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G19651|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|/=| (|EXT|::|LIST-LENGTH-DOTTED| #1#) 2.)
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CFFI-UTILS|::|LET-WHEN| #1#
+          '(|CFFI-UTILS|::|VAR| |CFFI-UTILS|::|TEST-FORM|))
+         #1#))
+       (|CFFI-UTILS|::|VAR| (|COMMON-LISP|::|CAR| #3#))
+       (|CFFI-UTILS|::|TEST-FORM| (|COMMON-LISP|::|CADR| #3#))
+       (|CFFI-UTILS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|LET-WHEN|
+       `(|COMMON-LISP|::|LET|
+         ((,|CFFI-UTILS|::|VAR| ,|CFFI-UTILS|::|TEST-FORM|))
+         (|COMMON-LISP|::|WHEN| ,|CFFI-UTILS|::|VAR|
+          ,@|CFFI-UTILS|::|BODY|)))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|BIF|)
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|BIF|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|BIF|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|NOT|
+      (|COMMON-LISP|::|<=| 3.
+       (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 4.))
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G19664| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G19665|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|/=| (|EXT|::|LIST-LENGTH-DOTTED| #1#) 2.)
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CFFI-UTILS|::|BIF| #1#
+          '(|CFFI-UTILS|::|VAR| |CFFI-UTILS|::|TEST-FORM|))
+         #1#))
+       (|CFFI-UTILS|::|VAR| (|COMMON-LISP|::|CAR| #3#))
+       (|CFFI-UTILS|::|TEST-FORM| (|COMMON-LISP|::|CADR| #3#))
+       (|CFFI-UTILS|::|IF-TRUE| (|COMMON-LISP|::|CADDR| . #2#))
+       (|CFFI-UTILS|::|IF-FALSE| (|COMMON-LISP|::|CADDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|BIF|
+       `(|COMMON-LISP|::|LET|
+         ((,|CFFI-UTILS|::|VAR| ,|CFFI-UTILS|::|TEST-FORM|))
+         (|COMMON-LISP|::|IF| ,|CFFI-UTILS|::|VAR| ,|CFFI-UTILS|::|IF-TRUE|
+          ,|CFFI-UTILS|::|IF-FALSE|)))))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-UTILS|::|STARTS-WITH|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|COMMON-LISP|::|LIST| |CFFI-UTILS|::|X|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-UTILS|::|SIDE-EFFECT-FREE?|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|COMMON-LISP|::|EXP|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|ONCE-ONLY|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI-UTILS|::|ONCE-ONLY|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Returns the code built by BODY.  If any of VARIABLES
+  might have side effects, they are evaluated once and stored
+  in temporary variables that are then passed to BODY.")
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|ONCE-ONLY|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|ONCE-ONLY|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Returns the code built by BODY.  If any of VARIABLES
+  might have side effects, they are evaluated once and stored
+  in temporary variables that are then passed to BODY."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-UTILS|::|VARIABLES|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-UTILS|::|BODY| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|ONCE-ONLY|
+       (|COMMON-LISP|::|ASSERT|
+        (|COMMON-LISP|::|EVERY| #'|COMMON-LISP|::|SYMBOLP|
+         |CFFI-UTILS|::|VARIABLES|))
+       (|COMMON-LISP|::|LET| ((|CFFI-UTILS|::|TEMPS| |COMMON-LISP|::|NIL|))
+        (|COMMON-LISP|::|DOTIMES|
+         (|CFFI-UTILS|::|I|
+          (|COMMON-LISP|::|LENGTH| |CFFI-UTILS|::|VARIABLES|))
+         (|COMMON-LISP|::|PUSH| (|COMMON-LISP|::|GENSYM|)
+          |CFFI-UTILS|::|TEMPS|))
+        `(|COMMON-LISP|::|IF|
+          (|COMMON-LISP|::|EVERY| #'|CFFI-UTILS|::|SIDE-EFFECT-FREE?|
+           (|COMMON-LISP|::|LIST| . ,|CFFI-UTILS|::|VARIABLES|))
+          (|COMMON-LISP|::|PROGN| . ,|CFFI-UTILS|::|BODY|)
+          (|COMMON-LISP|::|LIST| '|COMMON-LISP|::|LET|
+           ,`(|COMMON-LISP|::|LIST|
+              ,@(|COMMON-LISP|::|MAPCAR|
+                 #'(|COMMON-LISP|::|LAMBDA|
+                    (|CFFI-UTILS|::|TMP| |CFFI-UTILS|::|VAR|)
+                    `(|COMMON-LISP|::|LIST| ',|CFFI-UTILS|::|TMP|
+                      ,|CFFI-UTILS|::|VAR|))
+                 |CFFI-UTILS|::|TEMPS| |CFFI-UTILS|::|VARIABLES|))
+           (|COMMON-LISP|::|LET|
+            ,(|COMMON-LISP|::|MAPCAR|
+              #'(|COMMON-LISP|::|LAMBDA|
+                 (|CFFI-UTILS|::|VAR| |CFFI-UTILS|::|TMP|)
+                 `(,|CFFI-UTILS|::|VAR| ',|CFFI-UTILS|::|TMP|))
+              |CFFI-UTILS|::|VARIABLES| |CFFI-UTILS|::|TEMPS|)
+            . ,|CFFI-UTILS|::|BODY|)))))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI-UTILS|::|WITH-UNIQUE-NAMES|)
+(|SYSTEM|::|%PUTD| '|CFFI-UTILS|::|WITH-UNIQUE-NAMES|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI-UTILS|::|WITH-UNIQUE-NAMES|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI-UTILS|::|SYMBOLS|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CFFI-UTILS|::|BODY| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |CFFI-UTILS|::|WITH-UNIQUE-NAMES|
+       `(|COMMON-LISP|::|LET|
+         ,(|COMMON-LISP|::|MAPCAR|
+           (|COMMON-LISP|::|LAMBDA| (|COMMON-LISP|::|SYMBOL|)
+            (|COMMON-LISP|::|LET*|
+             ((|COMMON-LISP|::|SYMBOL-NAME|
+               (|COMMON-LISP|::|SYMBOL-NAME| |COMMON-LISP|::|SYMBOL|))
+              (|CFFI-UTILS|::|STEM|
+               (|COMMON-LISP|::|IF|
+                (|COMMON-LISP|::|EVERY| #'|COMMON-LISP|::|ALPHA-CHAR-P|
+                 |COMMON-LISP|::|SYMBOL-NAME|)
+                |COMMON-LISP|::|SYMBOL-NAME|
+                (|COMMON-LISP|::|CONCATENATE| '|COMMON-LISP|::|STRING|
+                 |COMMON-LISP|::|SYMBOL-NAME| "-"))))
+             `(,|COMMON-LISP|::|SYMBOL|
+               (|COMMON-LISP|::|GENSYM| ,|CFFI-UTILS|::|STEM|))))
+           |CFFI-UTILS|::|SYMBOLS|)
+         ,@|CFFI-UTILS|::|BODY|))))))))
+(|SYSTEM|::|C-DEFUN| '|CFFI-UTILS|::|MAKE-GENSYM-LIST|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI-UTILS|::|N|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI-UTILS|::|SYMBOLICATE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE|
+  '(|COMMON-LISP|::|&REST| |CFFI-UTILS|::|THINGS|)))

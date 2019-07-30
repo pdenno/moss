@@ -1,0 +1,82 @@
+#0Y |CHARSET|::|UTF-8|
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CFFI"))
+(|SYSTEM|::|C-DEFUN| '|CFFI|::|LISP-VAR-NAME|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI|::|NAME|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI|::|FOREIGN-VAR-NAME|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI|::|NAME|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI|::|GET-VAR-POINTER|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|COMMON-LISP|::|SYMBOL|)))
+(|SYSTEM|::|C-DEFUN| '|CFFI|::|FOREIGN-SYMBOL-POINTER-OR-LOSE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|CFFI|::|FOREIGN-NAME|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CFFI|::|DEFCVAR|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|CFFI|::|DEFCVAR| '|COMMON-LISP|::|FUNCTION|
+ '"Define a foreign global variable.")
+(|SYSTEM|::|%PUTD| '|CFFI|::|DEFCVAR|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CFFI|::|DEFCVAR|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Define a foreign global variable."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      3.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CFFI|::|NAME| (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|COMMON-LISP|::|TYPE| (|COMMON-LISP|::|CADDR| . #1#))
+       (#2=#:|G23663| (|COMMON-LISP|::|CDDDR| . #1#))
+       (|CFFI|::|READ-ONLY|
+        (|COMMON-LISP|::|GETF| #2# ':|READ-ONLY| |COMMON-LISP|::|NIL|)))
+      (|SYSTEM|::|KEYWORD-TEST| #2# '(:|READ-ONLY|))
+      (|COMMON-LISP|::|BLOCK| |CFFI|::|DEFCVAR|
+       (|COMMON-LISP|::|LET*|
+        ((|CFFI|::|LISP-NAME| (|CFFI|::|LISP-VAR-NAME| |CFFI|::|NAME|))
+         (|CFFI|::|FOREIGN-NAME| (|CFFI|::|FOREIGN-VAR-NAME| |CFFI|::|NAME|))
+         (|CFFI|::|FN|
+          (|CFFI-UTILS|::|SYMBOLICATE| '#:|%VAR-ACCESSOR-|
+           |CFFI|::|LISP-NAME|))
+         (|CFFI|::|PTYPE| (|CFFI|::|PARSE-TYPE| |COMMON-LISP|::|TYPE|)))
+        (|COMMON-LISP|::|WHEN| (|CFFI|::|AGGREGATEP| |CFFI|::|PTYPE|)
+         (|COMMON-LISP|::|SETQ| |CFFI|::|READ-ONLY| |COMMON-LISP|::|T|))
+        `(|COMMON-LISP|::|PROGN|
+          (|COMMON-LISP|::|SETF|
+           (|COMMON-LISP|::|GET| ',|CFFI|::|LISP-NAME|
+            '|CFFI|::|FOREIGN-VAR-NAME|)
+           ,|CFFI|::|FOREIGN-NAME|)
+          (|COMMON-LISP|::|DEFUN| ,|CFFI|::|FN| |COMMON-LISP|::|NIL|
+           ,(|COMMON-LISP|::|IF| (|CFFI|::|AGGREGATEP| |CFFI|::|PTYPE|)
+             `(|CFFI|::|FOREIGN-SYMBOL-POINTER-OR-LOSE|
+               ,|CFFI|::|FOREIGN-NAME|)
+             `(|CFFI|::|WITH-OBJECT-TRANSLATED|
+               (|CFFI|::|VAR|
+                (|CFFI|::|MEM-REF|
+                 (|CFFI|::|FOREIGN-SYMBOL-POINTER-OR-LOSE|
+                  ,|CFFI|::|FOREIGN-NAME|)
+                 ',|COMMON-LISP|::|TYPE|)
+                ,|COMMON-LISP|::|TYPE| :|FROM-C|)
+               |CFFI|::|VAR|)))
+          (|COMMON-LISP|::|DEFUN| (|COMMON-LISP|::|SETF| ,|CFFI|::|FN|)
+           (|CFFI|::|VALUE|)
+           ,(|COMMON-LISP|::|IF| |CFFI|::|READ-ONLY|
+             '(|COMMON-LISP|::|DECLARE|
+               (|COMMON-LISP|::|IGNORE| |CFFI|::|VALUE|))
+             (|COMMON-LISP|::|VALUES|))
+           ,(|COMMON-LISP|::|IF| |CFFI|::|READ-ONLY|
+             `(|COMMON-LISP|::|ERROR|
+               ,(|COMMON-LISP|::|FORMAT| |COMMON-LISP|::|NIL|
+                 "Trying to modify read-only foreign var: ~A."
+                 |CFFI|::|LISP-NAME|))
+             `(|CFFI|::|WITH-OBJECT-TRANSLATED|
+               (|CFFI|::|C-VALUE| |CFFI|::|VALUE| ,|COMMON-LISP|::|TYPE|
+                :|TO-C|)
+               (|COMMON-LISP|::|SETF|
+                (|CFFI|::|MEM-REF|
+                 (|CFFI|::|FOREIGN-SYMBOL-POINTER-OR-LOSE|
+                  ,|CFFI|::|FOREIGN-NAME|)
+                 ',|COMMON-LISP|::|TYPE|)
+                |CFFI|::|C-VALUE|)
+               |CFFI|::|VALUE|)))
+          (|COMMON-LISP|::|DEFINE-SYMBOL-MACRO| ,|CFFI|::|LISP-NAME|
+           (,|CFFI|::|FN|)))))))))))

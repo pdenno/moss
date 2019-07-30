@@ -1,0 +1,67 @@
+Only in my-cxml-patch-357: cxml-pod-sbcl.asd
+diff -r --context cxml-patch-357/cxml.asd my-cxml-patch-357/cxml.asd
+*** cxml-patch-357/cxml.asd	2004-10-10 08:26:29.000000000 -0400
+--- my-cxml-patch-357/cxml.asd	2004-12-20 11:08:14.228731896 -0500
+***************
+*** 52,58 ****
+  	    #+(AND :CMU :PTHREAD)               "dep-cmucl-dtc"
+  	    #+(and allegro-version>= (version>= 5.0)) "dep-acl5"
+  	    #+(and allegro-version>= (not (version>= 5.0))) "dep-acl"
+! 	    #-(or sbcl CLISP CMU allegro) #.(error "Configure!")
+              :depends-on ("package"))
+       (:file runes
+              :pathname
+--- 52,59 ----
+  	    #+(AND :CMU :PTHREAD)               "dep-cmucl-dtc"
+  	    #+(and allegro-version>= (version>= 5.0)) "dep-acl5"
+  	    #+(and allegro-version>= (not (version>= 5.0))) "dep-acl"
+! 	    #+LispWorks "dep-lw"
+! 	    #-(or sbcl CLISP CMU allegro lispworks) #.(error "Configure!")
+              :depends-on ("package"))
+       (:file runes
+              :pathname
+Only in my-cxml-patch-357/runes: dep-lw.lisp
+diff -r --context cxml-patch-357/xml/package.lisp my-cxml-patch-357/xml/package.lisp
+*** cxml-patch-357/xml/package.lisp	2004-10-10 08:26:30.000000000 -0400
+--- my-cxml-patch-357/xml/package.lisp	2004-12-19 21:04:36.000000000 -0500
+***************
+*** 11,17 ****
+                  #+allegro :excl
+                  #+cmu :ext
+                  #+clisp :gray
+!                 #-(or sbcl allegro cmu clisp) ...
+                  #:fundamental-binary-input-stream
+                  #-clisp #:stream-read-sequence
+                  stream-read-byte)
+--- 11,18 ----
+                  #+allegro :excl
+                  #+cmu :ext
+                  #+clisp :gray
+!                 #+lispworks :stream
+!                 #-(or sbcl allegro cmu clisp lispworks) ...
+                  #:fundamental-binary-input-stream
+                  #-clisp #:stream-read-sequence
+                  stream-read-byte)
+diff -r --context cxml-patch-357/xml/xml-parse.lisp my-cxml-patch-357/xml/xml-parse.lisp
+*** cxml-patch-357/xml/xml-parse.lisp	2004-10-10 08:26:30.000000000 -0400
+--- my-cxml-patch-357/xml/xml-parse.lisp	2004-12-20 11:10:56.565053024 -0500
+***************
+*** 2995,3002 ****
+              (elt octets pos)
+            (incf pos)))))
+  
+! (defmethod stream-read-sequence ((stream octet-input-stream) sequence
+!                                  &optional (start 0) (end (length sequence)))
+    (with-slots (octets pos) stream
+      (let* ((length (min (- end start) (- (length octets) pos)))
+             (end1 (+ start length))
+--- 2995,3003 ----
+              (elt octets pos)
+            (incf pos)))))
+  
+! (defmethod stream-read-sequence #-Lispworks ((stream octet-input-stream) sequence
+!                                              &optional (start 0) (end (length sequence)))
+!                                 #+Lispworks ((stream octet-input-stream) sequence start end)
+    (with-slots (octets pos) stream
+      (let* ((length (min (- end start) (- (length octets) pos)))
+             (end1 (+ start length))

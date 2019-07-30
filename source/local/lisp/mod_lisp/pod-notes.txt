@@ -1,0 +1,294 @@
+;;;===================== 2006-03-06 debugging TBNL problem
+
+I update TBNL and it doesn't work with the old version of mod_lisp2.
+
+HEAD of mod_lisp2 does not work at all (incompatible with Apache 2.0.54-10?),
+so I tried mod_lisp2.c (svn 115) which works. 
+
+PROBLEM : But (unlike what was going on in 2005) the .css isn't getting loaded. 
+  --> ...ah, there it is. Just change style.css to dodaf/style.css in the link element of the head of index.html
+
+Moving to expo:mexico directory...
+
+;;;===================== 2006-03-04 debugging...
+
+[It says...]
+
+Your httpd.conf should be like that ...
+ LoadModule lisp_module        libexec/apache/mod_lisp.so
+[ This is in /etc/apache2/sysconfig.d/loadmodule.conf and it points to /usr/lib/apache2/mod_lisp.so ]
+...
+ ClearModuleList
+...
+AddModule mod_lisp.c
+[ This can't be! I have APACHE_MODULES in /etc/sysconfig/apache2, where it has just "lisp" ]
+...
+LispServer  127.0.0.1 3000 "fractal"
+[ I have something like this in /etc/apache2/default-server.conf ]
+...
+ <Location /asp>
+ SetHandler lisp-handler
+</Location>
+...
+[ I have something like this in /etc/apache2/default-server.conf ]
+
+--> I try the old mod_lisp2.so 43930 bytes, BTW. 
+
+UGH! It works! When will I learn to first try the old code before doing the 'upgrade' ?!?!
+
+
+
+;;;============================== "2005.05.04" =====================
+
+
+;;;============================== "2005.05.04" =====================
+
+- I built mod_lisp and configured apache.
+- I ran the simple utils/mod-lisp.lisp.
+
+
+STEP 1:
+
+bigfuzz:/local/packages/languages/lisp # apxs2 -i -c mod_lisp2.c
+/usr/share/apache2/build/libtool --silent --mode=compile gcc -prefer-pic -O2 -march=i586 -mcpu=i686 -fmessage-length=0 -Wall -fPIC -Wall -fno-strict-aliasing -D_LARGEFILE_SOURCE -DAP_HAVE_DESIGNATED_INITIALIZER -DLINUX=2 -D_REENTRANT -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -D_SVID_SOURCE -D_GNU_SOURCE -DAP_DEBUG -g -Wmissing-prototypes -Wstrict-prototypes -Wmissing-declarations -pthread -I/usr/include/apache2  -I/usr/include/apache2   -I/usr/include/apache2   -c -omod_lisp2.lo mod_lisp2.c && touch mod_lisp2.slo
+mod_lisp2.c:211: warning: no previous prototype for `check_cfg_for_reuse'
+/usr/share/apache2/build/libtool --silent --mode=link gcc -o mod_lisp2.la  -rpath /usr/lib/apache2 -module -avoid-version    mod_lisp2.lo
+/usr/share/apache2/build/instdso.sh SH_LIBTOOL='/usr/share/apache2/build/libtool' mod_lisp2.la /usr/lib/apache2
+/usr/share/apache2/build/libtool --mode=install cp mod_lisp2.la /usr/lib/apache2/
+cp .libs/mod_lisp2.so /usr/lib/apache2/mod_lisp2.so
+cp .libs/mod_lisp2.lai /usr/lib/apache2/mod_lisp2.la
+cp .libs/mod_lisp2.a /usr/lib/apache2/mod_lisp2.a
+ranlib /usr/lib/apache2/mod_lisp2.a
+chmod 644 /usr/lib/apache2/mod_lisp2.a
+PATH="$PATH:/sbin" ldconfig -n /usr/lib/apache2
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /usr/lib/apache2
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the `-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+     during execution
+   - add LIBDIR to the `LD_RUN_PATH' environment variable
+     during linking
+   - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+   - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+chmod 755 /usr/lib/apache2/mod_lisp2.so
+
+;;;-------------- 2006-03-04
+Error after the line above
+apxs:Error: Config file /etc/apache2/httpd2-prefork.conf not found.
+...BUT That was using arguments -c -i -a. If you drop the -a (as shown on the
+   mod_lisp page) it executes without an error. 
+;;;-------------- ----------
+
+STEP 1.5:
+
+Because the nm name of the module is module_lisp, you need to 
+ln -s mod_lisp2.so mod_lisp.so so that it will be loaded (check loadmodule.conf).
+
+STEP 2:
+
+Add "lisp" to /etc/sysconfig/apache2  APACHE_MODULES=
+This will place mod_lisp2 in /etc/apache2/sysconfig.d/loadmodule.conf 
+
+NOTE 2006-03-04 it says:
+if you use mod_ssl you should put this in your SSL directives:
+SSLOptions +StdEnvVars
+to have the ssl-session-id sent to the Lisp process
+
+STEP 3: 
+
+In /etc/apache2/default-server.conf (just a guess as to where to put it).
+
+LispServer 127.0.0.1 3000 "lisp-server"
+
+<Location /mexico>
+ SetHandler lisp-handler
+</Location>
+
+... OK now I get:
+[Wed May 04 20:24:05 2005] [error] (111)Connection refused: error opening connection to Lisp
+
+# Moved the next line (LispServer... to STEP 3). 
+#STEP 4:
+#
+#Place this in /etc/apache2/sysconfig.d/global.conf (just a guess as to where to put it):
+# LispServer 127.0.0.1 3000 "lisp-server"
+
+
+;;;-------------- 2006-03-04
+POD 2006-03-04: Its not there. In fact, that file says that it shouldn't be edited, because
+it is automatically generated. It is COMMENTED OUT in /etc/apache2/default-server.conf
+ALSO file /etc/apache2/pod_mods (referenced in /etc/sysconfig/apache2) is missing. 
+;;;-------------- ---------
+
+
+STEP 5:
+
+CL-USER> (load (compile-file "utils/mod-lisp.lisp"))
+CL-USER> (start-apache-listener)
+
+STEP 6:
+http://localhost/dodaf
+
+...browser responds:
+
+mod_lisp 2.0
+This is a constant html string sent by mod_lisp 2.0 + Lispworks + apache + FreeBSD
+
+
+
+
+
+
+;;;============================== "2005.05.05  20:26:50" =====================
+
+- I configured for TBNL and it ancillary
+- wrote goof.lisp
+
+--> DISPATCHERS take one argument. Handlers don't take any. 
+
+#<TBNL::REQUEST 2068296C> is a TBNL::REQUEST
+HEADERS-IN           (("server-protocol" . "HTTP/1.1") ("method" . "GET") ("url" . "/dodaf/other") ("server-ip-addr" . "127.0.0.1") ("server-ip-port" . "80") ...)
+COOKIES-IN           NIL
+GET-PARAMETERS       NIL
+POST-PARAMETERS      NIL
+SCRIPT-NAME          "/dodaf/other"
+QUERY-STRING         NIL
+SESSION              NIL
+RAW-POST-DATA        NIL
+
+GOOF 3 : Inspect 1 > headers-in
+
+(("server-protocol" . "HTTP/1.1") ("method" . "GET") ("url" . "/dodaf/other") ("server-ip-addr" . "127.0.0.1") ("server-ip-port" . "80") ...) is a LIST
+0       ("server-protocol" . "HTTP/1.1")
+1       ("method" . "GET")
+2       ("url" . "/dodaf/other")
+3       ("server-ip-addr" . "127.0.0.1")
+4       ("server-ip-port" . "80")
+5       ("remote-ip-addr" . "127.0.0.1")
+6       ("script-filename" . "/srv/www/htdocs/dodaf")
+7       ("remote-ip-port" . "39394")
+8       ("server-id" . "apache")
+9       ("server-baseversion" . "Apache/2.0.50")
+10      ("modlisp-version" . "1.1")
+11      ("modlisp-major-version" . "2")
+12      ("Connection" . "Keep-Alive")
+13      ("User-Agent" . "Mozilla/5.0 (compatible; Konqueror/3.3; Linux) (KHTML, like Gecko)")
+14      ("Accept" . "text/html, image/jpeg, image/png, text/*, image/*, */*")
+15      ("Accept-Encoding" . "x-gzip, x-deflate, gzip, deflate")
+16      ("Accept-Charset" . "utf-8, utf-8;q=0.5, *;q=0.5")
+17      ("Accept-Language" . "en")
+18      ("Host" . "localhost")
+
+;;; ======================= "2005.05.08  11:57:41" ====================
+
+WHAT TO DO NEXT? 
+
+ - Goal ought to be mapping stuff to CADM (demonstration of that alone is sought by DoD customer). 
+   - Need papers describing how it is done.
+   - Price is probably doing much of AP233 --> CADM
+   - SysML --> CADM to be done
+   - AP233 <--> SysML would help
+   - Mechatronics, AP233 work, AP233 <--> SysML would need P28, Express-X, XSLT. 
+   - Finish Express-X paper needs P28 to compare to XSLT. 
+
+
+;;; ======================= "2005.05.11" ====================================
+
+I start looking at the possiblity of parsing CADM .xsd
+
+- There are many tables defined *_TBL
+    - Some tables identify the DODAF product they belong to: ACTIVITY-MODEL-SPECIFICATION{OV-5}
+
+    - Format is "name{optional dodaf product indicator}--definition DDDS COUNTER: (\n\n\n\/\n) (A)"
+
+    - I don't see a single one that has more than one element in its content. 
+       - So all that these have that can't be found elsewhere, is the definition text. 
+
+    - For each table xyz_TBL there is a corresponding element with documentation:
+        "This is the record delimiter XML tag for the records of table xyz_TBL."
+        that contains a set of association names (where an instance of xyz is the domain).
+
+       - These "range instances" (property values, not primary key etc.) do not seem to be represented 
+         as &%SetOrClass of their own (keeping with the relational model). 
+         For example:
+         "ACT_ATLEND_CALDTTM" is defined as "THE CALENDAR DATE-TIME OF THE ACTUAL CONCLUSION OF AN ACTION."
+         and nowhere else is there a "calendar date-time" SetOrClass defined. 
+         [I suppose this is a consequence of having to name the field in the relational model. 
+          I do not believe that a new data type ought to be defined for this purpose, instead use types:]
+       - Each of these is an XSD simpleType, enumeration, or ID ???
+           - the endings are:
+                             _CALDT   - calendar date
+                             _CALDTTM - calendar date time
+                             _DT      - calendar date
+                             _TX      - text
+                             _CD      - a code (a set of enumerated individuals or the values in a value space).
+                             _ID      - "THE IDENTIFIER OF..." or "THE UNIQUE IDENTIFIER OF..."
+                             _NM      - "THE NAME OF...."
+                             _QY      - "THE QUANTITY OF..." units are implicit. 
+                              _AMT     - amount (only one instance of this!)
+                             _DTL     - detail - thing referenced has ELEMENT CONTENT!
+
+
+       - Once in a while, the same range instance type is used in multiple associations (e.g. ACT_ID). 
+         I suppose this is only true of _ID types. (There is a ACT_ID_TBL, unique key names... relational stuff).
+
+     - Some times, the text definitions are not sufficient. 
+       Example: ANAL_PROC_ACT_ID - the definition is the same as that of ACT_ID. 
+          - Is there perhaps an implicit restriction on type? I doubt it.
+     - The .xsd data seems to have more associations in it than the oracle sql.
+       Example: ACTV_MDL_IE_ROLE_ASSOC has AMIERA_ROLE_CD.... NOPE Look in the _tbl file.
+     - Whereas the sql only contains code identifiers, (as numbers) the .xsd also provides 
+       a textual definition. 
+     - Can you really figure out the range type using just the .xsd?
+          - When it is a value type, yes, of course (use the endings).
+          - When it is a object type, yes, of course (it names the type). 
+
+- There are many codes defined  *_CD
+
+
+;;;------------------------------------- "2005.05.26  15:21:33" --------------------------
+
+The Sigma "kadm.kif" essentially works -- but:
+
+DONE -- I haven't output code data yet.
+DONE -- change |documentation| --> documentation
+-- There is one class name that isn't handled correctly and is mixed case with |
+-- There are a few relations where domain 2 is NIL -- not investigated, just removed the NIL.
+-- Problems with code with multiple values such as 
+
+
+;;;------------------------------------- "2005.06.03  02:14:17" -------------------------
+
+more CADM/Sigma crap:
+
+-- DONE: Need separate relation to define the physical name. 
+-- DONE: Relations should name the code, not use codeValueID
+-- Increase the number of nearby terms shown, and fix whatever is going wrong in the 
+   RHS column.
+
+--> Is there a flaw in the KIF? Is activity-model-process-activity a relationship
+    between an activity-model and a process activity or is it a kind of process activity?
+
+--> IT IS AN ASSOCIATION: The definition is ACTIVITY-MODEL-PROCESS-ACTIVITY--THE ASSOCIATION OF AN 
+    ACTIVITY-MODEL WITH A PROCESS-ACTIVITY.
+--> IT IS A SUBTYPE: It has many attributes, one of which is the ID of the process-activity (see David's example).
+
+    I'd say the second of these is more true, and the first is an artifact of it being in a relational model. 
+
+
+    What is the rule? 
+      - If the TBL has only entity type values, then it is just a relationship???
+      - If there is only one TBL value and it is the same as the TBL name without "_TBL" ???
+        (ALL THE TABLES ARE LIKE THIS)
+      - The use of "THE ASSOCIATION OF" in the documentation.
+
+

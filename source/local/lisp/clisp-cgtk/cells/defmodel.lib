@@ -1,0 +1,132 @@
+#0Y UTF-8
+(COMMON-LISP::SETQ COMMON-LISP::*PACKAGE* (SYSTEM::%FIND-PACKAGE "CELLS"))
+(SYSTEM::REMOVE-OLD-DEFINITIONS 'CELLS::DEFMODEL)
+(SYSTEM::%PUTD 'CELLS::DEFMODEL
+ (SYSTEM::MAKE-MACRO
+  (COMMON-LISP::FUNCTION CELLS::DEFMODEL
+   (COMMON-LISP::LAMBDA (SYSTEM::<MACRO-FORM> SYSTEM::<ENV-ARG>)
+    (COMMON-LISP::DECLARE (COMMON-LISP::CONS SYSTEM::<MACRO-FORM>))
+    (COMMON-LISP::DECLARE (COMMON-LISP::IGNORE SYSTEM::<ENV-ARG>))
+    (COMMON-LISP::IF
+     (COMMON-LISP::< (EXT::LIST-LENGTH-DOTTED SYSTEM::<MACRO-FORM>) 4.)
+     (SYSTEM::MACRO-CALL-ERROR SYSTEM::<MACRO-FORM>)
+     (COMMON-LISP::LET*
+      ((CLOS::CLASS (COMMON-LISP::CADR . #1=(SYSTEM::<MACRO-FORM>)))
+       (CELLS::DIRECTSUPERS (COMMON-LISP::CADDR . #1#))
+       (CELLS::SLOTSPECS (COMMON-LISP::CADDDR . #1#))
+       (CELLS::OPTIONS (COMMON-LISP::CDDDDR . #1#)))
+      (COMMON-LISP::BLOCK CELLS::DEFMODEL
+       `(COMMON-LISP::PROGN
+         (COMMON-LISP::EVAL-WHEN (:COMPILE-TOPLEVEL :EXECUTE :LOAD-TOPLEVEL)
+          (COMMON-LISP::SETF (COMMON-LISP::GET ',CLOS::CLASS :CELL-TYPES)
+           COMMON-LISP::NIL))
+         ,@(COMMON-LISP::MAPCAR
+            (COMMON-LISP::LAMBDA (CELLS::SLOTSPEC)
+             (COMMON-LISP::DESTRUCTURING-BIND
+              (CELLS::SLOTNAME COMMON-LISP::&REST CELLS::SLOTARGS
+               COMMON-LISP::&KEY (CELLS::CELL COMMON-LISP::T)
+               (CELLS::ACCESSOR CELLS::SLOTNAME) CELLS::READER
+               COMMON-LISP::&ALLOW-OTHER-KEYS)
+              CELLS::SLOTSPEC
+              (COMMON-LISP::DECLARE (COMMON-LISP::IGNORABLE CELLS::SLOTARGS))
+              (COMMON-LISP::WHEN CELLS::CELL
+               (COMMON-LISP::LET*
+                ((CELLS::READER-FN
+                  (COMMON-LISP::OR CELLS::READER CELLS::ACCESSOR))
+                 (CELLS::DERIVER-FN
+                  (UTILS-KT::INTERN$ "^"
+                   (COMMON-LISP::SYMBOL-NAME CELLS::READER-FN))))
+                `(COMMON-LISP::EVAL-WHEN
+                  (:COMPILE-TOPLEVEL :EXECUTE :LOAD-TOPLEVEL)
+                  (COMMON-LISP::SETF
+                   (CELLS::MD-SLOT-CELL-TYPE ',CLOS::CLASS ',CELLS::SLOTNAME)
+                   ,CELLS::CELL)
+                  (COMMON-LISP::UNLESS
+                   (COMMON-LISP::MACRO-FUNCTION ',CELLS::DERIVER-FN)
+                   (COMMON-LISP::DEFMACRO ,CELLS::DERIVER-FN COMMON-LISP::NIL
+                    `(,',CELLS::READER-FN CELLS::SELF))))))))
+            CELLS::SLOTSPECS)
+         (COMMON-LISP::PROG1
+          (CLOS::DEFCLASS ,CLOS::CLASS
+           ,(COMMON-LISP::OR CELLS::DIRECTSUPERS '(CELLS::MODEL-OBJECT))
+           ,(COMMON-LISP::MAPCAR
+             (COMMON-LISP::LAMBDA (CELLS::S)
+              (COMMON-LISP::LIST* (COMMON-LISP::CAR CELLS::S)
+               (COMMON-LISP::LET ((CELLS::IAS (COMMON-LISP::CDR CELLS::S)))
+                (COMMON-LISP::WHEN
+                 (COMMON-LISP::GETF CELLS::IAS :CELL COMMON-LISP::T)
+                 (COMMON-LISP::REMF CELLS::IAS :READER)
+                 (COMMON-LISP::REMF CELLS::IAS :WRITER)
+                 (COMMON-LISP::REMF CELLS::IAS :ACCESSOR))
+                (COMMON-LISP::REMF CELLS::IAS :CELL)
+                (COMMON-LISP::REMF CELLS::IAS :UNCHANGED-IF) CELLS::IAS)))
+             (COMMON-LISP::MAPCAR #'COMMON-LISP::COPY-LIST CELLS::SLOTSPECS))
+           (:DOCUMENTATION
+            ,@(COMMON-LISP::OR
+               (COMMON-LISP::CDR
+                (COMMON-LISP::FIND :DOCUMENTATION CELLS::OPTIONS :KEY
+                 #'COMMON-LISP::CAR))
+               '("chya")))
+           (:DEFAULT-INITARGS
+            ,@(COMMON-LISP::CDR
+               (COMMON-LISP::FIND :DEFAULT-INITARGS CELLS::OPTIONS :KEY
+                #'COMMON-LISP::CAR)))
+           (:METACLASS
+            ,(COMMON-LISP::OR
+              (COMMON-LISP::FIND :METACLASS CELLS::OPTIONS :KEY
+               #'COMMON-LISP::CAR)
+              'CLOS::STANDARD-CLASS)))
+          (CLOS::DEFMETHOD CLOS::SHARED-INITIALIZE :AFTER
+           ((CELLS::SELF ,CLOS::CLASS) CELLS::SLOT-NAMES COMMON-LISP::&REST
+            CELLS::IARGS COMMON-LISP::&KEY)
+           (COMMON-LISP::DECLARE
+            (COMMON-LISP::IGNORE CELLS::SLOT-NAMES CELLS::IARGS))
+           ,(COMMON-LISP::WHEN
+             (COMMON-LISP::AND CELLS::DIRECTSUPERS
+              (COMMON-LISP::NOT
+               (COMMON-LISP::MEMBER 'CELLS::MODEL-OBJECT CELLS::DIRECTSUPERS)))
+             `(COMMON-LISP::UNLESS
+               (COMMON-LISP::TYPEP CELLS::SELF 'CELLS::MODEL-OBJECT)
+               (COMMON-LISP::ERROR
+                "If no superclass of ~a inherits directly
+or indirectly from model-object, model-object must be included as a direct super-class in
+the defmodel form for ~a"
+                ',CLOS::CLASS ',CLOS::CLASS))))
+          ,@(COMMON-LISP::MAPCAR
+             (COMMON-LISP::LAMBDA (CELLS::SLOTSPEC)
+              (COMMON-LISP::DESTRUCTURING-BIND
+               (CELLS::SLOTNAME COMMON-LISP::&REST CELLS::SLOTARGS
+                COMMON-LISP::&KEY (CELLS::CELL COMMON-LISP::T)
+                CELLS::UNCHANGED-IF (CELLS::ACCESSOR CELLS::SLOTNAME)
+                CELLS::READER CELLS::WRITER COMMON-LISP::TYPE
+                COMMON-LISP::&ALLOW-OTHER-KEYS)
+               CELLS::SLOTSPEC
+               (COMMON-LISP::DECLARE (COMMON-LISP::IGNORABLE CELLS::SLOTARGS))
+               (COMMON-LISP::WHEN CELLS::CELL
+                (COMMON-LISP::LET*
+                 ((CELLS::READER-FN
+                   (COMMON-LISP::OR CELLS::READER CELLS::ACCESSOR))
+                  (CELLS::WRITER-FN
+                   (COMMON-LISP::OR CELLS::WRITER CELLS::ACCESSOR)))
+                 (COMMON-LISP::SETF
+                  (CELLS::MD-SLOT-CELL-TYPE CLOS::CLASS CELLS::SLOTNAME)
+                  CELLS::CELL)
+                 `(COMMON-LISP::PROGN
+                   ,(COMMON-LISP::WHEN CELLS::READER-FN
+                     `(CLOS::DEFMETHOD ,CELLS::READER-FN
+                       ((CELLS::SELF ,CLOS::CLASS))
+                       (CELLS::MD-SLOT-VALUE CELLS::SELF ',CELLS::SLOTNAME)))
+                   ,(COMMON-LISP::WHEN CELLS::WRITER-FN
+                     `(CLOS::DEFMETHOD (COMMON-LISP::SETF ,CELLS::WRITER-FN)
+                       (CELLS::NEW-VALUE (CELLS::SELF ,CLOS::CLASS))
+                       (COMMON-LISP::SETF
+                        (CELLS::MD-SLOT-VALUE CELLS::SELF ',CELLS::SLOTNAME)
+                        ,(COMMON-LISP::IF COMMON-LISP::TYPE
+                          `(COMMON-LISP::COERCE CELLS::NEW-VALUE
+                            ',COMMON-LISP::TYPE)
+                          'CELLS::NEW-VALUE))))
+                   ,(COMMON-LISP::WHEN CELLS::UNCHANGED-IF
+                     `(CELLS::DEF-C-UNCHANGED-TEST
+                       (,CLOS::CLASS ,CELLS::SLOTNAME)
+                       ,CELLS::UNCHANGED-IF)))))))
+             CELLS::SLOTSPECS))))))))))

@@ -1,0 +1,126 @@
+#0Y |CHARSET|::|UTF-8|
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CELLS"))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|F-SENSITIVITY|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|F-SENSITIVITY|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|F-SENSITIVITY|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G13646| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G13647|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|NOT|
+          (|COMMON-LISP|::|<=| 1. (|EXT|::|LIST-LENGTH-DOTTED| #1#) 2.))
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CELLS|::|F-SENSITIVITY| #1#
+          '(|CELLS|::|SENSITIVITY| |COMMON-LISP|::|&OPTIONAL|
+            |CELLS|::|SUBTYPENAME|))
+         #1#))
+       (|CELLS|::|SENSITIVITY| (|COMMON-LISP|::|CAR| #3#))
+       (|CELLS|::|SUBTYPENAME| (|COMMON-LISP|::|CADR| #3#))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|F-SENSITIVITY|
+       `(|CELLS|::|WITH-SYNAPSE|
+         ((|CELLS|::|PRIOR-FIRE-VALUE|) :|FIRE-P|
+          (|COMMON-LISP|::|LAMBDA| (|CELLS|::|SYN| |CELLS|::|NEW-VALUE|)
+           (|COMMON-LISP|::|DECLARE|
+            (|COMMON-LISP|::|IGNORABLE| |CELLS|::|SYN|))
+           (|UTILS-KT|::|TRC| |COMMON-LISP|::|NIL|
+            "f-sensitivity fire-p decides" |CELLS|::|PRIOR-FIRE-VALUE|
+            ,|CELLS|::|SENSITIVITY|)
+           (|COMMON-LISP|::|OR|
+            (|UTILS-KT|::|XOR| |CELLS|::|PRIOR-FIRE-VALUE|
+             |CELLS|::|NEW-VALUE|)
+            (|UTILS-KT|::|EKO|
+             (|COMMON-LISP|::|NIL| "fire-p decides" |CELLS|::|NEW-VALUE|
+              |CELLS|::|PRIOR-FIRE-VALUE| ,|CELLS|::|SENSITIVITY|)
+             (|CELLS|::|DELTA-GREATER-OR-EQUAL|
+              (|CELLS|::|DELTA-ABS|
+               (|CELLS|::|DELTA-DIFF| |CELLS|::|NEW-VALUE|
+                |CELLS|::|PRIOR-FIRE-VALUE| ,|CELLS|::|SUBTYPENAME|)
+               ,|CELLS|::|SUBTYPENAME|)
+              (|CELLS|::|DELTA-ABS| ,|CELLS|::|SENSITIVITY|
+               ,|CELLS|::|SUBTYPENAME|)
+              ,|CELLS|::|SUBTYPENAME|))))
+          :|FIRE-VALUE|
+          (|COMMON-LISP|::|LAMBDA| (|CELLS|::|SYN| |CELLS|::|NEW-VALUE|)
+           (|COMMON-LISP|::|DECLARE|
+            (|COMMON-LISP|::|IGNORABLE| |CELLS|::|SYN|))
+           (|UTILS-KT|::|EKO| (|COMMON-LISP|::|NIL| "fsensitivity relays")
+            (|COMMON-LISP|::|SETF| |CELLS|::|PRIOR-FIRE-VALUE|
+             |CELLS|::|NEW-VALUE|))))
+         ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|F-DELTA|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|F-DELTA|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|F-DELTA|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G13660| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G13661| #1#) (#4=#:|G13662| #3#)
+       (|CELLS|::|SENSITIVITY|
+        (|COMMON-LISP|::|GETF| #4# ':|SENSITIVITY| |COMMON-LISP|::|NIL|))
+       (|COMMON-LISP|::|TYPE|
+        (|COMMON-LISP|::|LET|
+         ((#5=#:|KWD-ARG-13663|
+           (|COMMON-LISP|::|GETF| #4# ':|TYPE| '#6=(|COMMON-LISP|::|NIL|))))
+         (|COMMON-LISP|::|IF| (|COMMON-LISP|::|EQ| #5# '#6#)
+          (|COMMON-LISP|::|PROGN| '|COMMON-LISP|::|NUMBER|) #5#)))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|SYSTEM|::|KEYWORD-TEST| #4# '(:|TYPE| :|SENSITIVITY|))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|F-DELTA|
+       (|COMMON-LISP|::|LET|
+        ((|CELLS|::|THRESHOLD| (|COMMON-LISP|::|GENSYM|))
+         (|CELLS|::|TDELTA| (|COMMON-LISP|::|GENSYM|)))
+        `(|CELLS|::|WITH-SYNAPSE|
+          ((|CELLS|::|LAST-RELAY-BASIS| |CELLS|::|LAST-BOUND-P|
+            |CELLS|::|DELTA-CUM|)
+           :|FIRE-P|
+           (|COMMON-LISP|::|LAMBDA| (|CELLS|::|SYN| |CELLS|::|NEW-BASIS|)
+            (|COMMON-LISP|::|DECLARE|
+             (|COMMON-LISP|::|IGNORABLE| |CELLS|::|SYN|))
+            (|COMMON-LISP|::|LET|
+             ((,|CELLS|::|THRESHOLD| ,|CELLS|::|SENSITIVITY|)
+              (,|CELLS|::|TDELTA|
+               (|CELLS|::|DELTA-DIFF| |CELLS|::|NEW-BASIS|
+                (|COMMON-LISP|::|IF| |CELLS|::|LAST-BOUND-P|
+                 |CELLS|::|LAST-RELAY-BASIS|
+                 (|CELLS|::|DELTA-IDENTITY| |CELLS|::|NEW-BASIS|
+                  ',|COMMON-LISP|::|TYPE|))
+                ',|COMMON-LISP|::|TYPE|)))
+             (|UTILS-KT|::|TRC| "tdelta, threshhold" ,|CELLS|::|TDELTA|
+              ,|CELLS|::|THRESHOLD|)
+             (|COMMON-LISP|::|SETF| |CELLS|::|DELTA-CUM| ,|CELLS|::|TDELTA|)
+             (|UTILS-KT|::|EKO| ("delta fire-p")
+              (|COMMON-LISP|::|OR|
+               (|COMMON-LISP|::|NULL| ,|CELLS|::|THRESHOLD|)
+               (|CELLS|::|DELTA-EXCEEDS| ,|CELLS|::|TDELTA|
+                ,|CELLS|::|THRESHOLD| ',|COMMON-LISP|::|TYPE|)))))
+           :|FIRE-VALUE|
+           (|COMMON-LISP|::|LAMBDA| (|CELLS|::|SYN| |CELLS|::|NEW-BASIS|)
+            (|COMMON-LISP|::|DECLARE|
+             (|COMMON-LISP|::|IGNORABLE| |CELLS|::|SYN|))
+            (|UTILS-KT|::|TRC| "f-delta fire-value gets" |CELLS|::|DELTA-CUM|
+             |CELLS|::|NEW-BASIS| |CELLS|::|SYN|)
+            (|UTILS-KT|::|TRC| "fdelta > new lastrelay" |CELLS|::|SYN|
+             |CELLS|::|LAST-RELAY-BASIS|)
+            (|COMMON-LISP|::|SETF| |CELLS|::|LAST-BOUND-P| |COMMON-LISP|::|T|)
+            (|COMMON-LISP|::|SETF| |CELLS|::|LAST-RELAY-BASIS|
+             |CELLS|::|NEW-BASIS|)
+            |CELLS|::|DELTA-CUM|))
+          ,@|CELLS|::|BODY|)))))))))

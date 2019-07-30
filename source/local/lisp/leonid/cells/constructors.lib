@@ -1,0 +1,328 @@
+#0Y |CHARSET|::|UTF-8|
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "CELLS"))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-LAMBDA|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-LAMBDA|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-LAMBDA|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C-LAMBDA|
+      `(|CELLS|::|C-LAMBDA-VAR| (|CELLS|::|SLOT-C|) ,@|CELLS|::|BODY|)))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-LAMBDA-VAR|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-LAMBDA-VAR|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-LAMBDA-VAR|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G11782| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G11783|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|/=| (|EXT|::|LIST-LENGTH-DOTTED| #1#) 1.)
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CELLS|::|C-LAMBDA-VAR| #1# '(|CELLS|::|C|))
+         #1#))
+       (|CELLS|::|C| (|COMMON-LISP|::|CAR| #3#))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-LAMBDA-VAR|
+       `(|COMMON-LISP|::|LAMBDA|
+         (,|CELLS|::|C| |COMMON-LISP|::|&AUX|
+          (|CELLS|::|SELF| (|CELLS|::|C-MODEL| ,|CELLS|::|C|))
+          (|CELLS|::|.CACHE| (|CELLS|::|C-VALUE| ,|CELLS|::|C|)))
+         (|COMMON-LISP|::|DECLARE|
+          (|COMMON-LISP|::|IGNORABLE| |CELLS|::|.CACHE| |CELLS|::|SELF|))
+         ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C?|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C?|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C?|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C?|
+      `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|BODY| :|VALUE-STATE|
+        :|UNEVALUATED| :|RULE| (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C?8|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C?8|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C?8|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C?8|
+      `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|BODY| :|CYCLICP|
+        |COMMON-LISP|::|T| :|VALUE-STATE| :|UNEVALUATED| :|RULE|
+        (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C?DBG|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C?DBG|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C?DBG|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C?DBG|
+      `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|BODY| :|VALUE-STATE|
+        :|UNEVALUATED| :|DEBUG| |COMMON-LISP|::|T| :|RULE|
+        (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C?_|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C?_|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C?_|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C?_|
+      `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|BODY| :|VALUE-STATE|
+        :|UNEVALUATED| :|LAZY| |COMMON-LISP|::|T| :|RULE|
+        (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C??|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C??|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C??|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G11820| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G11821| #1#) (#4=#:|G11822| #3#)
+       (|CELLS|::|TAGP|
+        (|COMMON-LISP|::|LET|
+         ((#5=#:|KWD-ARG-11823|
+           (|COMMON-LISP|::|GETF| #4# ':|TAGP| '#6=(|COMMON-LISP|::|NIL|))))
+         (|COMMON-LISP|::|IF| (|COMMON-LISP|::|EQ| #5# '#6#)
+          (|COMMON-LISP|::|PROGN| |COMMON-LISP|::|NIL|) #5#)))
+       (|CELLS|::|IN|
+        (|COMMON-LISP|::|LET|
+         ((#7=#:|KWD-ARG-11824| (|COMMON-LISP|::|GETF| #4# ':|IN| '#6#)))
+         (|COMMON-LISP|::|IF| (|COMMON-LISP|::|EQ| #7# '#6#)
+          (|COMMON-LISP|::|PROGN| |COMMON-LISP|::|NIL|) #7#)))
+       (|CELLS|::|TRIGGER|
+        (|COMMON-LISP|::|LET|
+         ((#8=#:|KWD-ARG-11825| (|COMMON-LISP|::|GETF| #4# ':|TRIGGER| '#6#)))
+         (|COMMON-LISP|::|IF| (|COMMON-LISP|::|EQ| #8# '#6#)
+          (|COMMON-LISP|::|PROGN| |COMMON-LISP|::|NIL|) #8#)))
+       (|CELLS|::|OUT|
+        (|COMMON-LISP|::|LET|
+         ((#9=#:|KWD-ARG-11826| (|COMMON-LISP|::|GETF| #4# ':|OUT| '#6#)))
+         (|COMMON-LISP|::|IF| (|COMMON-LISP|::|EQ| #9# '#6#)
+          (|COMMON-LISP|::|PROGN| |COMMON-LISP|::|T|) #9#)))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|SYSTEM|::|KEYWORD-TEST| #4# '(:|OUT| :|TRIGGER| :|IN| :|TAGP|))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C??|
+       (|COMMON-LISP|::|LET|
+        ((|CELLS|::|RESULT| (|COMMON-LISP|::|COPY-SYMBOL| '|CELLS|::|RESULT|))
+         (|CELLS|::|THETAG| (|COMMON-LISP|::|GENSYM|)))
+        `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|BODY| :|VALUE-STATE|
+          :|UNEVALUATED| :|RULE|
+          (|CELLS|::|C-LAMBDA|
+           (|COMMON-LISP|::|LET|
+            ((,|CELLS|::|THETAG| (|COMMON-LISP|::|GENSYM| "tag"))
+             (|UTILS-KT|::|*TRCDEPTH*|
+              (|COMMON-LISP|::|1+| |UTILS-KT|::|*TRCDEPTH*|)))
+            (|COMMON-LISP|::|DECLARE|
+             (|COMMON-LISP|::|IGNORABLE| |CELLS|::|SELF| ,|CELLS|::|THETAG|))
+            ,(|COMMON-LISP|::|WHEN| |CELLS|::|IN|
+              `(|UTILS-KT|::|TRC| "c??> entry"
+                (|CELLS|::|C-SLOT-NAME| |CELLS|::|C|)
+                (|CELLS|::|C-MODEL| |CELLS|::|C|)
+                (|COMMON-LISP|::|WHEN| ,|CELLS|::|TAGP| ,|CELLS|::|THETAG|)))
+            ,(|COMMON-LISP|::|WHEN| |CELLS|::|TRIGGER|
+              `(|UTILS-KT|::|TRC| "c??> trigger" |CELLS|::|.CAUSE|
+                |CELLS|::|C|))
+            (|UTILS-KT|::|COUNT-IT| :|C??|
+             (|CELLS|::|C-SLOT-NAME| |CELLS|::|C|)
+             (|CELLS|::|MD-NAME| (|CELLS|::|C-MODEL| |CELLS|::|C|)))
+            (|COMMON-LISP|::|LET|
+             ((,|CELLS|::|RESULT| (|COMMON-LISP|::|PROGN| ,@|CELLS|::|BODY|)))
+             ,(|COMMON-LISP|::|WHEN| |CELLS|::|OUT|
+               `(|UTILS-KT|::|TRC| "c?? result:" ,|CELLS|::|RESULT|
+                 (|CELLS|::|C-SLOT-NAME| |CELLS|::|C|)
+                 (|COMMON-LISP|::|WHEN| ,|CELLS|::|TAGP| ,|CELLS|::|THETAG|)))
+             ,|CELLS|::|RESULT|))))))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-FORMULA|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-FORMULA|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-FORMULA|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G11854| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G11855| #1#) (|CELLS|::|KEYS| #3#)
+       (|CELLS|::|LAZY|
+        (|COMMON-LISP|::|GETF| |CELLS|::|KEYS| ':|LAZY| |COMMON-LISP|::|NIL|))
+       (|CELLS|::|FORMS| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|SYSTEM|::|KEYWORD-TEST| |CELLS|::|KEYS| '(:|LAZY|))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-FORMULA|
+       (|COMMON-LISP|::|ASSERT|
+        (|COMMON-LISP|::|MEMBER| |CELLS|::|LAZY|
+         '(|COMMON-LISP|::|NIL| |COMMON-LISP|::|T| :|ONCE-ASKED| :|UNTIL-ASKED|
+           :|ALWAYS|)))
+       `(|CELLS|::|MAKE-C-DEPENDENT| :|CODE| ',|CELLS|::|FORMS| :|VALUE-STATE|
+         :|UNEVALUATED| :|RULE| (|CELLS|::|C-LAMBDA| ,@|CELLS|::|FORMS|)
+         ,@|CELLS|::|KEYS|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-INPUT|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-INPUT|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-INPUT|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|NOT|
+      (|COMMON-LISP|::|<=| 2.
+       (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 3.))
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G11874| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G11875| #1#) (|CELLS|::|KEYS| #3#)
+       (|CELLS|::|VALUE|
+        (|COMMON-LISP|::|IF| #4=(|COMMON-LISP|::|CDDR| . #2#)
+         (|COMMON-LISP|::|CADDR| . #2#) |COMMON-LISP|::|NIL|))
+       (|CELLS|::|VALUED-P|
+        (|COMMON-LISP|::|NOT| (|COMMON-LISP|::|NULL| #4#))))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-INPUT|
+       `(|CELLS|::|MAKE-CELL| :|INPUTP| |COMMON-LISP|::|T| :|VALUE-STATE|
+         ,(|COMMON-LISP|::|IF| |CELLS|::|VALUED-P| :|VALID| :|UNBOUND|)
+         :|VALUE| ,|CELLS|::|VALUE| ,@|CELLS|::|KEYS|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-IN|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-IN|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-IN|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|/=|
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CELLS|::|VALUE| (|COMMON-LISP|::|CADR| |SYSTEM|::|<MACRO-FORM>|)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-IN|
+       `(|CELLS|::|MAKE-CELL| :|INPUTP| |COMMON-LISP|::|T| :|VALUE-STATE|
+         :|VALID| :|VALUE| ,|CELLS|::|VALUE|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-IN8|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-IN8|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-IN8|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|/=|
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CELLS|::|VALUE| (|COMMON-LISP|::|CADR| |SYSTEM|::|<MACRO-FORM>|)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-IN8|
+       `(|CELLS|::|MAKE-CELL| :|INPUTP| |COMMON-LISP|::|T| :|CYCLICP|
+         |COMMON-LISP|::|T| :|VALUE-STATE| :|VALID| :|VALUE|
+         ,|CELLS|::|VALUE|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-INPUT-DBG|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-INPUT-DBG|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-INPUT-DBG|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|>| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CELLS|::|VALUE|
+        (|COMMON-LISP|::|IF|
+         #1=(|COMMON-LISP|::|CDR| . #2=(|SYSTEM|::|<MACRO-FORM>|))
+         (|COMMON-LISP|::|CADR| . #2#) |COMMON-LISP|::|NIL|))
+       (|CELLS|::|VALUED-P|
+        (|COMMON-LISP|::|NOT| (|COMMON-LISP|::|NULL| #1#))))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-INPUT-DBG|
+       `(|CELLS|::|MAKE-CELL| :|INPUTP| |COMMON-LISP|::|T| :|DEBUG|
+         |COMMON-LISP|::|T| :|VALUE-STATE|
+         ,(|COMMON-LISP|::|IF| |CELLS|::|VALUED-P| :|VALID| :|UNBOUND|)
+         :|VALUE| ,|CELLS|::|VALUE|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C...|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C...|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C...|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((#1=#:|G11922| (|COMMON-LISP|::|CADR| . #2=(|SYSTEM|::|<MACRO-FORM>|)))
+       (#3=#:|G11923|
+        (|COMMON-LISP|::|IF|
+         (|COMMON-LISP|::|/=| (|EXT|::|LIST-LENGTH-DOTTED| #1#) 1.)
+         (|SYSTEM|::|ERROR-OF-TYPE| '|EXT|::|SOURCE-PROGRAM-ERROR| :|FORM|
+          |SYSTEM|::|<MACRO-FORM>| :|DETAIL| #1#
+          (|SYSTEM|::|TEXT| "~S: ~S does not match lambda list element ~:S")
+          '|CELLS|::|C...| #1# '(|CELLS|::|VALUE|))
+         #1#))
+       (|CELLS|::|VALUE| (|COMMON-LISP|::|CAR| #3#))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #2#)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C...|
+       `(|CELLS|::|MAKE-C-DRIFTER| :|CODE| ',|CELLS|::|BODY| :|VALUE-STATE|
+         :|VALID| :|VALUE| ,|CELLS|::|VALUE| :|RULE|
+         (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|)))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-ABS|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-ABS|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-ABS|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|CELLS|::|VALUE|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|CELLS|::|BODY| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |CELLS|::|C-ABS|
+       `(|CELLS|::|MAKE-C-DRIFTER-ABSOLUTE| :|CODE| ',|CELLS|::|BODY|
+         :|VALUE-STATE| :|VALID| :|VALUE| ,|CELLS|::|VALUE| :|RULE|
+         (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|)))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|CELLS|::|C-ENVALUE|)
+(|SYSTEM|::|%PUTD| '|CELLS|::|C-ENVALUE|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |CELLS|::|C-ENVALUE|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|CELLS|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |CELLS|::|C-ENVALUE|
+      `(|CELLS|::|MAKE-C-ENVALUER| :|ENVALUE-RULE|
+        (|CELLS|::|C-LAMBDA| ,@|CELLS|::|BODY|))))))))

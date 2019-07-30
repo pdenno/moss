@@ -1,0 +1,774 @@
+-- Error number 1
+-- Operation belongsToPSM: (class Region) 
+-- The operation belongsToPSM () checks if the region belongs to a protocol
+-- state machine
+   if not stateMachine->isEmpty() then
+oclIsTypeOf(ProtocolStateMachine)
+else if not state->isEmpty() then
+state.container.belongsToPSM ()
+else false
+
+Unbalanced 'if' before line 7.
+
+-- Error number 2
+-- Constraint 'consider_and_ignore': (class CombinedFragment) 
+-- The interaction operators 'consider' and 'ignore' can only be used
+-- for   the CombineIgnoreFragment subtype of CombinedFragment
+   ((interactionOperator = #consider) or (interactionOperator = #ignore)) implies oclsisTypeOf(CombineIgnoreFragment)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'oclsisTypeOf'
+
+-- Error number 3
+-- Constraint 'metaclass_reference_not_specialized': (class Profile) 
+-- An element imported as a metaclassReference is not specialized or
+-- generalized   in a Profile.
+   self.metaclassReference.importedElement->
+
+  select(c | c.oclIsKindOf(Classifier) and
+
+    (c.generalization.namespace = self or
+
+      (c.specialization.namespace = self) )->isEmpty()
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'specialization'
+
+-- Error number 4
+-- Constraint 'references_same_metamodel': (class Profile) 
+-- All elements imported either as metaclassReferences or through metamodelReferences
+--   are members of the same base reference metamodel.
+   self.metamodelReference.importedPackage.elementImport.importedElement.allOwningPackages())->
+
+  union(self.metaclassReference.importedElement.allOwningPackages() )->notEmpty()
+
+Parse ended with input remaining. Current token: )
+
+-- Error number 5
+-- Operation lowerBound: (class ExtensionEnd) 
+-- The query lowerBound() returns the lower bound of the multiplicity
+-- as an Integer. This is a redefinition of the default  lower bound,
+-- which normally, for MultiplicityElements, evaluates to 1 if empty.
+   lowerBound = if lowerValue->isEmpty() then 0 else lowerValue->IntegerValue() endif
+
+OperatorArgs : expected '('  got '='
+
+-- Error number 6
+-- Constraint 'same_classifier': (class Lifeline) 
+-- The classifier containing the referenced ConnectableElement must be
+-- the   same classifier, or an ancestor, of the classifier that contains
+-- the interaction   enclosing this lifeline.
+   if (represents->notEmpty()) then
+(if selector->notEmpty() then represents.isMultivalued() else not represents.isMultivalued())
+
+OperatorArgs : expected 'endif'  got ')'
+
+-- Error number 7
+-- Constraint 'binary_associations': (class Association) 
+-- Only binary associations can be aggregations.
+   self.memberEnd->exists(aggregation <> Aggregation::none) implies self.memberEnd->size() = 2
+
+In PathName : expected a type or package name , got 'Aggregation'
+
+-- Error number 8
+-- Constraint 'association_ends': (class Association) 
+-- Association ends of associations with more than two ends must be owned
+--   by the association.
+   if memberEnd->size() > 2 then ownedEnd->includesAll(memberEnd)
+
+Unbalanced 'if' before line 3.
+
+-- Error number 9
+-- Operation isRedefinitionContextValid: (class RedefinableElement) 
+-- The query isRedefinitionContextValid() specifies whether the redefinition
+-- contexts of this RedefinableElement are properly related to the redefinition
+-- contexts of the specified RedefinableElement to allow this element
+-- to redefine the other. By default at least one of the redefinition
+-- contexts of this element must be a specialization of at least one
+-- of the redefinition contexts of the specified element.
+   def: isRedefinitionContextValid (redefined : RedefinableElement)  redefinitionContext->exists(c | c.allParents()->includes(redefined.redefinitionContext)))
+
+Parse ended with input remaining. Current token: )
+
+-- Error number 10
+-- Operation stringValue: (class StringExpression) 
+-- The query stringValue() returns the string that concatenates, in order,
+-- all the component string literals of all the subexpressions that are
+-- part of the StringExpression.
+   if subExpression->notEmpty()
+then subExpression->iterate(se; stringValue = | stringValue.concat(se.stringValue()))
+else operand->iterate()(op; stringValue =  | stringValue.concat(op.value)) endif
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'iterate'
+
+-- Error number 11
+-- Operation containingStateMachine: (class Vertex) 
+-- The operation containingStateMachine() returns the state machine in
+-- which this Vertex is defined
+   if not container->isEmpty()
+then
+-- the container is a region
+container.containingStateMachine()
+else if (oclIsKindOf(Pseudostate)) then
+-- entry or exit point?
+if (kind = #entryPoint) or (kind = #exitPoint) then
+stateMachine
+else if (oclIsKindOf(ConnectionPointReference)) then
+state.containingStateMachine() -- no other valid cases possible
+endif
+
+OperatorArgs : expected 'else'  got 'endif'
+
+-- Error number 12
+-- Constraint 'deep_or_shallow_history': (class ProtocolStateMachine) 
+-- Protocol state machines cannot have deep or shallow history pseudostates.
+   region->forAll (r | r.subvertex->forAll (v | v.oclIsKindOf(Psuedostate) implies
+((v.kind <> #deepHistory) and (v.kind <> #shallowHistory)))))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'Psuedostate'
+
+-- Error number 13
+-- Constraint 'junction_vertex': (class Pseudostate) 
+-- In a complete statemachine, a junction vertex must have at least one
+-- incoming   and one outgoing transition.
+   (self.kind = #junction) implies
+((self.incoming->size >= 1) and (self.outgoing->size >= 1))
+
+OperatorArgs : expected '('  got '>='
+
+-- Error number 14
+-- Constraint 'initial_vertex': (class Pseudostate) 
+-- An initial vertex can have at most one outgoing transition.
+   (self.kind = #initial) implies (self.outgoing->size <= 1)
+
+OperatorArgs : expected '('  got '<='
+
+-- Error number 15
+-- Constraint 'join_vertex': (class Pseudostate) 
+-- In a complete statemachine, a join vertex must have at least two incoming
+--   transitions and exactly one outgoing transition.
+   (self.kind = #join) implies
+((self.outgoing->size = 1) and (self.incoming->size >= 2))
+
+OperatorArgs : expected '('  got '='
+
+-- Error number 16
+-- Constraint 'choice_vertex': (class Pseudostate) 
+-- In a complete statemachine, a choice vertex must have at least one
+-- incoming   and one outgoing transition.
+   (self.kind = #choice) implies
+((self.incoming->size >= 1) and (self.outgoing->size >= 1))
+
+OperatorArgs : expected '('  got '>='
+
+-- Error number 17
+-- Constraint 'fork_vertex': (class Pseudostate) 
+-- In a complete statemachine, a fork vertex must have at least two outgoing
+--   transitions and exactly one incoming transition.
+   (self.kind = #fork) implies
+((self.incoming->size = 1) and (self.outgoing->size >= 2))
+
+OperatorArgs : expected '('  got '='
+
+-- Error number 18
+-- Constraint 'history_vertices': (class Pseudostate) 
+-- History vertices can have at most one outgoing transition.
+   ((self.kind = #deepHistory) or (self.kind = #shallowHistory)) implies
+(self.outgoing->size <= 1)
+
+OperatorArgs : expected '('  got '<='
+
+-- Error number 19
+-- Constraint 'connector_end': (class Parameter) 
+-- A parameter may only be associated with a connector end within the
+-- context   of a collaboration.
+   self.end.notEmpty() implies self.collaboration.notEmpty()
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'collaboration'
+
+-- Error number 20
+-- Operation parameterableElements: (class TemplateableElement) 
+-- The query parameterableElements() returns the set of elements that
+-- may be used as the parametered elements for a template parameter of
+-- this templateable element. By default, this set includes all the owned
+-- elements. Subclasses may override this operation if they choose to
+-- restrict the set of parameterable elements.
+   allOwnedElements->select(oclIsKindOf(ParameterableElement))
+
+OperatorArgs : expected '('  got '->'
+
+-- Error number 21
+-- Constraint 'deployed_elements': (class DeploymentSpecification) 
+-- The deployedElements of a DeploymentTarget that are involved in a
+-- Deployment   that has an associated Deployment-Specification is a
+-- kind of Component   (i.e. the configured components).
+   self.deployment->forAll (d | d.location.deployedElements->forAll (de |
+
+  de.oclIsKindOf(Component)))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'deployedElements'
+
+-- Error number 22
+-- Constraint 'deployment_target': (class DeploymentSpecification) 
+-- The DeploymentTarget of a DeploymentSpecification is a kind of ExecutionEnvironment.
+   self.deployment->forAll (d | d.location..oclIsKindOf(ExecutionEnvironment))
+
+AttributeRef : expected ')'  got '..'
+
+-- Error number 23
+-- Operation qualifiedName.1: (class NamedElement) 
+-- When there is a name, and all of the containing namespaces have a
+-- name, the qualified name is constructed from the names of the containing
+-- namespaces.
+   if self.name->notEmpty() and self.allNamespaces()->select(ns | ns.name->isEmpty())->isEmpty()
+then 
+    self.allNamespaces()->iterate( ns : Namespace; result: String = self.name | ns.name->union(self.separator())->union(result))
+else
+    Set{}
+endif
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'iterate'
+
+-- Error number 24
+-- Operation allOwningPackages: (class NamedElement) 
+-- The query allOwningPackages() returns all the directly or indirectly
+-- owning packages.
+   self.namespace->select(p | p.oclIsKindOf(Package))->union(p | p.allOwningPackages())
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'p'
+
+-- Error number 25
+-- Constraint 'has_qualified_name': (class NamedElement) 
+-- When there is a name, and all of the containing namespaces have a
+-- name,   the qualified name is constructed from the names of the containing
+-- namespaces.
+   (self.name->notEmpty() and self.allNamespaces()->select(ns | ns.name->isEmpty())->isEmpty()) implies
+  self.qualifiedName = self.allNamespaces()->iterate( ns : Namespace; result: String = self.name | ns.name->union(self.separator())->union(result))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'iterate'
+
+-- Error number 26
+-- Constraint 'destinations_or_sources_of_transitions': (class State) 
+-- The connection point references used as destinations/sources of transitions
+--   associated with a submachine state must be defined as entry/exit
+-- points   in the submachine state machine.
+   self.isSubmachineState implies (self.connection->forAll (cp |
+
+cp.entry->forAll (p | p.statemachine = self.submachine) and
+
+cp.exit->forAll (p | p.statemachine = self.submachine)))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'statemachine'
+
+-- Error number 27
+-- Constraint 'composite_states': (class State) 
+-- Only composite states can have entry or exit pseudostates defined.
+   connectionPoint->notEmpty() implies isComoposite
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'isComoposite'
+
+-- Error number 28
+-- Operation deployedElement.1: (class DeploymentTarget) 
+
+   ((self.deployment->collect(deployedArtifact))->collect(manifestation))->collect(utilizedElement)
+
+AttributeRef : expected ')'  got '->'
+
+-- Error number 29
+-- Constraint 'elements_public_or_private': (class Package) 
+-- If an element that is owned by a package has visibility, it is public
+-- or   private.
+   self.ownedElements->forAll(e | e.visibility->notEmpty() implies e.visbility = #public or e.visibility = #private)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'ownedElements'
+
+-- Error number 30
+-- Constraint 'qualifier_attribute': (class QualifierValue) 
+-- The qualifier attribute must be a qualifier of the association end
+-- of the   link-end data.
+   self.LinkEndData.end->collect(qualifier)->includes(self.qualifier)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'LinkEndData'
+
+-- Error number 31
+-- Constraint 'visibility': (class StructuralFeatureAction) 
+-- Visibility of structural feature must allow access to the object performing
+--   the action.
+   let host : Classifier = self.context in
+self.structuralFeature.visibility = #public
+or host = self.structuralFeature.featuringClassifier.type
+or (self.structuralFeature.visibility = #protected and host.allSupertypes
+->includes(self.structuralFeature.featuringClassifier.type)))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'allSupertypes'
+
+-- Error number 32
+-- Operation inheritedMember.1: (class Classifier) 
+-- The inheritedMember association is derived by inheriting the inheritable
+-- members of the parents.
+   self.inherit(self.parents()->collect(p | p.inheritableMembers(self))
+
+ConstantRef : expected ')'  got 'EOF'
+
+-- Error number 33
+-- Operation isTemplate: (class Classifier) 
+-- The query isTemplate() returns whether this templateable element is
+-- actually a template.
+   oclAsType(TemplatableElement).isTemplate() or general->exists(g | g.isTemplate())
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'TemplatableElement'
+
+-- Error number 34
+-- Operation hasVisibilityOf: (class Classifier) 
+-- The query hasVisibilityOf() determines whether a named element is
+-- visible in the classifier. By default all are visible. It is only
+-- called when the argument is something owned by a parent.
+   def: hasVisibilityOf (n : NamedElement)  if (self.inheritedMember->includes(n)) then (n.visibility <> #private) else true
+
+Unbalanced 'if' before line 3.
+
+-- Error number 35
+-- Constraint 'event_on_reply_to_call_trigger': (class ReplyAction) 
+-- The event on replyToCall trigger must be a CallEvent replyToCallEvent.oclIsKindOf(CallEvent)
+   replyToCallEvent.oclIsKindOf(CallEvent)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'replyToCallEvent'
+
+-- Error number 36
+-- Operation isConsistentWith: (class RedefinableTemplateSignature) 
+-- The query isConsistentWith() specifies, for any two RedefinableTemplateSignatures
+-- in a context in which redefinition is possible, whether redefinition
+-- would be logically consistent. A redefining template signature is
+-- always consistent with a redefined template signature, since redefinition
+-- only adds new formal parameters.
+   def: isConsistentWith (redefinee : RedefinableElement)  redefinee.oclIsKindOf(RedefineableTemplateSignature)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'RedefineableTemplateSignature'
+
+-- Error number 37
+-- Constraint 'own_elements': (class TemplateSignature) 
+-- Parameters must own the elements they parameter or those elements
+-- must   be owned by the element being templated.
+   templatedElement.ownedElement->includesAll(parameter.parameteredElement - parameter.ownedParameteredElement)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'templatedElement'
+
+-- Error number 38
+-- Constraint 'sources_and_targets': (class InformationItem) 
+-- The sources and targets of an information item (its related information
+--   flows) must designate subsets of the sources and targets of the
+-- representation   information item, if any.The Classifiers that can
+-- realize an information   item can only be of the following kind: Class,
+-- Interface, InformationItem,   Signal, Component.
+   (self.represented->select(p | p->oclIsKindOf(InformationItem))->forAll(p |
+
+  p.informationFlow.source->forAll(q | self.informationFlow.source->include(q)) and
+
+    p.informationFlow.target->forAll(q | self.informationFlow.target->include(q)))) and
+
+      (self.represented->forAll(p | p->oclIsKindOf(Class) or oclIsKindOf(Interface) or
+
+        oclIsKindOf(InformationItem) or oclIsKindOf(Signal) or oclIsKindOf(Component)))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'informationFlow'
+
+-- Error number 39
+-- Constraint 'create_link_action': (class LinkEndCreationData) 
+-- LinkEndCreationData can only be end data for CreateLinkAction or one
+-- of   its specializations.
+   self.LinkAction.oclIsKindOf(CreateLinkAction)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'LinkAction'
+
+-- Error number 40
+-- Constraint 'single_input_pin': (class LinkEndCreationData) 
+-- Link end creation data for ordered association ends must have a single
+--   input pin for the insertion point with type UnlimitedNatural and
+-- multiplicity   of 1..1, otherwise the action has no input pin for
+-- the insertion point.
+   let insertAtPins : Collection = self.insertAt in
+if self.end.ordering = #unordered
+then insertAtPins->size() = 0
+else let insertAtPin : InputPin = insertAts->asSequence()->first() in
+insertAtPins->size() = 1
+and insertAtPin.type = UnlimitedNatural
+ endif -- POD and insertAtPin.multiplicity.is(1,1))
+
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'insertAts'
+
+-- Error number 41
+-- Constraint 'one_output_parameter': (class FunctionBehavior) 
+-- A function behavior has at least one output parameter.
+   self.ownedParameters->
+
+  select(p | p.direction=#out or p.direction=#inout or p.direction=#return)->size() >= 1
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'ownedParameters'
+
+-- Error number 42
+-- Constraint 'types_of_parameters': (class FunctionBehavior) 
+-- The types of parameters are all data types, which may not nest anything
+--   but other datatypes.
+   def: hasAllDataTypeAttributes(d : DataType) : Boolean =
+
+  d.ownedAttribute->forAll(a |
+
+    a.type.oclIsTypeOf(DataType) and
+
+      hasAllDataTypeAttributes(a.type))
+
+self.ownedParameters->forAll(p | p.type.notEmpty() and
+
+  p.oclIsTypeOf(DataType) and hasAllDataTypeAttributes(p))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got ':'
+
+-- Error number 43
+-- Constraint 'same_association': (class LinkAction) 
+-- The association ends of the link end data must all be from the same
+-- association   and include all and only the association ends of that
+-- association.
+   self.endData->collect(end) = self.association()->collect(connection))
+
+Parse ended with input remaining. Current token: )
+
+-- Error number 44
+-- Constraint 'not_static': (class LinkAction) 
+-- The association ends of the link end data must not be static.
+   self.endData->forall(end.oclisKindOf(NavigableEnd) implies end.isStatic = false
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'forall'
+
+-- Error number 45
+-- Operation importedMember.1: (class Namespace) 
+-- The importedMember property is derived from the ElementImports and
+-- the PackageImports.
+   self.importMembers(self.elementImport.importedElement.asSet()-
+>union(self.packageImport.importedPackage->collect(p | p.visibleMembers())))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got '>'
+
+-- Error number 46
+-- Operation getNamesOfMember: (class Namespace) 
+-- The query getNamesOfMember() gives a set of all of the names that
+-- a member would have in a Namespace. In general a member can have multiple
+-- names in a Namespace if it is imported more than once with different
+-- aliases. The query takes account of importing. It gives back the set
+-- of names that an element would have in an importing namespace, either
+-- because it is owned, or if not owned then imported individually, or
+-- if not individually then from a package.
+   def: getNamesOfMember (element : NamedElement)  if self.ownedMember ->includes(element)
+then Set{}->include(element.name)
+else let elementImports: ElementImport = self.elementImport->select(ei | ei.importedElement = element) in
+  if elementImports->notEmpty()
+  then elementImports->collect(el | el.getName())
+  else self.packageImport->select(pi | pi.importedPackage.visibleMembers()->includes(element))-> collect(pi | pi.importedPackage.getNamesOfMember(element))
+  endif
+endif
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'include'
+
+-- Error number 47
+-- Operation importMembers: (class Namespace) 
+-- The query importMembers() defines which of a set of PackageableElements
+-- are actually imported into the namespace. This excludes hidden ones,
+-- i.e., those which have names that conflict with names of owned members,
+-- and also excludes elements which would have the same name when imported.
+   def: importMembers (imps : PackageableElement)  self.excludeCollisions(imps)->select(imp | self.ownedMember->forAll(mem |
+mem.imp.isDistinguishableFrom(mem, self)))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'imp'
+
+-- Error number 48
+-- Operation realizedInterfaces: (class Component) 
+-- Utility returning the set of realized interfaces of a component:
+   def: realizedInterfaces (classifier : Classifier)  (classifier.clientDependency->
+select(dependency|dependency.oclIsKindOf(Realization) and dependency.supplier.oclIsKindOf(Interface)))->
+collect(dependency|dependency.client)
+
+Parse ended with input remaining. Current token: POINT-RIGHT
+
+-- Error number 49
+-- Operation usedInterfaces: (class Component) 
+-- Utility returning the set of used interfaces of a component:
+   def: usedInterfaces (classifier : Classifier)  (classifier.supplierDependency->
+select(dependency|dependency.oclIsKindOf(Usage) and dependency.supplier.oclIsKindOf(interface)))->
+collect(dependency|dependency.supplier)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'supplierDependency'
+
+-- Error number 50
+-- Operation required.1: (class Component) 
+
+   let usedInterfaces = UsedInterfaces(self) and
+
+  let realizingClassifierUsedInterfaces = UsedInterfaces(self.realizingClassifier) and
+
+  let typesOfUsedPorts = self.ownedPort.required in
+
+    ((usedInterfaces->union(realizingClassifierUsedInterfaces))->
+
+      union(typesOfUsedPorts))->asSet()
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'UsedInterfaces'
+
+-- Error number 51
+-- Operation provided.1: (class Component) 
+
+   let implementedInterfaces = self.implementation->collect(impl|impl.contract) and
+
+  let realizedInterfaces = RealizedInterfaces(self) and
+
+  let realizingClassifierInterfaces = RealizedInterfaces(self.realizingClassifier) and
+
+  let typesOfRequiredPorts = self.ownedPort.provided in
+
+    (((implementedInterfaces->union(realizedInterfaces)->union(realizingClassifierInterfaces))->
+
+      union(typesOfRequiredPorts))->asSet()
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'implementation'
+
+-- Error number 52
+-- Constraint 'value_specification_boolean': (class Constraint) 
+-- The value specification for a constraint must evaluate to a Boolean
+-- value.
+   self.specification().booleanValue().isOclKindOf(Boolean)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'specification'
+
+-- Error number 53
+-- Operation isAttribute: (class Property) 
+-- The query isAttribute() is true if the Property is defined as an attribute
+-- of some classifier.
+   def: isAttribute (p : Property)  Classifier.allInstances->exists(c | c.attribute->includes(p))
+
+OperatorArgs : expected '('  got '->'
+
+-- Error number 54
+-- Operation opposite.1: (class Property) 
+-- If this property is owned by a class, associated with a binary association,
+-- and the other end of the association is also owned by a class, then
+-- opposite gives the other end.
+   if owningAssociation->isEmpty() and association.memberEnd->size() = 2
+  then
+    let otherEnd = (association.memberEnd - self)->any() in
+      if otherEnd.owningAssociation->isEmpty() then otherEnd else Set{} endif
+    else Set {}
+    endif
+
+ConstantRef : expected 'in'  got '->'
+
+-- Error number 55
+-- Constraint 'binding_to_attribute': (class Property) 
+-- A binding of a property template parameter representing an attribute
+-- must   be to an attribute.
+   (isAttribute(self) and (templateParameterSubstitution->notEmpty())
+
+  implies (templateParameterSubstitution->forAll(ts | isAttribute(ts.formal)))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'templateParameterSubstitution'
+
+-- Error number 56
+-- Constraint 'redefined_property_inherited': (class Property) 
+-- A redefined property must be inherited from a more general classifier
+-- containing   the redefining property.
+   if (redefinedProperty->notEmpty()) then
+
+  (redefinitionContext->notEmpty() and
+
+      redefinedProperty->forAll(rp|
+
+        ((redefinitionContext->collect(fc|
+
+          fc.allParents()))->asSet())->collect(c| c.allFeatures())->asSet()->includes(rp))
+
+OperatorArgs : expected ')'  got '->'
+
+-- Error number 57
+-- Constraint 'type_and_ordering': (class ReadLinkAction) 
+-- The type and ordering of the result output pin are same as the type
+-- and   ordering of the open association end.
+   let openend : AssociationEnd = self.endData->select(ed | ed.value->size() = 0)->asSequence()->first().end in
+self.result.type = openend.type
+and self.result.ordering = openend.ordering
+
+In PathName : expected a type or package name , got 'AssociationEnd'
+
+-- Error number 58
+-- Constraint 'compatible_multiplicity': (class ReadLinkAction) 
+-- The multiplicity of the open association end must be compatible with
+-- the   multiplicity of the result output pin.
+   let openend : AssociationEnd = self.endData->select(ed | ed.value->size() = 0)->asSequence()->first().end in
+openend.multiplicity.compatibleWith(self.result.multiplicity)
+
+In PathName : expected a type or package name , got 'AssociationEnd'
+
+-- Error number 59
+-- Constraint 'navigable_open_end': (class ReadLinkAction) 
+-- The open end must be navigable.
+   let openend : AssociationEnd = self.endData->select(ed | ed.value->size() = 0)->asSequence()->first().end in
+openend.isNavigable()
+
+In PathName : expected a type or package name , got 'AssociationEnd'
+
+-- Error number 60
+-- Constraint 'visibility': (class ReadLinkAction) 
+-- Visibility of the open end must allow access to the object performing
+-- the   action.
+   let host : Classifier = self.context in
+let openend : AssociationEnd = self.endData->select(ed | ed.value->size() = 0)->asSequence()->first().end in
+openend.visibility = #public
+or self.endData->exists(oed | not oed.end = openend
+and (host = oed.end.participant
+or (openend.visibility = #protected
+and host.allSupertypes->includes(oed.end.participant))))
+
+In PathName : expected a type or package name , got 'AssociationEnd'
+
+-- Error number 61
+-- Constraint 'ends_of_association': (class ReadLinkObjectEndAction) 
+-- The ends of the association must not be static.
+   self.end.association.memberEnd->forall(e | not e.isStatic)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'forall'
+
+-- Error number 62
+-- Constraint 'association_of_association': (class ReadLinkObjectEndAction) 
+-- The association of the association end must be an association class.
+   self.end.Association.oclIsKindOf(AssociationClass)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'Association'
+
+-- Error number 63
+-- Constraint 'cannot_be_defined': (class AssociationClass) 
+-- An AssociationClass cannot be defined between itself and something
+-- else.
+   self.endType->excludes(self) and self.endType>collect(et|et.allparents()->excludes(self))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'et'
+
+-- Error number 64
+-- Constraint 'incoming_object_flow': (class JoinNode) 
+-- If a join node has an incoming object flow, it must have an outgoing
+-- object   flow, otherwise, it must have an outgoing control flow.
+   (self.incoming.select(e | e.isTypeOf(ObjectFlow)->notEmpty() implies
+
+  self.outgoing.isTypeOf(ObjectFlow)) and
+
+    (self.incoming.select(e | e.isTypeOf(ObjectFlow)->empty() implies
+
+      self.outgoing.isTypeOf(ControlFlow))
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'isTypeOf'
+
+-- Error number 65
+-- Constraint 'ends_of_association': (class ReadLinkObjectEndQualifierAction) 
+-- The ends of the association must not be static.
+   self.qualifier.associationEnd.association.memberEnd->forall(e | not e.isStatic)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'forall'
+
+-- Error number 66
+-- Operation ancestor: (class StateMachine) 
+-- The query ancestor(s1, s2) checks whether s2 is an ancestor state
+-- of state s1. context StateMachine::ancestor (s1 : State, s2 : State)
+-- : Boolean
+   def: ancestor (s1 : State) (s2 : State)  if (s2 = s1) then
+true
+else if (s1.container->isEmpty) then
+true
+else if (s2.container->isEmpty) then
+false
+else (ancestor (s1, s2.container))
+
+OperatorArgs : expected '('  got ')'
+
+-- Error number 67
+-- Constraint 'connection_points': (class StateMachine) 
+-- The connection points of a state machine are pseudostates of kind
+-- entry   point or exit point.
+   conectionPoint->forAll (c | c.kind = #entryPoint or c.kind = #exitPoint)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'conectionPoint'
+
+-- Error number 68
+-- Operation inherit: (class Class) 
+-- The inherit operation is overridden to exclude redefined properties.
+   def: inherit (inhs : NamedElement)  inhs->excluding(inh | ownedMember->select(oclIsKindOf(RedefinableElement))->select(redefinedElement->includes(inh)))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'inh'
+
+-- Error number 69
+-- Operation isConsistentWith: (class Operation) 
+-- The query isConsistentWith() specifies, for any two Operations in
+-- a context in which redefinition is possible, whether redefinition
+-- would be logically consistent. A redefining operation is consistent
+-- with a redefined operation if it has the same number of owned parameters,
+-- and the type of each owned parameter conforms to the type of the corresponding
+-- redefined parameter.
+   def: isConsistentWith (redefinee : RedefinableElement)  (redefinee.oclIsKindOf(Operation) and
+let op: Operation = redefinee.oclAsType(Operation) in
+self.ownedParameter.size() = op.ownedParameter.size() and
+forAll(i | op.ownedParameter[i].type.conformsTo(self.ownedParameter[i].type))
+)
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'i'
+
+-- Error number 70
+-- Constraint 'only_return_result_parameters': (class OpaqueExpression) 
+-- The behavior may only have return result parameters.
+   self.behavior.notEmpty() implies
+
+  self.behavior.ownedParameters->select(p | p.direction<>#return)->isEmpty()
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'ownedParameters'
+
+-- Error number 71
+-- Constraint 'multiplicity': (class ReadStructuralFeatureAction) 
+-- The multiplicity of the structural feature must be compatible with
+-- the   multiplicity of the output pin.
+   self.structuralFeature.multiplicity.compatibleWith(self.result.multiplicity)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'multiplicity'
+
+-- Error number 72
+-- Constraint 'compatible_multiplicity': (class ReadVariableAction) 
+-- The multiplicity of the variable must be compatible with the multiplicity
+--   of the output pin.
+   self.variable.multiplicity.compatibleWith(self.result.multiplicity)
+
+In ModelPropertyCallExp : expected attribute ref or operator, got 'multiplicity'
+
+-- Error number 73
+-- Operation inherit: (class DataType) 
+-- The inherit operation is overridden to exclude redefined properties.
+   def: inherit (inhs : NamedElement)  inhs->excluding(inh | ownedMember->select(oclIsKindOf(RedefinableElement))->select(redefinedElement->includes(inh)))
+
+In QualifiableFactor : expected ConstantRef, VariableRef, CollectionLiteral, TupleLiteral or (with implicit self) AttributeRef or OpertionCall, got 'inh'
+
+-- Error number 74
+-- Operation isConsistentWith: (class Transition) 
+-- The query isConsistentWith() specifies that a redefining transition
+-- is consistent with a redefined transition provided that the redefining
+-- transition has the following relation to the redefined transition:
+-- A redefining transition redefines all properties of the corresponding
+-- redefined transition, except the source state and the trigger.
+   def: isConsistentWith (redefinee : RedefinableElement)  (redefinee.oclIsKindOf(Transition) and
+
+  let trans: Transition = redefinee.oclAsType(Transition) in
+
+    (source() = trans.source() and trigger() = tran.trigger())
+
+AttributeRef : expected ')'  got '('
+
+-- Error number 75
+-- Constraint 'initial_transition': (class Transition) 
+-- An initial transition at the topmost level (region of a statemachine)
+-- either   has no trigger or it has a trigger with the stereotype create.
+   self.source.oclIsKindOf(Pseudostate) implies
+(self.source.oclAsType(Pseudostate).kind = #initial) implies
+(self.source.container = self.stateMachine.top) implies
+((self.trigger->isEmpty) or
+(self.trigger.stereotype.name = 'create'))
+
+Parse ended with input remaining. Current token: implies

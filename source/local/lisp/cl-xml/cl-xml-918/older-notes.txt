@@ -1,0 +1,78 @@
+;;;============================================================================;;;
+
+;;;----------------------------------------------
+;;; Older stuff (Open Office spreadsheet, LispWorks)
+;;;----------------------------------------------
+
+When you call (document-parser #P"xml:tests;xml;channel.xml")
+(xml-parser::document-parser "/home/pdenno/Desktop/AP210/Tensile/content.xml")
+
+It returns a DOC-NODE that has:
+   - root - an ELEM-NODE
+   - types (hash table).
+   - namespaces 
+
+The ELEM-NODE has:
+   - name - a UNAME
+   - children, which have children....(all ELEM-NODE).
+   - attributes, which are the 'properties' of an element. (e.g. STRING-ATTR-NODE).
+
+The UNAME has: 
+   - prefix - a string
+   - local-part - a string
+   - namespace - 
+
+A STRING-ATTR-NODE has:
+   - name - a UNAME
+   - value - NIL
+   - children (a list with a string in it).
+   - parent - an ELEM-NODE (the element that defines this attribute). 
+   - document - a DOC-NODE
+   - def - a DEF-ELEM-PROPERTY-TYPE
+
+- The children are a list where the even numbered index positions are strings
+  and the odd numbered index positions are ELEM-NODE. 
+
+- What is the difference between having children and having attributes?
+    - Attributes are the 'properties' (my term) of an the element (e.g. <EndDate MY-ATTR="hello" />).
+    - Children are elements themselves.
+
+;;; From ~/downloaded/lisp/xml/tests/xml/channel.(dtd xml)
+
+<!ELEMENT Schedule ( StartDate?, EndDate?, IntervalTime?, EarliestTime?, LatestTime? ) > 
+<!ELEMENT LatestTime EMPTY>
+<!ATTLIST LatestTime DAY CDATA "0">
+<!ATTLIST LatestTime HOUR CDATA "0">
+<!ATTLIST LatestTime MIN CDATA "0">
+<!ATTLIST LatestTime SEC CDATA "0"> 
+
+<Schedule>
+   <EndDate VALUE="1994.11.05T08:15-0500" />
+   <IntervalTime DAY="1" />
+   <EarliestTime HOUR="12" />
+   <LatestTime HOUR="18" />
+</Schedule>
+
+#<ELEM-NODE #<UNAME {}LatestTime> 11 23A6471C> is an ELEM-NODE
+CHILDREN        NIL
+ATTRIBUTES      (#<STRING-ATTR-NODE #<UNAME {}HOUR> 23A6478C> #<STRING-ATTR-NODE #<UNAME {}SEC> 23A647BC> 
+                 #<STRING-ATTR-NODE #<UNAME {}MIN> 23A647EC> #<STRING-ATTR-NODE #<UNAME {}DAY> 23A6481C>)
+NAMESPACES      NIL
+VALID           #<unbound slot>
+NAME            #<UNAME {}LatestTime>
+DEF             #<DEF-ELEM-TYPE {}LatestTime     {}LatestTime ::= EMPTY 23A620E4>
+PARENT          #<ELEM-NODE #<UNAME {}Schedule> 7 23A642A4>
+ORDINALITY      11
+DOCUMENT        #<DOC-NODE file://xml/tests/xml/channel.xml 239ED8CC>
+
+<!ATTLIST LatestTime HOUR CDATA "0">
+
+#<STRING-ATTR-NODE #<UNAME {}HOUR> 23A6478C> is a STRING-ATTR-NODE
+VALUE         NIL
+NAME          #<UNAME {}HOUR>
+DOCUMENT      #<DOC-NODE file://xml/tests/xml/channel.xml 239ED8CC>
+DEF           #<DEF-ELEM-PROPERTY-TYPE #<UNAME {}HOUR> 23A621F4>
+PARENT        #<ELEM-NODE #<UNAME {}LatestTime> 11 23A6471C>
+CHILDREN      ("18")
+ 
+

@@ -1,0 +1,1507 @@
+<!--This file created 3/8/99 1:51 PM by Claris Home Page version 2.0-->
+<HTML>
+<HEAD>
+   <TITLE>Simple Hierarchical Ordered Planner</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 2.0">
+   <X-SAS-WINDOW TOP=39 BOTTOM=837 LEFT=320 RIGHT=1072>
+   <X-SAS-REMOTESAVE SERVER="frabjous.cs.umd.edu" USER="nau"
+   DIR="www/projects/shop/" FILE="index.html">
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<H1><CENTER>Documentation for SHOP 1.5</CENTER></H1>
+
+<H3><CENTER>Dana S. Nau<BR>
+
+<A HREF="http://www.cs.umd.edu/~nau"
+TARGET="_top">http://www.cs.umd.edu/~nau</A><BR>
+
+Department of Computer Science,<BR>
+
+and Institute for Systems Research<BR>
+
+University of Maryland<BR>
+
+College Park, MD 20742<BR>
+
+USA</CENTER></H3>
+
+<P>This document was last updated on March 8, 1999.</P>
+
+<H2>1 Introduction</H2>
+
+<H3>1.1 Overview</H3>
+
+<P>SHOP (Simple Hierarchical Ordered Planner) is a domain-independent
+planning system based on an adaptation of
+<A HREF="http://www.cs.umd.edu/projects/plus/Planning/htn.html"
+TARGET="_top">Hierarchical Task-Network (HTN) planning</A>. SHOP's
+planning algorithm is sound and complete over a large class of
+problems.</P>
+
+<P>Unlike most HTN planners, SHOP plans for tasks in the same order
+that they will later be executed. This has the following
+consequences:</P>
+
+<UL>
+   <LI>It avoids some of the task-interaction issues that arise in
+   other HTN planners. As a result, SHOP's planning algorithm is
+   relatively simple.
+   
+   <LI>Since SHOP knows the current state-of-the-world at each step
+   of the planning process, SHOP can use more expressive
+   knowledge-representation techniques than the usual STRIPS-style
+   states and operators. For example, as part of its planning
+   process, SHOP can do complex numeric computations, and interact
+   with external agents or information sources.
+   
+   <LI>SHOP's expressive power can be used to create highly efficient
+   domain-specific planning algorithms. For example, in our
+   <A HREF="http://www.cs.umd.edu/~nau/planning/shop-ijcai99.pdf"
+   TARGET="">experiments</A>, SHOP ran several orders of magnitude
+   faster than
+   <A HREF="http://www.research.att.com/~kautz/blackbox/index.html"
+   TARGET="_top">Blackbox</A>, and several times as fast as
+   <A HREF="http://logos.uwaterloo.ca/fbacchus/tlplan.html"
+   TARGET="_top">TLplan</A>.
+</UL>
+
+<P>SHOP is Copyright (C) 1999 by <A HREF="http://www.cs.umd.edu/~nau"
+TARGET="_top">Dana S. Nau</A>. This program is free software; you can
+redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation; either
+version 2 of the License, or (at your option) any later version. This
+program is distributed in the hope that it will be useful, but
+<I>without any warranty</I>; without even the implied warranty of
+<I>merchantability</I> or <I>fitness for a particular purpose</I>.
+See the GNU General Public License for more details. You should have
+received <A HREF="license.txt">a copy of the GNU General Public
+License</A> along with this program; if not, write to the
+<A HREF="http://www.gnu.org/fsf/fsf.html" TARGET="_top">Free Software
+Foundation, Inc.</A>, 675 Mass Ave, Cambridge, MA 02139, USA.</P>
+
+<H3>1.2 Files Included with the SHOP Software Distribution</H3>
+
+<UL>
+   <LI><B>shop.lisp</B> contains the Lisp source code for SHOP.
+   
+   <UL>
+      <LI><B>Note:</B> you should compile this file rather than
+      running it interpretively; otherwise SHOP will run very
+      inefficiently. Some Common Lisp implementations (such as
+      Macintosh Common Lisp) will compile the file for you
+      automatically when you load it. Other implementations (such as
+      Allegro Common Lisp) will require you to compile the file
+      manually.
+   </UL>
+   
+   <LI><B>change-log.txt</B> is a cumulative list of the changes made
+   to SHOP from one version to the next.
+   
+   <LI><B>documentation.html</B> describes SHOP in detail.
+   
+   <LI><B>example-domains</B> is a directory that contains several
+   example planning domains. For a description of each domain, see
+   the comments at the beginning of the file that contains it.
+   
+   <UL>
+      <LI><B>Note:</B> just as with <B>shop.lisp</B>, you should
+      compile the above files before running them.
+   </UL>
+   
+   <LI><B>example-session.txt</B> is a transcript of an example
+   session with SHOP using Allegro Common Lisp. It includes examples
+   of compiling and loading SHOP, and executing it on one of the
+   example domains.
+   
+   <LI><B>license.txt</B> is a copy of the GNU General Public
+   License.&nbsp;
+</UL>
+
+<H3>1.3 Acknowledgement</H3>
+
+<P>This work is supported in part by funds from the Army Research
+Laboratory, the Naval Research Laboratory, the Air Force Research
+Laboratory, and the National Science Foundation.</P>
+
+<H2>2 Definitions and Notation</H2>
+
+<H3>2.1 Symbols</H3>
+
+<P>In the expressions defined below, there are five kinds of symbols:
+<B>variable symbols</B>, <B>constant symbols</B>, <B>function
+symbols</B>, <B>primitive task symbols</B>, and <B>compound task
+symbols</B>. To distinguish among these symbols, SHOP uses the
+following conventions:</P>
+
+<UL>
+   <LI>a variable symbol can be any Lisp symbol whose name begins
+   with a question mark (such as <TT>?x</TT> or
+   <TT>?hello-there</TT>);
+   
+   <LI>a primitive task symbol can be any Lisp symbol whose name
+   begins with an exclamation point (such as <TT>!unstack</TT> or
+   <TT>!putdown</TT>);
+   
+   <LI>a constant symbol, function symbol, predicate symbol, or
+   compound task symbol can be any Lisp symbol whose name does not
+   begin with a question mark or exclamation point.
+</UL>
+
+<P>In everything that follows, a <B>ground</B> expression is one that
+contains no variable symbols.</P>
+
+<H3>2.2 Logical Expressions</H3>
+
+<P>A<B> term</B> is either a variable symbol, a constant symbol, or a
+list of the form</P>
+
+<BLOCKQUOTE><P><TT>(</TT><I>f</I><TT> </TT><I>t<SUB>1</SUB></I><TT>
+</TT><I>t<SUB>2</SUB></I><TT> </TT>...<TT>
+</TT><I>t<SUB>n</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where <I>f</I> is a function symbol and each <I>t<SUB>i</SUB></I>
+is a term. A <B>logical atom</B> is a list of the form</P>
+
+<BLOCKQUOTE><P><TT>(</TT><I>p</I><TT> </TT><I>t<SUB>1</SUB></I><TT>
+</TT><I>t<SUB>2</SUB></I><TT> </TT>...<TT>
+</TT><I>t<SUB>n</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where <I>p</I> is a predicate symbol and each <I>t<SUB>i</SUB></I>
+is a term. A <B>literal</B> is any of the following:</P>
+
+<UL>
+   <LI>a logical atom <I>a</I>;
+   
+   <LI>an expression of the form <TT>(not </TT><I>a</I><TT>)</TT>
+   where <I>a</I> is a logical atom (the intended meaning is that the
+   expression is true if <I>a</I> is false);
+   
+   <LI>an expression of the form <TT>(eval </TT><I>e</I><TT>)</TT>
+   where <I>e</I> is a Lisp expression (the intended meaning is that
+   the expression is true if the Lisp evaluator returns a
+   non-<TT>nil</TT> value for <I>e</I>).
+</UL>
+
+<P>A <B>conjunct</B> is either of the following:</P>
+
+<UL>
+   <LI>an <B>ordinary conjunct</B>, which is list of literals
+   <TT>(</TT><I>l<SUB>1</SUB></I><TT> </TT><I>l<SUB>2</SUB></I><TT>
+   </TT><I>l<SUB>3</SUB></I><TT> </TT>...<TT>
+   </TT><I>l<SUB>n</SUB></I><TT>)</TT>;
+   
+   <LI>a <B>tagged conjunct</B>, which is a list of the form
+   <TT>(:first . </TT><I>C</I><TT>)</TT> where <I>C</I> is an
+   ordinary conjunct.
+</UL>
+
+<P>The intent of a tagged conjunct is to tell the theorem-prover that
+we only want to see the first proof of <I>C</I>, rather than every
+possible proof. This is discussed in more detail later, at the end of
+Section 2.3.</P>
+
+<P>An <B>axiom</B> is an expression of the following form, where
+<I>a</I> is a logical atom and each <I>C<SUB>i</SUB></I> is a
+conjunct:</P>
+
+<BLOCKQUOTE><P><TT>(:- </TT><I>a</I><TT>
+</TT><I>C<SUB>1</SUB></I><TT> </TT><I>C<SUB>2</SUB></I><TT>
+</TT><I>C<SUB>3</SUB></I><TT> </TT>...<TT>
+</TT><I>C<SUB>n</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>The axiom's <B>head</B> is the atom <I>a</I>, and its <B>tail</B>
+is the list <TT>(</TT><I>C<SUB>1</SUB></I><TT>
+</TT><I>C<SUB>2</SUB></I><TT> </TT><I>C<SUB>3</SUB></I><TT>
+</TT>...<TT> </TT><I>C<SUB>n</SUB></I><TT>)</TT>. The intended
+meaning of an axiom is that<I> a</I> is true if <I>C<SUB>1</SUB></I>
+is true, or if <I>C<SUB>1</SUB></I> is false but <I>C<SUB>2</SUB></I>
+is true, or if both <I>C<SUB>1</SUB></I> and <I>C<SUB>2</SUB></I> are
+false but <I>C<SUB>3</SUB></I> is true, ..., or if all of
+<I>C<SUB>1</SUB></I>, <I>C<SUB>2</SUB></I>, <I>C<SUB>3</SUB></I>,
+..., <I>C<SUB>n-1</SUB></I> are false but <I>C<SUB>n</SUB></I> is
+true. For example, the following axiom says that a location is in
+walking distance if the weather is good and the location is within
+two miles of home, or if the weather is not good and the location is
+within one mile of home:</P>
+
+<BLOCKQUOTE><PRE>(:- (walking-distance ?x)
+    ((weather-is good) (distance home ?x ?d) (eval (&lt;= '?d 2)))
+    ((distance home ?x ?d) (eval (&lt;= '?d 1))))
+&nbsp;</PRE></BLOCKQUOTE>
+
+<P>The quote marks in the expressions <TT>(&lt;= '?d 2)</TT> and
+<TT>(&lt;= '?d 2)</TT> are to prevent the Lisp evaluator from trying
+to evaluate the value of <TT>?d</TT>.</P>
+
+<H3>2.3 Substitutions and Unifiers</H3>
+
+<P>A <B>substitution</B> is a list of dotted pairs of the form</P>
+
+<BLOCKQUOTE><P><TT>((</TT><I>x<SUB>1</SUB></I><TT> .
+</TT><I>t<SUB>1</SUB></I><TT>) (</TT><I>x<SUB>2</SUB></I><TT> .
+</TT><I>t<SUB>2</SUB></I><TT>) </TT>...<TT>
+(</TT><I>x<SUB>k</SUB></I><TT> . </TT><I>t<SUB>k</SUB></I><TT>))</TT>
+</P></BLOCKQUOTE>
+
+<P>where every <I>x<SUB>i</SUB></I> is a variable symbol and every
+<I>t<SUB>i</SUB></I> is a term. If <I>e</I> is an expression and
+<I>u</I> is the above substitution, then the <B>substitution
+instance</B> <I>e<SUP>u</SUP></I> is the expression produced by
+starting with <I>e</I> and replacing each occurrence of each variable
+symbol <I>x<SUB>i</SUB></I> with the corresponding term
+<I>t<SUB>i</SUB></I>.</P>
+
+<P>If <I>d</I> and <I>e</I> are two expressions, then:</P>
+
+<UL>
+   <LI><I>d</I> is a <B>generalization</B> of <I>e</I> if <I>e</I> is
+   a substitution instance of <I>d</I>;
+   
+   <LI><I>d</I> is a <B>strict generalization</B> of <I>e</I> if
+   <I>d</I> is a generalization of <I>e</I> but <I>e</I> is not a
+   generalization of <I>d</I>;
+   
+   <LI><I>d </I>and <I>e</I> are <B>equivalent</B> if each is a
+   generalization of the other.
+</UL>
+
+<P>If <I>u</I> and <I>v</I> are two substitutions, then:</P>
+
+<UL>
+   <LI><I>u</I> is a <B>generalization</B> of <I>v</I> if for every
+   expression <I>e</I>, <I>e<SUP>u</SUP></I> is a generalization of
+   <I>e<SUP>v</SUP></I>;
+   
+   <LI><I>u</I> is a <B>strict generalization</B> of <I>v</I> if for
+   every expression <I>e</I>, <I>e<SUP>u</SUP></I> is a strict
+   generalization of <I>e<SUP>v</SUP></I>;
+   
+   <LI><I>u</I> and <I>v</I> are <B>equivalent</B> if for every
+   expression <I>e</I>, <I>e<SUP>u</SUP></I> and <I>e<SUP>v</SUP></I>
+   are equivalent.
+</UL>
+
+<P>If <I>e</I> is an expression and <I>x<SUB>1</SUB>, x<SUB>2</SUB>,
+..., x<SUB>k</SUB></I> are the variable symbols in <I>e</I>, then a
+<B>standardizer</B> for <I>e</I> is a substitution of the form</P>
+
+<BLOCKQUOTE><P><TT>((</TT><I>x<SUB>1</SUB></I><TT> .
+</TT><I>y<SUB>1</SUB></I><TT>) (</TT><I>x<SUB>2</SUB></I><TT> .
+</TT><I>y<SUB>2</SUB></I><TT>) </TT>...<TT>
+(</TT><I>x<SUB>k</SUB></I><TT> . </TT><I>y<SUB>k</SUB></I><TT>))</TT>
+</P></BLOCKQUOTE>
+
+<P>where each <I>y<SUB>i</SUB></I> is a new variable symbol that is
+not used anywhere else. Note that if <I>u</I> is a standardizer for
+<I>e</I>, then <I>e</I> and <I>e<SUP>u</SUP></I> are equivalent
+expressions.</P>
+
+<P>If <I>d</I> and <I>e</I> are expressions and there is a
+substitution <I>u</I> such that <I>d<SUP>u</SUP></I> =
+<I>e<SUP>u</SUP></I>, then <I>d</I> and <I>e</I> are <B>unifiable</B>
+and <I>u</I> is a <B>unifier</B> for them. A unifier of <I>d</I> and
+<I>e</I> is a <B>most general unifier</B> (or <B>mgu</B>) of <I>d</I>
+and <I>e</I> if it is a generalization of every unifier of <I>d</I>
+and <I>e</I>. Note that all mgu's for <I>d</I> and <I>e</I> are
+equivalent.</P>
+
+<H3>2.4 States and Satisfiers</H3>
+
+<P>A <B>state<I> </I></B>is a list of ground atoms intended to
+represent some "state of the world". An<B> axiom list</B> is a list
+of axioms intended to represent what we can infer from a state. A
+conjunct <I>C</I> is a <B>consequent</B> of a state <I>S</I> and an
+axiom list <I>X</I> if every literal <I>l</I> in <I>C</I> is a
+consequent of <I>S</I> and <I>X</I>. A literal <I>l</I> is a
+consequent of <I>S </I>and <I>X</I> if any of the following is true:
+</P>
+
+<UL>
+   <LI><I>l</I> is an atom in <I>S</I>;
+   
+   <LI><I>l</I> is a ground expression of the form <TT>(eval
+   </TT><I>e</I><TT>)</TT>, and the Lisp evaluator returns a
+   non-<TT>nil</TT> value when applied to <I>e</I>;
+   
+   <LI><I>l</I> is an expression of the form <TT>(not
+   </TT><I>a</I><TT>)</TT>, and the atom <I>a</I> is not a consequent
+   of <I>S</I> and <I>X</I>;
+   
+   <LI>there is a substitution <I>v</I> and an axiom<TT>(:-
+   </TT><I>a</I><TT> </TT><I>C<SUB>1</SUB></I><TT>
+   </TT><I>C<SUB>2</SUB></I><TT> </TT><I>C<SUB>3</SUB></I><TT>
+   </TT>...<TT> </TT><I>C<SUB>n</SUB></I><TT>)</TT> in <I>X
+   </I>such<I> </I>that <I>l</I> = <I>a<SUP>v</SUP></I> and one of
+   the following holds:
+   
+   <UL>
+      <LI><I>C<SUB>1</SUB><SUP>v</SUP></I> is a consequent of
+      <I>S</I> and <I>X</I>;
+      
+      <LI><I>C<SUB>1</SUB><SUP>v</SUP></I> is not a consequent of
+      <I>S </I>and <I>X</I>, but <I>C<SUB>2</SUB><SUP>v</SUP></I> is
+      a consequent of <I>S</I> and <I>X</I>;
+      
+      <LI>neither <I>C<SUB>1</SUB><SUP>v</SUP></I> nor
+      <I>C<SUB>2</SUB><SUP>v</SUP></I> is a consequent of <I>S
+      </I>and <I>X</I>, but <I>C<SUB>3</SUB><SUP>v</SUP></I> is a
+      consequent of <I>S</I> and <I>X</I>;
+      
+      <LI>...;
+      
+      <LI>none of <I>C<SUB>1</SUB><SUP>v</SUP></I>,
+      <I>C<SUB>2</SUB><SUP>v</SUP></I>,
+      <I>C<SUB>3</SUB><SUP>v</SUP></I>, ...,
+      <I>C<SUB>n-1</SUB><SUP>v</SUP></I> is a consequent of <I>S</I>
+      in <I>X</I>, but <I>C<SUB>n</SUB><SUP>v</SUP></I> is a
+      consequent of <I>S</I> and <I>X</I>.
+   </UL>
+</UL>
+
+<P>If <I>C</I> is a consequent of <I>S </I>and <I>X</I>, then it is a
+<B>most general consequent</B> of <I>S</I> and <I>X</I> there is no
+strict generalization of <I>C</I> that is also a consequent of <I>S
+</I>and <I>X</I>.</P>
+
+<P>Let <I>S</I> be a state, <I>X</I> be an axiom list, and <I>C</I>
+be an ordinary conjunct. If there is a substitution <I>u</I> such
+that <I>C<SUP>u</SUP></I> is a consequent of <I>S</I> and <I>X</I>,
+then we say that <I>S</I> and <I>X</I> <B>satisfy</B> <I>C</I> and
+that <I>u</I> is the <B>satisfier</B>. The satisfier <I>u</I> is a
+<B>most general satisfier</B> (or <B>mgs</B>) if there is no other
+satisfier that is a strict generalization of <I>u</I>. Note that
+<I>C</I> can have several non-equivalent mgs's. For example, suppose
+<I>X</I> contains the "walking distance" axiom given earlier, and
+<I>S</I> is the state</P>
+
+<BLOCKQUOTE><BLOCKQUOTE><PRE>((weather-is good)
+ (distance home convenience-store 1)
+ (distance home supermarket 2))
+&nbsp;</PRE></BLOCKQUOTE></BLOCKQUOTE>
+
+<DL>
+   Then for the conjunct <TT>((walking-distance ?y))</TT>, there are
+   two mgs's from <I>S</I> and <I>X</I>:<I> </I><TT>((?y .
+   convenience-store))</TT> and <TT>((?y . supermarket))</TT>.
+</DL>
+
+<P>Let <I>S</I> be a state, <I>X</I> be an axiom list, and <I>C</I> =
+<TT>(:first </TT><I>C' </I><TT>)</TT> be a tagged conjunct. If
+<I>S</I> and <I>X </I>satisfy <I>C'</I>, then the <B>most general
+satisfier</B> (or <B>mgs</B>) for <I>C</I> from <I>S</I> and <I>X</I>
+is the <I>first</I> mgs for <I>C'</I> that would be found by a
+left-to-right depth-first search. For example, if <I>S</I> and
+<I>X</I> are as in the previous example, then for the tagged conjunct
+<TT>(:first (walking-distance ?y))</TT>, the mgs from <I>S</I> and
+<I>X</I> is <TT>((?y . convenience-store))</TT>.</P>
+
+<H3>2.5 Tasks, Operators, and Methods</H3>
+
+<P>A <B>task atom</B> is an expression of the form</P>
+
+<BLOCKQUOTE><P><TT>(</TT><I>s</I><TT> </TT><I>t<SUB>1</SUB></I><TT>
+</TT><I>t<SUB>2</SUB></I><TT> </TT>...<TT>
+</TT><I>t<SUB>n</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where <I>s</I> is a task symbol and the arguments
+<I>t<SUB>1</SUB>, t<SUB>2</SUB>, ..., t<SUB>n</SUB> </I>are terms.
+The task atom is <B>primitive</B> if <I>s</I> is a primitive task
+symbol, and it is <B>compound</B> if <I>s</I> is a compound task
+symbol.</P>
+
+<P>An<B> operator </B>is a list having either of the following forms:
+</P>
+
+<BLOCKQUOTE><P><TT>(:operator </TT><I>h</I><TT> </TT><I>D<TT>
+</TT>A</I><TT>)<BR>
+
+(:operator </TT><I>h</I><TT> </TT><I>D<TT> </TT>A<TT>
+</TT>c</I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where</P>
+
+<UL>
+   <LI><I>h</I> (the operator's <B>head</B>) is a primitive task
+   atom;
+   
+   <LI><I>D</I> (the operator's <B>delete list</B>) is a list of
+   logical atoms that contain no variable symbols other than those in
+   <I>h</I>;
+   
+   <LI><I>A</I> (the operator's <B>add list</B>) is a list of logical
+   atoms that contain no variable symbols other than those in
+   <I>h</I>.
+   
+   <LI><I>c</I> (the operator's <B>cost</B>) is a number. If <I>c</I>
+   is omitted, its default value is 1.
+</UL>
+
+<P>The intent of an operator is to specify that the task <I>h</I> can
+be accomplished at a cost of <I>c</I>, by modifying the current state
+of the world to remove every logical atom in <I>D</I> and add every
+logical atom in <I>A</I>. In order to prevent plans from being
+ambiguous, there should be at most one operator for each primitive
+task symbol (this is discussed further in Section 4).</P>
+
+<P>Let <I>S</I> be a state, <I>t</I> be a primitive task atom, and
+<I>o</I> be a planning operator whose head, delete list, add list,
+and cost are <I>h</I>, <I>D</I>, <I>A</I>, and <I>c</I>,
+respectively.<I> </I>Suppose that there is an mgu <I>u</I> for
+<I>t</I> and <I>h</I>, and that <I>h<SUP>u</SUP></I> is ground. Then
+we say that <I>o</I> is <B>applicable</B> to <I>t</I>, and that the
+list <I>p</I> = (<I>h<SUP>u</SUP></I><TT> </TT><I>c</I>) is a
+<B>simple plan<I> </I></B>for <I>t</I>. If we execute this plan in
+the state <I>S</I>, it produces the state <I>p</I>(<I>S</I>) =
+<I>o<SUP>u</SUP></I>(<I>S</I>) = (<I>S <TT>-</TT> A<SUP>u</SUP></I>)
+<FONT FACE="ARIAL, HELVETICA, GENEVA">U </FONT><I>A<SUP>u</SUP></I>.
+Here is an example:</P>
+
+<P><TABLE BORDER=0>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>S</I> =
+      </TD><TD VALIGN=top>
+         <PRE>((has-money john 40) (has-money mary 30))</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>t</I> =
+      </TD><TD VALIGN=top>
+         <PRE>(!set-money john 40 35)</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>o</I> =
+      </TD><TD VALIGN=top>
+         <PRE>(:operator
+   (!set-money ?person ?old ?new)
+   ((has-money ?person ?old))
+   ((has-money ?person ?new)))</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>u</I> =
+      </TD><TD VALIGN=top>
+         <P><TT>((?person . john) (?old . 40) (?new . 35))</TT>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>o<SUP>u</SUP></I> =
+      </TD><TD VALIGN=top>
+         <PRE>(:operator
+   (!set-money john 40 35)
+   ((has-money john 40))
+   ((has-money john 35)))</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>h<SUP>u</SUP> </I>=
+      </TD><TD VALIGN=top>
+         <PRE>(!set-money john 40 35)</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>p</I>(<I>s</I>)<I> </I>=
+         <I>o<SUP>u</SUP></I>(<I>s</I>)<I> </I>=
+      </TD><TD VALIGN=top>
+         <PRE><TT>(</TT>(has-money john 35) 1 (has-money mary 30<TT>) 1)</TT></PRE>
+      </TD></TR>
+</TABLE></P>
+
+<BLOCKQUOTE><P>&nbsp;</P></BLOCKQUOTE>
+
+<P>A <B>task list<I> </I></B>is a list of task atoms. A <B>method</B>
+is a list of the form</P>
+
+<BLOCKQUOTE><P><TT>(:method </TT><I>h</I><TT>
+</TT><I>C<SUB>1</SUB></I><TT> </TT><I>T<SUB>1</SUB></I><TT>
+</TT><I>C<SUB>2</SUB></I><TT> </TT><I>T<SUB>2</SUB></I><TT>
+</TT>...<TT> </TT><I>C<SUB>k</SUB></I><TT>
+</TT><I>T<SUB>k</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where</P>
+
+<UL>
+   <LI><I>h</I> (which is called the method's <B>head</B>) is a task
+   atom;
+   
+   <LI>each <I>C<SUB>i</SUB></I> (which is called a
+   <B>precondition</B> for the method) is either a conjunct or a
+   tagged conjunct;
+   
+   <LI>each <I>T<SUB>i</SUB></I> (which is called a <B>tail</B> of
+   the method) is a Lisp expression that returns a task list.
+</UL>
+
+<P>The purpose of a method is to specify the following:</P>
+
+<UL>
+   <LI>if the current state of the world satisfies
+   <I>C<SUB>1</SUB></I>, then <I>h </I>can be accomplished by
+   performing the tasks in<I> T<SUB>1</SUB></I> in the order given;
+   
+   <LI>otherwise, if the current state of the world satisfies
+   <I>C<SUB>2</SUB></I>, then <I>h </I>can be accomplished by
+   performing the tasks in<I> T<SUB>2</SUB></I> in the order given;
+   
+   <LI>...;
+   
+   <LI>otherwise, if the current state of the world satisfies
+   <I>C<SUB>k</SUB></I>, then <I>h </I>can be accomplished by
+   performing the tasks in<I> T<SUB>k</SUB></I> in the order given.
+</UL>
+
+<P>Let <I>S</I> be a state, <I>X </I>be an axiom list, <I>t</I> be a
+task atom (which may or may not be ground), and <I>m</I> be the
+method <TT>(:method </TT><I>h</I><TT> </TT><I>C<SUB>1</SUB></I><TT>
+</TT><I>T<SUB>1</SUB></I><TT> </TT><I>C<SUB>2</SUB></I><TT>
+</TT><I>T<SUB>2</SUB></I><TT> </TT>...<TT>
+</TT><I>C<SUB>k</SUB></I><TT> </TT><I>T<SUB>k</SUB></I><TT>)</TT>.
+<I> </I>Suppose there is an mgu <I>u</I> that unifies <I>t</I> with
+<I>h</I>; and suppose that <I>m</I> has a precondition
+<I>C<SUB>i</SUB> </I>such that <I>S</I> and <I>X</I> satisfy
+<I>C<SUB>i</SUB><SUP>u</SUP></I> (if there is more than one such
+precondition, then let <I>C<SUB>i</SUB></I> be the first such
+precondition). Then we say that <I>m</I> is <B>applicable</B> to
+<I>t</I> in <I>S</I> and <I>X</I>, with the <B>active
+precondition</B> <I>C<SUB>i</SUB></I> and the <B>active tail</B>
+<I>T<SUB>i</SUB></I>. Then the result of applying <I>m</I> to
+<I>t</I> is the following set of task lists:</P>
+
+<BLOCKQUOTE><P><I>R</I> =
+{<I>eval</I>((<I>T<SUB>i</SUB><SUP>u</SUP></I>)<I><SUP>v</SUP></I> :
+<I>v</I> is an mgs for <I>C<SUB>i</SUB><SUP>u</SUP></I> from <I>S
+</I>and <I>X</I>}</P></BLOCKQUOTE>
+
+<P>where <I>eval</I> is Lisp's <TT>eval</TT> function. Each task list
+<I>r</I> in <I>R</I> is called a <B>simple reduction</B> of <I>t</I>
+by <I>m</I> in <I>S</I> and <I>X.</I> Here is an example:</P>
+
+<P><TABLE BORDER=0>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>S</I> =
+      </TD><TD VALIGN=top>
+         <PRE>(<TT>(has-money john 40) (has-money mary 30)</TT>)</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>X</I> =
+      </TD><TD VALIGN=top>
+         <P><TT>nil</TT>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>t</I> =
+      </TD><TD VALIGN=top>
+         <PRE>(transfer-money john mary 5)</PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>m </I>=
+      </TD><TD VALIGN=top>
+         <PRE><TT>(:method (transfer-money ?p1 ?p2 ?amount)
+         ((has-money ?p1 ?m1)
+          (has-money ?p2 ?m2)
+          (eval (&gt;= ?m1 ?amount)))
+        `((!set-money ?p1 ?m1 ,(- ?m1 ?amount))
+          (!set-money ?p2 ?m2 ,(+ ?m2 ?amount))))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>u</I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>((?p1 . john) (?p2 . mary) (?amount . 5))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD>
+         <P ALIGN=RIGHT><I>h<SUP>u</SUP></I> =
+      </TD><TD>
+         <PRE><TT>(transfer-money john mary 5)</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>C<SUB>1</SUB><SUP>u</SUP></I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>((has-money john ?m1)
+ (has-money mary ?m2)
+ (eval (&gt;= ?m1 5)))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>T<SUB>1</SUB><SUP>u</SUP></I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>`((!set-money john ?m1 ,(- ?m1 5))
+  (!set-money mary ?m2 ,(+ ?m2 5))))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>v</I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>((?m1 . 40) (?m2 . 30))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT>(<I>C<SUB>1</SUB><SUP>u</SUP></I>)<I><SUP>v</SUP></I>
+         =
+      </TD><TD VALIGN=top>
+         <PRE><TT>((has-money john 40)
+ (has-money mary 30)
+ (eval (&gt;= 40 30)))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT>(<I>T<SUP>u</SUP></I>)<I><SUP>v</SUP></I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>`((!set-money john 40 ,(- 40 5))
+  (!set-money mary 30 ,(+ 30 5)))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD>
+         <P ALIGN=RIGHT><I>eval</I>((<I>T<SUP>u</SUP></I>)<I><SUP>v</SUP></I>)
+         =
+      </TD><TD>
+         <PRE><TT>((!set-money john 40 35) (!set-money mary 30 35))</TT></PRE>
+      </TD></TR>
+</TABLE></P>
+
+<BLOCKQUOTE><P>&nbsp;</P></BLOCKQUOTE>
+
+<P>In <I>m</I>'s tail, the backquote and commas are Lisp constructs
+that produce selective evaluation of portions of the expression.</P>
+
+<H3>2.6 Plans and Planning Problems</H3>
+
+<P>A <B>plan</B> is a list of the form</P>
+
+<BLOCKQUOTE><P><TT>(</TT><I>h<SUB>1</SUB></I><TT>
+</TT><I>c<SUB>1</SUB><TT> </TT>h<SUB>2</SUB></I><TT>
+</TT><I>c<SUB>2</SUB></I><TT> </TT>...<I><TT> </TT>h<SUB>n</SUB><TT>
+</TT>c<SUB>n</SUB></I><TT>)</TT></P></BLOCKQUOTE>
+
+<P>where each <I>h<SUB>i</SUB></I> and <I>c<SUB>i</SUB></I>,
+respectively, are the head and the cost of a ground operator instance
+<I>o<SUB>i</SUB></I>. If <I>p</I> =
+<TT>(</TT><I>h<SUB>1</SUB></I><TT> </TT><I>c<SUB>1</SUB><TT>
+</TT>h<SUB>2</SUB></I><TT> </TT><I>c<SUB>2</SUB></I><TT>
+</TT>...<I><TT> </TT>h<SUB>n</SUB><TT>
+</TT>c<SUB>n</SUB></I><TT>)</TT> is a plan and <I>S</I> is a state,
+then <I>p</I>(<I>S</I>) is the state produced by starting with
+<I>S</I> and executing <I>o<SUB>1</SUB></I>, <I>o<SUB>2</SUB></I>,
+..., <I>o<SUB>n</SUB></I> in the order given. The <B>cost</B> of the
+plan <I>p</I> is
+<I>c<SUB>1</SUB></I>+<I>c<SUB>2</SUB></I>+...+<I>c<SUB>n</SUB></I>
+(thus, the cost of the empty plan is 0).</P>
+
+<P>A <B>planning domain</B> is a list of axioms, operators, and
+methods. A <B>planning problem</B> is a triple <I>(S,T,D)</I>, where
+<I>S</I> is a state <I>T</I> is a list of tasks to be accomplished in
+<I>S</I>, and <I>D</I> is a planning domain. If <I>(S</I>, <I>T</I>,
+<I>D)</I> is a planning problem, then <B><I>plans</I>(<I>S, T,
+D</I>)</B>, the set of all plans for<I> T</I> from <I>S</I> in
+<I>D</I>, is defined recursively as follows.</P>
+
+<P><B>Case 1:</B> <I>T</I> is empty. Then <I>plans(S, T, D)</I>
+contains exactly one plan, namely the empty plan.</P>
+
+<P><B>Case 2: </B><I>T</I> is nonempty. Then let <I>t</I> =
+car(<I>T</I>) be the first task atom in <I>T</I>, and <I>R</I> =
+cdr(<I>T</I>) be the remaining task atoms.</P>
+
+<BLOCKQUOTE><DL>
+   <DT><B>Case 2a: </B><I>t</I> is primitive. Then
+   
+   <DD><I>plans</I>(<I>S, T, D</I>) = {append(<I>p</I>, <I>q</I>) :
+   <I>p </I>is a simple plan for <I>t</I> and <I>q</I> is in
+   <I>plans</I>(<I>p</I>(<I>S</I>), <I>R</I>,<I> D</I>)}<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><B>Case 2b:</B> <I>t</I> is compound. Then
+   
+   <DD><I>plans</I>(<I>S, T, D</I>) = <FONT
+   FACE="ARIAL, HELVETICA, GENEVA">U </FONT>{<I>plans</I>(<I>S</I>,
+   append(<I>r</I>, <I>R</I>), <I>D</I>) : <I>r</I> is a simple
+   reduction of <I>t</I> in <I>S</I>}.
+</DL></BLOCKQUOTE>
+
+<P>Here is an example:</P>
+
+<P><TABLE >
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>S</I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>nil</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>T</I> =
+      </TD><TD VALIGN=top>
+         <PRE><TT>((do-both op1 op2))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>D </I>=
+      </TD><TD VALIGN=top>
+         <PRE>(<TT>(:operator (do ?operation) nil ((did ?operation)))</TT>)
+ <TT>(:method (do-both ?x ?y) nil ((do ?x) (do ?y)))
+ (:method (do-both ?x ?y) nil ((do ?y) (do ?x))))</TT></PRE>
+      </TD></TR>
+   <TR>
+      <TD VALIGN=top>
+         <P ALIGN=RIGHT><I>plans</I>(<I>S, T, D</I>) =
+      </TD><TD VALIGN=top>
+         <PRE>(<TT>((do op1) 1 (do op2)</TT> <TT>1 (did op1) 1))
+ ((do op2)</TT> <TT>1 (do op1) 1 (did op2) 1)))</TT></PRE>
+      </TD></TR>
+</TABLE></P>
+
+<H2>3 Functions provided by SHOP</H2>
+
+<DL>
+   <DT><TT>(variablep </TT><I>e</I><TT>)</TT>
+   
+   <DD>This predicate returns <TT>t</TT> if the expression <I>e</I>
+   is a variable symbol (i.e., a symbol whose name begins with a
+   question mark), and <TT>nil</TT> otherwise.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(primitivep </TT><I>e</I><TT>)</TT>
+   
+   <DD>This predicate returns <TT>t</TT> if the expression <I>e</I>
+   is a primitive task symbol (i.e., a symbol whose name begins with
+   an exclamation point), and <TT>nil</TT> otherwise.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(apply-substitution </TT><I>e</I><TT>
+   </TT><I>u</I><TT>)</TT>
+   
+   <DD><I>e</I> is an expression and <I>u</I> is a substitution. The
+   function returns<I> e<SUP>u</SUP></I>.<TT><BR>
+   
+   <BR>
+   
+   </TT>
+   
+   <DT><TT>(compose-substitutions </TT><I>u</I><TT>
+   </TT><I>v</I><TT>)</TT>
+   
+   <DD>If <I>u</I> and <I>v</I> are substitutions, then this function
+   returns a substitution <I>w</I> such that for every expression
+   <I>e</I>, <I>e<SUP>w</SUP></I> =
+   (<I>e<SUP>u</SUP></I>)<I><SUP>v</SUP></I>.<TT><BR>
+   
+   <BR>
+   
+   </TT>
+   
+   <DT><TT>(standardizer </TT><I>e</I><TT>)</TT>
+   
+   <DD>This function returns a standardizer for <I>e</I>.<BR>
+   
+   <TT><BR>
+   
+   </TT>
+   
+   <DT><TT>(standardize </TT><I>e</I><TT>)</TT>
+   
+   <DD>This function is equivalent to <TT>(apply-substitution
+   </TT><I>e</I><TT> (standardizer </TT><I>e</I><TT>))</TT>.<BR>
+   
+   <TT><BR>
+   
+   </TT>
+   
+   <DT><TT>(unify </TT><I>d</I><TT> </TT><I>e</I><TT>)</TT>
+   
+   <DD>This procedure returns an mgu for the expressions <I>d</I> and
+   <I>e</I> if they are unifiable, and returns <TT>nil</TT>
+   otherwise. In addition to being a most-general unifier, the mgu
+   replaces every variable symbol of the unified expression with a
+   new variable symbol that has never been used elsewhere.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(find-satisfiers </TT><I>C</I><TT> </TT><I>S</I><TT>
+   </TT><I>X</I><TT> &amp;optional </TT><I>just-one</I><TT>)</TT>
+   
+   <DD>If <I>C</I> is a conjunct, <I>S</I> is a state, and <I>X</I>
+   is an axiom list, then this function returns a list of mgs's, one
+   for every most general instance of <I>C</I> that is satisfied by
+   <I>S</I> and <I>X</I>. If the optional argument <I>just-one</I> is
+   non-<TT>nil</TT>, then the function returns the first mgs it
+   finds, rather than all of them. Calling <TT>(find-satisfiers
+   </TT><I>C</I><TT> </TT><I>S</I><TT> </TT><I>X</I><TT>)</TT> is
+   roughly equivalent to calling the following pseudocode with
+   <I>u</I> = <TT>nil</TT>:<BR>
+   
+   <BR>
+   
+
+</DL>
+
+<UL>
+   <LI>procedure <I>seek-satisfiers</I>(<I>C</I>, <I>S, X, u</I>)
+   
+   <UL>
+      <LI>if <I>goals</I> is empty then return {<I>u</I>}
+      
+      <LI><I>l</I> = the first literal in <I>C</I>; <I>B</I> = the
+      remaining literals in <I>C</I>
+      
+      <LI>if <I>l</I> is an expression of the form <TT>(not</TT>
+      <I>e</I><TT>)</TT> then
+      
+      <UL>
+         <LI>if find-satisfiers(<I>e, S, X, </I><TT>t</TT>) =
+         <TT>nil</TT> then
+         
+         <UL>
+            <LI>return <I>seek-satisfiers</I>(<I>B, S, X, u</I>)
+         </UL>
+         
+         <LI>else
+         
+         <UL>
+            <LI>return <TT>nil</TT>
+         </UL>
+         
+         <LI>end
+      </UL>
+      
+      <LI>else if <I>l</I> is an expression of the form <TT>(eval
+      </TT><I>e</I><TT>)</TT> then
+      
+      <UL>
+         <LI>if eval(<I>e</I>) is non-<TT>nil</TT> then
+         
+         <UL>
+            <LI>return <I>seek-satisfiers</I>(<I>B, S, X, u</I>)
+         </UL>
+         
+         <LI>else
+         
+         <UL>
+            <LI>return <TT>nil</TT>
+         </UL>
+         
+         <LI>end
+      </UL>
+      
+      <LI>end
+      
+      <LI><I>answers</I> = <TT>nil</TT>
+      
+      <LI>for every atom <I>s</I> in <I>S</I> that unifies with
+      <I>l</I>
+      
+      <UL>
+         <LI>let <I>v</I> be the unifier
+         
+         <LI>insert compose-substitutions(<I>u,v</I>) into
+         <I>answers</I>
+      </UL>
+      
+      <LI>end
+      
+      <LI>for every axiom <I>x</I> in<I> X</I> whose head unifies
+      with <I>l</I>
+      
+      <UL>
+         <LI>let <I>v</I> be the unifier
+         
+         <LI>if tail(<I>x</I>) contains a conjunct <I>D </I>such
+         that<BR>
+         
+         <I>seek-satisfiers</I>(append(<I>D<SUP>v</SUP></I>,
+         <I>B<SUP>v</SUP></I>), <I>S</I>) is non-<TT>nil</TT> then
+         
+         <UL>
+            <LI>let <I>D</I> be the first such conjunct
+            
+            <LI>for every <I>v</I> in
+            <I>seek-satisfiers</I>(append(<I>D<SUP>v</SUP></I>,
+            <I>B<SUP>v</SUP></I>), <I>S</I>)
+            
+            <UL>
+               <LI>insert compose-substitutions(<I>u</I>, <I>v</I>)
+               into <I>answers</I>
+            </UL>
+         </UL>
+         
+         <LI>end
+      </UL>
+      
+      <LI>end
+      
+      <LI>return <I>answers</I>
+   </UL>
+   
+   <LI>end <I>seek-satisfiers</I>
+</UL>
+
+<DL>
+   <DT><TT>(apply-method </TT><I>S</I><TT> </TT><I>t</I><TT>
+   </TT><I>m</I><TT>)</TT>
+   
+   <DD>If <I>S</I> is a state, <I>t </I>is a task, and <I>m</I> =
+   <TT>(:method </TT><I>h</I><TT> </TT><I>C<SUB>1</SUB></I><TT>
+   </TT><I>T<SUB>1</SUB></I><TT> </TT><I>C<SUB>2</SUB></I><TT>
+   </TT><I>T<SUB>2</SUB></I><TT> </TT>...<TT>
+   </TT><I>C<SUB>k</SUB></I><TT> </TT><I>T<SUB>k</SUB></I><TT>)</TT>
+   is a method, then this function does the following:
+   
+   <UL>
+      <LI>If <I>m</I> is not applicable to <I>t</I> in <I>S</I>, then
+      the function returns the symbol <TT>fail</TT>.
+      
+      <LI>If <I>m</I> is applicable to <I>t</I> in <I>S</I> and
+      <I>C<SUB>i</SUB></I> is the active precondition, then the
+      function returns a list of all simple reductions of
+      <I>T<SUB>i</SUB></I>, one for each satisfier of
+      <I>C<SUB>i</SUB></I> in <I>S</I>.
+   </UL>
+   
+   <DT><TT>(apply-operator </TT><I>S</I><TT> </TT><I>t</I><TT>
+   </TT><I>o</I><TT>)</TT>
+   
+   <DD>If <I>S</I> is a state, <I>t</I> is a task, and <I>o</I> is an
+   operator, then this function does the following:
+   
+   <UL>
+      <LI>If there is an mgu <I>u</I> for <I>o</I> and <I>t</I>, then
+      it returns the state produced by executing <I>o<SUP>u</SUP></I>
+      in <I>S</I>.
+      
+      <LI>Otherwise, it returns <TT>FAIL</TT>.
+   </UL>
+   
+   <DT><TT>(find-plans </TT><I>problem</I><TT> &amp;key
+   </TT><I>which</I><TT> </TT><I>verbose</I><TT> </TT><I>gc</I><TT>
+   </TT><I>pp</I><TT>)</TT>
+   
+   <DD>This function searches for members of <I>plans(S, T, D)</I>,
+   where <I>(S, T, D)</I> is the planning problem whose name is
+   <I>problem</I>. Calling <TT>(find-plans
+   </TT><I>problem</I><TT>)</TT> is roughly equivalent to calling the
+   following pseudocode with <I>plans</I> = <TT>nil</TT>:<BR>
+   
+   <BR>
+   
+
+</DL>
+
+<UL>
+   <LI>procedure <I>seek-plans</I>(<I>S</I>, <I>T</I>, <I>D,
+   plan</I>)
+   
+   <UL>
+      <LI>if <I>T</I> = <TT>nil</TT> then return (<I>plan</I>)
+      
+      <LI><I>t</I> = the first task in <I>T</I>; <I>T'</I> = the
+      remaining tasks in <I>T</I>
+      
+      <LI>if <I>t</I> is primitive then
+      
+      <UL>
+         <LI>for every simple plan <I>q</I> for <I>t</I>
+         
+         <UL>
+            <LI><I>answer</I> = <I>seek-plans</I>(<I>q</I>(<I>s</I>),
+            <I>T'</I>, <I>D, </I>append(<I>plan</I>, <I>q</I>))
+            
+            <LI>if <I>answer</I> is nonempty then return
+            <I>answer</I>
+         </UL>
+         
+         <LI>end
+      </UL>
+      
+      <LI>else
+      
+      <UL>
+         <LI>for every simple reduction <I>r</I> for <I>t</I> in
+         <I>s</I>
+         
+         <UL>
+            <LI><I>answer =</I> <I>seek-plans</I>(<I>s</I>,
+            append(<I>r</I>, <I>T'</I>), <I>D</I>), <I>plan</I>)
+            
+            <LI>if <I>answer</I> is nonempty then return
+            <I>answer</I>
+         </UL>
+         
+         <LI>end
+      </UL>
+      
+      <LI>end
+      
+      <LI>return <TT>nil</TT>
+   </UL>
+   
+   <LI>end <I>seek-plans</I>
+</UL>
+
+<DL>
+   The keyword arguments are as follows:
+   
+   <UL>
+      <LI><I>which</I> says what kind of search to do. Here are its
+      possible values and what they mean. The default value is the
+      value of the global variable <TT>*which*</TT> (whose default
+      value is <TT>:first</TT>).<TABLE BORDER=1>
+         <TR>
+            <TD VALIGN=top>
+               <P><B>value</B>
+            </TD><TD VALIGN=top>
+               <P><B>kind of search</B>
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:first</TT>
+            </TD><TD VALIGN=top>
+               <P>depth first search, stopping<BR>
+               
+               after the first plan found
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:all</TT>
+            </TD><TD VALIGN=top>
+               <P>depth-first search for all<BR>
+               
+               plans in <I>plans(S, T, M)</I>
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:shallowest</TT>
+            </TD><TD VALIGN=top>
+               <P>depth-first search for the shallowest plan<BR>
+               
+               (or the first shallowest plan if there is more<BR>
+               
+               than one of them). (In many domains, the<BR>
+               
+               shallowest plan is also the least-cost plan.)
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:all-shallowest</TT>
+            </TD><TD VALIGN=top>
+               <P>depth-first search for all shallowest<BR>
+               
+               plans in the search space
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:id-first</TT>
+            </TD><TD VALIGN=top>
+               <P>iterative-deepening search,<BR>
+               
+               stopping after the first plan found
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><TT>:id-all</TT>
+            </TD><TD>
+               <P>iterative-deepening search<BR>
+               
+               for all shallowest plans
+            </TD></TR>
+      </TABLE>The <TT>:id-all</TT> and <TT>:id-first</TT> options are
+      equivalent to taking a modified version of <I>seek-plans</I>
+      that backtracks each time it reaches depth <I>d</I>, and
+      calling it repeatedly with <I>d</I> = 1, 2, ..., until
+      <I>answers</I> is non-<TT>nil</TT>.<BR>
+      
+      <BR>
+      
+      
+      
+      <LI><I>verbose</I> says what kind of information to print out.
+      Here are its possible values and what they mean. The default
+      value is the value of the global variable <TT>*verbose*</TT>
+      (whose default value is 1).<TABLE BORDER=1>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER><B>value</B></CENTER>
+            </TD><TD VALIGN=top>
+               <P><B>what to print</B>
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>0</CENTER>
+            </TD><TD VALIGN=top>
+               <P>some statistics about the search
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>1</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus the plans found
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>2</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus information about success or<BR>
+               
+               failure at each leaf of <TT>seek-plans</TT>'s search
+               tree
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>3</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus a message each time<BR>
+               
+               <TT>seek-plans</TT> prunes a non-leaf node
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>4</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus the task at each<BR>
+               
+               node of <TT>seek-plans</TT>'s search tree
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>5</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus each method or<BR>
+               
+               operator that matches the task
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>6</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus information about<BR>
+               
+               success or failure at each leaf<BR>
+               
+               of <TT>find-satisfiers</TT>'s search tree
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>7</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus the goal at each<BR>
+               
+               node of <TT>find-satisfiers</TT>'s search tree
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P><CENTER>8</CENTER>
+            </TD><TD VALIGN=top>
+               <P>the above, plus each state-atom<BR>
+               
+               or axiom that matches the goal
+            </TD></TR>
+      </TABLE>If <I>verbose</I> = 0 then <TT>find-plans</TT> returns
+      a list of all of the plans it found; otherwise it returns
+      <TT>nil</TT>.<BR>
+      
+      <BR>
+      
+      
+      
+      <LI><I>gc</I> says when to do garbage collection. If <I>gc</I>
+      is <TT>nil</TT>, garbage collection is done normally. If
+      <I>gc</I> is non-<TT>nil</TT> then <TT>find-plans</TT> does a
+      garbage collection just before each top-level call to
+      <I>seek-plans</I>, which can make it easier to get repeatable
+      experimental results. The default value for <I>gc</I> is the
+      value of the global variable <TT>*gc*</TT> (whose default value
+      is <TT>t</TT>).<BR>
+      
+      <BR>
+      
+      
+      
+      <LI><I>pp</I> is the value to use for Lisp's
+      <TT>*print-pretty*</TT> parameter during the execution of
+      <TT>find-plans</TT>. Its default value is the value of the
+      global variable <TT>*pp*</TT> (whose default value is
+      <TT>t</TT>).
+   </UL>
+   
+   <DT><TT>(make-domain </TT><I>domain-name</I><TT>
+   </TT><I>D</I><TT>)</TT>
+   
+   <DD>This function gives the name <I>domain-name</I> to planning
+   domain<I> D</I>. (More specifically, what it does is to store
+   <I>D</I>'s axioms, operators, and methods on <I>domain-name</I>'s
+   property list.)<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(make-problem </TT><I>problem-name</I><TT>
+   </TT><I>S</I><TT> </TT><I>T</I><TT>
+   </TT><I>domain-name</I><TT>)</TT>
+   
+   <DD>This function gives the name <I>problem-name</I> to the
+   planning problem <I>(S,T,D)</I>, where <I>D </I>is the planning
+   domain whose name is <I>domain-name</I>. (More specifically, what
+   it does is to store <I>S</I>, <I>T</I>, and <I>domain-name</I> on
+   <I>problem-name</I>'s property list.)<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(make-problem-set </TT><I>set-name</I><TT>
+   </TT><I>list-of-problems</I><TT>)</TT>
+   
+   <DD>This function gives the name <I>set-name</I> to the set of
+   planning problems in <I>list-of-problems</I>. (More specifically,
+   what it does is to store <I>list-of-problems</I> on
+   <I>set-name</I>'s property list.)<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-axioms </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns a list of the axioms for the domain or
+   problem whose name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-operators </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns a list of the operators for the domain
+   or problem whose name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-methods </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns a list of the methods for the domain or
+   problem whose name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-domain </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns the domain name for the problem whose
+   name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-state </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns the initial state for the problem whose
+   name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-tasks </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns the list of tasks for the problem whose
+   name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(get-problems </TT><I>name</I><TT>)</TT>
+   
+   <DD>This function returns the list of problem names for the
+   problem set whose name is <I>name</I>.<BR>
+   
+   <BR>
+   
+   
+   
+   <DT><TT>(do-problems </TT><I>name-or-list</I><TT> &amp;key
+   </TT><I>which</I><TT> </TT><I>verbose</I><TT> </TT><I>gc</I><TT>
+   </TT><I>pp</I><TT>)</TT>
+   
+   <DD><I>name-or-list</I> should be either a list of problem names
+   or the name of a problem set. This function runs
+   <TT>find-plans</TT> on each planning problem specified by the list
+   or problem set. The keywords are simply passed on to
+   <TT>find-plans</TT>.<BR>
+   
+   <BR>
+   
+
+</DL>
+
+<H2>4 Notes</H2>
+
+<OL>
+   <LI>Since the null conjunct is always true, an axiom of the form
+   <TT>(:- </TT><I>a</I><TT> nil)</TT> is equivalent to asserting the
+   atom <I>a</I> as a basic fact. The difference is that the
+   expression <TT>(:- </TT><I>a</I><TT> nil)</TT> is what one would
+   put into the set of axioms for the problem domain, whereas the
+   atom <I>a</I> is what one would put into a state description.<BR>
+   
+   <BR>
+   
+   
+   
+   <LI>An axiom with several conjuncts in its tail has a different
+   semantics than what you would get by making each conjunct the tail
+   of a separate axiom. For example, consider the following axiom
+   lists:
+   
+   <OL>
+      <TABLE >
+         <TR>
+            <TD VALIGN=top>
+               <P ALIGN=RIGHT><I>X<SUB>1</SUB></I> =
+            </TD><TD VALIGN=top>
+               <PRE><TT>((:- (a ?x) ((b ?x))
+            ((c ?x)))))</TT></PRE>
+            </TD></TR>
+         <TR>
+            <TD VALIGN=top>
+               <P ALIGN=RIGHT><I>X<SUB>2</SUB></I> =
+            </TD><TD VALIGN=top>
+               <PRE><TT>((:- (a ?x) ((b ?x)))
+ (:- (a ?x) ((c ?x))))</TT></PRE>
+            </TD></TR>
+      </TABLE><BR>
+      
+   
+   </OL>
+   
+   <P>In <I>X<SUB>1</SUB></I>, the single axiom acts like an
+   if-then-else: if <TT>((b ?x))</TT> is true then
+   <TT>find-satisfiers</TT> returns the satisfiers for <TT>(b
+   ?x)</TT>; otherwise if <TT>((c ?x))</TT> is true then it returns
+   the satisfiers for <TT>(c ?x)</TT>. In <I>X<SUB>2</SUB></I>, the
+   set of axioms acts like a logical "or": <TT>find-satisfiers</TT>
+   returns every satisfier for <TT>(b ?x)</TT> and every satisfier
+   for <TT>(c ?x)</TT>. For example,</P>
+   
+   <OL>
+      <TT>(find-satisfiers '((a ?u)) '((b 2) (c 3))
+      </TT><I>X<SUB>1</SUB></I><TT>)<BR>
+      
+      <BR>
+      
+      </TT>
+   </OL>
+   
+   <P>would return <TT>(((?u . 2)))</TT>, but</P>
+   
+   <OL>
+      <TT>(find-satisfiers '((a ?u)) '((b 2) (c 3))
+      </TT><I>X<SUB>2</SUB></I><TT>)<BR>
+      
+      <BR>
+      
+      </TT>
+   </OL>
+   
+   <P>would return <TT>(((?u . 2)) ((?u . 3)))</TT>.<BR>
+   
+   <BR>
+   
+   </P>
+   
+   <LI>Since <TT>unify</TT> standardizes variables when it unifies
+   them, there is no need for you to standardize variables by hand,
+   with one exception: whenever you define a planning problem <I>p =
+   (S,T,D)</I>, you should make sure that all of the variable symbols
+   in <I>T</I> are distinct from the variable symbols in <I>S</I> and
+   <I>D</I>. The easiest way to do this is to enclose your definition
+   of <I>T</I> inside a call to <TT>standardize</TT>.<BR>
+   
+   <BR>
+   
+   
+   
+   <LI>Since a primitive task name is basically a call to an
+   operator, you should never create a set of methods and operators
+   that has more than one operator for the same primitive task.
+   Otherwise, your plans will be ambiguous.<BR>
+   
+   <BR>
+   
+   
+   
+   <LI>SHOP's facilities for reasoning about the cost of a plan are
+   rather restricted. One can assign a cost to each operator, and
+   SHOP will compute the plan cost as the sum of costs of the
+   operators in the plan, but the costs must be numbers rather than
+   formulas, and there is no way to do a least-cost search. So far,
+   this has not been a significant drawback. In the problem domains
+   that we have implemented, the only cost values that we actually
+   needed were 0 and 1, and the cost of the shallowest plan in the
+   search space was always optimal or near-optimal. However, if
+   people have sufficient need for it, in the future we may consider
+   adding more facilities for dealing with the cost of a plan.<BR>
+   
+   <BR>
+   
+   
+   
+   <LI>The following two calls to SHOP will find the same set of all
+   shallowest plans, but in the first case SHOP will use a
+   depth-first search and in the second case it will use an
+   iterative-deepening search:
+   
+   <OL>
+      <TT>(find-plans </TT><I>p</I><TT> :which :all-shallowest)<BR>
+      
+      (find-plans </TT><I>p</I><TT> :which :id-all)<BR>
+      
+      </TT>
+   </OL>
+   
+   <P>Likewise, the following two calls to SHOP will both find the
+   same shallowest plan, but in the first case SHOP will use a
+   depth-first search and in the second case it will use an
+   iterative-deepening search:</P>
+   
+   <OL>
+      <TT>(find-plans </TT><I>p</I><TT> :which :shallowest)<BR>
+      
+      (find-plans </TT><I>p</I><TT> :which :id-first)<BR>
+      
+      </TT>
+   </OL>
+   
+   <P>Which kind of search will work better depends on the shape of
+   the search space. In every planning problem on which I have
+   compared them, depth-first search ran more quickly than the
+   equivalent iterative-deepening search. However, it should be
+   possible to construct planning problems in which the reverse is
+   true. It also should be possible to contruct problems in which
+   either of these runs faster than depth-first search, as well as
+   problems in which iterative deepening terminates but depth-first
+   search doesn't.</P>
+</OL>
+</BODY>
+</HTML>

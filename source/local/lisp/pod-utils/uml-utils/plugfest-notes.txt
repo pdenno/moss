@@ -1,0 +1,37 @@
+
+;;;=============================
+;;; "2009-01-25
+;;;=============================
+
+Running test DISHWASHER
+ 'Missing mandatory value' (expected 0, got 180)
+ 'Type violation' (expected 0, got 9)
+ 'OCL constraint violation' (expected 0, got 99)
+ 'OCL execution errors' (expected 0, got 152)
+ 'OCL errors while evaluating derived attribute' (expected 496, got 576)
+ 'OCL errors due to missing derived attribute specifications' (expected 1028, got 3053)
+
+
+#<MOF-MISSING-MANDATORY 23BC800B> is a MOF-MISSING-MANDATORY
+REPORTER-FUNCTION      #<Function ((DEFINE-CONDITION MOF-MISSING-MANDATORY) . 1) 2310735A>
+CLASS                  {UML Extension}
+SLOT                   #<MM-DIRECT-SLOT-DEFINITION UML:|isRequired| 23402787>
+OBJECT                 <uml:Extension Message_RhpMessage, id=134>
+ELEM                   NIL
+FORMAT-STRING          #<unbound slot>
+FORMAT-ARGUMENTS       NIL
+
+MOFI 83 : Inspect 1 > object
+
+<uml:Extension Message_RhpMessage, id=134> is an UML:|Extension|
+isRequired                  :FALSE
+metaclass                   NIL
+ 
+
+.. so :False doesn't count as being there?
+
+;;;=============================
+;;; "2009-01-26 12:14:02"
+;;;=============================
+
+It was decided on the telecon today to go with UML 2.1.1 initially. I'm shelving this effort.

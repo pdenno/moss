@@ -1,0 +1,68 @@
+;;; -*- Mode: LISP; Syntax: ANSI-Common-Lisp; Package: CL-USER; Base: 10 -*-
+
+
+#-Genera
+(in-package :CL-USER)
+
+
+;;; This file contains the logical host definition for cl-xml.
+
+;; This form attempts to "figure out" what the root for "expo" is by
+;; assuming that it is whatever directory this file is in.  If your
+;; lisp is not supported then you will see the message:
+;;    "Don't know how to get the current pathname in <your lisp>."
+;; Where <your lisp> is whatever string (lisp-implementation-type)
+;; returns.
+
+;; As a point of reference:
+;; In LispWorks 4.1, (lw:current-pathname) returns a relative pathname
+;; for the file being loaded.  (truename path) on that pathname
+;; returns the full pathname for the current file.
+
+(let ((path (truename
+             #+Allegro   (excl:current-directory)
+             #+CLisp     (ext:cd)
+             #+LispWorks (lw:current-pathname)
+             #+CMU (ext:default-directory)
+             #-(or Allegro CLisp LispWorks CMU)
+             (error "Don't know how to get the current pathname in ~A."
+                    (lisp-implementation-type))
+             )))
+  #+CLisp (setq custom:*merge-pathnames-ansi* t)
+
+  (setf (logical-pathname-translations "xml")
+	`(("root;*.*.*"
+	   ,(namestring
+	     (make-pathname
+	      :name :wild :type :wild
+	      :defaults path)))
+	  ("user;**;*.*"
+	   ,(namestring
+	     (merge-pathnames
+	      (make-pathname :directory '(:relative "cl-xml" :wild-inferiors))
+	      (user-homedir-pathname))))
+	  ("bin;**;*.*.*"
+           ,(namestring
+	     (merge-pathnames
+	      (make-pathname
+	       :directory '(:relative "bin"
+			     #+Allegro   "aclfasl"
+			     #+CLisp     "clispfasl"
+			     #+LispWorks "lwfasl"
+                             #+CMU       "cmufasl"
+			    :wild-inferiors)
+	       :name :wild :type :wild)
+	      path)))
+	  ("**;*.*.*"
+	   ,(namestring
+	     (merge-pathnames
+	      (make-pathname
+	       :directory '(:relative :wild-inferiors)
+	       :name :wild :type :wild)
+	      path)))
+	  )))
+
+
+(setf (logical-pathname-translations "bnfp")
+        (logical-pathname-translations "xml"))
+

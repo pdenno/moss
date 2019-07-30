@@ -1,0 +1,41 @@
+***************
+*** 242,251 ****
+    '(error "WITH-CAST-POINTER not (yet) implemented for ~A"
+            (lisp-implementation-type)))
+  
+-  (defmacro convert-external-name (name) 
+-    "Add an underscore to NAME if necessary for the ABI."
+-    #+macosx `(concatenate 'string "_" ,name)
+-    #-macosx name)
+  
+  (defmacro def-foreign-var (names type module)
+    #-lispworks (declare (ignore module))
+--- 242,252 ----
+    '(error "WITH-CAST-POINTER not (yet) implemented for ~A"
+            (lisp-implementation-type)))
+  
++ #+(or allegro openmcl)
++ (defun convert-external-name (name) 
++   "Add an underscore to NAME if necessary for the ABI."
++   #+(or macosx darwinppc-target) (concatenate 'string "_" name)
++   #-(or macosx darwinppc-target) name)
+  
+  (defmacro def-foreign-var (names type module)
+    #-lispworks (declare (ignore module))
+***************
+*** 260,266 ****
+      #+allegro
+      `(define-symbol-macro ,lisp-name
+        (ff:fslot-value-typed (quote ,(convert-from-uffi-type type :deref))
+-                             :c (convert-external-name (ff:get-entry-point ,foreign-name))))
+      #+lispworks
+      `(progn
+        (fli:define-foreign-variable (,lisp-name ,foreign-name)
+--- 261,267 ----
+      #+allegro
+      `(define-symbol-macro ,lisp-name
+        (ff:fslot-value-typed (quote ,(convert-from-uffi-type type :deref))
++                             :c (ff:get-entry-point ,(convert-external-name foreign-name))))
+      #+lispworks
+      `(progn
+        (fli:define-foreign-variable (,lisp-name ,foreign-name)

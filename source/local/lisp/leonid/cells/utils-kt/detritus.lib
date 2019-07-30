@@ -1,0 +1,133 @@
+#0Y |CHARSET|::|UTF-8|
+(|COMMON-LISP|::|SETQ| |COMMON-LISP|::|*PACKAGE*|
+ (|SYSTEM|::|%FIND-PACKAGE| "UTILS-KT"))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|UTILS-KT|::|WDBG|)
+(|SYSTEM|::|%PUTD| '|UTILS-KT|::|WDBG|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |UTILS-KT|::|WDBG|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    (|COMMON-LISP|::|LET*|
+     ((|UTILS-KT|::|BODY| (|COMMON-LISP|::|CDR| |SYSTEM|::|<MACRO-FORM>|)))
+     (|COMMON-LISP|::|BLOCK| |UTILS-KT|::|WDBG|
+      `(|COMMON-LISP|::|LET| ((|UTILS-KT|::|*DBG*| |COMMON-LISP|::|T|))
+        ,@|UTILS-KT|::|BODY|)))))))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|TRUE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|IT|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|FALSE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|IT|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|XOR|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|C1| |UTILS-KT|::|C2|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|MAKE-FIFO-QUEUE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '|COMMON-LISP|::|NIL|))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|FIFO-ADD|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|Q| |UTILS-KT|::|NEW|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|FIFO-QUEUE|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|Q|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|FIFO-EMPTY|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|Q|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|FIFO-POP|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|Q|)))
+(|SYSTEM|::|C-DEFUN| '|UTILS-KT|::|MAPFIFO|
+ (|SYSTEM|::|LAMBDA-LIST-TO-SIGNATURE| '(|UTILS-KT|::|FN| |UTILS-KT|::|Q|)))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|UTILS-KT|::|DEFINE-CONSTANT|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|UTILS-KT|::|DEFINE-CONSTANT|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Define a constant properly.  If NAME is unbound, DEFCONSTANT
+it to VALUE.  If it is already bound, and it is EQUAL to VALUE,
+reuse the SYMBOL-VALUE of NAME.  Otherwise, DEFCONSTANT it again,
+resulting in implementation-specific behavior.")
+(|SYSTEM|::|%PUTD| '|UTILS-KT|::|DEFINE-CONSTANT|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |UTILS-KT|::|DEFINE-CONSTANT|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Define a constant properly.  If NAME is unbound, DEFCONSTANT
+it to VALUE.  If it is already bound, and it is EQUAL to VALUE,
+reuse the SYMBOL-VALUE of NAME.  Otherwise, DEFCONSTANT it again,
+resulting in implementation-specific behavior."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|NOT|
+      (|COMMON-LISP|::|<=| 3.
+       (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 4.))
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|UTILS-KT|::|NAME|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|UTILS-KT|::|VALUE| (|COMMON-LISP|::|CADDR| . #1#))
+       (|UTILS-KT|::|DOCSTRING| (|COMMON-LISP|::|CADDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |UTILS-KT|::|DEFINE-CONSTANT|
+       `(|COMMON-LISP|::|DEFCONSTANT| ,|UTILS-KT|::|NAME|
+         (|COMMON-LISP|::|IF|
+          (|COMMON-LISP|::|NOT| (|COMMON-LISP|::|BOUNDP| ',|UTILS-KT|::|NAME|))
+          ,|UTILS-KT|::|VALUE|
+          (|COMMON-LISP|::|LET| ((|UTILS-KT|::|VALUE| ,|UTILS-KT|::|VALUE|))
+           (|COMMON-LISP|::|IF|
+            (|COMMON-LISP|::|EQUAL| |UTILS-KT|::|VALUE|
+             (|COMMON-LISP|::|SYMBOL-VALUE| ',|UTILS-KT|::|NAME|))
+            (|COMMON-LISP|::|SYMBOL-VALUE| ',|UTILS-KT|::|NAME|)
+            |UTILS-KT|::|VALUE|)))
+         ,@(|COMMON-LISP|::|WHEN| |UTILS-KT|::|DOCSTRING|
+            (|COMMON-LISP|::|LIST| |UTILS-KT|::|DOCSTRING|))))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|UTILS-KT|::|WITH-GENSYMS|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|UTILS-KT|::|WITH-GENSYMS|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Paul Graham ON LISP pg 145. Used in macros to avoid variable capture.")
+(|SYSTEM|::|%PUTD| '|UTILS-KT|::|WITH-GENSYMS|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |UTILS-KT|::|WITH-GENSYMS|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Paul Graham ON LISP pg 145. Used in macros to avoid variable capture."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|<| (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|)
+      2.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|UTILS-KT|::|SYMS|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|UTILS-KT|::|BODY| (|COMMON-LISP|::|CDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |UTILS-KT|::|WITH-GENSYMS|
+       `(|COMMON-LISP|::|LET|
+         ,(|COMMON-LISP|::|MAPCAR|
+           #'(|COMMON-LISP|::|LAMBDA| (|UTILS-KT|::|S|)
+              `(,|UTILS-KT|::|S| (|COMMON-LISP|::|GENSYM|)))
+           |UTILS-KT|::|SYMS|)
+         ,@|UTILS-KT|::|BODY|))))))))
+(|SYSTEM|::|REMOVE-OLD-DEFINITIONS| '|UTILS-KT|::|ENSURE-GETHASH|)
+(|SYSTEM|::|%SET-DOCUMENTATION| '|UTILS-KT|::|ENSURE-GETHASH|
+ '|COMMON-LISP|::|FUNCTION|
+ '"Sam Steingold: Just like GETHASH with the default argument,
+   but DEFAULT is only evaluated when OBJECT is not found and
+   in that case the value of DEFAULT is placed into (GETHASH OBJECT HT).")
+(|SYSTEM|::|%PUTD| '|UTILS-KT|::|ENSURE-GETHASH|
+ (|SYSTEM|::|MAKE-MACRO|
+  (|COMMON-LISP|::|FUNCTION| |UTILS-KT|::|ENSURE-GETHASH|
+   (|COMMON-LISP|::|LAMBDA| (|SYSTEM|::|<MACRO-FORM>| |SYSTEM|::|<ENV-ARG>|)
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|CONS| |SYSTEM|::|<MACRO-FORM>|))
+    (|COMMON-LISP|::|DECLARE| (|COMMON-LISP|::|IGNORE| |SYSTEM|::|<ENV-ARG>|))
+    "Sam Steingold: Just like GETHASH with the default argument,
+   but DEFAULT is only evaluated when OBJECT is not found and
+   in that case the value of DEFAULT is placed into (GETHASH OBJECT HT)."
+    (|COMMON-LISP|::|IF|
+     (|COMMON-LISP|::|/=|
+      (|EXT|::|LIST-LENGTH-DOTTED| |SYSTEM|::|<MACRO-FORM>|) 4.)
+     (|SYSTEM|::|MACRO-CALL-ERROR| |SYSTEM|::|<MACRO-FORM>|)
+     (|COMMON-LISP|::|LET*|
+      ((|UTILS-KT|::|OBJECT|
+        (|COMMON-LISP|::|CADR| . #1=(|SYSTEM|::|<MACRO-FORM>|)))
+       (|UTILS-KT|::|HT| (|COMMON-LISP|::|CADDR| . #1#))
+       (|UTILS-KT|::|DEFAULT| (|COMMON-LISP|::|CADDDR| . #1#)))
+      (|COMMON-LISP|::|BLOCK| |UTILS-KT|::|ENSURE-GETHASH|
+       (|UTILS-KT|::|WITH-GENSYMS| (|UTILS-KT|::|OBJ| |UTILS-KT|::|TAB|)
+        `(|COMMON-LISP|::|LET|
+          ((,|UTILS-KT|::|OBJ| ,|UTILS-KT|::|OBJECT|)
+           (,|UTILS-KT|::|TAB| ,|UTILS-KT|::|HT|))
+          (|COMMON-LISP|::|OR|
+           (|COMMON-LISP|::|GETHASH| ,|UTILS-KT|::|OBJ| ,|UTILS-KT|::|TAB|)
+           (|COMMON-LISP|::|SETF|
+            (|COMMON-LISP|::|GETHASH| ,|UTILS-KT|::|OBJ| ,|UTILS-KT|::|TAB|)
+            ,|UTILS-KT|::|DEFAULT|)))))))))))

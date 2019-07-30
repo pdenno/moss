@@ -1,0 +1,133 @@
+Log of Changes to the SHOP Planning System
+Dana Nau, University of Maryland
+
+SHOP 1.6.2 (May 9, 2002):
+
+Revised the copyright notice and the *version* variable, in preparation
+for posting our new software distribution.
+
+SHOP 1.6.1 (July 10, 2000):
+
+(1) In SHOP 1.6, an error would occur if VERBOSE >= 6 and SHOP tried
+to use an axiom that contained a negation.  This is now fixed.
+
+(2) There are a few new options for the VERBOSE keyword, to try to make
+the debugging printout easier to read.  See the documentation for details.
+
+
+SHOP 1.6 (June 26, 2000):
+
+(1) FIND-SATISFIERS now calls #'(LAMBDA ...) instead of (LAMBDA ...).
+This shouldn't make any difference to most Common Lisp compilers
+(Macintosh Common Lisp, Allegro Common Lisp, etc.), but it fixed a
+compilation error that a user reported when trying to run SHOP under
+Kyoto Common Lisp.
+
+(2) There's a new global variable called *CHECK-FOR-LOOPS*.  If it is set
+to T, then when SHOP generates each new state it will check to see if that
+state has occurred before on the current path in the search space.  If it
+did occur before, then SHOP will backtrack.  The default value of
+*CHECK-FOR-LOOPS* is NIL, which tells SHOP to disable the loop-checking
+(i.e., to behave the same way as SHOP 1.5 did).
+
+(3) The data structure for the current state of the world now is
+divided into sublists, one for each predicate name.  This little change
+speeds up SHOP by about an order of magnitude on large problems.  There
+are a number of other such optimizations that need to be made in SHOP,
+but those will have to wait until a future release.
+
+(4) When loading a domain representation, SHOP now checks to make sure
+that no two operators have the same name, and prints out an error
+message if this requirement is violated.
+
+(5) I changed the format for SHOP's debugging printout, and added
+symbolic names for the values for VERBOSE.
+
+(6) The keyword arguments :PP and :GC are gone, because I don't think
+anyone ever used them.  However, I kept the global variables *PP* and *GC*.
+
+(7) I rewrote the rest of SHOP's set operations, for the same reason
+described in Item 1 for SHOP 1.4 below.
+
+(8) I fixed a few errors in the documentation, and revised it to discuss
+M-SHOP as well as SHOP.
+
+
+
+SHOP 1.5 (March 4, 1999):
+
+(1) SHOP's planning operators can now include optional numeric costs. The
+implementation of this is rather limited:  SHOP can't do a least-cost
+search, and the cost must be a number (rather than a formula that returns a
+number).  We may want to generalize this in the future, but what's there is
+all we need right now.
+
+(2) I discovered and fixed two minor bugs: one in the output produced by
+:ALL-SHALLOWEST, and one in termination condition for iterative deepening.
+
+(3) I made several minor modifications to the blocks-world example domain.
+It's now in a single file rather than two files; I changed some of the
+problem-set names; it now uses a cost of 0 for the !ASSERT operator (and
+the default cost of 1 for all other operators); and I fixed an error in the
+specification of the SUSSMAN-WRONG problem.
+
+(4) I made minor additions to the documentation. I also created a
+transcript of an example session, as Hector had suggested.
+
+(5) Changes to the "travel" example planning domain, for use in the final
+copy of the IJCAI paper.
+
+
+SHOP 1.4 (Dec 28 1998):
+
+This was the first external release.
+
+(1) I rewrote the set operations in APPLY-OPERATOR.  Regardless of what
+Common Lisp implementation it's run on, the planner should now find the
+same plans and do the same number of expansions and inferences.
+
+(2) As Jason requested, if you run the planner with VERBOSE = 0 then it
+will prints out the statistics but not the plans found.
+
+(3) The default values that the planner uses for VERBOSE, WHICH, GC, and PP
+are now stored in the global variables *VERBOSE*, *WHICH*, *GC*, and *PP*.
+For example, to tell the planner to use 0 as its default value for VERBOSE,
+do (SETQ *VERBOSE* 0).
+
+(4) Axioms, operators, and methods are now stored in hash tables rather
+than lists.  I doubt that this will make the planner any faster on the test
+problems that any of us have tried (in fact, it may even make it a bit
+slower on those problems), but it should make the planner faster on
+problems with large numbers of axioms, operators, or methods.
+
+(5) I made various minor tweaks to the code that should be invisible to the
+user.  Mainly I just tried to clean up the code a bit, but I did put in one
+"efficiency hack" that sped up the planner by about 5%.
+
+
+SHOP 1.2 (Dec 22, 1998):
+
+(1) I modified the planner to include more options for the debugging
+printout. The possible values of VERBOSE now go from 1 to 8 rather than 1
+to 6 (see the documentation for details).
+
+(2) I renamed RUN-PROBLEMS to DO-PROBLEMS.
+
+(3) I added a few more functions (GET-AXIOMS, GET-PROBLEMS, etc.) to make
+it easier to create and manipulate planning problems and domains.
+
+(4) I updated the documentation as we discussed.
+
+
+
+SHOP 1.1 (Dec 17, 1998):
+
+(1) Added functionality such as the :FIRST keyword, which can be used to
+prevent SHOP from go back and generating lots of minor reorderings of a
+plan's steps.
+
+(2) Added functions to make it easier to keep track of planning domains,
+planning problems, and suites of planning problems.
+
+
+SHOP 1.0 (Dec 15, 1998):  first internal release.

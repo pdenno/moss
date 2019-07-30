@@ -1,0 +1,567 @@
+CLISP(1)                  Platform: i686-pc-linux-gnu                 CLISP(1)
+
+
+
+NNAAMMEE
+       clisp - ANSI Common Lisp compiler, interpreter and debugger.
+
+SSYYNNOOPPSSIISS
+       cclliisspp [[--hh] [----hheellpp]] [----vveerrssiioonn] [----lliicceennssee] [--BB _l_i_s_p_-_l_i_b_-_d_i_r]
+             [--KK _l_i_n_k_i_n_g_-_s_e_t] [--MM _m_e_m_-_f_i_l_e] [--mm _m_e_m_-_s_i_z_e] [--LL _l_a_n_g_u_a_g_e]
+             [--NN _l_o_c_a_l_e_-_d_i_r] [--EE_d_o_m_a_i_n _e_n_c_o_d_i_n_g] [[--qq] [----qquuiieett] [----ssiilleenntt]
+             [--vv] [----vveerrbboossee]] [--oonn--eerrrroorr _a_c_t_i_o_n] [--rreeppll] [--ww] [--II] [[--aannssii]
+             [--ttrraaddiittiioonnaall]] [--mmooddeerrnn] [--pp _p_a_c_k_a_g_e] [--CC] [--nnoorrcc]
+             [--ii _i_n_i_t_-_f_i_l_e...] [--cc [--ll] _l_i_s_p_-_f_i_l_e [--oo _o_u_t_p_u_t_-_f_i_l_e]...]
+             [--xx _e_x_p_r_e_s_s_i_o_n_s...] [_l_i_s_p_-_f_i_l_e [_a_r_g_u_m_e_n_t...]]
+
+DDEESSCCRRIIPPTTIIOONN
+       Invokes the [1]CCoommmmoonn LLiisspp interpreter and compiler. When called
+       without arguments, executes the [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p, in which
+       expressions are in turn [3]RREEAADD from the standard input, [4]EEVVAALLuated
+       by the lisp interpreter, and their results are [5]PPRRIINNTTed to the
+       standard output. Invoked with --cc, compiles the specified lisp files to
+       a platform-independent bytecode which can be executed more efficiently.
+
+OOPPTTIIOONNSS
+       --hh,
+       ----hheellpp
+              Displays a help message on how to invoke [6]CCLLIISSPP.
+
+       ----vveerrssiioonn
+              Displays the [6]CCLLIISSPP version number, as given by the function
+              [7]LLIISSPP--IIMMPPLLEEMMEENNTTAATTIIOONN--VVEERRSSIIOONN, the value of the variable
+              _*_F_E_A_T_U_R_E_S_*, as well some other information.
+
+       ----lliicceennssee
+              Displays a summary of the licensing information, the
+              [8]_G_N_U[9]_G_P_L.
+
+       --BB _l_i_s_p_-_l_i_b_-_d_i_r
+              Specifies the installation directory. This is the directory
+              containing the linking sets and other data files.  This option
+              is normally not necessary, because the installation directory is
+              already built-in into the cclliisspp executable.  Directory
+              _l_i_s_p_-_l_i_b_-_d_i_r can be changed dynamically using the
+              [10]_S_Y_M_B_O_L_-_M_A_C_R_O_*_L_I_B_-_D_I_R_E_C_T_O_R_Y_*.
+
+       --KK _l_i_n_k_i_n_g_-_s_e_t
+              Specifies the linking set to be run. This is a directory
+              (relative to the _l_i_s_p_-_l_i_b_-_d_i_r) containing at least a main
+              executable (runtime) and an initial memory image. Possible
+              values are
+
+              bbaassee   the core [6]CCLLIISSPP
+
+              ffuullll   core plus all the modules with which this installation
+                     was built, see Section 31.2, "External Modules".
+
+              The default is bbaassee.
+
+       --MM _m_e_m_-_f_i_l_e
+              Specifies the initial memory image. This must be a memory dump
+              produced by the EEXXTT::SSAAVVEEIINNIITTMMEEMM function by this cclliissppruntime.
+              It may have been compressed using [8]_G_N_U[11]ggzziipp.
+
+       --mm _m_e_m_-_s_i_z_e
+              Sets the amount of memory [6]CCLLIISSPP tries to grab on startup. The
+              amount may be given as
+
+              _n_n_n_n_n_n_n
+                     measured in bytes
+
+              _n_n_n_nKK,
+              _n_n_n_nKKBB
+                     measured in kilobytes
+
+              _nMM,
+              _nMMBB
+                     measured in megabytes
+
+              The default is 2 megabytes.  The argument is constrained above
+              100 KB.
+
+              This version of [6]CCLLIISSPP is not likely to actually use the
+              entire _m_e_m_-_s_i_z_e since garbage collection will periodically
+              reduce the amount of used memory. It is therefore common to
+              specify 10 MB even if only 2 MB are going to be used.
+
+       --LL _l_a_n_g_u_a_g_e
+              Specifies the language [6]CCLLIISSPP uses to communicate with the
+              user. This may be one of eenngglliisshh, ggeerrmmaann, ffrreenncchh, ssppaanniisshh,
+              dduuttcchh, rruussssiiaann, ddaanniisshh. Other languages may be specified through
+              the [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_eLLAANNGG, provided the corresponding
+              message catalog is installed.  The language may be changed
+              dynamically using the [10]_S_Y_M_B_O_L_-_M_A_C_R_O_C_U_S_T_O_M_:_*_C_U_R_R_E_N_T_-_L_A_N_G_U_A_G_E_*.
+
+       --NN _l_o_c_a_l_e_-_d_i_r
+              Specifies the base directory of locale files.  [6]CCLLIISSPP will
+              search its message catalogs in
+              _l_o_c_a_l_e_-_d_i_r_/_l_a_n_g_u_a_g_e_/_L_C___M_E_S_S_A_G_E_S_/_c_l_i_s_p_._m_o. This directory may be
+              changed dynamically using the
+              [10]_S_Y_M_B_O_L_-_M_A_C_R_O_C_U_S_T_O_M_:_*_C_U_R_R_E_N_T_-_L_A_N_G_U_A_G_E_*.
+
+       --EE_d_o_m_a_i_n _e_n_c_o_d_i_n_g
+              Specifies the encoding used for the given domain, overriding the
+              default which depends on the [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_es LLCC__AALLLL,
+              LLCC__CCTTYYPPEE, LLAANNGG.  _d_o_m_a_i_n can be
+
+              ffiillee   affecting _C_U_S_T_O_M_:_*_D_E_F_A_U_L_T_-_F_I_L_E_-_E_N_C_O_D_I_N_G_*
+
+              ppaatthhnnaammee
+                     affecting _C_U_S_T_O_M_:_*_P_A_T_H_N_A_M_E_-_E_N_C_O_D_I_N_G_*
+
+              tteerrmmiinnaall
+                     affecting _C_U_S_T_O_M_:_*_T_E_R_M_I_N_A_L_-_E_N_C_O_D_I_N_G_*
+
+              ffoorreeiiggnn
+                     affecting _C_U_S_T_O_M_:_*_F_O_R_E_I_G_N_-_E_N_C_O_D_I_N_G_*
+
+              mmiisscc   affecting _C_U_S_T_O_M_:_*_M_I_S_C_-_E_N_C_O_D_I_N_G_*
+
+              _b_l_a_n_k  affecting all of the above.
+
+
+              WWaarrnniinngg
+              Note that these values cannot be saved in a memory image. You
+              have to use the RC file or init function to set them on startup.
+
+       --qq,
+       ----qquuiieett,
+       ----ssiilleenntt,
+       --vv,
+       ----vveerrbboossee
+              Change verbosity level: by default, [6]CCLLIISSPP displays a banner
+              at startup and a good-bye message when quitting, and initializes
+              [13]_*_L_O_A_D_-_V_E_R_B_O_S_E_* and [14]_*_C_O_M_P_I_L_E_-_V_E_R_B_O_S_E_* to [15]TT, and
+              [13]_*_L_O_A_D_-_P_R_I_N_T_* and [14]_*_C_O_M_P_I_L_E_-_P_R_I_N_T_* to [16]NNIILL, as per
+              [ANSI CL standard]. The first --qq removes the banner and the
+              good-bye message, the second sets variables [13]_*_L_O_A_D_-_V_E_R_B_O_S_E_*
+              and [14]_*_C_O_M_P_I_L_E_-_V_E_R_B_O_S_E_* to [16]NNIILL. The first --vv sets
+              variables _C_U_S_T_O_M_:_*_R_E_P_O_R_T_-_E_R_R_O_R_-_P_R_I_N_T_-_B_A_C_K_T_R_A_C_E_*,
+              [13]_*_L_O_A_D_-_P_R_I_N_T_* and [14]_*_C_O_M_P_I_L_E_-_P_R_I_N_T_* to [15]TT, the second
+              sets _C_U_S_T_O_M_:_*_L_O_A_D_-_E_C_H_O_* to [15]TT. These settings affect the
+              output produced by --ii and --cc options. Note that these settings
+              persist into the [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p. Repeated --qq and --vv
+              cancel each other, e.g., --qq --qq --vv --vv --vv is equivalent to --vv.
+
+       --oonn--eerrrroorr _a_c_t_i_o_n
+              Override (or force) the batch mode imposed by --cc, --xx, and
+              _l_i_s_p_-_f_i_l_e, depending on _a_c_t_i_o_n:.RS
+
+       appease
+              [17]_c_o_n_t_i_n_u_a_b_l_e[18]_E_R_R_O_Rs are turned into [19]_W_A_R_N_I_N_Gs (with
+              EEXXTT::AAPPPPEEAASSEE--CCEERRRROORRSS) other [18]_E_R_R_O_Rs are handled in the default
+              way
+
+       debug  [18]_E_R_R_O_Rs [20]IINNVVOOKKEE--DDEEBBUUGGGGEERR (the normal [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t
+              _l_o_o_p behavior)
+
+       abort  [17]_c_o_n_t_i_n_u_a_b_l_e[18]_E_R_R_O_Rs are appeased, other [18]_E_R_R_O_Rs are
+              [21]AABBOORRTTed with EEXXTT::AABBOORRTT--OONN--EERRRROORR
+
+       exit   [17]_c_o_n_t_i_n_u_a_b_l_e[18]_E_R_R_O_Rs are appeased, other [18]_E_R_R_O_Rs
+              terminate [6]CCLLIISSPP with EEXXTT::EEXXIITT--OONN--EERRRROORR
+
+              See also EEXXTT::SSEETT--GGLLOOBBAALL--HHAANNDDLLEERR.
+
+       --rreeppll  Start an interactive [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p after processing
+              the --cc, --xx, and _l_i_s_p_-_f_i_l_e options and on any
+              [18]_E_R_R_O_R[22]SSIIGGNNAALLed during that processing.
+
+       --ww     Wait for a keypress after program termination.
+
+       --II     Be [23]_I_L_I_S_P-friendly.  [23]_I_L_I_S_P is an alternative [24]_E_m_a_c_s
+              interface to [1]CCoommmmoonn LLiisspp systems. With this option, [6]CCLLIISSPP
+              interacts in a way that [23]_I_L_I_S_P can deal with. Currently the
+              only effect of this is that unnecessary prompts are not
+              suppressed.
+
+       --aannssii  Comply with the [ANSI CL standard] specification even where
+              [6]CCLLIISSPP has been traditionally different. It sets the
+              [10]_S_Y_M_B_O_L_-_M_A_C_R_O_C_U_S_T_O_M_:_*_A_N_S_I_* to [15]TT.
+
+       --ttrraaddiittiioonnaall
+              Traditional: reverses the residual effects of --aannssii in the saved
+              memory image.
+
+       --mmooddeerrnn
+              Provides a modern view of symbols: at startup the [26]_*_P_A_C_K_A_G_E_*
+              variable will be set to the "CS-COMMON-LISP-USER" package, and
+              the [27]_*_P_R_I_N_T_-_B_A_S_E_* will be set to ::DDOOWWNNCCAASSEE. This has the
+              effect that symbol lookup is case-sensitive (except for keywords
+              and old-style packages) and that keywords and uninterned symbols
+              are printed with lower-case preferrence.
+
+       --pp _p_a_c_k_a_g_e
+              At startup the value of the variable [26]_*_P_A_C_K_A_G_E_* will be set
+              to the package named _p_a_c_k_a_g_e. The default is the value of
+              [26]_*_P_A_C_K_A_G_E_* when the image was saved, normally
+              [28]_"_C_O_M_M_O_N_-_L_I_S_P_-_U_S_E_R_".
+
+       --CC     Compile when loading: at startup the value of the variable
+              _C_U_S_T_O_M_:_*_L_O_A_D_-_C_O_M_P_I_L_I_N_G_* will be set to [15]TT. Code being
+              [29]LLOOAADDed will then be [30]CCOOMMPPIILLEEd on the fly. This results in
+              slower loading, but faster execution.
+
+       --nnoorrcc  Normally [6]CCLLIISSPP loads the user [31]_"_r_u_n _c_o_n_t_r_o_l_" _(_R_C_) file on
+              startup (this happens _a_f_t_e_r the --CC option is processed). The
+              file loaded is _._c_l_i_s_p_r_c_._l_i_s_p or _._c_l_i_s_p_r_c_._f_a_s in the home
+              directory [32]UUSSEERR--HHOOMMEEDDIIRR--PPAATTHHNNAAMMEE, whichever is newer. This
+              option, --nnoorrcc, prevents loading of the RC file.
+
+       --ii _i_n_i_t_-_f_i_l_e
+              Specifies initialization files to be [29]LLOOAADDed at startup.
+              These should be lisp files (source or compiled). Several --ii
+              options can be given; all the specified files will be loaded in
+              order.
+
+       --cc _l_i_s_p_-_f_i_l_e
+              Compiles the specified _l_i_s_p_-_f_i_l_es to bytecode (_*_._f_a_s). The
+              compiled files can then be [29]LLOOAADDed instead of the sources to
+              gain efficiency.
+
+       --oo _o_u_t_p_u_t_f_i_l_e
+              Specifies the output file or directory for the compilation of
+              the last specified _l_i_s_p_-_f_i_l_e.
+
+       --ll     Produce a bytecode [33]DDIISSAASSSSEEMMBBLLEE listing (_*_._l_i_s) of the files
+              being compiled. Useful only for debugging. See Section 24.1.1,
+              "Function COMPILE-FILE" for details.
+
+       --xx _e_x_p_r_e_s_s_i_o_n_s
+              Executes a series of arbitrary expressions instead of a
+              [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p. The values of the expressions will be
+              output to [34]_*_S_T_A_N_D_A_R_D_-_O_U_T_P_U_T_*. Due to the argument processing
+              done by the shell, the _e_x_p_r_e_s_s_i_o_n_s must be enclosed in double
+              quotes, and double quotes and backslashes must be escaped with
+              backslashes.
+
+       _l_i_s_p_-_f_i_l_e [ _a_r_g_u_m_e_n_t ... ]
+              Loads and executes a _l_i_s_p_-_f_i_l_e, as described in Script
+              execution. There will be no [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p. Before
+              _l_i_s_p_-_f_i_l_e is loaded, the variable _E_X_T_:_*_A_R_G_S_* will be bound to a
+              list of strings, representing the _a_r_g_u_m_e_n_ts.  The first line of
+              _l_i_s_p_-_f_i_l_e may start with ##!!, thus permitting [6]CCLLIISSPP to be used
+              as a script interpreter.  If _l_i_s_p_-_f_i_l_e is --, the
+              [34]_*_S_T_A_N_D_A_R_D_-_I_N_P_U_T_* is used instead of a file. If _l_i_s_p_-_f_i_l_e is
+              the empty string """" or ""----"", the normal [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p
+              is entered, and the rest of the arguments is still available in
+              _E_X_T_:_*_A_R_G_S_*, for parsing by the init function of the current
+              image. This option must be the last one. No RC file will be
+              executed.
+
+LLAANNGGUUAAGGEE RREEFFEERREENNCCEE
+       The language implemented is [ANSI CL standard]. The implementation
+       mostly conforms to the ANSI Common Lisp standard.
+
+UUSSAAGGEE
+       help   get context-sensitive on-line help, see Chapter 25, Environment
+              [CLHS-25].
+
+       ([35]AAPPRROOPPOOSS _n_a_m_e)
+              list the symbols matching to _n_a_m_e.
+
+       (exit),
+       (quit),
+       (bye)
+              quit[6]CCLLIISSPP.
+
+       EOF    (Control-D on [36]UUNNIIXX) leave the current level of the
+              [2]_r_e_a_d_-_e_v_a_l_-_p_r_i_n_t _l_o_o_p (see also Section 1.1, "Special Symbols
+              [CLHS-1.4.1.3]").
+
+FFIILLEESS
+       cclliisspp  startup driver (a script or an executable)
+
+       _l_i_s_p_._r_u_n,
+       _l_i_s_p_._e_x_e
+              main executable (runtime)
+
+       _l_i_s_p_i_n_i_t_._m_e_m
+              initial memory image
+
+       _c_o_n_f_i_g_._l_i_s_p
+              site-dependent configuration (should have been customized before
+              [6]CCLLIISSPP was built); see Section 30.12, "Customizing CLISP
+              behavior"
+
+       _*_._l_i_s_p lisp source
+
+       _*_._f_a_s  lisp code, compiled by [6]CCLLIISSPP
+
+       _*_._l_i_b  lisp source library information, generated by CCOOMMPPIILLEE--FFIILLEE, see
+              Section 24.1.3, "Function REQUIRE".
+
+       _*_._c    C code, compiled from lisp source by [6]CCLLIISSPP (see Section 31.3,
+              "The Foreign Function Call Facility")
+
+       For the [6]CCLLIISSPP source files, see Chapter 33, The source files of
+       CLISP.
+
+EENNVVIIRROONNMMEENNTT
+       All [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_es that [6]CCLLIISSPP uses are read at most once.
+
+       CCLLIISSPP__LLAANNGGUUAAGGEE
+              specifies the language [6]CCLLIISSPP uses to communicate with the
+              user. The legal values are identical to those of the --LL option
+              which can be used to override this [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_e.
+
+       LLCC__CCTTYYPPEE
+              specifies the locale which determines the character set in use.
+              The value can be of the form _l_a_n_g_u_a_g_e or _l_a_n_g_u_a_g_e___c_o_u_n_t_r_y or
+              _l_a_n_g_u_a_g_e___c_o_u_n_t_r_y.._c_h_a_r_s_e_t, where _l_a_n_g_u_a_g_e is a two-letter ISO 639
+              language code (lower case), _c_o_u_n_t_r_y is a two-letter ISO 3166
+              country code (upper case).  _c_h_a_r_s_e_t is an optional character set
+              specification, and needs normally not be given because the
+              character set can be inferred from the language and country.
+              This [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_e can be overridden with the
+              --EEddoommaaiinn eennccooddiinngg option.
+
+       LLAANNGG   specifies the language [6]CCLLIISSPP uses to communicate with the
+              user, unless it is already specified through the [12]_e_n_v_i_r_o_n_m_e_n_t
+              _v_a_r_i_a_b_l_eCCLLIISSPP__LLAANNGGUUAAGGEE or the --LL option.  It also specifies the
+              locale determining the character set in use, unless already
+              specified through the [12]_e_n_v_i_r_o_n_m_e_n_t _v_a_r_i_a_b_l_eLLCC__CCTTYYPPEE.  The
+              value may begin with a two-letter ISO 639 language code, for
+              example eenn, ddee, ffrr.
+
+       HHOOMMEE,
+       UUSSEERR
+              are used for determining the value of the function
+              [32]UUSSEERR--HHOOMMEEDDIIRR--PPAATTHHNNAAMMEE.
+
+       SSHHEELLLL,
+       CCOOMMSSPPEECC
+              is used to find the interactive command interpreter called by
+              EEXXTT::SSHHEELLLL.
+
+       TTEERRMM   determines the screen size recognized by the pretty printer.
+
+       OORRGGAANNIIZZAATTIIOONN
+              for [42]SSHHOORRTT--SSIITTEE--NNAAMMEE and [42]LLOONNGG--SSIITTEE--NNAAMMEE in _c_o_n_f_i_g_._l_i_s_p.
+
+       CCLLHHSSRROOOOTT
+              for CCUUSSTTOOMM::CCLLHHSS--RROOOOTT in _c_o_n_f_i_g_._l_i_s_p.
+
+       IIMMPPNNOOTTEESS
+              for CCUUSSTTOOMM::IIMMPPNNOOTTEESS--RROOOOTT in _c_o_n_f_i_g_._l_i_s_p.
+
+       EEDDIITTOORR for eeddiittoorr--nnaammee in _c_o_n_f_i_g_._l_i_s_p.
+
+       LLOOGGIICCAALL__HHOOSSTT___h_o_s_t__FFRROOMM,
+       LLOOGGIICCAALL__HHOOSSTT___h_o_s_t__TTOO,
+       LLOOGGIICCAALL__HHOOSSTT___h_o_s_t
+              for _C_U_S_T_O_M_:_*_L_O_A_D_-_L_O_G_I_C_A_L_-_P_A_T_H_N_A_M_E_-_T_R_A_N_S_L_A_T_I_O_N_S_-_D_A_T_A_B_A_S_E_*
+
+SSEEEE AALLSSOO
+       CLISP impnotes, [43]CCMMUU CCLL - ccmmuuccll(1), [24]_E_m_a_c_s - eemmaaccss(1), [44]_X_E_m_a_c_s
+       - xxeemmaaccss(1).
+
+BBUUGGSS
+       When you encounter a bug in [6]CCLLIISSPP, please report it to the
+       [6]CCLLIISSPP[45]_S_o_u_r_c_e_F_o_r_g_e _b_u_g _t_r_a_c_k_e_r.
+
+       _B_e_f_o_r_e submitting a bug report, please take the following basic steps
+       to make the report more useful:
+
+       1. Please do a clean build (remove your build directory and build
+          [6]CCLLIISSPP with ..//ccoonnffiigguurree ----bbuuiilldd bbuuiilldd or at least do a mmaakkee
+          ddiissttcclleeaann before mmaakkee).
+
+       2. If you are reporting a "hard crash" (segmentation fault, bus error,
+          core dump etc), please do ..//ccoonnffiigguurree ----wwiitthh--ddeebbuugg ----bbuuiilldd bbuuiilldd--gg ;;
+          ccdd bbuuiilldd--gg;; ggddbb lliisspp..rruunn, then load the appropriate linking set by
+          either bbaassee or ffuullll[46]ggddbb command, and report the backtrace (see
+          also Q: A.1.1.9).
+
+       3. If you are using pre-built binaries and experience a hard crash, the
+          problem is likely to be in the incompatibilities between the
+          platform on which the binary was built and yours; please try
+          compiling the sources and report the problem if it persists.
+
+       When submitting a bug report, please specify the following information:
+
+       1. What is your platform (uunnaammee --aa on a [36]UUNNIIXX system)? Compiler
+          version?  [8]_G_N_U[47]_l_i_b_c version (on [8]_G_N_U/[48]LLiinnuuxx)?
+
+       2. Where did you get the sources or binaries? When? (Absolute dates are
+          preferred over the relative ones).
+
+       3. How did you build [6]CCLLIISSPP? (What command, options &c.)
+
+       4. What is the output of cclliisspp ----vveerrssiioonn?
+
+       5. Please supply the full output (copy and paste) of all the error
+          messages, as well as detailed instructions on how to reproduce them.
+
+       Known bugs, some of which may be platform-dependent, include:
+
+       +o  No on-line documentation beyond [35]AAPPRROOPPOOSS and [41]DDEESSCCRRIIBBEE is
+          available.
+
+PPRROOJJEECCTTSS
+       +o  Write on-line documentation.
+
+       +o  Enhance the compiler so that it can inline local functions.
+
+       +o  Specify a portable set of window and graphics operations.
+
+       +o  Add Multi-Threading capabilities, via OS threads.
+
+CCLLIISSPP AAUUTTHHOORRSS
+       [6]CCLLIISSPP project was started in late 1980-ies by Bruno Haible and
+       Michael Stoll, both in Germany.
+
+       See _C_O_P_Y_R_I_G_H_T for the list of other contributors and the license.
+
+AAUUTTHHOORR
+       Bruno Haible, Sam Steingold.
+
+RREEFFEERREENNCCEESS
+        1. Common Lisp
+           http://www.lisp.org
+
+        2. read-eval-print loop
+           http://www.lisp.org/HyperSpec/Body/sec_25-1-1.html
+
+        3. READ
+           http://www.lisp.org/HyperSpec/Body/fun_readcm_re_g-whitespace.html
+
+        4. EVAL
+           http://www.lisp.org/HyperSpec/Body/fun_eval.html
+
+        5. PRINT
+           http://www.lisp.org/HyperSpec/Body/fun_writecm_p_rintcm_princ.html
+
+        6. CLISP
+           http://clisp.cons.org
+
+        7. LISP-IMPLEMENTATION-VERSION
+           http://www.lisp.org/HyperSpec/Body/fun_lisp-impl_tion-version.html
+
+        8. GNU
+           http://www.gnu.org
+
+        9. GPL
+           http://www.gnu.org/copyleft/gpl.html
+
+       10. SYMBOL-MACRO
+           http://www.lisp.org/HyperSpec/Body/mac_define-symbol-macro.html
+
+       11. gzip
+           http://www.gzip.org/
+
+       12. environment variable
+           basedefs/xbd_chap08.html
+
+       13. *LOAD-VERBOSE*
+           http://www.lisp.org/HyperSpec/Body/var_stload-pr_ad-verbosest.html
+
+       14. *COMPILE-VERBOSE*
+           http://www.lisp.org/HyperSpec/Body/var_stcompile_le-verbosest.html
+
+       15. T
+           http://www.lisp.org/HyperSpec/Body/convar_t.html
+
+       16. NIL
+           http://www.lisp.org/HyperSpec/Body/convar_nil.html
+
+       17. continuable
+           http://www.lisp.org/HyperSpec/Body/glo_c.html#continuable
+
+       18. ERROR
+           http://www.lisp.org/HyperSpec/Body/contyp_error.html
+
+       19. WARNING
+           http://www.lisp.org/HyperSpec/Body/contyp_warning.html
+
+       20. INVOKE-DEBUGGER
+           http://www.lisp.org/HyperSpec/Body/fun_invoke-debugger.html
+
+       21. ABORT
+           http://www.lisp.org/HyperSpec/Body/fun_abortcm_c_cm_use-value.html
+
+       22. SIGNAL
+           http://www.lisp.org/HyperSpec/Body/fun_signal.html
+
+       23. ILISP
+           http://sourceforge.net/projects/ilisp/
+
+       24. Emacs
+           http://www.gnu.org/software/emacs/
+
+       25. readline
+           http://cnswww.cns.cwru.edu/~chet/readline/rltop.html
+
+       26. *PACKAGE*
+           http://www.lisp.org/HyperSpec/Body/var_stpackagest.html
+
+       27. *PRINT-BASE*
+           http://www.lisp.org/HyperSpec/Body/var_stprint-b_rint-radixst.html
+
+       28. COMMON-LISP-USER
+           http://www.lisp.org/HyperSpec/Body/sec_11-1-2-2.html
+
+       29. LOAD
+           http://www.lisp.org/HyperSpec/Body/fun_load.html
+
+       30. COMPILE
+           http://www.lisp.org/HyperSpec/Body/fun_compile.html
+
+       31. run control (RC)
+           http://www.faqs.org/docs/artu/ch10s03.html
+
+       32. USER-HOMEDIR-PATHNAME
+           http://www.lisp.org/HyperSpec/Body/fun_user-homedir-pathname.html
+
+       33. DISASSEMBLE
+           http://www.lisp.org/HyperSpec/Body/fun_disassemble.html
+
+       34. *STANDARD-OUTPUT*
+           http://www.lisp.org/HyperSpec/Body/var_stdebug-i_ace-outputst.html
+
+       35. APROPOS
+           http://www.lisp.org/HyperSpec/Body/fun_aproposcm_apropos-list.html
+
+       36. UNIX
+           http://www.UNIX-systems.org/online.html
+
+       37. Win32
+           http://winehq.com/
+
+       38. #'
+           http://www.lisp.org/HyperSpec/Body/sec_2-4-8-2
+
+       39. #P
+           http://www.lisp.org/HyperSpec/Body/sec_2-4-8-14
+
+       40. bash
+           http://www.gnu.org/software/bash/
+
+       41. DESCRIBE
+           http://www.lisp.org/HyperSpec/Body/fun_describe.html
+
+       42. SHORT-SITE-NAME
+           http://www.lisp.org/HyperSpec/Body/fun_short-sit_ng-site-name.html
+
+       43. CMU CL
+           http://www.cons.org/cmucl/
+
+       44. XEmacs
+           http://www.xemacs.org
+
+       45. SourceForge bug tracker
+           http://sourceforge.net/tracker/?func=add&group_id=1355&atid=101355
+
+       46. gdb
+           http://sources.redhat.com/gdb/
+
+       47. libc
+           http://www.gnu.org/software/libc/
+
+       48. Linux
+           http://www.linux.org/
+
+
+
+CLISP 2.36                 Last modified: 2005-12-04                  CLISP(1)

@@ -1,0 +1,24 @@
+CL-UNIFICATION INSTALLATION
+
+The package comes with a MK:DEFSYSTEM definition:
+"unification.system".
+
+Issuing
+
+	(mk:load-system "unification")
+
+or
+
+	(mk:compile-system "unification")
+
+will make the UNIFY package available.
+
+If your CL implementation is ASDF-INSTALL aware, you should also be
+able to just say
+
+        (asdf-install:install "unification")
+
+provided that the package is unpacked in an ASDF-INSTALL known
+directory.
+
+Enjoy
