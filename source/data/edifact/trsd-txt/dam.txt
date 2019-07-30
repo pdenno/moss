@@ -1,0 +1,31 @@
+       DAM  DAMAGE
+
+       Function: To specify damage including action taken.
+
+010    7493 DAMAGE DETAILS CODE QUALIFIER              M    1 an..3
+
+020    C821 TYPE OF DAMAGE                             C    1
+       7501  Damage type description code              C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       7500  Damage type description                   C      an..35
+
+030    C822 DAMAGE AREA                                C    1
+       7503  Damage area description code              C      an..4
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       7502  Damage area description                   C      an..35
+
+040    C825 DAMAGE SEVERITY                            C    1
+       7509  Damage severity description code          C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       7508  Damage severity description               C      an..35
+
+050    C826 ACTION                                     C    1
+       1229  Action request/notification description
+             code                                      C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       1228  Action request/notification description   C      an..35
+

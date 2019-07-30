@@ -1,0 +1,416 @@
+
+;;; To Do:
+;;;   - Make instance-qualifying-p work like sgrp-qualifying-p. 
+
+
+;;;===================================================
+;;; "2008-01-27 14:02:24"
+;;;===================================================
+
+Just starting to deal with parsing, after problems with container-sort-fn, peek-de and peek-segm.
+
+Parsing #<segment (6) NAD+BY+5356613::16+...'>
+Select-segment selects #<segm-ctr BuyerParty_NAD>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=1045>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=1046>, initargs = (:VALUE "BY")
+Warning: Mismatch in segm:
+    (CP-SEP CP-SEP 16 DE-SEP DE-SEP CP-SEP CP-SEP CP-SEP CP-SEP General Motors Corp.US DE-SEP CP-SEP CP-SEP CP-SEP 300 Renaissance CTR    482-C13-C96 DE-SEP Detroit DE-SEP MI CP-SEP CP-SEP CP-SEP DE-SEP 48265)
+     {DataElement BuyerAddressCountryCode (row 44) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.3207(90:40)}
+
+
+;;;===================================================
+;;; "2008-01-27 14:02:24"
+;;;===================================================
+
+
+
+EDIFACTP> (edifact-process-instance)
+
+
+=================== Loaded model #<Population MyDELJIT (of DELJIT) members:0> ===================
+
+
+
+Parsing #<segment (3) BGM+242:::AS+19296+5'>
+one-candidate = #<segm-ctr Message_BGM EDIPath=DELJIT.BGM(20)> 
+Select-segment selects #<segm-ctr Message_BGM EDIPath=DELJIT.BGM(20)>
+Made a <DELJIT::Message_BGM (SEG) BGM' id=2337>, initargs = NIL
+Made a <DELJIT::Message_BGM_C002 (COMP) id=2338>, initargs = (:CONTENT NIL)
+Made a <DELJIT::MessageType (ELEM) id=2339>, initargs = (:VALUE "242")
+Cursor now on {DataElement MessageType (row 232) EDIPath=DELJIT.BGM.C002.1001(20:10:1)}
+Made a <DELJIT::MessageName (ELEM) id=2340>, initargs = (:VALUE "AS")
+Cursor now on {DataElement MessageName (row 233) EDIPath=DELJIT.BGM.C002.1000(20:10:4)}
+Made a <DELJIT::Message_BGM_C106 (COMP) id=2341>, initargs = (:CONTENT NIL)
+Made a <DELJIT::MessageNumber (ELEM) id=2342>, initargs = (:VALUE "19296")
+Cursor now on {DataElement MessageNumber (row 234) EDIPath=DELJIT.BGM.C106.1004(20:20:1)}
+Made a <DELJIT::MessageFunctionCode (ELEM) id=2343>, initargs = (:VALUE "5")
+Cursor now on {DataElement MessageFunctionCode (row 235) EDIPath=DELJIT.1225.BGM(20:30)}
+Completed segment <DELJIT::Message_BGM (SEG) BGM+242:::AS+19296+5' id=2337>
+
+Parsing #<segment (4) DTM+137:20070709120...'>
+one-candidate = #<segm-ctr Message_DTM EDIPath=DELJIT.DTM(30)> 
+Select-segment selects #<segm-ctr Message_DTM EDIPath=DELJIT.DTM(30)>
+Made a <DELJIT::Message_DTM (SEG) DTM' id=2344>, initargs = NIL
+Made a <DELJIT::Message_DTM_C507 (COMP) id=2345>, initargs = (:CONTENT NIL)
+Made a <DELJIT::MessageIssueDtmFunctionCode (ELEM) id=2346>, initargs = (:VALUE "137")
+Cursor now on {DataElement MessageIssueDtmFunctionCode (row 236) EDIPath=DELJIT.DTM.C507.2005(30:10:1)}
+Made a <DELJIT::MessageIssueDtm (ELEM) id=2347>, initargs = (:VALUE "20070709120000")
+Cursor now on {DataElement MessageIssueDtm (row 237) EDIPath=DELJIT.DTM.C507.2380(30:10:2)}
+Made a <DELJIT::MessageIssueDtmFormat (ELEM) id=2348>, initargs = (:VALUE "204")
+Cursor now on {DataElement MessageIssueDtmFormat (row 238) EDIPath=DELJIT.DTM.C507.2379(30:10:3)}
+Completed segment <DELJIT::Message_DTM (SEG) DTM+137:20070709120000:204' id=2344>
+
+Parsing #<segment (5) RFF+ADZ:38-057251500'>
+one-candidate = #<segm-ctr BuyerPartyImporterNumber_RFF EDIPath=DELJIT.SG1.RFF(60)> 
+Select-segment selects #<segm-ctr BuyerPartyImporterNumber_RFF EDIPath=DELJIT.SG1.RFF(60)>
+Made a <DELJIT::BuyerPartyImporterNumber_RFF (SEG) RFF' id=2349>, initargs = NIL
+Made a <DELJIT::BuyerPartyImporterNumber_RFF_C506 (COMP) id=2350>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerImporterNumberFunctionCode (ELEM) id=2351>, initargs = (:VALUE "ADZ")
+Cursor now on {DataElement BuyerImporterNumberFunctionCode (row 45) EDIPath=DELJIT.SG1.RFF.C506.1153(60:10:1)}
+Made a <DELJIT::BuyerImporterNumber (ELEM) id=2352>, initargs = (:VALUE "38-057251500")
+Cursor now on {DataElement BuyerImporterNumber (row 46) EDIPath=DELJIT.SG1.RFF.C506.1154(60:10:2)}
+Completed segment <DELJIT::BuyerPartyImporterNumber_RFF (SEG) RFF+ADZ:38-057251500' id=2349>
+
+Parsing #<segment (6) NAD+BY+5356613::16+...'>
+one-candidate = #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2353>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2354>, initargs = (:VALUE "BY")
+Cursor now on {DataElement BuyerPartyFunctionCode (row 35) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.3035(90:10)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2355>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2356>, initargs = (:VALUE "5356613")
+Cursor now on {DataElement BuyerPartyId (row 36) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082.3039(90:20:1)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2357>, initargs = (:VALUE "16")
+Cursor now on {DataElement BuyerCodeListAgency (row 37) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082.3055(90:20:3)}
+Made a <DELJIT::BuyerParty_NAD_C080 (COMP) id=2358>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerNameText (ELEM) id=2359>, initargs = (:VALUE "General Motors Corp.")
+Cursor now on {DataElement BuyerNameText (row 38) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C080.3036(90:40:1)}
+Made a <DELJIT::BuyerParty_NAD_C059 (COMP) id=2360>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerStreetAddress (ELEM) id=2361>, initargs = (:VALUE "300 Renaissance CTR    482-C13-C96")
+Cursor now on {DataElement BuyerStreetAddress (row 39) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C059.3042(90:50:1)}
+Made a <DELJIT::BuyerAddressCity (ELEM) id=2362>, initargs = (:VALUE "Detroit")
+Cursor now on {DataElement BuyerAddressCity (row 40) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.3164(90:60)}
+Made a <DELJIT::BuyerParty_NAD_C819 (COMP) id=2363>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerAddressState (ELEM) id=2364>, initargs = (:VALUE "MI")
+Cursor now on {DataElement BuyerAddressState (row 41) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C819.3229(90:70:1)}
+Made a <DELJIT::BuyerAddressPostcode (ELEM) id=2365>, initargs = (:VALUE "48265")
+Cursor now on {DataElement BuyerCountrySubEntity (row 42) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C819.3228(90:70:4)}
+Made a <DELJIT::BuyerAddressCountryCode (ELEM) id=2366>, initargs = (:VALUE "US")
+Cursor now on {DataElement BuyerAddressPostcode (row 43) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.3251(90:80)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+BY+5356613::16++General Moto... id=2353>
+
+Parsing #<segment (7) NAD+MF+DEADAOPE19KA...'>
+one-candidate = #<segm-ctr ManufacturerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=MF].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2367>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2368>, initargs = (:VALUE "MF")
+Cursor now on {DataElement BuyerAddressCountryCode (row 44) EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.3207(90:90)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2369>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2370>, initargs = (:VALUE "DEADAOPE19KAI")
+Cursor now on {DataElement ManufacturerPartyFunctionCode (row 47) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.3035(90:10)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2371>, initargs = (:VALUE "111")
+Cursor now on {DataElement ManufacturerPartyId (row 48) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C082.3039(90:20:1)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+MF+DEADAOPE19KAI::111' id=2367>
+
+Parsing #<segment (8) NAD+CL+++Spring Hil...'>
+one-candidate = #<segm-ctr PlaceOfDelivery_NAD EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2372>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2373>, initargs = (:VALUE "CL")
+Cursor now on {DataElement ManufacturerCodeListAgency (row 49) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C082.3055(90:20:3)}
+Warning: Mismatch in segm:
+     NIL
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+CL' id=2372>
+
+Parsing #<segment (9) LOC+7+::6'>
+one-candidate = #<segm-ctr PlaceOfDelivery_NAD EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2374>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2375>, initargs = (:VALUE "7")
+Cursor now on {DataElement ManufacturerNameText (row 50) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C080.3036(90:40:1)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2376>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2377>, initargs = (:VALUE "6")
+Cursor now on {DataElement ManufacturerStreetAddress (row 51) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C059.3042(90:50:1)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+7+6' id=2374>
+
+Parsing #<segment (10) NAD+CL++1601+Port o...'>
+one-candidate = #<segm-ctr PlaceOfDelivery_NAD EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2378>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2379>, initargs = (:VALUE "CL")
+Cursor now on {DataElement ManufacturerAddressCity (row 52) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.3164(90:60)}
+Warning: Mismatch in segm:
+     (DE-SEP Port of Charleston)
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Warning: Mismatch in segm:
+     NIL
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+CL' id=2378>
+
+Parsing #<segment (11) LOC+11+USCHS::6'>
+one-candidate = #<segm-ctr PlaceOfDelivery_NAD EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2380>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2381>, initargs = (:VALUE "11")
+Cursor now on {DataElement ManufacturerAddressState (row 53) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C819.3229(90:70:1)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2382>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2383>, initargs = (:VALUE "USCHS")
+Cursor now on {DataElement ManufacturerCountrySubentity (row 54) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.C819.3228(90:70:4)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2384>, initargs = (:VALUE "6")
+Cursor now on {DataElement ManufacturerAddressPostcode (row 55) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.3251(90:80)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+11+USCHS::6' id=2380>
+
+Parsing #<segment (12) NAD+SF+498994573::1...'>
+one-candidate = #<segm-ctr PlaceOfDelivery_NAD EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2385>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2386>, initargs = (:VALUE "SF")
+Cursor now on {DataElement ManufacturerAddressCountryCode (row 56) EDIPath=DELJIT.SG2[NAD.3035=MF].NAD.3207(90:90)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2387>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2388>, initargs = (:VALUE "498994573")
+Cursor now on {DataElement PlaceOfDeliveryNameFunctionCode (row 122) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD.3035(90:10)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2389>, initargs = (:VALUE "16")
+Cursor now on {DataElement PlaceOfDeliveryNameText (row 123) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].NAD.C080.3036(90:40:1)}
+Made a <DELJIT::BuyerParty_NAD_C080 (COMP) id=2390>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerNameText (ELEM) id=2391>, initargs = (:VALUE "Adam Opel GMBH")
+Cursor now on {DataElement PlaceOfDeliveryFunctionCode (row 124) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].LOC.3227(100:10)}
+Made a <DELJIT::BuyerParty_NAD_C059 (COMP) id=2392>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerStreetAddress (ELEM) id=2393>, initargs = (:VALUE "Mototren Kaiser OPEL Kreisel")
+Cursor now on {DataElement PlaceOfDeliveryLocationCodeTerm (row 125) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].LOC.C517.3225(100:20:1)}
+Made a <DELJIT::BuyerAddressCity (ELEM) id=2394>, initargs = (:VALUE "Kaiserslautren")
+Cursor now on {DataElement PlaceOfDeliveryCodeListAgency (row 126) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=7].LOC.C517.3055(100:20:3)}
+Made a <DELJIT::BuyerParty_NAD_C819 (COMP) id=2395>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerAddressState (ELEM) id=2396>, initargs = (:VALUE "RHINELAND-PALATINATE")
+Cursor now on {DataElement PortOfDischargeNameFunctionCode (row 112) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].NAD.3035(90:10)}
+Made a <DELJIT::BuyerAddressPostcode (ELEM) id=2397>, initargs = (:VALUE "67663")
+Cursor now on {DataElement PortOfDischargeDockCodeText (row 114) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].NAD.C517.3124(90:30:1)}
+Made a <DELJIT::BuyerAddressCountryCode (ELEM) id=2398>, initargs = (:VALUE "DE")
+Cursor now on {DataElement PortOfDischargeNameText (row 113) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].NAD.C080.3036(90:40:1)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+SF+498994573::16++Adam Opel ... id=2385>
+
+Parsing #<segment (13) NAD+ST+964475875::1...'>
+one-candidate = #<segm-ctr PortOfDischarge_LOC EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].LOC(100)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2399>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2400>, initargs = (:VALUE "ST")
+Cursor now on {DataElement PortOfDischargeLocationFunctionCode (row 115) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].LOC.3227(100:10)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2401>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2402>, initargs = (:VALUE "964475875")
+Cursor now on {DataElement PortOfDischargeLocationCodeTerm (row 116) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].LOC.C517.3225(100:20:1)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2403>, initargs = (:VALUE "16")
+Cursor now on {DataElement PortOfDischargeLocationCodeAgency (row 117) EDIPath=DELJIT.SG2[NAD.3035=CL,LOC.3327=11].LOC.C517.3055(100:20:3)}
+Made a <DELJIT::BuyerParty_NAD_C080 (COMP) id=2404>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerNameText (ELEM) id=2405>, initargs = (:VALUE "Integrated Logistics Mngt, Inc")
+Cursor now on {DataElement ShipFromPartyFunctionCode (row 15) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.3035(90:10)}
+Made a <DELJIT::BuyerParty_NAD_C059 (COMP) id=2406>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerStreetAddress (ELEM) id=2407>, initargs = (:VALUE "3836 Royal Park Blvd")
+Cursor now on {DataElement ShipFromPartyId (row 16) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C082.3039(90:20:1)}
+Made a <DELJIT::BuyerAddressCity (ELEM) id=2408>, initargs = (:VALUE "Spring Hill")
+Cursor now on {DataElement ShipFromCodeListAgency (row 17) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C082.3055(90:20:3)}
+Made a <DELJIT::BuyerParty_NAD_C819 (COMP) id=2409>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerAddressState (ELEM) id=2410>, initargs = (:VALUE "TN")
+Cursor now on {DataElement ShipFromNameText (row 18) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C080.3036(90:40:1)}
+Made a <DELJIT::BuyerAddressPostcode (ELEM) id=2411>, initargs = (:VALUE "37174")
+Cursor now on {DataElement ShipFromAddressStreetAndNumber (row 19) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C059.3042(90:50:1)}
+Made a <DELJIT::BuyerAddressCountryCode (ELEM) id=2412>, initargs = (:VALUE "US")
+Cursor now on {DataElement ShipFromAddressCity (row 20) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.3164(90:60)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+ST+964475875::16++Integrated... id=2399>
+
+Parsing #<segment (14) NAD+UD+87203456::16...'>
+one-candidate = #<segm-ctr ShipToParty_NAD EDIPath=DELJIT.SG2[NAD.3035=ST].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2413>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2414>, initargs = (:VALUE "UD")
+Cursor now on {DataElement ShipFromAddressState (row 21) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C819.3229(90:70:1)}
+Made a <DELJIT::BuyerParty_NAD_C082 (COMP) id=2415>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerPartyId (ELEM) id=2416>, initargs = (:VALUE "87203456")
+Cursor now on {DataElement ShipFromCountrySubEntity (row 22) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.C819.3228(90:70:4)}
+Made a <DELJIT::BuyerCodeListAgency (ELEM) id=2417>, initargs = (:VALUE "16")
+Cursor now on {DataElement ShipFromAddressPostcode (row 23) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.3251(90:80)}
+Made a <DELJIT::BuyerParty_NAD_C080 (COMP) id=2418>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerNameText (ELEM) id=2419>, initargs = (:VALUE "General Motors Corp.            c/o Coughlin Logistics")
+Cursor now on {DataElement ShipFromAddressCountryCode (row 24) EDIPath=DELJIT.SG2[NAD.3035=SF].NAD.3207(90:90)}
+Made a <DELJIT::BuyerParty_NAD_C059 (COMP) id=2420>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerStreetAddress (ELEM) id=2421>, initargs = (:VALUE "41775 Ecorse Rd")
+Cursor now on {DataElement ShipToPartyFunctionCode (row 5) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.3035(90:10)}
+Made a <DELJIT::BuyerAddressCity (ELEM) id=2422>, initargs = (:VALUE "Bellville")
+Cursor now on {DataElement ShipToPartyId (row 6) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C082.3039(90:20:1)}
+Made a <DELJIT::BuyerParty_NAD_C819 (COMP) id=2423>, initargs = (:CONTENT NIL)
+Made a <DELJIT::BuyerAddressState (ELEM) id=2424>, initargs = (:VALUE "MI")
+Cursor now on {DataElement ShipToCodeListAgency (row 7) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C082.3055(90:20:3)}
+Made a <DELJIT::BuyerAddressPostcode (ELEM) id=2425>, initargs = (:VALUE "48111")
+Cursor now on {DataElement ShipToConsigneeNameText (row 8) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C080.3036(90:40:1)}
+Made a <DELJIT::BuyerAddressCountryCode (ELEM) id=2426>, initargs = (:VALUE "US")
+Cursor now on {DataElement ShipToAddressStreetAndNumber (row 9) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C059.3042(90:50:1)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+UD+87203456::16++General Mot... id=2413>
+
+Parsing #<segment (15) SEQ'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2427>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2428>, initargs = (:VALUE "40")
+Cursor now on {DataElement ShipToAddressCity (row 10) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.3164(90:60)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+40' id=2427>
+
+Parsing #<segment (16) PAC'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2429>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2430>, initargs = (:VALUE "22")
+Cursor now on {DataElement ShipToAddressCountryState (row 11) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C819.3229(90:70:1)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+22' id=2429>
+
+Parsing #<segment (17) PCI'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2431>, initargs = NIL
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD' id=2431>
+
+Parsing #<segment (18) LIN+1++12688415:IN'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2432>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2433>, initargs = (:VALUE "1")
+Cursor now on {DataElement ShipToAddressCountrySubEntity (row 12) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.C819.3228(90:70:4)}
+Warning: Mismatch in segm:
+     (CP-SEP IN)
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Warning: Mismatch in segm:
+     NIL
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+1' id=2432>
+
+Parsing #<segment (19) ALI'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2434>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2435>, initargs = (:VALUE "DE")
+Cursor now on {DataElement ShipToAddressPostcode (row 13) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.3251(90:80)}
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+DE' id=2434>
+
+Parsing #<segment (20) FTX+AAR+++This carg...'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2436>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2437>, initargs = (:VALUE "AAR")
+Cursor now on {DataElement ShipToAddressCountryCode (row 14) EDIPath=DELJIT.SG2[NAD.3035=ST].NAD.3207(90:90)}
+Warning: Mismatch in segm:
+     NIL
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+AAR' id=2436>
+
+Parsing #<segment (21) RFF+ON:1765398:18'>
+one-candidate = #<segm-ctr UltimateConsigneeParty_NAD EDIPath=DELJIT.SG2[NAD.3035=UD].NAD(90)> 
+Select-segment selects #<segm-ctr BuyerParty_NAD EDIPath=DELJIT.SG2[NAD.3035=BY].NAD(90)>
+Made a <DELJIT::BuyerParty_NAD (SEG) NAD' id=2438>, initargs = NIL
+Made a <DELJIT::BuyerPartyFunctionCode (ELEM) id=2439>, initargs = (:VALUE "ON")
+Cursor now on {DataElement UltimateConsigneePartyFunctionCode (row 25) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.3035(90:10)}
+Warning: Mismatch in segm:
+     (CP-SEP 18)
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Warning: Mismatch in segm:
+     NIL
+     #<comp-ctr BuyerParty_NAD_C082 EDIPath=DELJIT.SG2[NAD.3035=BY].NAD.C082(90:20)>
+Completed segment <DELJIT::BuyerParty_NAD (SEG) NAD+ON' id=2438>
+
+Parsing #<segment (22) QTY+113:352:PCS'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2440>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2441>, initargs = (:VALUE "113")
+Cursor now on {DataElement UltimateConsigneePartyId (row 26) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C082.3039(90:20:1)}
+Warning: Mismatch in segm:
+     (CP-SEP PCS)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+113' id=2440>
+
+Parsing #<segment (23) DTM+17:200708111200...'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2442>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2443>, initargs = (:VALUE "17")
+Cursor now on {DataElement UltimateConsigneeCodeListAgency (row 27) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C082.3055(90:20:3)}
+Warning: Mismatch in segm:
+     (CP-SEP 204)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+17' id=2442>
+
+Parsing #<segment (24) QTY+21:352:PCS'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2444>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2445>, initargs = (:VALUE "21")
+Cursor now on {DataElement UltimateConsigneeNameText (row 28) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C080.3036(90:40:1)}
+Warning: Mismatch in segm:
+     (CP-SEP PCS)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+21' id=2444>
+
+Parsing #<segment (25) QTY+12:352:PCS'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2446>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2447>, initargs = (:VALUE "12")
+Cursor now on {DataElement UltimateConsigneeStreetAddress (row 29) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C059.3042(90:50:1)}
+Warning: Mismatch in segm:
+     (CP-SEP PCS)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+12' id=2446>
+
+Parsing #<segment (26) DTM+11:200707091200...'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2448>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2449>, initargs = (:VALUE "11")
+Cursor now on {DataElement UltimateConsigneeAddressCity (row 30) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.3164(90:60)}
+Warning: Mismatch in segm:
+     (CP-SEP 204)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+11' id=2448>
+
+Parsing #<segment (27) QTY+1:352:PCS'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2450>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2451>, initargs = (:VALUE "1")
+Cursor now on {DataElement UltimateConsigneerAddressState (row 31) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C819.3229(90:70:1)}
+Warning: Mismatch in segm:
+     (CP-SEP PCS)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+1' id=2450>
+
+Parsing #<segment (28) QTY+52:1:PCS'>
+one-candidate = #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)> 
+Select-segment selects #<segm-ctr Item_SEQ EDIPath=DELJIT.SG4.SEQ(160)>
+Made a <DELJIT::Item_SEQ (SEG) SEQ' id=2452>, initargs = NIL
+Made a <DELJIT::ActionRequest (ELEM) id=2453>, initargs = (:VALUE "52")
+Cursor now on {DataElement UltimateConsigneeCountrySubEntity (row 32) EDIPath=DELJIT.SG2[NAD.3035=UD].NAD.C819.3228(90:70:4)}
+Warning: Mismatch in segm:
+     (CP-SEP PCS)
+     NIL
+Warning: Mismatch in segm:
+     NIL
+     NIL
+Completed segment <DELJIT::Item_SEQ (SEG) SEQ+52' id=2452>
+#<Population MyDELJIT (of DELJIT) members:117>
+
+

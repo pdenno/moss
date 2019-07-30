@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">AP1 </FONT><FONT SIZE="+1">Alternate Parts</FONT><BLOCKQUOTE>To transmit identifying numbers, values and descriptive information related to the use of alternate parts</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/124.htm">124</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1321.htm">1321</A></TD>
+<TD WIDTH="300"><A HREF="../de/1321.htm">Condition Indicator</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/156.htm"> 156</A></TD>
+<TD WIDTH="300"><A HREF="../de/156.htm">State or Province Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/236.htm"> 236</A></TD>
+<TD WIDTH="300"><A HREF="../de/236.htm">Price Identifier Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/954.htm"> 954</A></TD>
+<TD WIDTH="300"><A HREF="../de/954.htm">Percentage as Decimal</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/116.htm"> 116</A></TD>
+<TD WIDTH="300"><A HREF="../de/116.htm">Postal Code</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>3/15</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/116.htm"> 116</A></TD>
+<TD WIDTH="300"><A HREF="../de/116.htm">Postal Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>3/15</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/744.htm"> 744</A></TD>
+<TD WIDTH="300"><A HREF="../de/744.htm">Print Option Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/1470.htm">1470</A></TD>
+<TD WIDTH="300"><A HREF="../de/1470.htm">Number</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>N0</TD><TD>1/9</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/380.htm"> 380</A></TD>
+<TD WIDTH="300"><A HREF="../de/380.htm">Quantity</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>R</TD><TD>1/15</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/61.htm">  61</A></TD>
+<TD WIDTH="300"><A HREF="../de/61.htm">Free-form Information</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/30</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/234.htm"> 234</A></TD>
+<TD WIDTH="300"><A HREF="../de/234.htm">Product/Service ID</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/48</TD></TR>
+<TR><TD>13</TD>
+<TD><A HREF="../de/352.htm"> 352</A></TD>
+<TD WIDTH="300"><A HREF="../de/352.htm">Description</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/80</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">C0706 - If AP107 is present, then AP106 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">AP102 is the primary disclosure State or Province.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">AP104 is the minimum savings percent.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">AP105 is the minimum savings dollars.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">AP106 is the beginning zip code of a range for aftermarket parts.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">AP107 is the ending zip code of a range for aftermarket parts.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">AP108 is the print disclosure switch.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">AP109 is the maximum number of suppliers allowed.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">10</FONT></TD><TD><FONT SIZE="-2">AP110 is the vehicle age delimiter.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">AP111 is the matrix name used.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">12</FONT></TD><TD><FONT SIZE="-2">AP112 is the Certified Aftermarket Parts Association (CAPA) part number.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">13</FONT></TD><TD><FONT SIZE="-2">AP113 is the Certified Aftermarket Parts Association (CAPA) part description.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

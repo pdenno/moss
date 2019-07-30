@@ -1,0 +1,142 @@
+     </fo:table-body>
+
+<!-- Row 3 ... I span the two columns (entire display width), and put a table in the cell. --> 
+     <fo:table-body>
+      <fo:table-row  height='4.5cm' width='19.5cm'> <!-- measured -->
+       <fo:table-cell>
+        <fo:block>
+        <!-- =========================================================================================== -->
+
+         <fo:table  border-style='outset' border-width='1pt'>
+          <fo:table-column column-number='1'/>
+          <fo:table-column column-number='2'/>
+          <fo:table-column column-number='3'/>
+          <fo:table-column column-number='4'/>
+          <fo:table-body>
+           <fo:table-row>  
+
+          <!-- LHS: Freight Forwarder -->
+          <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+                         number-rows-spanned='3' number-columns-spanned='2'>
+           <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+            Freight Forwarder (name, address, tax reference)</fo:block>
+            </fo:table-cell> 
+
+            <!-- UCR -->
+            <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+                           number-columns-spanned='2' >
+              <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+               Unique Consignment Reference</fo:block>
+              <fo:block> Something like a UCR?</fo:block>
+            </fo:table-cell>
+           </fo:table-row>
+
+	   <fo:table-row>
+             <!-- Country of Origin -->
+             <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+                            >
+                <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+                 Country of Origin</fo:block>
+                <fo:block> CountryOfOrigin</fo:block>
+             </fo:table-cell>
+
+             <!-- Country of Destination -->
+             <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+                            >
+              <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+               Country of Destination</fo:block>
+              <fo:block> CountryOfDest</fo:block>
+             </fo:table-cell>
+
+             <!-- Terms of Delivery -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='before'>
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Terms of delivery</fo:block>
+              <fo:block margin-left='.05in'>TermsOfDelivery</fo:block>
+             </fo:table-cell>
+
+             <!-- Relevant location -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='before'> 
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Relevant Location</fo:block>
+              <fo:block margin-left='.05in'>DeliveryLocation</fo:block>
+             </fo:table-cell>
+         </fo:table-row>  <!-- End of freight forwarder box --> 
+
+         <fo:table-row> 
+
+           <!-- Empty row LHS --> 
+          <fo:table-cell border-style='inset' border-width='1pt' display-align='after'
+                         height='.85cm' number-columns-spanned='2'> <!-- measured -->
+           <fo:block></fo:block>
+           </fo:table-cell>
+
+           <!-- Empty row RHS --> 
+           <fo:table-cell border-style='inset' border-width='1pt' display-align='after'
+                          height='.85cm' number-columns-spanned='2'> <!-- measured -->
+               <fo:block></fo:block>
+              </fo:table-cell>
+
+             </fo:table-row> 
+
+             <fo:table-row display-align='after'>  <!-- Transport mode and mean / port of loading --> 
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                Transport mode and means</fo:block>
+               <fo:block>ModeOfTransport</fo:block>
+              </fo:table-cell>
+
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline text-align='left'>Port of Loading</fo:inline>
+                <fo:inline text-align='right' space-start='1.8cm'>UN/LOCODE</fo:inline>
+		</fo:block>
+               <fo:block>PortOfLoading</fo:block>
+              </fo:table-cell>
+
+             <!-- Terms of payment -->
+             <fo:table-cell height='1.0in' border-style='inset' border-width='0pt' display-align='center'>
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+              Terms of Payment</fo:block>
+              <fo:block margin-left='.05in'>TermsOfPayment</fo:block>
+             </fo:table-cell>
+
+             <!-- Transaction currency -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='center'>
+	       <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                Transaction currency</fo:block>
+	       <fo:block margin-left='.05in'>TransactionCurrency</fo:block>
+              </fo:table-cell>
+
+             </fo:table-row> 
+
+             <!-- Port of discharge / Final Place of delivery --> 
+             <fo:table-row width='1cm' display-align='after' border-width='0pt'>  
+              <fo:table-cell width='1cm' border-style='inset' border-width='1pt' border-bottom='0pt'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline>Port of Discharge</fo:inline>
+                <fo:inline space-start='1.5cm'>UN/LOCODE</fo:inline>
+               </fo:block>
+               <fo:block>PortOfDischarge</fo:block>
+              </fo:table-cell>
+
+              <fo:table-cell width='1cm' border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline>FinalPlaceOfDelivery</fo:inline>
+                <fo:inline space-start='1.3cm'>UN/LOCODE</fo:inline>
+                </fo:block>
+               <fo:block>FinalPlaceOfDelivery</fo:block>
+              </fo:table-cell>
+
+               <!-- Empty row RHS --> 
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'
+	                     height='.85cm' number-columns-spanned='2'> <!-- measured -->
+               <fo:block></fo:block>
+              </fo:table-cell>
+
+             </fo:table-row> 
+            </fo:table-body>
+           </fo:table>
+          </fo:block>
+        </fo:table-cell>
+      </fo:table-row> <!-- Row 3 -->

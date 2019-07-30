@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">S4S </FONT><FONT SIZE="+1">Security Header Level 2</FONT><BLOCKQUOTE>To initiate the beginning of a secured area and to provide the parameters needed for authentication or encryption of a transaction set</BLOCKQUOTE>
+<BLOCKQUOTE><B>CONTROL SEGMENT</B></BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD><FONT SIZE="-1">None</FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1621.htm">1621</A></TD>
+<TD WIDTH="300"><A HREF="../de/1621.htm">Security Version/Release Identifier Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>6/6</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/990.htm"> 990</A></TD>
+<TD WIDTH="300"><A HREF="../de/990.htm">Security Type Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/824.htm"> 824</A></TD>
+<TD WIDTH="300"><A HREF="../de/824.htm">Security Originator Name</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/825.htm"> 825</A></TD>
+<TD WIDTH="300"><A HREF="../de/825.htm">Security Recipient Name</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/991.htm"> 991</A></TD>
+<TD WIDTH="300"><A HREF="../de/991.htm">Authentication Key Name</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/992.htm"> 992</A></TD>
+<TD WIDTH="300"><A HREF="../de/992.htm">Authentication Service Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../cm/C050.htm">C050</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C050.htm">Certificate Look-up Information</A></TD>
+<TD></TD>
+<TD>O</TD><TD><TR><TD>08</TD>
+<TD><A HREF="../cm/C031.htm">C031</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C031.htm">Encryption Key Information</A></TD>
+<TD></TD>
+<TD>X</TD><TD><TR><TD>09</TD>
+<TD><A HREF="../cm/C032.htm">C032</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C032.htm">Encryption Service Information</A></TD>
+<TD></TD>
+<TD>X</TD><TD><TR><TD>10</TD>
+<TD><A HREF="../de/995.htm"> 995</A></TD>
+<TD WIDTH="300"><A HREF="../de/995.htm">Length of Data</A></TD>
+<TD></TD>
+<TD>X</TD><TD>N</TD><TD>1/18</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/1700.htm">1700</A></TD>
+<TD WIDTH="300"><A HREF="../de/1700.htm">Transformed Data</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>B</TD><TD>1/1E+16</TD></TR></TD></TR></TD></TR></TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">P0506 - If either S4S05 or S4S06 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">P08091011 - If either S4S08, S4S09, S4S10 or S4S11 are present, then the others are required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">If S4S02 is "AA", "BB", "AC", or "BC", then S4S05 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">If S4S02 is "BB", "EE", "AC", or "EC", then S4S08 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">If S4S02 is "CC" then S4S09 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">The first set of characters in DE 1700, with a length defined by the C03208 value (DE 1704), is the initialization vector (IV).  The IV is followed by a stream of data, whose length is equal to S4S10 minus C03208.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">X9 has a required minimum length of four characters for S4S03 (security originator). No mechanism, or registration method, is provided by X9 or X12 to guarantee uniqueness of the identifier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">X9 has a required minimum length of four characters for S4S04 (security recipient). No mechanism, or registration method, is provided by X9 or X12 to guarantee uniqueness of the identifier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">In S4S05, the special name "01234567890ABCDEF" is reserved for the hexadecimal value 01234567890ABCDEF (i.e., a fixed, non-secret value) to provide a well-known value for data-integrity testing only.</FONT></TD></TR></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

@@ -1,0 +1,18 @@
+
+
+;;; =====================
+;;; "2008-04-02 12:18:12"
+;;; =====================
+
+Reviewing the possibility of using the ModelMorf files as regression tests for my work. 
+It might be useful to produce from my tooling, exactly the same diagnostic output that
+ModelMorf produces, and then write a regression tester tool that calls both and
+compares the results. 
+
+For each of the XMI files in this directory:
+
+(1) Replace the Package element with a model element.
+(2) Replace the ownedType elements with ownedMember elements
+(3) Replace type="Class" with type="uml:Class"
+
+Time to use more XSLT?

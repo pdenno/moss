@@ -1,0 +1,135 @@
+
+<!-- DO NOT ADD A DOCTYPE.
+	It messes things up in Netscape 6.2 (and doubtless in other browsers as well) 
+        POD: I got this from http://www.quirksmode.org/js/events_mouse.html -->
+
+<html lang="en">
+<head>
+<title>Event example</title>
+<link rel="stylesheet" href="../quirksmode.css">
+<link rel="up" href="contents.html">
+<style>
+body,td {	font: 12px arial,helvetica;}
+
+#container {
+	position: relative;
+	margin-left: -20px;
+}
+
+#ev1,#ev2,#ev3,#ev4 {
+	position: absolute;
+	top: 30px;
+	left: 20px;
+	color: #666666;
+	border-width: 1px;
+	border-style: solid;
+	border-color: #000000;
+	background-color: #ffffff;
+}
+#ev1 {width: 250px; height: 250px;}
+#ev2 {width: 200px; height: 200px;}
+#ev3 {width: 150px; height: 150px;}
+#ev4 {width: 100px; height: 100px;}
+
+td.keeptrack {color: #DEE7F7;}
+
+table.data {width: 50%;}
+
+</style>
+ <script language="javascript" type="text/javascript" src="eventexample.js"/>
+<style>
+b.warning {color: #cc0000;}
+
+#testlayer {position: absolute;
+	top: 0px;
+	left: 0px;
+	background: #0000cc;
+	width: 10px;
+	z-index: 100;
+}
+</style>
+
+</head>
+
+<body bgcolor="#ffffff">
+
+<div id="testlayer">&nbsp;</div>
+
+<h2>Event example</h2>
+
+<div id="header"></div>
+
+<div class="floater">
+<p>Especially when you check the &#8220;targets&#8221; checkbox, but also when you don&#8217;t,
+<b class="warning">Opera 5 may crash viciously</b>.Opera 6 is safe, as far as I know.</p>
+<p>In <B>Opera 6 Linux</B> the events only work when you click/mouseover a <em>text</em></p>
+<p>Checking the 'type/misc' checkbox causes problems in <b>Safari</b>. The background colour
+switching doesn't work too well, either. Since this browser doesn't have JavaScript error messages
+I don't have a prayer of solving the problem.</p>
+</div>
+
+<form>Show
+<input type="checkbox" name="theType"> type/misc
+<input type="checkbox" name="theTargets"> targets
+<input type="checkbox" name="theMouse"> mouse stuff
+<input type="checkbox" name="theKeys"> key stuff
+</form>
+
+<!-- width attribute overruled by CSS in NN6/IE5.5Win/Op6. Good!
+	Now it only works in NN4, which is the only browser that needs it -->
+
+<table class="data" cellpadding=5 cellspacing=5 align=right width=400>
+	<tr><TH>Event model</TH><TH>Present?</TH><TH>Add</TH><TH>Remove</TH></tr>
+	<tr><td>onmouseup ev1-ev3</td><td class="keeptrack" id="on">Yes</td>
+		<td><a href="javascript:addEvents('on')">Register event</a></td>
+		<td><a href="javascript:removeEvents('on')">Remove event</a></td>
+	</tr>
+	<tr><td>addEventListener<BR>without capturing  ev1-ev3</td>
+		<td class="keeptrack" id="listenerfalse">Yes</td>
+		<td><a href="javascript:addEvents('listener',false)">Register event</a></td>
+		<td><a href="javascript:removeEvents('listener',false)">Remove event</a></td>
+	</tr>
+	<tr><td>addEventListener<BR>with capturing ev1-ev3</td>
+		<td class="keeptrack" id="listenertrue">Yes</td>
+		<td><a href="javascript:addEvents('listener',true)">Register event</a></td>
+		<td><a href="javascript:removeEvents('listener',true)">Remove event</a></td>
+	</tr>
+	<tr><td>attachEvent ev1-ev3</td>
+		<td class="keeptrack" id="attach">Yes</td>
+		<td><a href="javascript:addEvents('attach')">Register event</a></td>
+		<td><a href="javascript:removeEvents('attach')">Remove event</a></td>
+	</tr>
+	<tr><td>mouseover on ev3</td><td class="keeptrack" id="mouseover">Yes</td>
+		<td><a href="javascript:addEvents('mouseover')">Register event</a></td>
+		<td><a href="javascript:removeEvents('mouseover')">Remove event</a></td>
+	</tr>
+	<tr><td>keyup on document</td><td class="keeptrack" id="keyup">Yes</td>
+		<td><a href="javascript:addEvents('keyup')">Register event</a></td>
+		<td><a href="javascript:removeEvents('keyup')">Remove event</a></td>
+	</tr>
+	<tr>
+		<td COLSPaN=4>
+		<a href="#" onClick="testIt()">Execute the onmouseup function of ev1</a><br /><Br />
+
+
+		</td>
+	</tr>
+</table>
+
+<div id="container">
+<div id="ev1">This is div id="ev1"<br><br><br>
+	<br><br><br><br><br><br>
+	<div id="ev2">This is div id="ev2"<br><br><br><br><br><br><br>
+		<div id="ev3">This is div id="ev3"<br>test text<br><br><br><br><br><br>
+			<div id="ev4">This is div id="ev4"<br/ ><br /><br />
+				<span style="background: #00cc00; padding: 10px;">span</span>
+				<br>
+			</div>
+
+		</div>
+	</div>
+</div>
+</div>
+<div id="writeroot">&nbsp;</div>
+</body>
+</html>

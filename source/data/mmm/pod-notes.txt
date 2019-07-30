@@ -1,0 +1,11 @@
+
+;;; ===========================
+;;; "2008-04-21 10:34:05"
+;;; ===========================
+
+1) I stripped MessageMetamodel.Core: from the name of types.
+2) I removed encoding="ASCII" from <?xml version="1.0"? encoding="ASCII">
+
+The .contains property is on StructuredContentModel, not ContentModel. 
+The problem here is that the xsi:type attribute was ignored. 
+xsi:type should have caused this to create a StructuredContentModel, not type supertype. 

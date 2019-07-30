@@ -1,0 +1,62 @@
+<h1>Expresso for Linux</h1>
+
+
+
+
+<table border='0' cellpadding='10' cellspacing='10'>
+<tr>
+<td>
+This page provides an Expresso executable for Linux, and associated files for its use: 
+<a href='/moss/static/expresso.tar.gz'>expresso.tar.gz</a>. It has very little 
+to do with the MOSS project.
+<p/>
+The disclaimers on the left hand side of this page apply to this work.
+<p/>
+New executables will be provided occassionally. Check the change log below to 
+determine whether you have the currently release. You can compare that date 
+against the executable date found under the menu item "Help" ... "About."
+</td>
+<td> <img src='/moss/static/expresso-screenshot-600x400.png' />
+</tr>
+</table>
+
+<h2>Requirements</h2>
+Expresso requires the GTK+ libraries. Your system probably already has these.
+
+<h2>Installation</h2>
+ 
+<ol>
+  <li>Downloaded the zipped tar file.
+  <li>Unpack the file: tar zvxf expresso.tar.gz. 
+      This will create a directory ./expresso-distrib/</li>
+
+  <li><strong>Necessary only if your system doesn't have libglitz.so, or libpangocairo.so.</strong> 
+      In a shell type:<br/>
+      <tt>export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:your-expresso-distrib/lib</tt><br/>
+      For example, if I placed expresso-distrib in my home directory, I'd execute:<br/>
+      <tt>export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/home/pdenno/expresso-distrib/lib</tt>
+<!--
+  <li>Move the file libcellsgtk.so to any directory where your system looks for
+      library files. (/usr/local/lib/ is typically such a directory). 
+      Note: On RedHat and SuSE systems, at least, the list of such directories is found 
+      in the file /etc/ld.so.conf. </li>
+-->
+  <li>Execute expresso.exe and try loading the example project provided in the subdirectory
+      lib/demo/requirements-mapping. See the notes under The 'Help' menu item 'Quick Help' for 
+      details about how to run the example. Note that to see the results of Express-X mapping,
+      you should use the 'Data' menu item 'Show Instances.'
+  <li>Let me know if you have any problems: peter.denno@nist.gov
+</ol>
+
+<h2>Changelog</h2>
+
+<ul>
+  <li> <strong>2007-03-13</strong> Moved libpangocairo.so out of the way. Added features to save data sets and compiled EXPRESS, generally cleaned up.</li>
+  <li> <strong>2007-02-28</strong> Added libpangocairo.so to things provided in the lib directory.</li>
+  <li> <strong>2007-02-27</strong> Fixed (I think) a problem finding libraries. Also, new GUI features.</li>
+  <li> <strong>2007-02-16</strong> Fixed bug in GUI code that caused crashing (still a bit fragile though).</li>
+  <li> <strong>2007-02-12</strong> Initial release.</li>
+</ul>
+
+
+

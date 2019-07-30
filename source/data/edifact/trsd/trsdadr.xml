@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<HTML><HEAD><META HTTP-EQUIV="Author" CONTENT="Claudio; Meza, e-Business Team"><META HTTP-EQUIV="Description" CONTENT="United Nations EDIFACT Directories on the WWW"><META HTTP-EQUIV="Keywords" CONTENT="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport"><TITLE>UN/EDIFACT Segment: ADR Release: D.05B</TITLE></META></META></META></HEAD>
+<PRE><BODY><TABLE WIDTH="460" BORDER="0"><TR><TD ALIGN="center" VALIGN="top"><BR>    <FONT SIZE="+1" COLOR="000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>    United Nations Directories <BR>for Electronic Data Interchange for<BR>     Administration, Commerce and Transport</BR></BR></B></FONT><BR><BR><IMG SRC="../pictures/unlog1.gif" WIDTH="142" HEIGHT="116" BORDER="0"> <BR><FONT SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>UN/EDIFACT</B></FONT>
+ </BR></IMG></BR></BR></BR></TD></TR></TABLE>
+<P><P>
+<B>      Change indicators</B>
+
+        a plus sign (+)    for an addition
+        an asterisk (*)    for an amendment to structure
+        a hash sign (#)    for changes to names
+        a vertical bar (|) for changes to text for descriptions,
+                           notes and functions
+        a minus sign (-)   for a deletion
+        an X sign (X)      for marked for deletion
+
+
+<H3>       ADR  ADDRESS</H3>
+
+       Function: To specify an address.
+
+010    <A HREF="../trcd/trcdc817.htm">C817</A> ADDRESS USAGE                              C    1
+       <A HREF="../tred/tred3299.htm">3299</A>  Address purpose code                      C      an..3
+       <A HREF="../tred/tred3131.htm">3131</A>  Address type code                         C      an..3
+       <A HREF="../tred/tred3475.htm">3475</A>  Address status code                       C      an..3
+
+020    <A HREF="../trcd/trcdc090.htm">C090</A> ADDRESS DETAILS                            C    1
+       <A HREF="../tred/tred3477.htm">3477</A>  Address format code                       M      an..3
+       <A HREF="../tred/tred3286.htm">3286</A>  Address component description             M      an..70
+       <A HREF="../tred/tred3286.htm">3286</A>  Address component description             C      an..70
+       <A HREF="../tred/tred3286.htm">3286</A>  Address component description             C      an..70
+       <A HREF="../tred/tred3286.htm">3286</A>  Address component description             C      an..70
+       <A HREF="../tred/tred3286.htm">3286</A>  Address component description             C      an..70
+
+030    <A HREF="../tred/tred3164.htm">3164</A> CITY NAME                                  C    1 an..35
+
+040    <A HREF="../tred/tred3251.htm">3251</A> POSTAL IDENTIFICATION CODE                 C    1 an..17
+
+050    <A HREF="../tred/tred3207.htm">3207</A> COUNTRY NAME CODE                          C    1 an..3
+
+060    <A HREF="../trcd/trcdc819.htm">C819</A> COUNTRY SUB-ENTITY DETAILS                 C    5
+       <A HREF="../tred/tred3229.htm">3229</A>  Country sub-entity name code              C      an..9
+       <A HREF="../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF="../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+       <A HREF="../tred/tred3228.htm">3228</A>  Country sub-entity name                   C      an..70
+
+070    <A HREF="../trcd/trcdc517.htm">C517</A> LOCATION IDENTIFICATION                    C    5
+       <A HREF="../tred/tred3225.htm">3225</A>  Location name code                        C      an..35
+       <A HREF="../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF="../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+       <A HREF="../tred/tred3224.htm">3224</A>  Location name                             C      an..256
+
+<P><P><P>Segment ADR is used in the following Messages: <P><P>       <A HREF="../trmd/bmisrm_c.htm">BMISRM</A>    <A HREF="../trmd/buscrd_c.htm">BUSCRD</A>    <A HREF="../trmd/claset_c.htm">CLASET</A>    <A HREF="../trmd/copaym_c.htm">COPAYM</A>    <A HREF="../trmd/debrec_c.htm">DEBREC</A>    <A HREF="../trmd/dmrdef_c.htm">DMRDEF</A>    <A HREF="../trmd/icasrp_c.htm">ICASRP</A>
+<P>       <A HREF="../trmd/icsoli_c.htm">ICSOLI</A>    <A HREF="../trmd/impdef_c.htm">IMPDEF</A>    <A HREF="../trmd/ippoad_c.htm">IPPOAD</A>    <A HREF="../trmd/ippomo_c.htm">IPPOMO</A>    <A HREF="../trmd/isends_c.htm">ISENDS</A>    <A HREF="../trmd/japres_c.htm">JAPRES</A>    <A HREF="../trmd/jinfde_c.htm">JINFDE</A>
+<P>       <A HREF="../trmd/jobapp_c.htm">JOBAPP</A>    <A HREF="../trmd/jobcon_c.htm">JOBCON</A>    <A HREF="../trmd/jobmod_c.htm">JOBMOD</A>    <A HREF="../trmd/joboff_c.htm">JOBOFF</A>    <A HREF="../trmd/medpid_c.htm">MEDPID</A>    <A HREF="../trmd/medpre_c.htm">MEDPRE</A>    <A HREF="../trmd/medreq_c.htm">MEDREQ</A>
+<P>       <A HREF="../trmd/medrpt_c.htm">MEDRPT</A>    <A HREF="../trmd/medruc_c.htm">MEDRUC</A>    <A HREF="../trmd/procst_c.htm">PROCST</A>    <A HREF="../trmd/protap_c.htm">PROTAP</A>    <A HREF="../trmd/record_c.htm">RECORD</A>    <A HREF="../trmd/regent_c.htm">REGENT</A>    <A HREF="../trmd/relist_c.htm">RELIST</A>
+<P>       <A HREF="../trmd/sancrt_c.htm">SANCRT</A>    <A HREF="../trmd/socade_c.htm">SOCADE</A>    <A HREF="../trmd/ssimod_c.htm">SSIMOD</A>    <A HREF="../trmd/ssrech_c.htm">SSRECH</A>    <A HREF="../trmd/ssregw_c.htm">SSREGW</A>    <A HREF="../trmd/wkgrdc_c.htm">WKGRDC</A>    <A HREF="../trmd/wkgrre_c.htm">WKGRRE</A>
+<P><P>    <CENTER><FONT SIZE="-1" COLOR="#0000BD" FACE="arial, Helvetica"><A HREF="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <BR> <BR> <A HREF="http://www.unece.org"> UN Economic Commission for Europe</A><BR> Palais des Nations, CH-1211 Geneva 10, Switzerland <BR> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <A HREF="mailto:TradeMaster@unece.org">TradeMaster@unece.org</A><BR><BR><A HREF="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</A></BR></BR></BR></BR></BR></BR></FONT></CENTER></P></P></P></P></P></P></P></P></P></P></P></P></P></BODY></PRE></HTML>

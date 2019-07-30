@@ -1,0 +1,721 @@
+<fo:root xmlns:xsl='http://www.w3.org/1999/XSL/Transform' xmlns:fo='http://www.w3.org/1999/XSL/Format'>
+ <fo:layout-master-set>
+  <fo:simple-page-master master-name='9.5x11' 
+                         page-height='11in' 
+                         page-width='8.5in' 
+                         margin-left='1cm' 
+                         margin-right='1cm'>
+     <fo:region-body margin-top='0.2in' margin-bottom='0.2in' />
+   </fo:simple-page-master>
+ </fo:layout-master-set>
+
+<!--
+ POD ToDo: (1) separate fo:static-content 
+           (2) have a region-before for the title.
+           (3) use apply-templates for line item content.
+           (4) Apparently, text-align on fo:inline has no effect in FOP (thus space-start='3.2in' etc.)
+               text-align on fo:block works, but blocks are arranged vertically.
+-->
+
+ <fo:page-sequence master-reference='9.5x11'>
+
+  <fo:flow flow-name='xsl-region-body'>  
+   <fo:block>
+   <!-- Title of document (this way because I don't know what I'm doing.) -->
+   <fo:block-container>
+    <fo:block width='19.5cm'>
+      <fo:inline font-size='12pt' text-align='start'>AIAG MOSS Proof-of-Concept</fo:inline>
+      <fo:inline font-size='14pt' text-align='right' space-start='3.2in'>COMMERCIAL INVOICE</fo:inline>
+    </fo:block>
+   </fo:block-container>
+
+   <!-- ================ THE TABLE ============================================== -->
+
+    <fo:table width='100%' 
+              border-style='outset' 
+              border-width='1pt' 
+              font-size='9pt'>
+     <fo:table-column column-width='100%'/>
+     <fo:table-body>
+      <fo:table-row>
+       <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+        <fo:block>
+
+       <!-- =========================================================================================== -->
+       <!-- First Row of Top-level-table: Two Column table for Seller and Six boxes on RHS ============ -->
+         <fo:table width='100%' border-style='outset' border-width='1pt'>
+          <fo:table-column column-width='50%'/>
+          <fo:table-column column-width='50%'/>
+          <fo:table-body>
+           <fo:table-row  height='2.3cm'> <!-- measured -->
+
+	    <!-- Seller -->
+            <fo:table-cell border-style='none' border-width='1pt' display-align='before'>
+             <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+              Seller (name, address, tax reference)</fo:block>
+             <fo:block>
+              <fo:list-block provisional-distance-between-starts='10pt' provisional-label-separation='10pt'>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipFromNameText</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipFromAddressStreetAndNumber</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block-container margin-left='0pt'> <!-- City is indented too far, so this. -->
+                  <fo:block margin-left='10pt'> <!-- City is indented too far, so this. -->
+                    <fo:inline>City</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>ZIP</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>CountryCode</fo:inline>
+                  </fo:block>
+		 </fo:block-container>
+               </fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipFromPartyID</fo:block></fo:list-item-body></fo:list-item>
+              </fo:list-block></fo:block>
+
+           </fo:table-cell>
+
+          <fo:table-cell border-style='inset' border-width='0pt' display-align='before'>
+            <fo:block>
+            <!-- Table Table Table Table Table Table Table Table Table Table Table Table Table Table  -->
+            <!-- Table 6 boxes ... -->
+              <fo:table border-style='outset' border-width='0pt'> <!-- Troublesome -->
+               <fo:table-column column-width='50%'/>
+               <fo:table-column column-width='50%'/>
+               <fo:table-body>
+
+                <fo:table-row border-width='0pt'>
+		  <!-- Invoice Number -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+                  <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                   Invoice Number</fo:block>
+                  <fo:block margin-left='.05in'>MessageNumber</fo:block>
+                 </fo:table-cell>
+
+		  <!-- Blank cell in upper LH corner -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+		 <fo:block/> </fo:table-cell>
+               </fo:table-row>
+
+               <fo:table-row>
+		  <!-- Invoice Date -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+                  <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                   Invoice date (yyyy-mm-dd)</fo:block>
+                  <fo:block margin-left='.05in'>MessageIssueDtm</fo:block>
+                 </fo:table-cell>
+
+        	  <!-- Seller's Reference -->
+                  <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+		   <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                    Seller's reference</fo:block>
+		    <fo:block margin-left='.05in'>SellerRefNumber</fo:block>
+                  </fo:table-cell>
+               </fo:table-row>
+
+                <fo:table-row border-width='0pt'>
+		  <!-- Buyer's Reference -->
+                 <fo:table-cell border-style='inset' border-right='1pt' border-bottom='0pt' display-align='center'>
+                  <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                   Buyer's reference</fo:block>
+                 <fo:block margin-left='.05in'>BuyersRefNum</fo:block>
+                 </fo:table-cell>
+
+        	  <!-- Other Reference -->
+                 <fo:table-cell border-style='inset' border-width='0pt' display-align='center'>
+		  <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                   Other Reference</fo:block>
+		    <fo:block margin-left='.05in'>OtherRefNumber</fo:block>
+                 </fo:table-cell>
+             </fo:table-row>
+            </fo:table-body>
+           </fo:table>  <!-- End table for 6 boxes Table Table Table Table Table Table-->
+
+            </fo:block>
+           </fo:table-cell>
+          </fo:table-row>
+         </fo:table-body>
+        </fo:table>  <!-- End table for Seller and 6 boxes -->
+
+       </fo:block>
+      </fo:table-cell>
+     </fo:table-row>
+
+<!-- Row 2 -->
+    <fo:table-row>
+     <fo:table-cell>
+      <fo:block>
+       <!-- =========================================================================================== -->
+       <!-- Second row of top-level table, A table of Consignee and Buyer                               -->
+         <fo:table width='100%' border-style='outset' border-width='1pt'>
+          <fo:table-column column-width='50%'/>
+          <fo:table-column column-width='50%'/>
+          <fo:table-body>
+
+	    <!-- Consignee -->
+           <fo:table-row height='2.35cm'> <!-- measured -->
+            <fo:table-cell border-style='none' border-width='1pt' display-align='before'>
+             <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+              Consignee (name, address, tax reference)</fo:block>
+             <fo:block>
+              <fo:list-block provisional-distance-between-starts='10pt' provisional-label-separation='10pt'>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToConsigneeNameText</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToAddressStreetAndNumber</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block-container margin-left='0pt'> <!-- City is indented too far, so this. -->
+                  <fo:block margin-left='10pt'> <!-- City is indented too far, so this. -->
+                    <fo:inline>City</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>ZIP</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>CountryCode</fo:inline>
+                  </fo:block>
+		 </fo:block-container>
+               </fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToPartyId</fo:block></fo:list-item-body></fo:list-item>
+              </fo:list-block></fo:block>
+
+           </fo:table-cell>
+
+	    <!-- Buyer -->
+            <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+             <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+              Buyer (name, address, tax reference)</fo:block>
+             <fo:block>
+              <fo:list-block provisional-distance-between-starts='10pt' provisional-label-separation='10pt'>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>BuyerNameText</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>BuyerStreetAddress</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block-container margin-left='0pt'> <!-- City is indented too far, so this. -->
+                  <fo:block margin-left='10pt'> <!-- City is indented too far, so this. -->
+                    <fo:inline>City</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>ZIP</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>CountryCode</fo:inline>
+                  </fo:block>
+		 </fo:block-container>
+               </fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>BuyerPartyId</fo:block></fo:list-item-body></fo:list-item>
+              </fo:list-block></fo:block>
+
+       </fo:table-cell>
+      </fo:table-row>
+     </fo:table-body>
+    </fo:table>
+    </fo:block> 
+   </fo:table-cell>
+  </fo:table-row>
+
+
+
+<!-- Row 3 -->  <!-- This could be done more straightforwardly without separate LHS/RHS tables! -->
+                <!-- Use number-rows-spanned ... -->
+    <fo:table-row>
+     <fo:table-cell>
+      <fo:block>
+       <!-- =========================================================================================== -->
+       <!-- Third row of top-level table, FREIGHT FORWARD, UCR etc. (MESSY)                              -->
+         <fo:table width='100%' border-style='outset' border-width='1pt'>
+          <fo:table-column column-width='50%'/>
+          <fo:table-column column-width='50%'/>
+          <fo:table-body>
+           <fo:table-row height='4.5cm'>  <!-- measured -->
+
+	    <!-- LHS: Freight Forwarder  and other boxes-->
+            <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+ 	    <fo:block>
+            <fo:table width='100%' border-style='outset' border-width='1pt'>
+             <fo:table-column column-width='50%'/>
+             <fo:table-column column-width='50%'/>
+             <fo:table-body>
+
+             <!-- Freight forwarder -->
+             <fo:table-row height='2.35cm'>  <!-- measured -->
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+	                     number-columns-spanned='2'>
+               <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+                Freight Forwarder (name, address, tax reference)</fo:block>
+               <fo:block>
+              <fo:list-block provisional-distance-between-starts='10pt' provisional-label-separation='10pt'>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToConsigneeNameText</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'>
+                 <fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToAddressStreetAndNumber</fo:block></fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block-container margin-left='0pt'> <!-- City is indented too far, so this. -->
+                  <fo:block margin-left='10pt'> <!-- City is indented too far, so this. -->
+                    <fo:inline>City</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>ZIP</fo:inline> <fo:inline>, </fo:inline>
+                    <fo:inline>CountryCode</fo:inline>
+                  </fo:block>
+		 </fo:block-container>
+               </fo:list-item-body></fo:list-item>
+
+               <fo:list-item>
+                <fo:list-item-label end-indent='label-end()'><fo:block /></fo:list-item-label>
+                <fo:list-item-body start-indent='body-start()'>
+                 <fo:block>ShipToPartyId</fo:block></fo:list-item-body></fo:list-item>
+              </fo:list-block>
+ 	     </fo:block>
+            </fo:table-cell> 
+            </fo:table-row>  <!-- End of freight forwarder box --> 
+
+             <fo:table-row width='2.4cm'> 
+               <!-- Empty row --> 
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'
+	                     height='.85cm' number-columns-spanned='2'> <!-- measured -->
+               <fo:block></fo:block>
+              </fo:table-cell>
+             </fo:table-row> 
+
+             <fo:table-row display-align='after'>  <!-- Transport mode and mean / port of loading --> 
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                Transport mode and means</fo:block>
+               <fo:block>ModeOfTransport</fo:block>
+              </fo:table-cell>
+
+              <fo:table-cell border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline text-align='left'>Port of Loading</fo:inline>
+                <fo:inline text-align='right' space-start='1.8cm'>UN/LOCODE</fo:inline>
+		</fo:block>
+               <fo:block>PortOfLoading</fo:block>
+              </fo:table-cell>
+             </fo:table-row> 
+
+             <!-- Port of discharge / Final Place of delivery --> 
+             <fo:table-row width='1cm' display-align='after' border-width='0pt'>  
+              <fo:table-cell width='1cm' border-style='inset' border-width='1pt' border-bottom='0pt'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline>Port of Discharge</fo:inline>
+                <fo:inline space-start='1.5cm'>UN/LOCODE</fo:inline>
+               </fo:block>
+               <fo:block>PortOfDischarge</fo:block>
+              </fo:table-cell>
+
+              <fo:table-cell width='1cm' border-style='inset' border-width='1pt' display-align='after'>
+               <fo:block font-size='6pt' margin-top='.5mm' margin-left='.1cm'>
+                <fo:inline>FinalPlaceOfDelivery</fo:inline>
+                <fo:inline space-start='1.3cm'>UN/LOCODE</fo:inline>
+                </fo:block>
+               <fo:block>FinalPlaceOfDelivery</fo:block>
+              </fo:table-cell>
+             </fo:table-row> 
+
+
+
+           </fo:table-body>
+          </fo:table>
+          </fo:block>
+          </fo:table-cell> <!-- Cell containing Freigt forwarder and other boxes on LHS -->
+
+
+            <!-- RHS ================================================== -->
+	    <!-- UCR, ETC -->
+           <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+	   <fo:block>
+            <fo:table width='100%' border-style='outset' border-width='1pt'>
+               <fo:table-column column-width='50%'/>
+               <fo:table-column column-width='50%'/>
+               <fo:table-body>
+                <!-- UCR -->
+                <fo:table-row>
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'
+                                number-columns-spanned='2'>
+                    <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+                    Unique Consignment Reference</fo:block>
+                   <fo:block> Something like a UCR?</fo:block>
+                </fo:table-cell>
+               </fo:table-row>
+
+                <!-- Country of Origin / Country of Destination -->
+                <fo:table-row>
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+                    <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+                    Country of Origin</fo:block>
+                   <fo:block> CountryOfOrigin</fo:block>
+                </fo:table-cell>
+
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+                    <fo:block font-size='6pt' margin-top='.05in' margin-left='.05in'>
+                    Country of Destination</fo:block>
+                   <fo:block> CountryOfOrigin</fo:block>
+                </fo:table-cell>
+               </fo:table-row>
+
+            <!-- =============================================-->
+            <!-- Four fields, no borders  -->
+            <fo:table-row>
+             <!-- Terms of delivery -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='before'>
+               <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Terms of delivery</fo:block>
+               <fo:block margin-left='.05in'>TermsOfDelivery</fo:block>
+             </fo:table-cell>
+
+             <!-- Relevant location -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='before'> 
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Relevant Location</fo:block>
+              <fo:block margin-left='.05in'>DeliveryLocation</fo:block>
+             </fo:table-cell>
+            </fo:table-row>
+
+           <fo:table-row >
+             <!-- Terms of payment -->
+             <fo:table-cell height='1.0in' border-style='inset' border-width='0pt' display-align='center'>
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+              Terms of Payment</fo:block>
+              <fo:block margin-left='.05in'>TermsOfPayment</fo:block>
+             </fo:table-cell>
+
+             <!-- Transaction currency -->
+             <fo:table-cell border-style='inset' border-width='0pt' display-align='center'>
+	       <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+                Transaction currency</fo:block>
+	       <fo:block margin-left='.05in'>TransactionCurrency</fo:block>
+              </fo:table-cell>
+           </fo:table-row>
+
+              </fo:table-body>
+             </fo:table>
+            </fo:block>
+
+       </fo:table-cell>
+      </fo:table-row>
+
+<!-- Row 4 -->
+    <fo:table-row>
+     <fo:table-cell number-columns-spanned='2'>
+     <fo:block>
+       <fo:table>
+          <fo:table-column column-width='20%'/>
+          <fo:table-column column-width='40%'/>
+          <fo:table-column/>
+          <fo:table-column/>
+          <fo:table-column/>
+        <fo:table-body>
+	<fo:table-row height='2.75cm'>
+
+          <fo:table-cell> <!-- shipping marks -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+               Shipping Marks; Transport Unit ID</fo:block>
+  	      <fo:block>ShippingMarks</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell> <!-- No and kind of packages -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+               No. and Kind of Packages; Shipping Description of Goods</fo:block>
+  	      <fo:block>DescOfGoods</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell> <!-- Commodity Code -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+               Commodity Code</fo:block>
+  	      <fo:block>Commodity Code</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell> <!-- Total Gross Wt (kg) -->
+	  <fo:block>
+           <fo:table>
+             <fo:table-column/>
+	    <fo:table-body>
+
+             <fo:table-row  height='1.2cm'>
+              <fo:table-cell>
+                <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+                 Total Gross Weight (kg)</fo:block>
+  	        <fo:block>GrossWeight</fo:block>
+              </fo:table-cell>
+             </fo:table-row>
+
+             <fo:table-row>
+              <fo:table-cell>
+                <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+                 Total Net Weight (kg)</fo:block>
+  	        <fo:block>Net Weight</fo:block>
+              </fo:table-cell>
+             </fo:table-row>
+            </fo:table-body>
+           </fo:table>
+          </fo:block>
+
+          </fo:table-cell>
+
+          <fo:table-cell> <!-- Total Cube (m3) -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='0pt'>
+               Total Cube (m3)</fo:block>
+  	      <fo:block>ShippingMarks</fo:block>
+          </fo:table-cell>
+
+         </fo:table-row>
+	</fo:table-body>
+        </fo:table>
+       </fo:block>
+     </fo:table-cell>
+    </fo:table-row> <!-- Row 4 -->
+
+
+
+<!-- Row 5 -->
+
+    <fo:table-row  border-width='1pt'>
+     <fo:table-cell border-style='inset' border-width='1pt' number-columns-spanned='2'>
+     <fo:block>
+       <fo:table border-style='outset' border-width='1pt'>
+          <fo:table-column column-width='15%'/>
+          <fo:table-column column-width='35%'/>
+          <fo:table-column column-width='5%'/>
+          <fo:table-column column-width='15%'/>
+          <fo:table-column/>
+          <fo:table-column/>
+          <fo:table-column/>
+        <fo:table-body>
+	<fo:table-row height='6cm' border-style='outset' border-width='1pt'> <!-- measured -->
+
+          <fo:table-cell border-style='inset' border-width='1pt'> <!-- Item / Packages -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Item / Packages</fo:block>
+  	      <fo:block>PartNumber</fo:block>
+          </fo:table-cell>
+
+           <!-- Item Description, Product Code, Transport Unit ID -->
+          <fo:table-cell border-style='inset' border-width='1pt' border-right='0pt'> 
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Item Description, Product Code, Transport Unit ID</fo:block>
+  	      <fo:block>DescOfGoods</fo:block>
+          </fo:table-cell>
+
+         <!-- Origin -->  
+          <fo:table-cell border-style='inset' border-width='1pt' border-left='0pt' border-right='0pt'> 
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Origin</fo:block>
+  	      <fo:block>Org</fo:block>
+          </fo:table-cell>
+
+         <!-- Commodity Code -->  
+          <fo:table-cell border-style='inset' border-width='1pt' border-left='0pt'> 
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Commodity Code</fo:block>
+  	      <fo:block>Commodity Code</fo:block>
+          </fo:table-cell>
+
+         <!-- Quantity -->  
+          <fo:table-cell border-style='inset' border-width='1pt'> <!-- Quantity -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Quantity</fo:block>
+  	      <fo:block>Quantity</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell border-style='inset' border-width='1pt'> <!-- Unit Price -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Unit Price</fo:block>
+  	      <fo:block>Unit Price</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell border-style='inset' border-width='1pt'> <!-- Amount -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in'>
+               Amount</fo:block>
+  	      <fo:block>Amount</fo:block>
+          </fo:table-cell>
+
+         </fo:table-row>
+	</fo:table-body>
+        </fo:table>
+       </fo:block>
+     </fo:table-cell>
+    </fo:table-row> <!-- Row 5 -->
+
+
+<!-- Row 6 -->
+    <fo:table-row border-width='1pt'>
+     <fo:table-cell number-columns-spanned='2'>
+     <fo:block>
+       <fo:table>
+          <fo:table-column column-width='65%'/>
+          <fo:table-column column-width='15%'/>
+          <fo:table-column/>
+        <fo:table-body>
+	<fo:table-row height='3.7cm' border-width='1pt'> <!-- measured 6.5cm total -->
+
+          <fo:table-cell number-columns-spanned='2'> <!-- Invoice Clauses -->
+              <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+               Invoice clauses</fo:block>
+  	      <fo:block>PartNumber</fo:block>
+          </fo:table-cell>
+
+          <fo:table-cell> <!-- Total Amount, etc -->
+            <fo:block>
+
+             <fo:table>
+              <fo:table-column/>
+	      <fo:table-body>
+
+	       <fo:table-row border-style='inset' border-width='1pt'> <!-- Total Amount -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Total Amount (Gross)</fo:block>
+    	         <fo:block>TotalAmount</fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row border-style='inset' border-width='1pt'> <!-- Discount -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Discount</fo:block>
+    	         <fo:block>Discount</fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row border-style='inset' border-width='1pt'> <!-- Delivery Charges -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Delivery Charges</fo:block>
+    	         <fo:block>DeliveryCharges</fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row border-style='inset' border-width='1pt'> <!-- Tax -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Tax</fo:block>
+    	         <fo:block>Tax</fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row border-style='inset' border-width='1pt'> <!-- Total Amount Due -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Total Amount Due</fo:block>
+    	         <fo:block>TotalAmountDue</fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+             </fo:table-body>
+            </fo:table>
+
+           </fo:block>
+          </fo:table-cell>
+         </fo:table-row> <!-- large area for invoice clauses -->
+
+	<fo:table-row height='.6cm' border-width='1pt'>    <!-- empty (wasted) area -->
+	<fo:table-cell><fo:block> </fo:block></fo:table-cell>
+        </fo:table-row>
+
+	<fo:table-row height='2cm' border-width='1pt'>    <!--mostly wasted area ('it is hereby') -->
+	<fo:table-cell><fo:block font-size='6pt' display-align='after'>It is hereby certified that this invoice shows the actual price of the goods described, that no other invoice has been or will be issued, and that all particulars are true and correct. </fo:block></fo:table-cell>
+
+	<fo:table-cell number-columns-spanned='2'><fo:block> <!-- Lower RHS signature boxes, etc. -->
+
+             <fo:table>
+              <fo:table-column/>
+	      <fo:table-body>
+
+	       <fo:table-row height='.7cm' border-style='inset' border-width='1pt'> <!-- Name of Signatory -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Name of Signatory</fo:block>
+    	         <fo:block> </fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row  height='.7cm' border-style='inset' border-width='1pt'> <!-- Place -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Place (+ISO Code) and Date of Issue (yyy-mm-dd)</fo:block>
+    	         <fo:block> </fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+
+	       <fo:table-row  height='.7cm' border-style='inset' border-width='1pt'> <!-- Signature -->
+                <fo:table-cell> 
+                 <fo:block font-size='6pt' margin-top='.02in' margin-left='.05in' border-width='1pt'>
+                  Signature</fo:block>
+    	         <fo:block> </fo:block>
+               </fo:table-cell>
+	      </fo:table-row>
+             </fo:table-body>
+            </fo:table>
+
+
+        </fo:block></fo:table-cell>
+
+
+        </fo:table-row>
+
+
+	</fo:table-body>
+        </fo:table>
+       </fo:block>
+     </fo:table-cell>
+    </fo:table-row> <!-- Row 6 -->
+
+     </fo:table-body>
+    </fo:table>
+   </fo:block>
+  </fo:table-cell>
+ </fo:table-row>
+
+
+  <!-- Close the main table -->
+    </fo:table-body>
+   </fo:table>
+
+
+  </fo:block>
+ </fo:flow>
+ </fo:page-sequence>
+</fo:root>

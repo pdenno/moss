@@ -1,0 +1,130 @@
+SU|||||||||
+|DELFOR/830||||DELFOR/830||||
+|DELJIT/862||||DELJIT/862||||
+|DELJIT/866||||DELJIT/866||||
+|PO||||PO||||PAS (ASN856)
+||ASN/856||||ASN/856|||
+||||(Transport Request)||Invoic||(Transport Request)|
+||||OGA docs||||OGA docs|
+||||Invoice*||||eDoc Invoice|
+||||BOL-shippers||||eDOC BOL|
+||||Export Dec||||eDOC ExDec|
+||||Packing List||||eDOC Despatch|
+||||||IFTMBF/300*|||
+3PL|||||||||
+|DELFOR/830||||DELFOR/830||||
+|DELJIT/862|204|Transport Request LCL||DELJIT/862|204|||
+|DELJIT/866||Invoice||DELJIT/866||||
+|PO||||PO||||
+|ASN/856||||ASN/856||||
+|||||INVOIC|||eDoc Invoice|
+|315||||315||||
+|214||||214||||
+|||||350*||||
+|||||IFTSAI/323||||
+IFC|||||||||
+|204|214|Shipper BOL||204|PAS/214||eDOC Packing List|PAS (214)
+|||Export Dec|||POD/214||eDoc Invoice|POD (214)
+|||Invoice|||||eDOCBOL|
+|||Packing List|||||eDOCExDec|
+FF|||||||||
+|ASN/856||||ASN/856||||
+|||Transport Request FCL||||Transport Request FCL||
+||||Consol Cont. Manifest|C-DESADV||||
+|||||ASC? 325?||||
+|||Invoice||INVOIC|||eDoc Invoice|
+|||Packing List|||||eDOC Packing List|
+|||Export Dec|||||eDOCExDec|
+||||Container Booking FCL||IFTMBF/300|||
+||IFTMIN/304||||IFTMIN/304|||
+|IFTMCS/310||||IFTMCS/310||||
+|IFTMAN/312|||Arrival Notice|IFTMAN/312||||Arrival Notice
+||204||||204|||
+|IFTSTA/315|IFTSTA/315|||IFTSTA/315|IFTSTA/315|||APD (315)
+|||||IFTSAI/323||||
+CC|||||||||
+|ASN|RECADV/861|Export Dec|Pre-Load List|ASN|C-DESADV||eDoc Invoice|RCC (RECADV)
+||C-DESADV|Invoice|Confirmed Load List||DESADV-1||eDOC Packing List|LOC (ASN1)
+|||Packing List|||||eDOCExDec|
+|||Shipper BOL||||||
+EC|||||||||
+|||Export Dec||EX1|CUSRES/350||eDOCExDec|HEC (350)
+||||||CUSRES/350|||CEC (350)
+|||Export Docs||||Export Docs||
+POD|||||||||
+|IFTMBC/301|CODECO/322|||IFTMBC/301|CODECO/322|||APD (322)
+||COARRI/322||||COARRI/322|||
+OCD|||||||||
+|||Rec. booking request||IFTMBF/300|IFTMBC/301|||
+||IFTMBC/301|||||||
+|||Consol Cont. Manifest*||IFTMIN/304||||
+|CODECO/322||||CODECO/322|IFTSTA/315|||APD (315)
+|COARRI/322||||COARRI/322|IFTSTA/315|||DOS (315)
+|CUSRES/350|309 Cmanifest|||CUSRES|309 Cmanifest|||
+|CAMIR|CUSCAR|||CUSRES/350|CUSCAR|||
+||IFTMCS/310|||CAMIR|IFTMCS/310|||
+||309 Cmanifest|||||||
+||CUSCAR|||||||
+OCA|||||||||
+||IFTMAN/312||||IFTMAN/312|||Arrival Notice
+||IFTMCS/310||||IFTMCS/310|||
+||309 Cmanifest||||309 Cmanifest|||
+||CUSCAR||||CUSCAR|||
+||858||||858|||
+|CUSRES/350||||CUSRES/350||||HIC (350)
+|CAMIR||||CAMIR||||CIC (350)
+|CATAIR||||CATAIR||||OPA (322)
+|CODECO/322|IFTSTA/315|||CODECO/322|IFTSTA/315|||OPA (315)
+IMC|||||||||
+|309 or Cuscar|CUSRES|||309 or Cuscar|CUSRES|||
+|CUSDEC|CAMIR|||CUSDEC|CAMIR|||
+|ABI/ACS Entry|CATAIR|||ABI/ACS Entry|CATAIR|||
+|ABI/ACSQP|350|||ABI/ACSQP|350|||HIC (350)
+||CUSRES||||CUSRES|||
+||CAMIR||||CAMIR|||
+||CATAIR||||CATAIR|||
+||350||||350|||CIC (350)
+POA|||||||||
+|309 Manifest|COARRI/322||||COARRI/322|||APA (322)
+|CUSRES||||CUSRES||||
+|CAMIR||||CAMIR||||
+|CATAIR||||CATAIR||||
+|350||||350||||HIC (350)
+|CUSRES||||CUSRES||||
+|CAMIR||||CAMIR||||
+|CATAIR||||CATAIR||||
+|350||||350||||CIC (350)
+||CODECO/322||||CODECO/322|||OPA (322)
+TC|||||||||
+|858|404/BOL|||858|404|||
+|204||||204||||
+||309 RR manifest|||||||
+||eTruck Manifest||CF7533 Manifest ||||eTruck Manifest|
+CB/SP|||||||||
+|ASN||||ASN||||
+|||Arrival Notice||IFTMAN/312||||
+|||Invoice||INVOIC|||eDOCInvoice|
+|||Packing List|||||eDOCdespatch|
+|||Bill of Lading||IFTMCS/310||||
+|||Consolidated Cont. Manifest||C-DESADV    (or ASC)||||
+|CUSRES||||CUSRES||||HIC/CIC (350)
+|350 Status||||350 Status||||HIC/CIC (350)
+|CATAIR||||CATAIR||||HIC/CIC (350)
+||CUSDEC||||CUSDEC|||
+||ABI/ACS Entry||||ABI/ACS Entry|||
+||ABI/ACSQP||||ABI/ACSQP|||
+|||OGA docs||||OGA docs||
+IC|||||||||
+|204||||204||||
+||214||||214|||PCP (214)
+||214||||214|||PDC (214)
+||214||||214|||DTD (214)
+|||Invoice||||||
+|||Packing List||||||
+||||CF7533 Manifest||||eTruck Manifest|
+DC|||||||||
+|ASN|315||||315|||ARR (315)
+|||Invoice|||861||eDOCInvoice|RCC (861)
+|||Packing List|||856||eDOCdespatch|LDC (856)
+||||||214|||PDC (214)
+||||||214|||DTD (214)(315)

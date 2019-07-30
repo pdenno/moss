@@ -1,0 +1,500 @@
+
+(in-package :edifactp)
+
+;;; Purpose: Convert the msg-neutral-msg to an instance of the message meta-model.
+
+#|
+   It might be reasonable to have provisions for extra data, 
+   that is, to create ElementContainers and CompositeContainer where 
+   "unanticipated" but EDIFACT-legal data exists. It is probably best to just push 
+   the string on the list and build the container while doing the validation. And it
+   is probably only something to do at the de-ctr comp-ctr level. Warn on unanticipated
+   segments, and (at least for now) don't traverse unanticipated segment groups. 
+
+   There are three kinds of 'containers' used here, it gets confusing:
+      (1) Container plan containers - from processing the data matrix.
+      (2) mn-segments - basically just lists from the parser
+      (3) Subtypes of EDIFACT:|Container|
+|#
+
+(defvar *mnm* nil "diagnostic mesg-neutral-msg")
+(defvar *current-container* nil "The msg-ctr or sgrp-ctr currently parsing into.")
+(defvar *model-sg* nil "The instance of edifact:|Container| or |Message| which
+     is currently being parsed into.")
+
+(defun edifact-post-process (msg-neutral-msg)
+  "Parse a msg-neutral-msg into an instance of a MOSS message."
+  (with-slots (payload-segments header-segments) msg-neutral-msg
+    (let ((msg-type 
+	   (when-bind (unb (find (find-class 'mn-header-unh) header-segments :key #'class-of))
+	     (slot-value unb 'msg-type))))
+      (if-bind (msg-ctr (gethash msg-type *container-plans*))    
+	(let* ((mofi:*model* (mofi:find-model :name msg-type)) 
+	       (mofi:*population* (mofi:ensure-model (format nil "My~A" msg-type) :force t
+						     :model-class 'mofi:population
+						     :model-n+1 mofi:*model*
+						     :source-file msg-neutral-msg
+						     :processing-results mofi:*results*)))
+	  (setf *model-sg* (make-instance 
+			    (find-class (intern (format nil "~Acontainer" msg-type)
+						msg-type))
+			    :ctr-ref msg-ctr
+			    :name (mofi:model-name mofi:*population*)))
+	  (setf *mnm* payload-segments)
+	  (setf *current-container* msg-ctr)
+	  ;; Set readers:*containers*, used by just-type
+	  (setf *containers* nil)
+	  (depth-first-search msg-ctr #'fail #'content
+			      :do #'(lambda (n) (push n *containers*)))
+	  (with-debugging (:post 5)
+	    (loop for mn-seg in payload-segments
+		  do  (parse-segment mn-seg)) )
+	  (validate-model mofi:*population*))
+	(error "Unrecognized message type: ~A. Parsing halted." msg-type)))))
+
+(defun validate-model (edifact-pop)
+  "Validate syntactic, and presence constraints on EDIFACT-POP
+   a population of a EDIFACT n+1 model."
+  (loop for m across (members edifact-pop) 
+	when (typep m 'edifact:|ElementContainer|) do
+	(validate-field-length m)
+	(validate-numeric-field m))
+  edifact-pop)
+
+(defun segment-of (elem)
+  "Return the Segment containing the argument data element, ELEM."
+  (if (typep (mof:%owner elem) 'edifact:|SegmentContainer|)
+      (mof:%owner elem)
+      (mof:%owner (mof:%owner elem))))
+
+(defun validate-field-length (elem)
+  "Warn when the data value length exceeds the maximum allowed."
+  (let* ((val (edifact:%value elem))
+	 (elem-name (edifact:%element-name elem)))
+    (when-bind (max (readers:edifact-field-length (get elem-name 'edifact::as-number)))
+      (when (and (stringp val)
+		 (> (length val) max))
+	(warn 'edi-exceed-field-length
+	      :property elem
+	      :elem-name (get elem-name 'edifact::as-number)
+	      :object (segment-of elem)
+	      :max-allowed max)))))
+
+;;; POD decimal?
+(defun validate-numeric-field (elem)
+  "Warn when a field that should be numeric doesn't look numeric."
+  (let ((val (edifact:%value elem))
+	(elem-name (edifact:%element-name elem)))
+    (when-bind (elem-num (get elem-name 'edifact::as-number))
+      (when (readers:edifact-numeric-p elem-num)
+	(unless (cl-ppcre:scan "^\\d+$" val)
+	  (warn 'edi-numeric-expected
+		:property elem
+		:elem-name (get elem-name 'edifact::as-number)
+		:object (segment-of elem)))))))
+
+(defun data-content-p (content)
+  "Returns true if the mnm.seg-content contains data."
+  (notevery #'keywordp content))
+
+(defun parse-segment (mn-seg)
+  "Select a |SegmentContainer| and populate with |ElementContainer|s 
+   and |CompositeContainers| using values from SEGMENT a mnm segment."
+  (dbg-message :post 5 "~5%Parsing ~A" mn-seg)
+  (when-bind (segm-ctr (select-segment mn-seg))
+    (dbg-message :post 5 "~%Selecting segm-ctr ~A" segm-ctr)
+    (populate-segm-ctr segm-ctr mn-seg))
+  (values))
+
+(defun mig-trigger-segments ()
+  "Return a list of segm-ctrs that are trigger segments for the MIG. Uses *containers*"
+  (mapcar #'(lambda (sgrp-ctr) (car (content sgrp-ctr)))
+	  (just-type 'sgrp-ctr)))
+
+(defun names-trigger-p (mn-seg)
+  "Returns true if mn-seg.mn-tag names a trigger segment." 
+   (member (mn-tag mn-seg) (mig-trigger-segments) 
+	   :test #'string= 
+	   :key #'(lambda (x) (string (tag x)))))
+
+(defun control-segment-p (mn-seg)
+  "Returns true if arg MN-SEG is a UNS segment control segment."
+  (string= (mn-tag mn-seg) "UNS"))
+	   
+
+(defun match-on-tag (mn-seg containers)
+  "Return those containers that have the same tag as MG-SEG"
+  (let ((tag (mn-tag mn-seg)))
+    (remove-if-not #'(lambda (c) (string= tag (string (tag c)))) containers)))
+
+#|	    
+Can test this by walking through the message and updating the msg-pos as you go. 
+
+Note that a trigger segment doesn't uniquely identify a segment in a message, 
+but I think it must in conjunction with knowledge of the current (where reading 
+is occurring) segment group. Thus *current-sgrp-ctr*. Segment group number can
+only increase or revert to nil on subsequent calls.
+
+To Do: The cardinality column values of the data matrix, should be carried in the
+       the "objects" (segments and segment groups) to which they apply. And this
+       column is specific to the message type. Reason: It might be useful to use the 
+       cardinality column data to eliminate the possibility that it is that 
+       trigger segment being referred to: If before that trigger segment there are 
+       segment groups and segments that are mandatory, then it cannot be the 
+       trigger segment to which this mn-seg refers. (Should also look at the 
+       ISO 9735 spec, to be certain that the selection conditions I'm referring to here 
+       are consistent with the spec...that it doesn't provide another, more syntactic
+       means to do this.)
+
+   Clause 12: "The UGH/UGT segment group shall be used in a message specification when it is 
+   not otherwise possible to ensure unambiguous identification of each message segment upon 
+   receipt THROUGH THE BASIS OF THE SEGMENT TAG AND THE SEGMENT'S POSITION IN THE TRANSFERRED 
+   MESSAGE (see annex C)." (POD: an element in UGH names the sg number)... that's pretty much
+   all it says on the topic, but I'm interpreting it to mean that if there is a mandatory
+   segment, non-target, prior to the segment, that's sufficient.
+
+Procedure to identify the segm-ctr:
+
+ (1) If mn-seg matches a non-trigger segment in *current-container* return it. 
+ (2) Else mn-seg must be a trigger segment.
+     (3) Identify, by mn-seg.tag, the sgrp-ctrs (and msg-ctr) where mn can reside. (Against MIG)
+     (4) Eliminate all segment-groups (but not nil) prior to *current-container* using sg-num.
+         Note that sg-num will decrement in this loop as the search backs outwards to parent sg-ctrs.
+         Include forward segment-groups for which the mn-seg is a trigger.
+     (5) On remaining segment-groups, use sg-qualifiers against mn-seg, and
+         other mn-seg.next(...next) to determine which sg-ctr we are in. 
+
+What the "'can't go back" condition on sg-num (see (4) below) means is that 
+the  only way to back to a lower sg-num is through popping up to the parent 
+in which the current segment is nested. 
+|#
+(defun select-segment (mn-seg)
+  "Return the segm-ctr that matches mn-seg, based on *current-container* and values
+   found in MN-seg and segments following MN-SEG in the file (used in sgrp-qualifying)."
+  (let (candidates consider)
+    (cond ((setf candidates (loop for can in 
+				  (setf consider 
+					(match-on-tag ; (1)
+					 mn-seg 
+					 (remove-if #'(lambda (x) (member x (mig-trigger-segments)))
+						    (just-type 'segm-ctr (content *current-container*)))))
+				  when (instance-qualifying-p mn-seg can) collect can))
+	   (if (cdr candidates) 
+	     (warn 'edi-ambiguity-in-instance-qualification
+		   :object mn-seg
+		   :considered consider)
+	     (car candidates)))
+	  ((not (or (names-trigger-p mn-seg) ; (2)
+		    (control-segment-p mn-seg)))
+	   (warn 'edi-no-match-on-tag :object mn-seg :tag (mn-tag mn-seg)))
+	  (t 
+	   (loop for container = *current-container* then (progn (dbg-message :post 5 "~% Nothing in sg ~A" 
+									      (sg-num container))
+								 (parent container))
+		 with sg-num = nil
+		 while container do
+		 (setf sg-num (sg-num container))
+		 (dbg-message :post 5 "~% sg-num = ~A" sg-num)
+		 (setf candidates
+		       (loop for can in 
+			     (setf consider
+				   (match-on-tag ; (3)
+				    mn-seg
+				    (mapcar #'(lambda (sgrp) (first (content sgrp)))
+					    (remove-if #'(lambda (sgrp) ; no going back to past segment groups 
+							   (< (sg-num sgrp) sg-num)) ; (4)
+						       (append
+							(forward-trigger sg-num (mn-tag mn-seg))
+							(just-type 'sgrp-ctr (content container)))))))
+			     when (sgrp-qualifying-p mn-seg can) ; (5)  No need to check instance-qualifiers...
+			     collect can))                       ; ...trigger is always M 1.
+		 when candidates return nil)
+	   ;; Entering new segment group (if candidates)...create an object for it too.
+	   (let ((chosen-segm
+		  (cond ((null candidates)
+			 (unless (control-segment-p mn-seg)
+			   (warn 'edi-no-match-on-qualifications :object mn-seg
+				 :considered consider)))
+			((cdr candidates)
+			 (let ((best-candidate (remove-duplicates (remove-if #'null candidates :key #'sg-qualifiers))))
+			   (cond ((cdr best-candidate)
+				  (warn "Ambiguous selection of target segment instance, segment ~A." mn-seg)
+				  (dbg-message :post 5 "~%candidates= ~{~%  ~A~}" best-candidate)
+				  (car best-candidate))
+				 (t (car candidates)))))
+			(t (car candidates)))))
+	     (when chosen-segm
+	       (let* ((sg (parent chosen-segm))
+		      (model-sg (make-instance (find-class (intern (readers::name sg) 
+								   (readers::msg-type sg)))
+					       :ctr-ref sg
+					       :segment-group-number (sg-num sg)))
+		      (parent-sg (last-object-of-type (parent sg)))) ; parent-sg may be a |MessageContainer|
+		 (dbg-message :post 5 "~% Putting ~A in owned-elements of ~A" model-sg parent-sg)
+		 (setf (mof:%owner model-sg) parent-sg)
+		 (setf *model-sg* model-sg)
+		 (setf *current-container* sg)))
+	     chosen-segm)))))
+
+(defun last-object-of-type (ctr)
+  "Find the most recently created member of the mofi:*population*
+  that has CTR as it's ctr-ref."
+  (let ((mems (members mofi:*population*)))
+    (loop for i from (1- (fill-pointer mems)) downto 0
+	  for obj = (aref mems i)
+	  when (eql ctr (edifact:%ctr-ref obj)) return obj)))
+
+(defun forward-trigger (sg-num tag)
+  "Return nil or a list of one sgrp-ctr in segment groups forward of 
+   SG-NUM (integer) that have TAG (a string) as a trigger."
+  ;; fwd-sg must be sorted because trigger elements are NOT unique 
+  ;; (might be unique at a given level of nesting, haven't checked)
+  (loop for fwd-sg in (sort (remove-if #'(lambda (sg) (<= (sg-num sg) sg-num))
+				       (just-type 'sgrp-ctr))
+			    #'< :key #'sg-num)
+	for segm = (car (content fwd-sg))
+	when (and segm
+		  (string= tag (string (tag segm))))
+	return (list fwd-sg)))
+
+;;; In almost all uses of x-qualifying-p this will return mn-seg!
+;(defun mn-seg-in-vicinity (mn-seg tag)
+;  "Search starting at MN-SEG for a mn-seg with tag TAG (a string)."
+;  (loop for i from 1 to 25
+;	for seg = mn-seg then (mn-next seg)
+;	when (string= (mn-tag seg) tag) return seg
+;	finally do (warn "No ~A segment in vicinity of ~A." tag mn-seg)))
+
+(defun segm-ctr-in-vicinity (segm-ctr tag)
+  "Return the first segm-ctr that is a sibling of SEGM-CTR and has
+   tag (string) TAG."
+  (if (string= (tag segm-ctr) tag)
+      segm-ctr
+      (find tag (remove-if-not #'(lambda (n) (after-p n segm-ctr))
+			       (just-type 'segm-ctr (content (parent segm-ctr))))
+	    :test #'string= :key #'tag)))
+
+(defun parent-at-sg-num (ctr sg-num)
+  "Return the parent container (a sgrp-ctr or msg-ctr) of CTR  at segment group SG-NUM."
+  (cond ((null ctr) (warn "No parent of ~A at sg-num ~A." ctr sg-num)) 
+	((null sg-num) ctr)
+	((equal sg-num (sg-num ctr)) ctr) ; nil or an integer
+	(t (parent-at-sg-num (parent ctr) sg-num))))
+
+;;; Note that this is only called while parsing an inner segment group, and it
+;;; is called with the outer segment group, which therefore has at least one 
+;;; segm-ctr instantiated. 
+(defun mn-segs-starting-at (sgrp-ctr &optional (len 25))
+  "SGRP-CTR.content contains segm-ctrs at least one of which must have been instantiated.
+   (A mn-seg.assigned-ctr references a segm-ctr in it). This returns a list of length <= LEN 
+   of mn-segs beginning at the first in the sgrp-ctr (first is already instantiated).
+   SGRP-CTR might be the msg-ctr."
+  ;; Find first container used. POD why am I having a hard time writing this? :
+  (if-bind (start-mn (loop for ctr in (readers::content sgrp-ctr)
+			   for mn-seg = (find ctr *mnm* :key #'assigned-ctr)
+			   when mn-seg return mn-seg))
+	   (loop for i from 1 to len
+		 for mn-seg = start-mn then (mn-next mn-seg)
+		 while mn-seg collect mn-seg)
+	   (error "No starting segment: ~A" sgrp-ctr)))
+
+;;; Typically this just returns mn-seg, or another nearby (can look forward(!) or back over mn-segs). 
+;;; 2008-05-24: But when the constraint concerns another (earlier) segment group, it goes there.
+(defun mn-at-constraint (mn-seg constraint segm-ctr)
+  "Return the mn-seg that is the concern of CONSTRAINT. 
+   If constraint.sg-num = segm-ctr.sg-num it, then it concerns this segment group:
+        If constraint.tag = mn-seg.tag, then return MN-SEG. 
+        Otherwise the constraint might concern another tag in this sg-grp. 
+   If not constraint.sg-num = segm-ctr.sg-num, then have to start the search
+   at the parent-at-sg-num of SEGM-CTR. That entails using assigned-ctr to
+   find your way to the mn-seg to return."
+  (dbind (sg-num tag exp) constraint
+    (declare (ignore exp))
+    (cond ((and (equal sg-num (sg-num segm-ctr))
+		(string= tag (mn-tag mn-seg))) mn-seg)
+	  ;; Here we just start with the current and look forward (POD OK?)
+	  ;; But can't the constraint mn-seg be anything in this segment group?
+	  ;; So that if there *is* a instantiated mn-seg in this sg-grp that
+	  ;; is before this one, should I fetch it????
+	  ((equal sg-num (sg-num segm-ctr)) 
+	   (loop for mn-test = mn-seg then (mn-next mn-test)
+		 for i from 1 to 20
+		 when (string= tag (mn-tag mn-test)) return mn-test))
+	  ;; Here we are going to a parent segment, the mn-seg we need to look
+	  ;; at is guaranteed to be already consumed. 
+	  (t (find tag (mn-segs-starting-at (parent-at-sg-num segm-ctr sg-num))
+		   :key #'mn-tag :test #'string=)))))
+
+;;; Note * : 2008-05-24: Typically the constraint concerns the segment group we are
+;;;          parsing in, but like in IFTMBF TSR, it could concern a parent segment group.
+;;;          (In IFTMBF TSR case, SG15 TSR info is only associated with SG10 NAD 3035=FW.)
+;;;          This is where use of mn-segment.assigned-ctr began. 
+(defun sgrp-qualifying-p (mn-seg segm-ctr)
+  "Return T if MN-SEG (and its mn-seg.next etc. as necessary) matches the 
+   sg-qualifier constraints of SEGM-CTR. Those constraints may require examining
+   mn-seg.next, (2008-05-24 ...and might require looking at parent SGs)." 
+  (if-bind (constraints (sg-qualifiers segm-ctr)) ;; Constraints look like (2 'NAD' '3035=BY').
+    (loop for c in constraints
+	  for exp = (third c)
+	  for ct-val = (second (split exp #\=))
+	  for mn-at-constraint = (mn-at-constraint mn-seg c segm-ctr) ; Note *
+	  for mn-val = (get-value-by-constraint mn-at-constraint 
+						(if (eql mn-seg mn-at-constraint) 
+						    segm-ctr
+						    (assigned-ctr mn-at-constraint))
+						c)
+	  unless ct-val do 
+	  (progn (warn "Segment qualification error on constraint ~A." exp)
+		 (return-from sgrp-qualifying-p nil))
+	  unless (and (stringp mn-val)
+		      (string= mn-val ct-val)) return nil
+	  finally return t)
+    ;; No constraints, return T...
+    t))
+
+(defun instance-qualifying-p (mn-seg segm-ctr)
+  "Returns T if the values in mn-segment pass the instance-qualifier conditions
+   of the argument SEGM-CTR." ; Constraints look like (2 'NAD' '3035=BY').
+  (if-bind (constraints (instance-qualifiers segm-ctr))
+    (loop for c in constraints
+	  for ct-val = (second (split (third c) #\=))
+	  for segm = mn-seg ; pod no need for 'vicinity' ?... 
+	  for mn-val = (get-value-by-constraint segm segm-ctr c) ;..or here?
+	  unless ct-val do 
+	  (progn (warn "Segment instance qualification error on constraint ~A." (third c))
+		 (return-from instance-qualifying-p nil))
+	  unless (and (stringp mn-val)
+		      (string= mn-val ct-val)) return nil
+	  finally return t)
+    ;; No constraints, return T...
+    t))
+
+(defun get-value-by-constraint (mn-seg segm-ctr constraint)
+  "Return the mn-de in mn-seg, if any, that is at the same position as the
+   element named in CONSTRAINT (searching thorugh SEGM-CTR for that position). 
+   CONSTRAINT is an sg-qualifiers or instance-qualifiers, eg (2 'NAD' '3035=BY').
+   We only need here the element number (e.g. the 3035)."
+  (let ((elem (first (split (third constraint) #\=))))
+    (setf elem (read-from-string elem nil 0))
+    (when-bind (de-ctr (find elem (de-content segm-ctr) :key #'elem-num :test #'=))
+      ;; found de-ctr with that correct element number...
+      (let ((elem-pos (pos-in-seg de-ctr))
+	    (celem-pos (pos-in-celem de-ctr)))
+	(when-bind (result (find-if #'(lambda (de) (and (= elem-pos (pos-in-seg de))
+							(= celem-pos (pos-in-celem de))))
+				    (mn-content mn-seg)))
+	  (mn-de-val result))))))
+
+(defmethod make-one ((ctr readers::container) parent &rest initargs)
+  "Create an instance of the argument container."
+  (let ((class-name (intern (readers::name ctr) (readers::msg-type ctr))))
+    (let ((result (apply #'make-instance class-name initargs)))
+      (typecase ctr
+	(segm-ctr (setf (edifact:%tag result) (tag ctr)))
+	(comp-ctr (setf (edifact:%composite-name result) (kintern (readers::celem-num ctr))))
+	(de-ctr   (setf (edifact:%element-name result) (kintern (format nil "E~A" (readers::elem-num ctr))))))
+      (setf (edifact:%ctr-ref result) ctr)
+      (setf (edifact:%edi-path result) (edipath-string ctr))
+      (setf (mof:%owner result) parent)
+      (dbg-message :post 5 "~%Made a ~S, initargs = ~S" result initargs)
+      result)))
+
+(defmethod insert-content ((ctr readers::container) value (parent edifact:|Container|))
+  "Create an ElementContainer or CompositeContainer for CTR.
+   Set mm-ctr.value = VALUE and push-last the new container into the 
+   parent Container."
+;  (format t "~%Inserting value ~A into ~A" value ctr)
+  (let ((mm-container (etypecase ctr
+			(de-ctr (make-one ctr parent :value value))
+			(comp-ctr (make-one ctr parent)))))
+    ;(push-last mm-container (edifact:%content parent))
+    mm-container))
+
+#+nil
+(defun tryme (segm-ctr mn-segm)
+  "Diagnosic to populate one segment container."
+  (with-debugging (:post 5)
+  (let* ((msg-type :invoic)
+	 (mofi:*model* (mofi:find-model :name msg-type)) 
+	 (mofi:*population* (mofi:ensure-model (format nil "My~A" msg-type) :force t
+					       :model-class 'mofi:population
+					       :model-n+1 mofi:*model*
+					       :processing-results mofi:*results*)))
+    (populate-segm-ctr segm-ctr mn-segm))))
+
+(defun populate-segm-ctr (segm-ctr mn-segm)
+  "Create the meta-model segment container and populate it."
+  (let ((tokens (copy-seq (mn-content mn-segm)))
+	(containers (copy-seq (content segm-ctr))) ; this is 'top-level' (some are comp-ctr).
+	(mm-segm (make-one segm-ctr *model-sg*)))
+    (setf (assigned-ctr mn-segm) segm-ctr)
+    (dbg-message :post 5 "~% containers = ~{~%       ~A~}" containers)
+    (dbg-message :post 5 "~% tokens = ~{~%        ~A~}" tokens)
+    (loop for ctr = (car containers)
+	  for token = (car tokens)
+	  for val = (and token (mn-de-val token))
+	  while (and tokens containers) do ; POD not good for repeating.
+	  (dbg-message :post 5 "~% token = ~A ctr = ~A" token ctr ) do
+	  (cond ((= (pos-in-seg token) (pos-in-seg ctr))
+		 (etypecase token
+		   (sa-mn-de ; comsumes one token
+		    (unless (or (typep ctr 'de-ctr)  (eql :ignore val))
+		      (warn "Position ~A: Stand-alone data. MOSS composite ~A expected." 
+			    (pos-in-seg ctr) (readers::name ctr)))
+		    (unless (eql :ignore val) (insert-content ctr val mm-segm))
+		    (pop tokens))
+		   (cp-mn-de ; comsumes (1,*) tokens. 
+		    (unless (or (typep ctr 'comp-ctr) (eql :ignore val))
+		      (error "Position: ~A: Composite data. MOSS Stand-alone ~A expected." 
+			     (pos-in-seg ctr) (readers::name ctr)))
+		    (setf tokens (populate-composite ctr mm-segm tokens mn-segm))))
+		 (pop containers))
+		(t ; Not something we are looking for. 
+		 (unless (eql :ignore val)
+		   (warn 'edi-no-mapping-for-value :object mn-segm :mn-de token))
+		 (pop tokens))))))
+
+(defun populate-composite (comp-ctr mm-segm tokens mn-segm)
+  "Populate the comp-ctr COMP-CTR with values form the list TOKENS.
+   return tokens not consumed"
+  (dbg-message :post 5 "~%==== Entering composite loop: ~A" comp-ctr)
+  (let ((containers (copy-seq (content comp-ctr)))
+	(mm-comp (insert-content comp-ctr nil mm-segm))
+	(pos-in-seg (pos-in-seg (car tokens))))
+    (loop for ctr = (car containers)
+	  for token = (car tokens)
+	  for val = (and token (mn-de-val token))
+	  while (and tokens containers (= pos-in-seg (pos-in-seg token))) do
+	  (dbg-message :post 5 "~% token = ~A ctr = ~A" token ctr)
+	  (cond ((= (pos-in-celem token) (pos-in-celem ctr))
+		 (unless (eql :ignore val) (insert-content ctr val mm-comp))
+		 (pop containers)
+		 (pop tokens))
+		(t ; Not something we are looking for. 
+		 (unless (eql :ignore val)
+		   (warn 'edi-no-mapping-for-value :object mn-segm :mn-de token))
+		 (pop tokens))))
+    (dbg-message :post 5 "~%----- Leaving composite loop with tokens: ~A" tokens)
+    tokens))
+
+;(declaim (inline after-p))
+(defun after-p (ctr1 ctr2)
+  "Return T if ctr1 is after ctr2 in the msg-ctr structure."
+  (and (not (eql ctr1 ctr2))
+       (eql ctr1 (second (sort-containers (list ctr1 ctr2))))))
+
+;;; There once was a tryme like this, but now I don't use peek-segm,
+;;; and no :eof. If you want to see what the sort looks like, print Kim's XML.
+#+nil
+(defun tryme ()
+  (setf *cursor* (car (readers::just-type 'msg-ctr)))
+  (loop for i from 1 to 500 until (eql *cursor* :eof) 
+	do (setf *cursor* (adv-cursor))))
+
+
+
+
+  
+
+
+  

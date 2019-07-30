@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">RU1 </FONT><FONT SIZE="+1">Retirement Board Detail</FONT><BLOCKQUOTE>To communicate information (from the United States Railroad Retirement Board to the employing carrier) pertinent to the processing of retirement claims</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/429.htm">429</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/535.htm"> 535</A></TD>
+<TD WIDTH="300"><A HREF="../de/535.htm">Rail Retirement Activity Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/93.htm">  93</A></TD>
+<TD WIDTH="300"><A HREF="../de/93.htm">Name</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/60</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/537.htm"> 537</A></TD>
+<TD WIDTH="300"><A HREF="../de/537.htm">Employment Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/545.htm"> 545</A></TD>
+<TD WIDTH="300"><A HREF="../de/545.htm">Unemployed Reason Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/574.htm"> 574</A></TD>
+<TD WIDTH="300"><A HREF="../de/574.htm">Claim Profile</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>14/14</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">If RU101 is code "A", then RU105 and RU107 are required. If RU101 is code "C", then RU105, RU106, RU107, RU108, and RU109 are required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">RU102 must be a nine-position social security number.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">RU104 will contain the employee's identifying number assigned by the employing carrier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">RU105 is the date the employee last worked (from Retirement Board Records). If RU105 is "S" then RU108 and RU109 are required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">RU108 is the beginning date for the claim.</FONT></TD></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

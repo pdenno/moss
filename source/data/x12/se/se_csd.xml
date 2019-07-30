@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">CSD </FONT><FONT SIZE="+1">Consolidated Shipment Invoice Data</FONT><BLOCKQUOTE>To specify the data relative to carrier invoices on consolidated shipments</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/223.htm">223</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/152.htm"> 152</A></TD>
+<TD WIDTH="300"><A HREF="../de/152.htm">Special Handling Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/128.htm"> 128</A></TD>
+<TD WIDTH="300"><A HREF="../de/128.htm">Reference Identification Qualifier</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/146.htm"> 146</A></TD>
+<TD WIDTH="300"><A HREF="../de/146.htm">Shipment Method of Payment</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/58.htm">  58</A></TD>
+<TD WIDTH="300"><A HREF="../de/58.htm">Amount Charged</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>N2</TD><TD>1/12</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/140.htm"> 140</A></TD>
+<TD WIDTH="300"><A HREF="../de/140.htm">Standard Carrier Alpha Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>2/4</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/50</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "SI", then CSD05 is the date the carrier picked up the shipment from the shipper.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "HAN", then CSD05 is the date the shipment delivered to the consolidator.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "LHS", then CSD05 is the date the carrier picked up the shipment from the consolidator.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "SI", then CSD06 is the date the carrier delivered the shipment to the consolidator.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "HAN", then CSD06 is the date the carrier picked up the shipment from the consolidator.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">If CSD01 is code "LHS", then CSD06 is the date the carrier delivered the shipment to the consignee.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">CSD07 are the total charges related to the reference number in CSD03.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">CSD08 is the Standard Carrier Alpha Code (SCAC) of the carrier providing the service referenced in CSD01.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">CSD09 is a unique control number assigned and controlled by the original shipper to identify a specific shipment.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">The only valid codes for data element 152 in segment CSD are "SI", "HAN", and "LHS".</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

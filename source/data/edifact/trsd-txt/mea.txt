@@ -1,0 +1,22 @@
+       MEA  MEASUREMENTS
+
+       Function: To specify physical measurements, including
+                 dimension tolerances, weights and counts.
+
+010    6311 MEASUREMENT PURPOSE CODE QUALIFIER         M    1 an..3
+
+020    C502 MEASUREMENT DETAILS                        C    1
+       6313  Measured attribute code                   C      an..3
+       6321  Measurement significance code             C      an..3
+       6155  Non-discrete measurement name code        C      an..17
+       6154  Non-discrete measurement name             C      an..70
+
+030    C174 VALUE/RANGE                                C    1
+       6411  Measurement unit code                     M      an..8
+       6314  Measure                                   C      an..18
+       6162  Range minimum quantity                    C      n..18
+       6152  Range maximum quantity                    C      n..18
+       6432  Significant digits quantity               C      n..2
+
+040    7383 SURFACE OR LAYER CODE                      C    1 an..3
+

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">PDL </FONT><FONT SIZE="+1">Payment Details</FONT><BLOCKQUOTE>To transmit information required to establish payment or remittance activity</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/105.htm">105</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/111.htm">111</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/113.htm">113</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/189.htm">189</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/267.htm">267</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/268.htm">268</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/286.htm">286</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/591.htm"> 591</A></TD>
+<TD WIDTH="300"><A HREF="../de/591.htm">Payment Method Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/522.htm"> 522</A></TD>
+<TD WIDTH="300"><A HREF="../de/522.htm">Amount Qualifier Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>1/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/954.htm"> 954</A></TD>
+<TD WIDTH="300"><A HREF="../de/954.htm">Percentage as Decimal</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/478.htm"> 478</A></TD>
+<TD WIDTH="300"><A HREF="../de/478.htm">Credit/Debit Flag Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/594.htm"> 594</A></TD>
+<TD WIDTH="300"><A HREF="../de/594.htm">Frequency Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/506.htm"> 506</A></TD>
+<TD WIDTH="300"><A HREF="../de/506.htm">(DFI) ID Number Qualifier</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/507.htm"> 507</A></TD>
+<TD WIDTH="300"><A HREF="../de/507.htm">(DFI) Identification Number</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>3/12</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/569.htm"> 569</A></TD>
+<TD WIDTH="300"><A HREF="../de/569.htm">Account Number Qualifier</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>1/3</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/508.htm"> 508</A></TD>
+<TD WIDTH="300"><A HREF="../de/508.htm">Account Number</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>AN</TD><TD>1/35</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/1250.htm">1250</A></TD>
+<TD WIDTH="300"><A HREF="../de/1250.htm">Date Time Period Format Qualifier</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/1251.htm">1251</A></TD>
+<TD WIDTH="300"><A HREF="../de/1251.htm">Date Time Period</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>AN</TD><TD>1/35</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">P0203 - If either PDL02 or PDL03 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">E0304 - Only one of PDL03 or PDL04 may be present.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">P0708 - If either PDL07 or PDL08 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">P0910 - If either PDL09 or PDL10 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">P1112 - If either PDL11 or PDL12 is present, then the other is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">PDL04 specifies the percentage allocation of an amount to be determined.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">PDL07 and PDL08 relate to the depository financial institution (DFI) that will receive the future payment order.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">PDL09 is a code identifying the type of bank account of other financial asset.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">10</FONT></TD><TD><FONT SIZE="-2">PDL10 is the account number of the financial asset.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">12</FONT></TD><TD><FONT SIZE="-2">PDL12 is the date or the day of the month of the payment.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

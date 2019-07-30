@@ -1,0 +1,35 @@
+       TAX  DUTY/TAX/FEE DETAILS
+
+       Function: To specify relevant duty/tax/fee information.
+
+010    5283 DUTY OR TAX OR FEE FUNCTION CODE QUALIFIER M    1 an..3
+
+020    C241 DUTY/TAX/FEE TYPE                          C    1
+       5153  Duty or tax or fee type name code         C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       5152  Duty or tax or fee type name              C      an..35
+
+030    C533 DUTY/TAX/FEE ACCOUNT DETAIL                C    1
+       5289  Duty or tax or fee account code           M      an..6
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+
+040    5286 DUTY OR TAX OR FEE ASSESSMENT BASIS
+            QUANTITY                                   C    1 an..15
+
+050    C243 DUTY/TAX/FEE DETAIL                        C    1
+       5279  Duty or tax or fee rate code              C      an..7
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       5278  Duty or tax or fee rate                   C      an..17
+       5273  Duty or tax or fee rate basis code        C      an..12
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+
+060    5305 DUTY OR TAX OR FEE CATEGORY CODE           C    1 an..3
+
+070    3446 PARTY TAX IDENTIFIER                       C    1 an..20
+
+080    1227 CALCULATION SEQUENCE CODE                  C    1 an..3
+

@@ -1,0 +1,547 @@
+<?xml version="1.0"?>
+<HTML><HEAD><META HTTP-EQUIV="Author" CONTENT="Claudio; Meza, e-Business Team"><META HTTP-EQUIV="Description" CONTENT="United Nations EDIFACT Directories on the WWW"><META HTTP-EQUIV="Keywords" CONTENT="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport"><TITLE>UN/EDIFACT Message  DELJIT Release: 05B</TITLE></META></META></META></HEAD>
+<PRE><BODY><TABLE WIDTH="460" BORDER="0"><TR><TD ALIGN="center" VALIGN="top"><BR>    <FONT SIZE="+1" COLOR="000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>    United Nations Directories <BR>for Electronic Data Interchange for<BR>     Administration, Commerce and Transport</BR></BR></B></FONT><BR><BR><IMG SRC="../pictures/unlog1.gif" WIDTH="142" HEIGHT="116" BORDER="0"> <BR><FONT SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>UN/EDIFACT</B></FONT>
+ </BR></IMG></BR></BR></BR></TD></TR></TABLE>
+<P><P>
+
+
+
+
+                                           Message Type : DELJIT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 9
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                    Delivery just in time message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Delivery just
+       in time message (DELJIT) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message provides the ability for a customer to convey precise
+       delivery sequence and Just In Time schedule requirements to a
+       supplier, and is intended to supplement the Delivery Schedule
+       Message (DELFOR).
+
+1.2    Field of application
+
+       The Delivery just in time message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       The use of this message will facilitate the practice of Just In
+       Time (JIT) delivery by providing the customer with a mechanism
+       to issue precise shipping schedule requirements in terms of a
+       24 hour clock and on a more frequent basis than with the
+       instance of a delivery schedule message, e.g. daily shipping
+       schedules versus weekly planning schedules.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message: 
+       
+       All specified dates/times should be in the format
+       'ccyymmdd'/'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format. Periods should be specified as whole
+       numbers representing the required period as indicated in the
+       format qualifier (weeks, months, etc.) 
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME="0010"></A><A HREF="deljit_c.htm#0010_X">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Delivery just in time message is
+       DELJIT.
+
+       Note: Delivery just in time messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 DELJIT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME="0020"></A><A HREF="deljit_c.htm#0020_X">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the document name and
+       its number.
+
+<A NAME="0030"></A><A HREF="deljit_c.htm#0030_X">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the date and, when relevant, the
+       time/period for delivery of that sequence, relating to the
+       whole message. The DTM segment must be specified at least once
+       to identify the Delivery Just In Time document date.
+       
+       The date/time/period segment within other Segment group should
+       be used whenever the date/time/period requires to be logically
+       related to another specified data item.
+
+<A NAME="0040"></A><A HREF="deljit_c.htm#0040_X">0040</A>   <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+       Segment giving additional information relevant to the entire
+       message.
+
+
+<A NAME="0050"></A><A HREF="deljit_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments giving references only relevant to the
+       specified party rather than the whole message, e.g. contract
+       number.
+
+<A NAME="0060"></A><A HREF="deljit_c.htm#0060_X">0060</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing documents to the whole message,
+          e.g. contract, import/export license.
+
+<A NAME="0070"></A><A HREF="deljit_c.htm#0070_X">0070</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          date/time/period as applied the referred document.
+
+
+<A NAME="0080"></A><A HREF="deljit_c.htm#0080_X">0080</A>   Segment group 2:  NAD-LOC-FTX-SG3
+       A group of segments identifying names and addresses and their
+       functions relevant for the whole Delivery Just In Time Message.
+
+<A NAME="0090"></A><A HREF="deljit_c.htm#0090_X">0090</A>      <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment for identifying names and addresses and their
+          functions relevant for the whole Delivery Just In Time
+          Message. Identification of the seller and buyer parties is
+          recommended for the Delivery Just In Time. They are to be
+          given in the NAD segment.
+          
+          It is recommended that where possible only the coded form of
+          the party ID should be specified. e.g. The Buyer and Seller
+          are known to each other, thus only the coded ID is required,
+          but the Consignee or Delivery address may vary and would
+          have to be clearly specified, preferably in structured
+          format.
+
+<A NAME="0100"></A><A HREF="deljit_c.htm#0100_X">0100</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment indicating more details regarding specific
+          place/locations related to the party specified in the NAD
+          segment, e.g. internal site/building number.
+
+<A NAME="0110"></A><A HREF="deljit_c.htm#0110_X">0110</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text in coded or clear form, to give
+          further clarification, when required, about the party. In
+          computer to computer exchanges such text will normally
+          require the receiver to process this segment manually.
+
+
+<A NAME="0120"></A><A HREF="deljit_c.htm#0120_X">0120</A>      Segment group 3:  CTA-COM
+          A group of segments to identify person, function, department
+          and appropriate numbers to whom communication should be
+          directed.
+
+<A NAME="0130"></A><A HREF="deljit_c.htm#0130_X">0130</A>         <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify person, function, department to
+             whom communication should be directed.
+
+<A NAME="0140"></A><A HREF="deljit_c.htm#0140_X">0140</A>         <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+             Identify communication types and numbers for person,
+             function, department identified in CTA.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME="0150"></A><A HREF="deljit_c.htm#0150_X">0150</A>   Segment group 4:  SEQ-DTM-GIR-LOC-SG5-SG7
+       A group of segments providing details related to the delivery
+       sequence. All other segments in this Segment Group following
+       the SEQ segment refer to that sequence.
+
+<A NAME="0160"></A><A HREF="deljit_c.htm#0160_X">0160</A>      <A HREF="../trsd/trsdseq.htm">SEQ</A>, Sequence details
+          A segment providing specific details related to the delivery
+          sequence requested by the buyer or recipient of the product.
+
+<A NAME="0170"></A><A HREF="deljit_c.htm#0170_X">0170</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date, and when relevant, the
+          time/period for delivery of that sequence.
+
+<A NAME="0180"></A><A HREF="deljit_c.htm#0180_X">0180</A>      <A HREF="../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+          A segment to be able to give related identification numbers.
+
+<A NAME="0190"></A><A HREF="deljit_c.htm#0190_X">0190</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying a general location to which products,
+          as specified in the Segment Group LIN-PIA-IMD, should be
+          delivered.
+
+
+<A NAME="0200"></A><A HREF="deljit_c.htm#0200_X">0200</A>      Segment group 5:  PAC-SG6
+          Segment group to support KANBAN operation where customers
+          must notify a supplier packaging labels and conditions.
+
+<A NAME="0210"></A><A HREF="deljit_c.htm#0210_X">0210</A>         <A HREF="../trsd/trsdpac.htm">PAC</A>, Package
+             To describe the number and type of packages/physical
+             units.
+
+
+<A NAME="0220"></A><A HREF="deljit_c.htm#0220_X">0220</A>         Segment group 6:  PCI-GIN
+             A segment group giving packaging identification and good
+             identity number related to the segment PAC.
+
+<A NAME="0230"></A><A HREF="deljit_c.htm#0230_X">0230</A>            <A HREF="../trsd/trsdpci.htm">PCI</A>, Package identification
+                To specify markings and labels on individual packages
+                or physical units.
+
+<A NAME="0240"></A><A HREF="deljit_c.htm#0240_X">0240</A>            <A HREF="../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                To give specific identification numbers, either as
+                single numbers or ranges.
+
+
+<A NAME="0250"></A><A HREF="deljit_c.htm#0250_X">0250</A>      Segment group 7:  LIN-PIA-IMD-ALI-GIR-FTX-PAC-DTM-SG8-SG9-
+                            SG10-SG12-SG14
+          A group of segments providing details of the individual line
+          items to be delivered.
+
+<A NAME="0260"></A><A HREF="deljit_c.htm#0260_X">0260</A>         <A HREF="../trsd/trsdlin.htm">LIN</A>, Line item
+             A segment identifying the details of the product/service
+             being delivered e.g. product identification. All other
+             segments in the detail section following the LIN segment
+             refer to the line item.
+
+<A NAME="0270"></A><A HREF="deljit_c.htm#0270_X">0270</A>         <A HREF="../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment providing additional product identification.
+
+<A NAME="0280"></A><A HREF="deljit_c.htm#0280_X">0280</A>         <A HREF="../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment for describing the product to be delivered.
+             This segment should be used for products that cannot be
+             identified by a product code or article number.
+
+<A NAME="0290"></A><A HREF="deljit_c.htm#0290_X">0290</A>         <A HREF="../trsd/trsdali.htm">ALI</A>, Additional information
+             A segment indicating that the line item is subject to
+             special conditions owing to origin, customs preference,
+             or commercial factors.
+
+<A NAME="0300"></A><A HREF="deljit_c.htm#0300_X">0300</A>         <A HREF="../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment providing sets of related identification
+             numbers for the line item.
+
+<A NAME="0310"></A><A HREF="deljit_c.htm#0310_X">0310</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text in coded or clear form, to give
+             further clarification, when required, to the line group.
+             In computer to computer exchanges such text will normally
+             require the receiver to process this segment manually.
+
+<A NAME="0320"></A><A HREF="deljit_c.htm#0320_X">0320</A>         <A HREF="../trsd/trsdpac.htm">PAC</A>, Package
+             Segment giving information related to the instruction for
+             package type which is valid for the specified deliveries
+             of the line item.
+
+<A NAME="0330"></A><A HREF="deljit_c.htm#0330_X">0330</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date, and when relevant, the
+             time/period for delivery of line item.
+
+
+<A NAME="0340"></A><A HREF="deljit_c.htm#0340_X">0340</A>         Segment group 8:  RFF-DTM
+             A group of segments giving references and where
+             necessary, their dates, relating to the line item.
+
+<A NAME="0350"></A><A HREF="deljit_c.htm#0350_X">0350</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for referencing document and other numbers
+                related to the line item as specified in the LIN
+                segment.
+
+<A NAME="0360"></A><A HREF="deljit_c.htm#0360_X">0360</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period as applied to the referred document.
+
+
+<A NAME="0370"></A><A HREF="deljit_c.htm#0370_X">0370</A>         Segment group 9:  TDT-TMD
+             A group of segments specifying details of the mode, means
+             and method of transport for the item.
+
+<A NAME="0380"></A><A HREF="deljit_c.htm#0380_X">0380</A>            <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+                A segment specifying the carriage, and the mode and
+                means of transport of the goods to be delivered.
+
+<A NAME="0390"></A><A HREF="deljit_c.htm#0390_X">0390</A>            <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+                A segment to specify transport movement details for an
+                item.
+
+
+<A NAME="0400"></A><A HREF="deljit_c.htm#0400_X">0400</A>         Segment group 10: LOC-SG11
+             A group of segments providing delivery location
+             information and where relevant contacts.
+
+<A NAME="0410"></A><A HREF="deljit_c.htm#0410_X">0410</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment indicating more details regarding specific
+                locations related to the line item.
+
+
+<A NAME="0420"></A><A HREF="deljit_c.htm#0420_X">0420</A>            Segment group 11: CTA-COM
+                A group of segments to identify person, function,
+                department and appropriate numbers to whom
+                communication should be directed.
+
+<A NAME="0430"></A><A HREF="deljit_c.htm#0430_X">0430</A>               <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify person, function, department
+                   to whom communication should be directed.
+
+<A NAME="0440"></A><A HREF="deljit_c.htm#0440_X">0440</A>               <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                   Identify communication types and numbers for
+                   person, function, department identified in CTA.
+
+
+<A NAME="0450"></A><A HREF="deljit_c.htm#0450_X">0450</A>         Segment group 12: QTY-SCC-DTM-SG13
+             A group of segments specifying quantity related
+             information for actual delivery.
+
+<A NAME="0460"></A><A HREF="deljit_c.htm#0460_X">0460</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to specify pertinent quantities relating to
+                the line item.
+
+<A NAME="0470"></A><A HREF="deljit_c.htm#0470_X">0470</A>            <A HREF="../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+                A segment indicating the scheduling conditions.
+
+<A NAME="0480"></A><A HREF="deljit_c.htm#0480_X">0480</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment indicating the date/time/period details
+                relating to the quantity and schedule details in the
+                line item.
+
+
+<A NAME="0490"></A><A HREF="deljit_c.htm#0490_X">0490</A>            Segment group 13: RFF-DTM
+                A group of segments giving references relating to the
+                quantities.
+
+<A NAME="0500"></A><A HREF="deljit_c.htm#0500_X">0500</A>               <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment for referencing the specific product
+                   release information e.g. appointment.
+
+<A NAME="0510"></A><A HREF="deljit_c.htm#0510_X">0510</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   Date/time/period as applied to the referred
+                   document.
+
+
+<A NAME="0520"></A><A HREF="deljit_c.htm#0520_X">0520</A>         Segment group 14: PRI-CUX-DTM
+             A group of segments to identify the unit price and the
+             related date for the line item.
+
+<A NAME="0530"></A><A HREF="deljit_c.htm#0530_X">0530</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify the price of the line item, e.g.
+                a contract unit price, a previous unit price, and so
+                on.
+
+<A NAME="0540"></A><A HREF="deljit_c.htm#0540_X">0540</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify the currency of the price.
+
+<A NAME="0550"></A><A HREF="deljit_c.htm#0550_X">0550</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify the concluding Date/time of the
+                unit price.
+
+<A NAME="0560"></A><A HREF="deljit_c.htm#0560_X">0560</A>   <A HREF="../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH &amp; UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF="../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF="../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF="../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF="../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF="../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF="../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF="../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF="../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF="../trsd/trsdscc.htm">SCC</A> Scheduling conditions
+          <A HREF="../trsd/trsdseq.htm">SEQ</A> Sequence details
+          <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF="../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P><P>4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME="0010_X"></A><A HREF="deljit_c.htm#0010">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME="0020_X"></A><A HREF="deljit_c.htm#0020">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME="0030_X"></A><A HREF="deljit_c.htm#0030">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   10    
+<A NAME="0040_X"></A><A HREF="deljit_c.htm#0040">0040</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+
+<A NAME="0050_X"></A><A HREF="deljit_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   10----------+
+<A NAME="0060_X"></A><A HREF="deljit_c.htm#0060">0060</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME="0070_X"></A><A HREF="deljit_c.htm#0070">0070</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME="0080_X"></A><A HREF="deljit_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   20----------+
+<A NAME="0090_X"></A><A HREF="deljit_c.htm#0090">0090</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME="0100_X"></A><A HREF="deljit_c.htm#0100">0100</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   10          |
+<A NAME="0110_X"></A><A HREF="deljit_c.htm#0110">0110</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5           |
+                                                                     |
+<A NAME="0120_X"></A><A HREF="deljit_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   5----------+|
+<A NAME="0130_X"></A><A HREF="deljit_c.htm#0130">0130</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME="0140_X"></A><A HREF="deljit_c.htm#0140">0140</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+           DETAIL SECTION
+
+<A NAME="0150_X"></A><A HREF="deljit_c.htm#0150">0150</A>       ----- Segment group 4  ------------------ M   9999--------+
+<A NAME="0160_X"></A><A HREF="deljit_c.htm#0160">0160</A>   <A HREF="../trsd/trsdseq.htm">SEQ</A> Sequence details                          M   1           |
+<A NAME="0170_X"></A><A HREF="deljit_c.htm#0170">0170</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+<A NAME="0180_X"></A><A HREF="deljit_c.htm#0180">0180</A>   <A HREF="../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   99          |
+<A NAME="0190_X"></A><A HREF="deljit_c.htm#0190">0190</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+                                                                     |
+<A NAME="0200_X"></A><A HREF="deljit_c.htm#0200">0200</A>       ----- Segment group 5  ------------------ C   5----------+|
+<A NAME="0210_X"></A><A HREF="deljit_c.htm#0210">0210</A>   <A HREF="../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+                                                                    ||
+<A NAME="0220_X"></A><A HREF="deljit_c.htm#0220">0220</A>       ----- Segment group 6  ------------------ C   999-------+||
+<A NAME="0230_X"></A><A HREF="deljit_c.htm#0230">0230</A>   <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification                    M   1         |||
+<A NAME="0240_X"></A><A HREF="deljit_c.htm#0240">0240</A>   <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   10--------++|
+                                                                     |
+<A NAME="0250_X"></A><A HREF="deljit_c.htm#0250">0250</A>       ----- Segment group 7  ------------------ C   9999-------+|
+<A NAME="0260_X"></A><A HREF="deljit_c.htm#0260">0260</A>   <A HREF="../trsd/trsdlin.htm">LIN</A> Line item                                 M   1          ||
+<A NAME="0270_X"></A><A HREF="deljit_c.htm#0270">0270</A>   <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10         ||
+<A NAME="0280_X"></A><A HREF="deljit_c.htm#0280">0280</A>   <A HREF="../trsd/trsdimd.htm">IMD</A> Item description                          C   99         ||
+<A NAME="0290_X"></A><A HREF="deljit_c.htm#0290">0290</A>   <A HREF="../trsd/trsdali.htm">ALI</A> Additional information                    C   5          ||
+<A NAME="0300_X"></A><A HREF="deljit_c.htm#0300">0300</A>   <A HREF="../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   5          ||
+<A NAME="0310_X"></A><A HREF="deljit_c.htm#0310">0310</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5          ||
+<A NAME="0320_X"></A><A HREF="deljit_c.htm#0320">0320</A>   <A HREF="../trsd/trsdpac.htm">PAC</A> Package                                   C   99         ||
+<A NAME="0330_X"></A><A HREF="deljit_c.htm#0330">0330</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+                                                                    ||
+<A NAME="0340_X"></A><A HREF="deljit_c.htm#0340">0340</A>       ----- Segment group 8  ------------------ C   9---------+||
+<A NAME="0350_X"></A><A HREF="deljit_c.htm#0350">0350</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="0360_X"></A><A HREF="deljit_c.htm#0360">0360</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME="0370_X"></A><A HREF="deljit_c.htm#0370">0370</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME="0380_X"></A><A HREF="deljit_c.htm#0380">0380</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1         |||
+<A NAME="0390_X"></A><A HREF="deljit_c.htm#0390">0390</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1---------+||
+                                                                    ||
+<A NAME="0400_X"></A><A HREF="deljit_c.htm#0400">0400</A>       ----- Segment group 10 ------------------ C   99--------+||
+<A NAME="0410_X"></A><A HREF="deljit_c.htm#0410">0410</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+                                                                   |||
+<A NAME="0420_X"></A><A HREF="deljit_c.htm#0420">0420</A>       ----- Segment group 11 ------------------ C   5--------+|||
+<A NAME="0430_X"></A><A HREF="deljit_c.htm#0430">0430</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME="0440_X"></A><A HREF="deljit_c.htm#0440">0440</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   5--------++||
+                                                                    ||
+<A NAME="0450_X"></A><A HREF="deljit_c.htm#0450">0450</A>       ----- Segment group 12 ------------------ C   999-------+||
+<A NAME="0460_X"></A><A HREF="deljit_c.htm#0460">0460</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME="0470_X"></A><A HREF="deljit_c.htm#0470">0470</A>   <A HREF="../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     C   1         |||
+<A NAME="0480_X"></A><A HREF="deljit_c.htm#0480">0480</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+                                                                   |||
+<A NAME="0490_X"></A><A HREF="deljit_c.htm#0490">0490</A>       ----- Segment group 13 ------------------ C   99-------+|||
+<A NAME="0500_X"></A><A HREF="deljit_c.htm#0500">0500</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME="0510_X"></A><A HREF="deljit_c.htm#0510">0510</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1--------++||
+                                                                    ||
+<A NAME="0520_X"></A><A HREF="deljit_c.htm#0520">0520</A>       ----- Segment group 14 ------------------ C   9---------+||
+<A NAME="0530_X"></A><A HREF="deljit_c.htm#0530">0530</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             M   1         |||
+<A NAME="0540_X"></A><A HREF="deljit_c.htm#0540">0540</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="0550_X"></A><A HREF="deljit_c.htm#0550">0550</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+++
+<A NAME="0560_X"></A><A HREF="deljit_c.htm#0560">0560</A>   <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P><P>    <CENTER><FONT SIZE="-1" COLOR="#0000BD" FACE="arial, Helvetica"><A HREF="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <BR> <BR> <A HREF="http://www.unece.org"> UN Economic Commission for Europe</A><BR> Palais des Nations, CH-1211 Geneva 10, Switzerland <BR> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <A HREF="mailto:TradeMaster@unece.org">TradeMaster@unece.org</A><BR><BR><A HREF="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</A></BR></BR></BR></BR></BR></BR></FONT></CENTER></P></P></P></P></P></P></BODY></PRE></HTML>

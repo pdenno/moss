@@ -1,0 +1,36 @@
+
+Section 7.13.5 Relation BNF
+
+The grammar rule for template is incorrect (It does not allow a template to
+have embedded within it another template. The example in Appendix A will not
+compile with such a grammar.)
+
+It says:
+
+<propertyTemplate> ::= <identifier> '=' <OclExpressionCS>
+
+It should says:
+<propertyTemplate> ::= <identifier> '=' ( <template> | <oclExpressionCS> ) 
+
+
+
+Text of Clause 7.2.3 is unclear:
+
+Suggested rewrite: 
+(1) Add the following as the first two sentences of the first paragraph.
+
+"In the evaluation of a Transformation, one or more domains are specified as target.
+The phrase 'executing in the direction of [some domain]' refers to these domains."
+
+Then change a few word in the paragraph as suggest by the text in [] below.
+
+"Whether or not the [change "the" to "a"] relationship maybe enforced is determined 
+by the target domain, which may be marked as checkonly or enforced. When a transformation 
+is enforced [I really thing "executed" is intended here, not "enforced" !!!] in the direction 
+of a checkonly domain, it is simply checked to see if there exists a 
+valid match in the relevant model that satisfies the relationship. When a transformation 
+executes in the direction of the model of an enforced domain, if checking fails, 
+the target model is modified so as to satisfy the relationship, i.e. 
+a check-before-enforce semantics."
+
+

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">CRD </FONT><FONT SIZE="+1">Content Reporting Detail</FONT><BLOCKQUOTE>To supply the detail information necessary to fulfill mandated requirements for the reporting of non-domestic materials and/or components included in domestically produced products</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/832.htm">832</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/871.htm">871</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/26.htm">  26</A></TD>
+<TD WIDTH="300"><A HREF="../de/26.htm">Country Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/522.htm"> 522</A></TD>
+<TD WIDTH="300"><A HREF="../de/522.htm">Amount Qualifier Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>1/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/488.htm"> 488</A></TD>
+<TD WIDTH="300"><A HREF="../de/488.htm">Percent, Integer Format</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>N0</TD><TD>1/3</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">P0203 - If either CRD02 or CRD03 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">R0304 - At least one of CRD03 or CRD04 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">CRD03 contains nonoriginating traced amount.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">CRD03 is qualified by CRD02.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">CRD04 contains value-added percent based on average "A" factor Mexican local content divided by the total selling price.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">00</FONT></TD><TD><FONT SIZE="-2">Use one CRD segment for each country.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">If CRD02 equals "V0", then CRD04 is required.</FONT></TD></TR></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

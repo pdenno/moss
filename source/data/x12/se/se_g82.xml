@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">G82 </FONT><FONT SIZE="+1">Delivery/Return Base Record Identifier</FONT><BLOCKQUOTE>To transmit identifying numbers, dates, and other basic data relating to the transaction set</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/894.htm">894</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/478.htm"> 478</A></TD>
+<TD WIDTH="300"><A HREF="../de/478.htm">Credit/Debit Flag Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/861.htm"> 861</A></TD>
+<TD WIDTH="300"><A HREF="../de/861.htm">Supplier's Delivery/Return Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/860.htm"> 860</A></TD>
+<TD WIDTH="300"><A HREF="../de/860.htm">D-U-N-S Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>9/9</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/862.htm"> 862</A></TD>
+<TD WIDTH="300"><A HREF="../de/862.htm">Receiver's Location Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/6</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/860.htm"> 860</A></TD>
+<TD WIDTH="300"><A HREF="../de/860.htm">D-U-N-S Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>9/9</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/871.htm"> 871</A></TD>
+<TD WIDTH="300"><A HREF="../de/871.htm">Supplier's Location Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/6</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/872.htm"> 872</A></TD>
+<TD WIDTH="300"><A HREF="../de/872.htm">Physical Delivery or Return Date</A></TD>
+<TD></TD>
+<TD>M</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/873.htm"> 873</A></TD>
+<TD WIDTH="300"><A HREF="../de/873.htm">Product Ownership Transfer Date</A></TD>
+<TD></TD>
+<TD>O</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/324.htm"> 324</A></TD>
+<TD WIDTH="300"><A HREF="../de/324.htm">Purchase Order Number</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/323.htm"> 323</A></TD>
+<TD WIDTH="300"><A HREF="../de/323.htm">Purchase Order Date</A></TD>
+<TD></TD>
+<TD>O</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/146.htm"> 146</A></TD>
+<TD WIDTH="300"><A HREF="../de/146.htm">Shipment Method of Payment</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/625.htm"> 625</A></TD>
+<TD WIDTH="300"><A HREF="../de/625.htm">COD Method of Payment Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">When G8201 equals "D" (debit), information in this segment is for a delivery. When G8201 equals "C" (credit), information in this segment is for a return.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">G8203 is the receiver's DUNS number.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">G8205 is the supplier's DUNS number.</FONT></TD></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

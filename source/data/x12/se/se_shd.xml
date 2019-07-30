@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">SHD </FONT><FONT SIZE="+1">Shipment Detail</FONT><BLOCKQUOTE>To indicate shipment details in terms of quantity, weight, and routing instructions related to credit or debit of returned product</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/812.htm">812</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/382.htm"> 382</A></TD>
+<TD WIDTH="300"><A HREF="../de/382.htm">Number of Units Shipped</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/413.htm"> 413</A></TD>
+<TD WIDTH="300"><A HREF="../de/413.htm">Quantity Received</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/7</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/355.htm"> 355</A></TD>
+<TD WIDTH="300"><A HREF="../de/355.htm">Unit or Basis for Measurement Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/81.htm">  81</A></TD>
+<TD WIDTH="300"><A HREF="../de/81.htm">Weight</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/355.htm"> 355</A></TD>
+<TD WIDTH="300"><A HREF="../de/355.htm">Unit or Basis for Measurement Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/183.htm"> 183</A></TD>
+<TD WIDTH="300"><A HREF="../de/183.htm">Volume</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/8</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/355.htm"> 355</A></TD>
+<TD WIDTH="300"><A HREF="../de/355.htm">Unit or Basis for Measurement Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/398.htm"> 398</A></TD>
+<TD WIDTH="300"><A HREF="../de/398.htm">Order Sizing Factor</A></TD>
+<TD></TD>
+<TD>O</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/417.htm"> 417</A></TD>
+<TD WIDTH="300"><A HREF="../de/417.htm">Price Bracket Identifier</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/3</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/91.htm">  91</A></TD>
+<TD WIDTH="300"><A HREF="../de/91.htm">Transportation Method/Type Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/2</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/140.htm"> 140</A></TD>
+<TD WIDTH="300"><A HREF="../de/140.htm">Standard Carrier Alpha Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/4</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/368.htm"> 368</A></TD>
+<TD WIDTH="300"><A HREF="../de/368.htm">Shipment/Order Status Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>13</TD>
+<TD><A HREF="../de/128.htm"> 128</A></TD>
+<TD WIDTH="300"><A HREF="../de/128.htm">Reference Identification Qualifier</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>14</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/50</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">R0102 - At least one of SHD01 or SHD02 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">C0103 - If SHD01 is present, then SHD03 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">C0203 - If SHD02 is present, then SHD03 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">P0405 - If either SHD04 or SHD05 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">P0607 - If either SHD06 or SHD07 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">13</FONT></TD><TD><FONT SIZE="-2">C1314 - If SHD13 is present, then SHD14 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">13</FONT></TD><TD><FONT SIZE="-2">SHD13 and SHD14 are used to identify pertinent numbers associated with shipment detail.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

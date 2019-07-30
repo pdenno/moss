@@ -1,0 +1,1930 @@
+
+TODO:
+
+GENERATION STUFF:
+    - DONE: There may be a problem with relation-check not passing variables from the call parameters
+           through to relation-enforce
+    - May want something more elegant that a key-completer that never creates new bindings
+      (such as for AttributeToColumn).
+    - Ought to do ocl-assert (when ?var (ocl-assert ?var 'type) on root-varible types in call 
+      to relation executor. BTW, see the text in qvt-mm under RelationCallExp -- It says exactly 
+      what I thought needed to be said. I think it may only be on top relations that it is 
+      permitted that the ?var is nil.
+    - DONE: The package used should be the name of the transformation, not :qvt (Actually,
+      even that won't be enough in a multi-user environment). 
+    - move shadow-ocl-accessors and replace-ocl-vars into post-processing
+    - See bug in model-of-variable
+    - DONE: Instead of passing Transformation into everything, and instead of doing multiple %owner
+              write a routine that will navigate %owner until it hits one of that type. 
+    - As demonstrated by the ForeignKey.schema thing, parser should be checking only the scoped domain.
+    - DONE:Need to make ocl:Collections on flush-domain (a misnomer, BTW).
+    - DONE: (trie-next): Need a more direct and efficent way into the two place predicates... 
+    - Consider an alternative design that might not require keys on the enforce domain, but
+      instead uses a query go get all fields for that free variable. Does that make sense?
+    - Make it possible to use OID as a key in object creation (No key declaration => make one)
+    - DONE: Investigate gensymed variables as a means to handle property=:Class (instead of propety=c:Class).
+    - Implement the "when" condition on templates (example usage is modelmorf/HstmToStm
+    - Ensure that WHERE clause is responsive to conditionals. Example 
+         ~/projects/moss/source/qvt/examples/modelmorf/SeqToStmc_CT/spec/ :
+	where
+	{ EventSeqToStatePathImm(es, fs) or EventSeqToStatePathTrans(es, fs); }
+    - It is a limitation of my tool that granularity is at the level of Transformation
+      and not relations. 
+    - Report value returned by each relation call (as a condition).
+    - Implement relations where a primitive is enforced. 
+
+
+PARSING STUFF:
+   - DONE: Investigate the problem with using // or -- comments in the function of example.qvt 
+     (may need to include OCL comment types in QVT lexer)
+    - DONE (to OCL): As demonstrated by the ForeignKey.schema thing, need to add // to a lexer somewhere. 
+   - Write reports about problems with the spec to the QVT group.
+   - Move the instance tracking stuff out of the classes and into the vo-object. 
+
+
+Problem: OCL parsing stops prematurely with cn+'_tid' when run from inside QVT, standalone, fine:
+
+(with-debugging (:parser 5) (oclp:ocl2lisp "cn+'_tid'" :scope sss))
+
+(1) It is doing the read of + in the qvt reader. This is possible if it is was peeked first,
+then whatever read is happening, you are going to get the value from the read-table where peeked,
+not the read-table that is currently bound. 
+
+...That all makes sense, but I don't see how I'm getting stuck this particular time,
+... there is a #\+ on the peek stack, why not use it? ===> Because it is a symbol. QVT reader interns them.
+
+No easy solution? 
+
+- Try to harmonize readtables? : unlikely to work generally.
+
+- Collect text while peeking, and put it back when you enter the new read-table? : but how?
+
+Hyperspec: "It is an error to invoke unread-char twice consecutively on the same stream without 
+an intervening call to read-char (or some other input operation which implicitly reads characters) 
+on that stream." 
+
+Still, could buffer to a stream while peeking..., on switch to OCL, switch streams until this one 
+is depleted, then revert to the normal stream. EVERY read-char would have to be replaced with one 
+that buffers the character if peeking, and :eof on read-from-string would have to switch over. 
+
+TO COMPLICATE MATTERS: when you leave the OCL stream you have to do similar, wipe tokens 
+and read a buffer. It's a matter of having tokens when you enter and when you exit. 
+So what is the logic?
+
+ENTERING: If have tokens, wipe them, set stream-obj to the string stream of buffered stuff (should
+resemble the stuff wiped). read from this stream until hit :eof (could be peeking from it, 
+that's fine, it's still a read). At :eof switch back to real stream. (real-stream/fake-stream). 
+
+LEAVING: If have tokens, wipe them, set stream-obj to the string stream of buffered stuff (should
+resemble the stuff wiped). read form this stream until hit :eof (could be peaking from it,
+that's fine, it's still a read). At :eof switch back to real stream. 
+
+Basically, establish the fake-stream whenever are switching and have tokens. Disestablish
+the fake-stream when you hit :eof and you find that you are reading in a fake stream. 
+
+peek-buffer-string -- a string that accumulates while peeking, and is cleared when tokens is nil.
+fake-stream -- a string-stream
+real-stream -- backup of original stream-obj. 
+stream-obj -- eql either fake-stream or real-stream
+
+All this should be done in parsing.lisp, of course. 
+
+So how do you handle the action at :eof? ... looks like I've got a nice handler-case !!!
+
+
+;;;=============================================================
+
+	checkonly domain uml c:Class {namespace=p:Package {}, kind='Persistent', name=cn};
+
+domain0 -> consume 'domain'
+  modelId -> consume 'uml'
+  template0
+    objectTemplate0
+          -> consume c :
+          PathName -> consume Class
+          -> consume { 
+          PropertyTemplateList0
+            PropertyTemplateItem0 -> consuming namespace
+            PropertyTemplateItem0 -> consuming = 
+                  template0
+                      objectTemplate0
+                            -> consume p :
+                            PathName -> consume Package
+                            -> consume { 
+                            -> consume }
+           back to PropertyTemplateItem0
+
+
+... Got it. 
+
+;;;==========================
+
+DONE: Values for file-position are complete nonsense. 
+
+;;; ========= 2007-11-25
+
+THINKING ABOUT IMPLEMENTATION
+
+--> It appears that the idea of 'bi-directional' mapping is yet more smoke from
+the QVT team. If I understand the design correctly, you select a domain as 
+target ("in the direction of domain k") and if that is 'enforced', you can 
+map into that direction. 
+
+"It is an error, if the template expression evaluation results in an
+assignment of a value to a property that clashes with another value set 
+for the same property by another rule in the transformation execution, 
+indicating an inconsistent specification." -- So you should track whether
+a binding instance has been already used (if you aren't going to compute
+all of them at once [can you compute all of them at once?]).
+
+--> Idea that maybe something like tries and lt-query could be used for pattern matching. 
+
+--> It seems that objects are created both in the target enforce domain, and in WHEN clause calls to relations.
+
+Hypothesis: TOP relations don't get called in the WHERE:
+Called in WHERE:
+  AttributeToColumn
+  PrimitiveAttributeToColumn
+  ComplexAttributeToColumn
+  SuperAttributeToColumn
+
+===> Idea -- Use tries: Use keywords for method variables to enforce an ordering on predicate roles.
+             Might need an additional slot on trie, such as with the reasoner, that tracks what
+             was created ??? ... (or just use memoization on the 'ground fact'). It is the KEY 
+             constructs on which memoization is structured. 
+
+
+"A transformation contains two kinds of relations : top-level and non-top-level. 
+The execution of a transformation requires that all its top-level relations hold, 
+whereas non-top-level relations are required to hold only when they are invoked
+directly or transitively from the where clause of another relation."
+
+
+7.2 CHECKONLY / ENFORCE
+
+The idea of "checkonly" is that while evaluating in that domain (it is target) you 
+report inconsistencies ("other domain" bindings for which there is no match in this domain,
+[and also, this domain for which there is no other domain???]. 
+
+The idea of "enforce" is that while evaluating in that domain (it is target) you will
+add or delete from that domain to make things consistent.
+
+"These rules apply depending on the target domain only." -- Object creation, deletion
+and modification can only occur in the target model of the current execution. 
+
+7.3 MATCHING
+
+A template expression match results in a binding of model elements from the 
+candidate model to variables declared by the domain. 
+A template expression match may be performed in a context where some 
+of the domain variables may already have bindings to model elements 
+(e.g. resulting from an evaluation of the when clause or other template expressions). 
+In this case template expression match finds bindings only for the free variables of the domain.
+
+c:Class { namespace = p:Package {}, kind='Persistent', name=cn };
+
+What would a trie-query of this look like?
+
+(lt-query (?c ?p ?cn)
+  (and (class.namespace ?c ?p)
+       (class.kind ?c "Persistent")
+       (class.name ?c ?cn)))
+
+Might assume that the entire trie-db is 2 and 3 place predicates. Turn every 
+complete domain template into these expressions, and use keyword signature approach?
+
+It is really at the relation level (multiple domains):
+
+p:Package {name=pn};
+s:Schema {name=pn}; 
+
+(lt-query (?p ?s ?pn)
+  (and (package.name ?p ?pn)
+       (schema.name ?pn)))
+
+===  NO ===
+
+You ought to do it on the source domains, get bindings and run against the target domains
+in enforce mode. So do it at the domain level. domain2query
+
+
+t:Table {schema = s:Schema {}, name = cn, column = cl:Column {name=cn+'_tid', type='NUMBER'},
+         primaryKey = k:PrimaryKey {name=cn+'_pk', column=cl} }
+
+(lt-query (?t ?s ?cn ?cl ?k)
+  (and
+     (Table ?t)
+     (Schema ?s)
+     (Table.name ?t ?cn)
+     (Table.column ?t ?cl)
+     (Column.name ?cl ,(strcat ?cn "_tid"))  ; Something like this possible???
+     (Column.type ?cl "NUMBER")
+     (Column.primaryKey ?cl ?k)
+     (PrimaryKey.name ?k ,(strcat ?cn "_pk"))
+     (PrimaryKey.column ?k ?cl)))
+
+Reorder it (anything that isn't atomic is treated separately).
+
+(lt-query (?t ?s ?cn ?cl ?k)
+  (and
+     (Table ?t)
+     (Schema ?s)
+     (Table.name ?t ?cn)
+     (Table.column ?t ?cl)
+     (Column.type ?cl "NUMBER")
+     (Column.primaryKey ?cl ?k)
+     (PrimaryKey.column ?k ?cl)))
+
+Then for each binding do:
+
+(loop for b in bindings do
+   (mvb (?t ?s ?cn ?cl ?k) b
+     (let ((?gen1 (strcat ?cn "_pk"))
+           (?gen2 (strcat ?cn "_tid")))
+        (lt-query (?gen1 ?gen2)
+          (and 
+	    (PrimaryKey.name ?k ?gen1)
+	    (Column.name ?cl ?gen2))))))
+
+I think next step would be to get concerned with object creation. Instead of 
+doing the query above, force the changes: 
+
+(loop for b in bindings do
+      (mvb (?t ?s ?cn ?cl ?k) b
+	(with-trie-db (:change-set)
+	   (trie-add `(PrimaryKey.name ?k))
+	   (trie-add `(Column.name ?cl))
+	   (trie-add `(PrimaryKey.name ?k ,(strcat ?cn "_pk")))
+	   (trie-add `(Column.name ?cl ,(strcat ?cn "_tid"))))))
+
+I would have to compare the :change-set tries to the :k-domain tries, in 
+the context of Keys, and create what is necessary.
+Do this on a per-relation-evaluation basis, and create stuff in :k-domain.
+I may have to run to quiesence???
+
+"Keys are used at the time of object creation - if an object template expression has 
+properties corresponding to a key of the associated class, then the key is used to locate 
+a matching object in the model; a new object is created only when a matching 
+object does not exist." -- Note that the variables used in templates, and those used in keys
+must match on names. This is a QVT-ism. 
+
+
+	checkonly domain uml c:Class {namespace=p:Package {}, kind='Persistent', name=cn};
+	enforce domain rdbms t:Table {schema=s:Schema {}, 
+                                      name=cn,
+                       	              column=cl:Column {name=cn+'_tid', type='NUMBER'},
+                                      key=k:Key {name=cn+'_pk', column=cl}};
+
+(lt-query 
+   (?c ?p ?cn ?t ?s ?cl ?k)
+    (Class ?c)
+    (Class.namespace ?c ?p)
+    (Class.kind ?c "Persistent")
+    (Class.name ?c ?cn)
+    (Table ?t)
+    (Table.schema ?t ?s)
+    (Table.name ?t ?cn)
+    (Table.column ?t ?cl)
+    (Column.name ?t ,(strcat ?cn "_tid"))
+    (Column.type ?t "Number")
+    (Column.key ?t ?k)
+    (Key ?k)
+    (Key.name ?k ,(strcat ?cn "_pk"))
+    (Key.column ?k ?cl))
+
+JUNK:
+// (defmethod guard ((relation (eql :|PackageToSchema|)) (&key (?p '?p) (?s '?s))
+//   (let ((package-extent (binding ?p (extent '|SimpleUML|:|Package|)))
+//         (schema-extent (binding ?s (extent '|SimpleRDBMS|:|Schema|)))) ... not really need match on name.
+//    (loop 
+//       (loop    
+//      (trie-add (|PackageToSchema| p s) : instance (make-instance '|SimpleRDBMS|:|Schema| :name ...)
+// Is the above any better than simple memoizing??? Would closures help?
+
+
+;;; ========== 2007-11-27 : DOING IT! =============
+
+;;; checkonly domain uml c:Class {namespace=p:Package {}, kind='Persistent', name=cn};
+
+(DEFMETHOD RELATION-DOMAIN
+  ((REL (EQL '|ClassToTable|)) (DOM (EQL '|uml|)) &KEY (?C '?C))
+  (LT-QUERY (?WHATEVER)
+            (AND (|Class| ?C)
+                 (|Class.namespace| ?C ?P)
+                 (|Package| ?P)
+                 (|Class.kind| ?C "Persistent")
+                 (|Class.name| ?C OCLU::|?cn|))))
+
+
+(DEFMETHOD RELATION-DOMAIN
+  ((REL (EQL '|ClassToTable|)) (DOM (EQL '|uml|)) &KEY (?C '?C))
+  (LT-QUERY (?WHATEVER)
+            (AND (|Class| ?C)
+                 (|Class.namespace| ?C #<|ObjectTemplateExp| 223812FF>)
+                 (|Class.kind| ?C "Persistent")
+                 (|Class.name| ?C ?CN))))
+
+Calls to translate a ObjectTemplateExp need to return three values: 
+   - a symbol (the root)
+   - the class to which it is a template
+   - the implementation (a collection of predicates)
+ These need to be integrated into the caller....
+
+; when called from the top:
+       (mvb (var class impl)
+         `((,class ,var)
+	   ,@impl))
+
+; when called from propertytemplate2lisp:
+     (mvb (var class impl)
+      ('(<property-pred> <class-var-in> ,var)
+        (,class ,var)
+        ,@impl))
+
+;;; ======================================
+;;; ========= The comma/backquote problem
+;;; ======================================
+
+The reader turns backquotes into quotes and evaluates the thing after the comma.
+
+
+(1) What if I just used a readtable that leaved these alone? How would I do that?...
+I don't think that would work, since I need to interleave real backquotes and
+commas with persistent ones.
+
+(2) What if I switched the readtable to replace $bq with ` and $cm with , ?
+
+...Then what object do you want returned when these are seen? There is 
+a special operator for quote, but nothing like that for backquote and comma.
+
+Maybe the place to make this happen is in the printer with to special objects,
+(defstruct comma) (defstruct backquote)... and then let it print to a file.
+
+
+#| To do: 
+    (1) : get the commas and backquotes in there.
+    (2) : When parameter is supplied-p, you need to eliminate it from returned values.
+    (3) : Need result to be provided in form ((variables) (bindings)) because we don't 
+          otherwise know what corresponds to what. 
+|#
+
+
+;;; ========== 2007-11-22: STILL DOING IT! =============
+
+Yesterday created relation-query forms. 
+
+Perhaps relation-enforce is just called with collections of
+bindings (from the source templates, constrained by the WHEN, 
+and with additional bindings from the WHERE) and creates ground facts
+for everything corresponding (must know what it must be sent -- will
+need to store this in HT keyed by signature). The actual creation will
+be done in conjuction with the keys in a separate phase? 
+
+Will this work just as well with updates as with empty targets? (Does it work at all?!?)
+
+It seems that there will have to be gensyms if I'm not going to generate on-the-fly
+(so why not just use a class object instead of the gensym). 
+
+IDEA!: Don't use either (gensym or object) but instead use a sub-form that follows
+the key (note that there can be multiple keys, so this does get tricky... nonetheless
+seems cool).
+
+key Table (name, schema); 
+key Schema (name);   ===> 
+
+(trie-add '(Table (Table  "my-table" (Schema "my-schema")))
+(trie-add '(Table.schema  (Table  "my-table" (Schema "my-schema")
+	                  (Schema "my-schema"))))
+ 
+Cannot this be made to follow the same pattern as the source schema (what you
+get from the model2tries)? 
+
+Beyond the multiple keys problem is the problem of associating the key property "name" etc.
+with the stuff coming in to relation-enforce ... there could be multiple names.
+
+How did I get into this thread? What happens if I just do trie-add to everything
+that comes across? Let's try that....
+
+	enforce domain rdbms t:Table {schema=s:Schema {}, 
+                                      name=cn,
+                       	              column=cl:Column {name=cn+'_tid', type='NUMBER'},
+                                      key=k:Key {name=cn+'_pk', column=cl}};
+
+;;; It may well be that I have to trie-add just one big form, with all this stuff in it, 
+;;; But for now, I'll just do this, and see what happens:
+;;; They made a mistake by using "column=cl" in k:Key above. It should be "owner=cl".
+(DEFMETHOD RELATION-ENFORCE
+  ((REL (EQL '|ClassToTable|))
+   (DOM (EQL '|rdbms|))
+   &KEY
+   ?K
+   ?CL
+   ?CN
+   ?S
+   ?T)
+  (UNLESS (AND ?K ?CL ?CN ?S ?T)
+    (ERROR "Insufficient specification for enforcement on ClassToTable.rdbms.")
+    (VARS ?K ?CL ?CN ?S ?T))
+  (WITH-TRIE-DB ('|rdbms|)
+    (TRIE-ADD ` (|Table.schema| , ?T , ?S))
+    (TRIE-ADD ` (|Schema| , ?S))
+    (TRIE-ADD ` (|Table.name| , ?T , ?CN))
+    (TRIE-ADD ` (|Table.column| , ?T , ?CL))
+    (TRIE-ADD ` (|Column| , ?CL))
+    (TRIE-ADD ` (|Column.name| , ?CL , (OCL-+ ?CN "_tid")))
+    (TRIE-ADD ` (|Table.key| , ?T , ?K))
+    (TRIE-ADD ` (|Key| , ?K))
+    (TRIE-ADD ` (|Key.name| , ?K , (OCL-+ ?CN "_pk")))
+    (TRIE-ADD ` (|Key.owner| , ?K , ?CL))))
+
+N.B. :The values for the keyword variables should be list expressions for the single-place
+predicates (key forms), and primitive values (strings, numbers, enum-vals) for everything else. 
+(The error-checking can be improved). 
+
+(relation-enforce '|ClassToTable| '|rdbms| :?k "my-k" :cl ...
+;;; Well, that was quick! Clearly this isn't sufficient. What do I provide for :cl ???
+;;; It has to be either an object or a key. 
+
+The keys are:
+key Table (name, schema);  
+key Column (name, owner);  
+key Key (name, owner);     
+key Schema (name);         
+
+[Note: I really don't have to do this in "one big form" as I suggested above. I only need
+bind :cl to the key in ... hmmm I have Column.name where do I get Column.owner ???
+
+This is hard to see, but I think it comes from the WHERE:
+  where {
+      prefix = '';
+      AttributeToColumn(c, t, prefix); 
+  }  
+It isn't even the case that AttributeToColumn binds cl, but some of the things it calls do.
+
+
+ AttributeToColumn(c, t, prefix) ==> PrimitiveAttributeToColumn(c, t, prefix)  :
+
+....
+    enforce domain rdbms t:Table {column=cl:Column {name=cn, type=sqltype}};
+    primitive domain prefix:String;
+    where {
+	cn = if (prefix = '') then an else prefix+'_'+an endif;
+	sqltype = PrimitiveTypeToSqlType(pn);
+    }
+
+Another example of using the WHERE to set a property value for subsequent use
+in the enforced template. ... OK I'll bite. You get cl this way. "Relation calls"
+return massive amount of bindings. AttributeToColumn returns all the bindings 
+produced in its WHERE clause (union of 3 calls). This is used in the WHERE clause
+of ClassToTable. 
+
+;;; ================ Executor =======================
+
+... So the next step is to build relation-executor and relation-executor-top. 
+These will make calls to WHEN form (yet to be studied) to gather bindings, then 
+the WHERE and calls to relation-query for the non-target domains to gather more. 
+Then finally to the relation-enforce with the result...which must be sufficient.
+Every relation returns every binding it used or created.
+
+top relation PackageToSchema // map each package to a schema
+{
+ pn: String;
+ checkonly domain uml p:Package {name=pn};
+ enforce domain rdbms s:Schema {name=pn};
+}
+
+No when, no where... It is top. Run top schema against the entire extent
+of classes referenced in the checkonly domains? Yes, in as far as the call
+provides free variable (It might specify them). 
+
+I think 'top' means in essence that it can be called with all variables free. 
+(It doesn't have to be called that way, but it could. 
+
+(defmethod relation-executor-top ((rel (eql '|PackageToSchema|)) &key (?P '?P) (?S '?S) (?PN '?PN))
+  ;; MIGHT NEED TO HANDLE SUPPLIED-P HERE...
+  (dbind (var-set vals-list) (relation-query '|PackageToSchema| '|uml| :?P ?P :PN ?PN :?S ?S)
+    (loop for val-set in val-list
+          collect (apply #'relation-enforce '|PackageToSchema| '|rdbms| 
+		  (bind-set-bovinator var-set vals-list)))))
+
+;;; Use an :around method to check that these things are coming out OK.
+;;; (Ditto for what was error checking inside of enforce!!!)
+
+top relation ClassToTable 
+{
+	cn, prefix: String;
+	checkonly domain uml c:Class {namespace=p:Package {}, kind='Persistent', name=cn};
+	enforce domain rdbms t:Table {schema=s:Schema {}, 
+                                      name=cn,
+                       	              column=cl:Column {name=cn+'_tid', type='NUMBER'},
+ 				      key=k:Key {name=cn+'_pk', owner=cl}}; 
+ when { 
+     PackageToSchema(p, s); 
+ }
+  where {
+      prefix = '';
+      AttributeToColumn(c, t, prefix); 
+  }  
+}    
+
+... another WHEN
+    when { 
+	PackageToSchema(p, s);
+	ClassToTable(sc, srcTbl);
+	ClassToTable(dc, destTbl);
+	pKey = destTbl.key;
+    }
+
+
+I'm thinking about whether relation-guard (when) needs some special wrapping
+to run through extents. Probably not.  (I'm really going with the appendix B form). 
+Like everything else in top level, it could just happen... we will see.
+
+BACKING UP... I'm wondering whether I even WANT a METHOD for the WHEN, 
+why not just filter out the bindings to the prior to running the relation-query
+of the source domains. These are source domains themselves, except for the assignments.
+
+... Using list structure like lt-aux and NOT like filter does now, is starting to look good!
+
+(defmethod relation-executor ((rel (eql <rel-name>)) <root-vars>)
+  <ocl-type for each root-var>
+  (let ((all-bindings	   
+	 (qvt-query-aux
+	  (relation-executor '|PackageToSchema| :P ?P :S ?S)
+	  (relation-executor '|ClassToTable| :C ?sc  :T ?srctbl) 
+	  (relation-executor '|ClassToTable| :C ?dc :T ?desttbl))
+	  (Table.key ?destTbl ?pkey)) ; This one, of course, takes some work to produce from pKey= destTbl.key
+	(loop for binding-set in all-bindings ; there could be multiple relation-queries but....
+	      for check-set = (apply #'relation-query (cons '|ThisRel| (cons '|uml| (bovinate binding-set))))
+	      for where-set = 
+	      collect (apply #'relation-enforce '|ThisRel| '|rdbms| where-set)))))
+
+Hurray! For stuff like pKey= destTbl.key (found in assignments in WHEN and maybe WHERE)
+There are declarations destTbl : Table; 
+But more generally doing other stuff in the WHEN...
+
+	PackageToSchema(p, s);
+	ClassToTable(sc, srcTbl);
+	ClassToTable(dc, destTbl);
+	pKey = destTbl.key;
+
+...I'm going to have to search the templates for the types, 
+and then do a binding to *THE* thing of that type in the executor. 
+This brings up a point: Cannot there be TWO things of that type bound in the relation?
+In which case, what do sc and dc above bind to? ... HEY ARE THEY ALWAYS THE ROOT VARIABLES,
+IN THE ORDER PRESENTED !?!?! YES. DAMN! TIME TO SIMPLIFY THE SIGNATURES! (and do OCL-ASSERT)
+... HANG ON ... This only concerns relation-executor (query and enforce remain as is)...
+and relation-executor hasn't been written yet.
+
+RelationAssignmentExp 2 lisp.... Examples:
+  pKey = destTbl.key
+  fkn = scn+'_'+an+'_'+dcn;
+  fcn = fkn+'_tid';
+  newPrefix = prefix+'_'+an;
+
+In every case, you want to produce a binding form (var . val) but the 
+value may be the evaluation of something in the context of other variables.
+It is the job of qvt-query-aux to supply the environment for these bindings.
+This worked fine when  trie-query-all was applied to formula. Instead of 
+trie-query-all we have eval ??? And how does the new variable get introduced
+and associated with the result? 
+
+all on lt-query-aux comes back with a ((var . val))
+
+(identity (list (cons var val))) ??? ... so instead of calling trie-query-all
+it calls identity, yeah, that's the ticket until we know what we really need.
+
+;;;=================== 2007-11-29 ============
+
+First I got basic relation-executor to work...
+
+Now there is the matter of "completing" the bindings with what
+are something like skolems. Given a key 
+
+key Schema (name);     
+
+... and a SPEC:
+
+top relation PackageToSchema // map each package to a schema
+{
+ pn: String;
+ checkonly domain uml p:Package {name=pn};
+ enforce domain rdbms s:Schema {name=pn};
+}
+
+The enforce method is never really going to be called with 
+what it needs. But it will get a Schema.name which it can
+use like this:
+
+(Schema (Schema-by.name "my-schema"))
+(Schema.name (Schema-by.name "my-schema") "my-schema")
+
+We need key-completer method, created on enforce domains, that will
+gather up all (object / attibute) pairs and "be prepared" to make 
+instances of these for whatever it gets. It must know to assign these
+to the object in which it is working (relative root). The method
+will be called by the relation-enforce method, and it will return
+the additional binding created. .... Then you can check for complete specification.
+
+
+
+Want some sort of path thing... I can't quite do it now:
+
+ enforce domain rdbms s:Schema {name=pn};
+
+Means:  ?S (Schema)
+       ?PN = ((Schema s).name) ... and Schema has "name" as a key. 
+
+Ideally would like some sort of inference to do this... a query ideally. 
+I think it is just a matter of working from each of the keys to check whether
+you have the properties to make one of these things, and returning one of
+those things WITH what it binds to. It needs however to be able to do its
+work in the context of the bindings that would be in effect. This suggests
+that I need a relation-checkonly method on the enforce domain, to get
+back what is known. Let's try that....
+
+NOT QUITE: ... I don't want to do a query against the tries, that won't 
+return anything... but I need to know how the bindings provided by 
+the checkonly domain provide an environment for the bindings that will
+subsequently be used in the enforce (I need this prior to the enforce,
+and I MUST NOT do this evaluation again in the enforce. (So my enforce
+must change to simple bindings ???  Hang on! This thing isn't changing
+any bindings, its providing new bindings. I don't need the checkonly 
+on the enforce domain, nor do I need to change the enforce implementation. 
+
+I need something that will take bindings from the checkonly (plus when)
+and add bindings, MAYBE using the expressions in the enforce.. to be determined.
+
+
+    
+... Since Keyinfo is a hit on...
+
+
+enforce domain rdbms t : Table {schema=s:Schema {}, name=cn,
+                   column=cl:Column {name=cn+'_tid', type='NUMBER'},
+ 	           key=k:Key {name=cn+'_pk', owner=cl}}
+
+Means ?T (Table)
+      ?S  (Schema)
+      ?CN (Table name)
+      ?CL (Table column)
+      ?K  (Table key)
+      ?   (Key name)
+          (Key owner)
+
+
+;;; This gets the following (from the relation-check):
+((:?PN "P1" :?P #<|SimpleUML|:|Package| 221C3EA7>))
+
+*Target domain* object-valued bindings have value!
+They are just skolem-style keys.
+
+Example:
+  Column (name owner)
+
+  ?CL = (|Column-by.name| "my-name" (|Table-by.name| "my-table")) 
+is a binding for a Column instance. 
+
+Note that this only concerns *target domain* object-valued bindings.
+Which are not objects at all! (They are these skolem like things.)
+
+So I think I ignore whether the thing is atomic or skolem, and
+just do the substitution. 
+
+
+
+ checkonly domain uml p:Package {name=pn};
+ enforce domain rdbms s:Schema {name=pn};
+
+Assoc list '((?PN (Schema name))) This says that ?PN is Schema name. 
+Match against key info for Schema name alone does it. 
+
+t:Table {schema=s:Schema {}, 
+         name=cn,
+         column=cl:Column {name=cn+'_tid', type='NUMBER'},
+         key=k:Key {name=cn+'_pk', owner=cl}}
+
+'((?T (Table)) (?S (Schema)) (?CN (Table name :form (?CN+'_tid'))) (?CL (Column))
+  (?K (Key)) (?CN (Key name :form (?CN+'_pk'))) (?CL (Column owner)))
+
+The forms ones says that, for example, if I get a binding for ?CN it can be 
+used to create a (Key name).
+
+(DEFUN KEY-INFO (OBJ &KEY OBJECT-SET)
+  (IF OBJECT-SET
+      '(|Column| |Table| |Key| |Schema|)
+    (CASE OBJ
+      (|Column| '((|name| |owner|)))
+      (|Table| '((|name| |schema|)))
+      (|Key| '((|name| |owner|)))
+      (|Schema| '((|name|))))))
+
+
+0      ((?CN . "C3") (?P . #<|SimpleUML|:|Package| 221C3EA7>) (?C . #<|SimpleUML|:|Class| 221AFF1F>))
+1      ((?CN . "C2") (?P . #<|SimpleUML|:|Package| 221C3EA7>) (?C . #<|SimpleUML|:|Class| 221AFE8B>))
+2      ((?CN . "C1") (?P . #<|SimpleUML|:|Package| 221C3EA7>) (?C . #<|SimpleUML|:|Class| 221C44FF>))
+
+t:Table {schema=s:Schema {}, 
+         name=cn,
+         column=cl:Column {name=cn+'_tid', type='NUMBER'},
+         key=k:Key {name=cn+'_pk', owner=cl}}
+
+(defmethod key-completer ((rel '|ClassToTable|) bindings)
+  "Create key bindings for every variable for which you are provided information."
+  (let ((key-assoc '((?T (Table)) (?S (Schema)) (?CN (Table name :form (?CN+'_tid'))) (?CL (Column))
+		     (?K (Key)) (?CN (Key name :form (?CN+'_pk'))) (?CL (Column owner)))))
+    
+
+
+  
+
+?PN is also used in Schema. It provides the name, and Schema
+is keyed by name... so you have (Schema ?PN) bound to ?S
+
+Just substitute bindings into the enforce pattern, keeping track
+of what the property being substituted is. Then you can check against keys.
+
+
+For example: It uses (?CN . "C3") to get Schema.name. That's enough to generate
+a key for schema #<Table-by.name "C3">. It also gets Schema.column.name 
+and Schema.key.name easily. HEY SHOULDN'T THE TEMPLATE HAVE owner=t IN IT FOR
+THE COLUMN???? With that it can generate #<Column-by.name.owner ("C3_tid" #<Table-by.name "C3")>
+and then #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name "C3")>)
+
+
+
+
+key-completer gets a binding-set, possibly only stuff from the source domain
+and needs to manufacture objects of target domain and to define values of properties
+in the target domain. It ought to do this without help from the axis of eval. 
+It is a two step process: (1) generate properties (OBJECT/PROPERTY REFERENCED)
+using bindings sent; (2) If something not supplied then exists, call itself
+with these new bindings, otherwise return bindings (not keywords). 
+
+
+
+The approach should be recursive: Call key-completer with keywords and supplied-p.
+Body is mostly a LET. If after the let you have more than supplied-p, call it again.
+Repeat until no progress. When no progress return bindings (not keywords). 
+
+...actually, since (unlike the check/enforce methods) I'm not doing trie operations here,
+I don't think I need the supplied-p. Nope not true. Otherwise, how will you know that you 
+created this binding in this iteration?
+
+
+;;; ----------------------
+;;; ---- 2007-12-03 ------
+;;; ----------------------
+
+I code key-completer. 
+	
+(defmethod key-completer ((rel (eql '|ClassToTable|))
+			  &key (?T nil ?T-P) (?S nil ?S-P) (?CN nil ?CN-P) 
+			  (?CL nil ?CL-P) (?K nil ?K-P))
+  (when (and (not ?T) ?CN ?S)
+    (setf ?T  (ensure-proxy-obj :class '|Table| :properties '(|name| |schema|) :values (list ?CN ?S))))
+  (when (and (not ?K) ?CN ?CL)
+    (setf ?K  (ensure-proxy-obj :class '|Key| :properties '(|name| |owner|) :values (list (ocl-+ ?CN "_pk") ?CL))))
+  (when (and (not ?CL) ?CN ?T)
+    (setf ?CL (ensure-proxy-obj :class '|Column| :properties '(|name| |owner|) :values (list (ocl-+ ?CN "_tid") ?T))))
+; NO! We do not have a binding for schema's name property here!
+;  (when (and (not ?S) ?CN)
+;    (setf ?S  (ensure-proxy-obj :class '|Schema| :properties '(|name|) :values (list ?CN))))
+  (if (or (and ?T (not ?T-P))
+	  (and ?K (not ?S-P))
+	  (and ?CL (not ?CL-P))
+	  (and ?S (not ?S-P)))
+    (apply #'key-completer '|ClassToTable| 
+	   (flatten (remove-if #'null (list (list :?T ?T) 
+					    (list :?S ?S)
+					    (list :?CN ?CN)
+					    (list :?CL ?CL) 
+					    (list :?K ?K)) :key #'second)))
+    (remove-if #'null (list 
+		       (cons '?T ?T) 
+		       (cons '?S ?S)
+		       (cons '?CN ?CN)
+		       (cons '?CL ?CL) 
+		       (cons '?K ?K)) :key #'cdr)))
+
+;;; ----------------------
+;;; ---- 2007-12-04 ------
+;;; ----------------------
+
+RelationCallExp needs to be called with arguments, and the formal parameters (keywords)
+must be specified! Example, AssocToFKey.
+
+
+    checkonly domain uml a:Association {namespace=p:Package {},name=an,
+				        source=sc:Class {kind='Persistent',name=scn},
+					destination=dc:Class {kind='Persistent',name=dcn}};
+.
+.
+.
+    when { 
+	PackageToSchema(p, s);
+	ClassToTable(sc, srcTbl);
+	ClassToTable(dc, destTbl);
+	pKey = destTbl.key;
+    }
+
+
+I'm really wondering whether I've got things correct by calling the WHEN before the relation-check. 
+Is that really what the formal semantics requires?... The spec section on the core language promises
+to clear this up, but doesn't. 
+
+;;; FORALL |<when_variable_set>|
+;;;    (<when_condition>
+;;;       IMPLIES
+;;;         (FORALL |(<r_variable_set> minus (<when_variable_set> union <exclusive_domain_k_variable_set>)) |
+
+That certainly looks like it says WHEN goes first. ... I guess I'm warming up to leaving it
+as it is (WHEN first). ClassToTable just gets the same set of binding values, but you 
+then apply these in the relation-check. NAHHHHH!
+
+Look at this:
+    (LET ((WHEN-BINDINGS
+           (QVT-QUERY-AUX (RELATION-EXECUTOR '|PackageToSchema|
+                                             :?P
+                                             ?P
+                                             :?S
+                                             ?S)
+                          (RELATION-EXECUTOR '|ClassToTable|
+                                             :?C
+                                             ?SC
+                                             :?T
+                                             ?SRCTBL)
+                          (RELATION-EXECUTOR '|ClassToTable|
+                                             :?C
+                                             ?DC
+                                             :?T
+                                             ?DESTTBL)
+
+
+It may not matter which I call first, since they are all just constraints setting
+up the bindings sets for the enforce.
+
+THE PROBLEM IS that we want to get back variable bindings from relation-executor RelationCallExps
+for use in qvt-query-aux, just as we do with lt-query (which calls trie-query-all
+on each formula, and then does something to get binding sets). Problem is
+(only) that we already have those binding sets from relation-executor... but
+we want to do the substitutions as we would do in lt-query. Note that in neither
+case are these things bound variables in the lisp sense. They are bindings in the
+predicate logic sense. So it should be cool to just use a do nothing version for 
+the relation-executor/identity calls and what I've got for relation-check.
+(But note that it must sequence things, substituting values, right????)...dot2kargs...
+
+(But Didn't I already test something like this? -- ClassToTable works, right?
+Yeah, that worked because the variable names used in the WHEN are ?P and ?S !!!
+ALSO There currently is a problem in that key-completer is getting keywords
+it CANNOT USE. This will be fixed now....done, with a raft of others!
+
+
+    checkonly domain uml a:Association {namespace=p:Package {},
+                                        name=an,
+				        source=sc:Class {kind='Persistent',name=scn},
+					destination=dc:Class {kind='Persistent',name=dcn}};
+.
+.
+.
+    when { 
+	PackageToSchema(p, s);
+	ClassToTable(sc, srcTbl);
+	ClassToTable(dc, destTbl);
+	pKey = destTbl.key;
+    }
+
+Let's look at it from both perspectives:
+
+WHEN FIRST
+If I call the WHEN first, I need to at least show the constraints existing by
+shared use of a variable between the various RelationCallExps. This isn't being
+done now, and the names of variables will have to be passed in to make the qvt-query-aux replacement
+work as intended. Assuming that is done, it ought to return the correct bindings.
+
+CHECK FIRST
+We get bindings useful to the WHEN and it constrains things more. 
+
+I'm going with CHECK first! I just don't see where it matters, since in 
+the end the same constraints are checked, just in a different order
+and I'll generally create smaller sets . 
+
+Yeah, just look at this:
+(((?DCN . "C2")
+  (?DC . #<|SimpleUML|:|Class| 22D3986B>)
+  (?SCN . "C1")
+  (?SC . #<|SimpleUML|:|Class| 22D39B17>)
+  (?AN . "C1.C2")
+  (?P . #<|SimpleUML|:|Package| 22D3A2C3>)
+  (?A . #<|SimpleUML|:|Association| 22D39797>)))
+
+Might even make sense to combine the WHEN and WHERE....
+
+
+===> I AM AT THIS POINT, NOT STUFF BELOW, and I've gotten around this
+issue in the case of ClassToTable by just stripping of the 
+(QVT-QUERY-AUX from the relation-executor). 
+
+
+;;; Semi-junk from here down. 
+
+These values are just plain unbound! There is NO WAY to get values for these. 
+What I had before was simply to provide not arguments to map calls in the WHEN. 
+That can't be correct either. If I where to run the relation-check first, I'd get
+bindings I'd need! (?DCN, ?DC, ?SCN ?SC ?AN ?P ?A). 
+
+
+
+
+(DEFMETHOD RELATION-CHECK
+  ((REL (EQL '|AssocToFKey|))
+   (DOM (EQL '|uml|))
+   &KEY
+   (?DCN '?DCN ?DCN-P)
+   (?DC '?DC ?DC-P)
+   (?SCN '?SCN ?SCN-P)
+   (?SC '?SC ?SC-P)
+   (?AN '?AN ?AN-P)
+   (?P '?P ?P-P)
+   (?A '?A ?A-P))
+  (WITH-TRIE-DB ('|uml|)
+    (QVT-QUERY-AUX `
+                   (|Association| , ?A)
+                   `
+                   (|Association.namespace| , ?A , ?P)
+                   `
+                   (|Package| , ?P)
+                   `
+                   (|Association.name| , ?A , ?AN)
+                   `
+                   (|Association.source| , ?A , ?SC)
+                   `
+                   (|Class| , ?SC)
+                   `
+                   (|Class.kind| , ?SC "Persistent")
+                   `
+                   (|Class.name| , ?SC , ?SCN)
+                   `
+                   (|Association.destination| , ?A , ?DC)
+                   `
+                   (|Class| , ?DC)
+                   `
+                   (|Class.kind| , ?DC "Persistent")
+                   `
+                   (|Class.name| , ?DC , ?DCN))))
+
+
+
+
+
+
+- If I called the relation-check with the when as above, I'd have bindings to apply to the relation-check. 
+  The check-relation puts the bindings in context.
+- If I run the when
+
+
+
+QVT> (relation-executor '|ClassToTable|)
+
+=> Relation ClassToTable called with bindings NIL
+=> Relation PackageToSchema called with bindings NIL
+  => Checkonly domain PackageToSchema.uml called with bindings NIL 
+  => Checkonly domain PackageToSchema.uml returning (((?PN . "P1") (?P . #<|SimpleUML|:|Package| 22D3A2C3>)))
+  => Key completer of PackageToSchema called with bindings (:?PN "P1")
+  => Key completer of PackageToSchema called with bindings (:?S #<Schema-by.name ("P1")> :?PN "P1")
+  <= Key completer of PackageToSchema returning ((?S . #<Schema-by.name ("P1")>) (?PN . "P1"))
+  <= Key completer of PackageToSchema returning ((?S . #<Schema-by.name ("P1")>) (?PN . "P1"))
+  => Enforce domain PackageToSchema.rdbms called with bindings (:?S #<Schema-by.name ("P1")> :?PN "P1")
+  <= Enforce domain PackageToSchema.rdbms returning (NIL)
+<= Relation PackageToSchema returning (((?S . #<Schema-by.name ("P1")>) (?PN . "P1")))
+  => Checkonly domain ClassToTable.uml called with bindings (:?S #<Schema-by.name ("P1")> :?PN "P1") 
+  => Checkonly domain ClassToTable.uml returning (((?CN . "C3") (?P . #<|SimpleUML|:|Package| 22D3A2C3>) (?C . #<|SimpleUML|:|Class| 22D397D7>)) ((?CN . "C2") (?P . #<|SimpleUML|:|Package| 22D3A2C3>) (?C . #<|SimpleUML|:|Class| 22D3986B>)) ((?CN . "C1") (?P . #<|SimpleUML|:|Package| 22D3A2C3>) (?C . #<|SimpleUML|:|Class| 22D39B17>)))
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?CN "C3")
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)> :?CN "C3" :?CL #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C3") (?CL . #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>))
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C3") (?CL . #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>))
+  => Enforce domain ClassToTable.rdbms called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)> :?CN "C3" :?CL #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)
+  <= Enforce domain ClassToTable.rdbms returning (NIL)
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?CN "C2")
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C2_pk" #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)> :?CN "C2" :?CL #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C2_pk" #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C2") (?CL . #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>))
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C2_pk" #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C2") (?CL . #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>))
+  => Enforce domain ClassToTable.rdbms called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C2_pk" #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)> :?CN "C2" :?CL #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)
+  <= Enforce domain ClassToTable.rdbms returning (NIL)
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?CN "C1")
+  => Key completer of ClassToTable called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C1_pk" #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)> :?CN "C1" :?CL #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C1_pk" #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C1") (?CL . #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>))
+  <= Key completer of ClassToTable returning ((?S . #<Schema-by.name ("P1")>) (?T . #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>) (?K . #<Key-by.name.owner ("C1_pk" #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)>) (?CN . "C1") (?CL . #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>))
+  => Enforce domain ClassToTable.rdbms called with bindings (:?S #<Schema-by.name ("P1")> :?T #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)> :?K #<Key-by.name.owner ("C1_pk" #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)> :?CN "C1" :?CL #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)
+  <= Enforce domain ClassToTable.rdbms returning (NIL)
+<= Relation ClassToTable returning .... 
+
+(((?S . #<Schema-by.name ("P1")>)
+  (?T . #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)
+  (?K
+   . #<Key-by.name.owner ("C3_pk" #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>)>)
+  (?CN . "C3")
+  (?CL
+   . #<Column-by.name.owner ("C3_tid" #<Table-by.name.schema ("C3" #<Schema-by.name ("P1")>)>)>))
+ ((?S . #<Schema-by.name ("P1")>)
+  (?T . #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)
+  (?K
+   . #<Key-by.name.owner ("C2_pk" #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>)>)
+  (?CN . "C2")
+  (?CL
+   . #<Column-by.name.owner ("C2_tid" #<Table-by.name.schema ("C2" #<Schema-by.name ("P1")>)>)>))
+ ((?S . #<Schema-by.name ("P1")>)
+  (?T . #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)
+  (?K
+   . #<Key-by.name.owner ("C1_pk" #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)>)
+  (?CN . "C1")
+  (?CL
+   . #<Column-by.name.owner ("C1_tid" #<Table-by.name.schema ("C1" #<Schema-by.name ("P1")>)>)>)))
+; No value
+QVT> (relation-check '|AssocToFKey| '|uml|)
+
+  => Checkonly domain AssocToFKey.uml called with bindings NIL 
+  => Checkonly domain AssocToFKey.uml returning (((?DCN . "C2") (?DC . #<|SimpleUML|:|Class| 22D3986B>) (?SCN . "C1") (?SC . #<|SimpleUML|:|Class| 22D39B17>) (?AN . "C1.C2") (?P . #<|SimpleUML|:|Package| 22D3A2C3>) (?A . #<|SimpleUML|:|Association| 22D39797>)))
+(((?DCN . "C2") (?DC . #<|SimpleUML|:|Class| 22D3986B>) (?SCN . "C1") (?SC . #<|SimpleUML|:|Class| 22D39B17>) (?AN . "C1.C2") (?P . #<|SimpleUML|:|Package| 22D3A2C3>) (?A . #<|SimpleUML|:|Association| 22D39797>)))
+QVT> (pprint *)
+
+(((?DCN . "C2")
+  (?DC . #<|SimpleUML|:|Class| 22D3986B>)
+  (?SCN . "C1")
+  (?SC . #<|SimpleUML|:|Class| 22D39B17>)
+  (?AN . "C1.C2")
+  (?P . #<|SimpleUML|:|Package| 22D3A2C3>)
+  (?A . #<|SimpleUML|:|Association| 22D39797>)))
+; No value
+
+;;;==========================
+;;; 2007-12-05 WHEN-WHERE
+;;;==========================
+After some consideration, I chose to execute the when and where after all of 
+the checkonly domains. Further, though it seems possible to set the key-completer
+before doing any RelationDomainAassignments in the WHEN, (the use of those assignments, 
+BTW, is not described in the spec) I'm not going to do it until.... hmmm....
+it should be postponed until after the WHERE! (which can set additional keys
+needed for the enforce). non-issue.
+
+The WHEN-WHERE method will be called with a single binding set. 
+
+Implementing WHERE. 
+
+- WHERE goes after relation-check and key completer. 
+- Its statements are executed in sequential order.
+- Its statements may be OCL or RelationCallExp. 
+
+Implemented as a method ???
+
+QVT> (pp-when-where rrr :transform (%transformation ttt))
+
+
+(DEFMETHOD WHEN-WHERE
+  ((REL (EQL '|AssocToFKey|)) &KEY ?DCN ?AN ?SCN ?DC ?SC ?P)
+  (LET ((?FKN '?FKN)
+        (?FCN '?FCN)
+        (?DESTTBL '?DESTTBL)
+        (?PKEY '?PKEY)
+        (?SRCTBL '?SRCTBL)
+        (?S '?S))
+    (QVT-SETQ
+     (?P ?S)
+     (RELATION-EXECUTOR '|PackageToSchema| :?P ?P :?S ?S))
+    (QVT-SETQ
+     (?SC ?SRCTBL)
+     (RELATION-EXECUTOR '|ClassToTable| :?C ?SC :?T ?SRCTBL))
+    (QVT-SETQ
+     (?DC ?DESTTBL)
+     (RELATION-EXECUTOR '|ClassToTable| :?C ?DC :?T ?DESTTBL))
+    (WITH-OBJECTS (?DESTTBL) (SETF ?PKEY (OCLU::%KEY ?DESTTBL)))))
+
+(relation-check '|AssocToFKey| '|uml|)
+
+(((?DCN . "C2")
+  (?DC . #<|SimpleUML|:|Class| 22D3986B>)
+  (?SCN . "C1")
+  (?SC . #<|SimpleUML|:|Class| 22D39B17>)
+  (?AN . "C1.C2")
+  (?P . #<|SimpleUML|:|Package| 22D3A2C3>)
+  (?A . #<|SimpleUML|:|Association| 22D39797>)))
+
+(apply #'when-where '|AssocToFKey| (binds2keyargs (car (relation-check '|AssocToFKey| '|uml|))))
+
+Now I'm doing the more complete:
+(relation-executor '|AssocToFKey|)
+
+
+I'm at a point where the when-where is complaining about this:
+
+    (QVT-SETQ ((?P ?P) (?S ?S))
+              (APPLY #'RELATION-EXECUTOR
+                     '|PackageToSchema|
+                     (BOUND-ARGS :?P ?P :?S ?S)))
+
+because, of course, the executor returns multiple binding sets.
+I think it should only, in practice, return one and I'm going to warn
+if it doesn't (in the macro)
+
+;;; ==== I'm here and just noticed that key-completer is before WHEN/WHERE,
+;;; ==== I'll move it and see what happens. Does it matter? I suppose it 
+;;; ==== might since what the key completer could use bindings from the WHEN/WHERE
+
+
+
+
+QVT> (relation-executor '|AssocToFKey|)
+
+=> Relation AssocToFKey called with bindings NIL
+  => Checkonly domain AssocToFKey.uml called with bindings (:?A ?A :?FK ?FK) 
+  => Checkonly domain AssocToFKey.uml returning (((?DCN . "C2") (?DC . #<|SimpleUML|:|Class| 21C96993>) (?SCN . "C1") (?SC . #<|SimpleUML|:|Class| 21C966E7>) (?AN . "C1.C2") (?P . #<|SimpleUML|:|Package| 21C9584B>) (?A . #<|SimpleUML|:|Association| 21C96A67>)))
+  => Key completer of AssocToFKey called with bindings (:?DCN "C2" :?DC #<|SimpleUML|:|Class| 21C96993> :?SCN "C1" :?SC #<|SimpleUML|:|Class| 21C966E7> :?AN "C1.C2" :?P #<|SimpleUML|:|Package| 21C9584B> :?A #<|SimpleUML|:|Association| 21C96A67>)
+  <= Key completer of AssocToFKey returning NIL
+=> When-where AssocToFKey called with bindings (:?DCN "C2" :?DC #<|SimpleUML|:|Class| 21C96993> :?SCN "C1" :?SC #<|SimpleUML|:|Class| 21C966E7> :?AN "C1.C2" :?P #<|SimpleUML|:|Package| 21C9584B> :?A #<|SimpleUML|:|Association| 21C96A67>)
+=> Relation PackageToSchema called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Checkonly domain PackageToSchema.uml called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B> :?S ?S) 
+  => Checkonly domain PackageToSchema.uml returning (((?PN . "P1")))
+  => Key completer of PackageToSchema called with bindings (:?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Key completer of PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1")
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+=> When-where PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+<= When-where PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1") (?P . #<|SimpleUML|:|Package| 21C9584B>))
+  => Enforce domain PackageToSchema.rdbms called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  <= Enforce domain PackageToSchema.rdbms returning (NIL)
+<= Relation PackageToSchema returning (((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+=> Relation ClassToTable called with bindings (:?C #<|SimpleUML|:|Class| 21C966E7>)
+  => Checkonly domain ClassToTable.uml called with bindings (:?C #<|SimpleUML|:|Class| 21C966E7> :?T ?T) 
+  => Checkonly domain ClassToTable.uml returning (((?CN . "C1") (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+  => Key completer of ClassToTable called with bindings (:?CN "C1" :?P #<|SimpleUML|:|Package| 21C9584B> :?C #<|SimpleUML|:|Class| 21C966E7>)
+  <= Key completer of ClassToTable returning ((?CN . "C1"))
+=> When-where ClassToTable called with bindings (:?CN "C1" :?P #<|SimpleUML|:|Package| 21C9584B> :?C #<|SimpleUML|:|Class| 21C966E7>)
+=> Relation PackageToSchema called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Checkonly domain PackageToSchema.uml called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B> :?S ?S) 
+  => Checkonly domain PackageToSchema.uml returning (((?PN . "P1")))
+  => Key completer of PackageToSchema called with bindings (:?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Key completer of PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1")
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+=> When-where PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+<= When-where PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1") (?P . #<|SimpleUML|:|Package| 21C9584B>))
+  => Enforce domain PackageToSchema.rdbms called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  <= Enforce domain PackageToSchema.rdbms returning (NIL)
+<= Relation PackageToSchema returning (((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+<= When-where ClassToTable returning #<|SimpleRDBMS|:|Schema| 22719DF3>
+; Evaluation aborted.
+QVT> QVT> (relation-executor '|AssocToFKey|)
+
+=> Relation AssocToFKey called with bindings NIL
+  => Checkonly domain AssocToFKey.uml called with bindings (:?A ?A :?FK ?FK) 
+  => Checkonly domain AssocToFKey.uml returning (((?DCN . "C2") (?DC . #<|SimpleUML|:|Class| 21C96993>) (?SCN . "C1") (?SC . #<|SimpleUML|:|Class| 21C966E7>) (?AN . "C1.C2") (?P . #<|SimpleUML|:|Package| 21C9584B>) (?A . #<|SimpleUML|:|Association| 21C96A67>)))
+  => Key completer of AssocToFKey called with bindings (:?DCN "C2" :?DC #<|SimpleUML|:|Class| 21C96993> :?SCN "C1" :?SC #<|SimpleUML|:|Class| 21C966E7> :?AN "C1.C2" :?P #<|SimpleUML|:|Package| 21C9584B> :?A #<|SimpleUML|:|Association| 21C96A67>)
+  <= Key completer of AssocToFKey returning NIL
+=> When-where AssocToFKey called with bindings (:?DCN "C2" :?DC #<|SimpleUML|:|Class| 21C96993> :?SCN "C1" :?SC #<|SimpleUML|:|Class| 21C966E7> :?AN "C1.C2" :?P #<|SimpleUML|:|Package| 21C9584B> :?A #<|SimpleUML|:|Association| 21C96A67>)
+=> Relation PackageToSchema called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Checkonly domain PackageToSchema.uml called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B> :?S ?S) 
+  => Checkonly domain PackageToSchema.uml returning (((?PN . "P1")))
+  => Key completer of PackageToSchema called with bindings (:?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Key completer of PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1")
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+=> When-where PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+<= When-where PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1") (?P . #<|SimpleUML|:|Package| 21C9584B>))
+  => Enforce domain PackageToSchema.rdbms called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  <= Enforce domain PackageToSchema.rdbms returning (NIL)
+<= Relation PackageToSchema returning (((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+=> Relation ClassToTable called with bindings (:?C #<|SimpleUML|:|Class| 21C966E7>)
+  => Checkonly domain ClassToTable.uml called with bindings (:?C #<|SimpleUML|:|Class| 21C966E7> :?T ?T) 
+  => Checkonly domain ClassToTable.uml returning (((?CN . "C1") (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+  => Key completer of ClassToTable called with bindings (:?CN "C1" :?P #<|SimpleUML|:|Package| 21C9584B> :?C #<|SimpleUML|:|Class| 21C966E7>)
+  <= Key completer of ClassToTable returning ((?CN . "C1"))
+=> When-where ClassToTable called with bindings (:?CN "C1" :?P #<|SimpleUML|:|Package| 21C9584B> :?C #<|SimpleUML|:|Class| 21C966E7>)
+=> Relation PackageToSchema called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Checkonly domain PackageToSchema.uml called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B> :?S ?S) 
+  => Checkonly domain PackageToSchema.uml returning (((?PN . "P1")))
+  => Key completer of PackageToSchema called with bindings (:?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  => Key completer of PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1")
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+  <= Key completer of PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1"))
+=> When-where PackageToSchema called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+<= When-where PackageToSchema returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?PN . "P1") (?P . #<|SimpleUML|:|Package| 21C9584B>))
+  => Enforce domain PackageToSchema.rdbms called with bindings (:?S #<|SimpleRDBMS|:|Schema| 22719DF3> :?PN "P1" :?P #<|SimpleUML|:|Package| 21C9584B>)
+  <= Enforce domain PackageToSchema.rdbms returning (NIL)
+<= Relation PackageToSchema returning (((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>) (?P . #<|SimpleUML|:|Package| 21C9584B>)))
+<= When-where ClassToTable returning #<|SimpleRDBMS|:|Schema| 22719DF3>
+; Evaluation aborted.
+QVT> 
+
+;;;===================================
+;;; 2007-12-07
+;;;===================================
+
+relation PrimitiveAttributeToColumn
+{
+    an, pn, cn, sqltype: String;
+    checkonly domain uml c:Class {attribute=a:Attribute {name=an,type=p:PrimitiveDataType {name=pn}}};
+    enforce domain rdbms t:Table {column=cl:Column {name=cn, type=sqltype}};
+    primitive domain prefix:String;
+    where {
+	cn = if (prefix = '') then an else prefix+'_'+an endif;
+	sqltype = PrimitiveTypeToSqlType(pn);
+    }
+}
+
+This argues for returning ALL bindings from a relation, not just the ones sent in.
+It looks like ?CL is the useful binding out of this.... But OTOH, the caller doesn't 
+reference ?CL and the callers caller binds ?CL itself..... So leave as is?
+
+...
+=> When-where AttributeToColumn called with bindings (:?C #<|SimpleUML|:|Class| 21C96A27> :?PREFIX "")
+... Problem is the WHEN-WHERE does have ?PREFIX in its arguments. Why?
+The arguments sent in should probably be the arguments sent to the relation-executor 
+(the root-args aka formal params) plus the arguments from check-only domains 
+(In my implementation this occurs first. They have to match). ... Done. 
+
+Now the problem is, however, that we get back 'insufficient parameters to the when-where' errors.
+These appear to be justified! The WHEN-WHERE of ClassToTable wants the ?T. It should
+be able to get this from the key-completer. SO NOW HERE IS THE CHOICE: Either you 
+do the key-completer early and get a value for a target object, or you leave the 
+key-completer where it is with the hope of picking up more values for key completion.
+
+In the case of using the ?T from the key-completer, the WHERE will then call AttributeToColumn
+and everything but AssocToFKey (a top relation) will be established. This seems OK. Give it a try?
+It will mean that the enforce domain will have to be able to establish all the objects
+in the WHEN-WHERE using the key completer -- it will have to be able to provide properties
+for keys..... hmmm THIS ISN'T POSSIBLE. The WHEN needs to run      PackageToSchema(p, s),
+for example, to get a binding for Schema so that the Table can be key-completed. It is 
+now time to consider the 3rd possible placement of the key-completer: Inside when-where,
+between the when and the where.... DO IT. Still a guess though. 
+
+Note that between the WHEN and the WHERE is the absolute earliest that key-completer
+can run, since it creates instances in the target (so WHEN must be a valid set). 
+
+OK Now we have the problem that if there is no WHEN-WHERE, the key-completer is not called!!!
+I suppose it is OK that I put key-completer in BOTH places???
+
+(1) ... So I need to back out of the idea earlier today that the WHEN-WHERE requires
+the formal parameters... Put these into let-vars, not formal-params
+
+(2) I remove binds-keep-only from the executors, just for experimentation....
+
+...but still not getting a needed variable. 
+
+Problem is that even though the checkonly 
+  => Checkonly domain ClassToTable.uml returning (((?CN . "C3") 
+						   (?P . #<|SimpleUML|:|Package| 21C9584B>) 
+						   (?C . #<|SimpleUML|:|Class| 21C96A27>)) 
+						  ((?CN . "C2") 
+						   (?P . #<|SimpleUML|:|Package| 21C9584B>) 
+						   (?C . #<|SimpleUML|:|Class| 21C96993>)) 
+						  ((?CN . "C1") (?P . #<|SimpleUML|:|Package| 21C9584B>) 
+						   (?C . #<|SimpleUML|:|Class| 21C966E7>)))
+?CN Not passed in here:
+ ---- Entering WHEN of ClassToTable  ----
+=> Relation PackageToSchema called with bindings (:?P #<|SimpleUML|:|Package| 21C9584B>)
+...
+ ---- Exiting WHEN of ClassToTable ----
+  => Key completer of ClassToTable called with bindings (:?C #<|SimpleUML|:|Class| 21C96A27> :?P #<|SimpleUML|:|Package| 21C9584B> :?S #<|SimpleRDBMS|:|Schema| 22719DF3>)
+  <= Key completer of ClassToTable returning ((?S . #<|SimpleRDBMS|:|Schema| 22719DF3>))
+
+Cannot create a Table because this didn't get anything but what was sent into the WHEN-WHERE.
+We need to get EVERYTHING into this call to key-completer, just as we do for the one in
+the executor. The approach should be to pass in binding as well as keyword arguments
+&key all-bindings .....
+
+OK, (but had to set Table.attribute to navigable in the UML). Now the problem is that,
+although the Table is created in the key-completer, it isn't passed into the WHERE!
+This needs to be done with a LET.
+
+;;;===================================
+;;; 2007-12-08
+;;;===================================
+
+I write model-of-variable and owner-of-type, two good utils (with mismatched sense of 'of').
+
+I'm now going to rewrite a mess of stuff so that it uses bindings exclusively.
+The key utility will be a macro:
+ (defmacro with-bindings (((vars) bindings &key exceptions) &body body)
+   where exceptions can be: (:symbol :unbound :error)
+   - :symbol  -- If no binding, bind var ?x to '?x
+   - :unbound -- If no binding, bind var ?x to +qvt-unbound+
+   In the (let ((?x (find-binding '?x :action (one of :symbol :unbound :error))))
+
+
+---> Problem, qvt-query-aux returning nil when provided a value on which
+it should match (when that value is replaced with a variable, it returns the binding.)
+
+....hmm, WHAT WAS I THINKING? There are no variables in that query, thus no bindings!
+This is OK, since we already have those bindings. It's just a matter of returning them...
+But how do I distinguish failure from success? I think it ought to return :fail
+when you get nothing??? And in that case I have to return nil, not the bindings.
+
+;;;===================================
+;;; 2007-12-09
+;;;===================================
+
+I experiment with the idea of an enforce-loop. The first problem is that, 
+because it results in multiple binding sets, I don't know what it should
+return. (It is stumbling on ?DESTTABLE unbound.)
+
+FOR THAT MATTER, ClassToTable isn't creating anything. 
+
+I'm putting this work 'on hold'.
+
+I note also that my testdata doesn't make any source PrimitiveDataType objects,
+nor set the Attribute.type. I fix this, but then:
+
+Binding for ?CL not found:
+
+   => Key completer of PrimitiveAttributeToColumn called with bindings:
+    ((?P . #<|SimpleUML|:|PrimitiveDataType| 2275C0CB>)
+     (?A . #<|SimpleUML|:|Attribute| 2275CCD7>)
+     (?T . #<|SimpleRDBMS|:|Table| 227B0413>)
+     (?CN . "C3-A1")
+     (?AN . "C3-A1")
+     (?SQLTYPE . "NUMBERx")
+     (?PN . "INTEGER")
+     (?C . #<|SimpleUML|:|Class| 2275DA83>)
+     (?PREFIX . "")) 
+   <= Key completer of PrimitiveAttributeToColumn returning 
+   ((?T . #<|SimpleRDBMS|:|Table| 227B0413>) (?CN . "C3-A1") (?SQLTYPE . "NUMBERx"))
+
+... you'd think that would be enough to specify ?CL!
+
+   => Enforce domain PrimitiveAttributeToColumn.rdbms called with bindings 
+   ((?P . #<|SimpleUML|:|PrimitiveDataType| 2275C0CB>) 
+    (?A . #<|SimpleUML|:|Attribute| 2275CCD7>) 
+    (?AN . "C3-A1") (?PN . "INTEGER") 
+    (?C . #<|SimpleUML|:|Class| 2275DA83>) 
+    (?PREFIX . "") (?T . #<|SimpleRDBMS|:|Table| 227B0413>) 
+    (?CN . "C3-A1") 
+    (?SQLTYPE . "NUMBERx"))
+
+Actually, we did get one. But it was on ClassToTable (which is creating it for the OID column).
+
+There are three problems currently
+
+(1) If you remove "unnecessary" variables, you get an error. 
+(2) Running in (1) is shorter if you run it twice without clear-trie
+(3) Even with "unnecessary" variables, there is an error about qvt-set multiple bindings.
+
+I'll investigate "unnecessary" variables first. 
+
+This looks wrong!!!
+
+--- (|SimpleRDBMS|:|Column| NIL)
+--- (|SimpleRDBMS|::|Column.name| NIL "C3-A1")
+--- (|SimpleRDBMS|::|Column.owner| NIL #<|SimpleRDBMS|:|Table| 227B0413>)
+--- (|SimpleRDBMS|::|Column.type| NIL "NUMBER")
+--- (|SimpleRDBMS|:|Schema| #<|SimpleRDBMS|:|Schema| 227AFDD3>)
+--- (|SimpleRDBMS|::|Schema.name| #<|SimpleRDBMS|:|Schema| 227AFDD3> "P1")
+--- (|SimpleRDBMS|:|Table| #<|SimpleRDBMS|:|Table| 227B0413>)
+--- (|SimpleRDBMS|::|Table.column| #<|SimpleRDBMS|:|Table| 227B0413> NIL)
+
+...but then, so do this:
+(DEFMETHOD RELATION-ENFORCE
+  ((REL (EQL '|PrimitiveAttributeToColumn|))
+   (DOM (EQL '|rdbms|))
+   BINDINGS)
+  "Updates trie-db as prescribed by the bindings of an enforced domain template"
+  (WITH-BINDINGS ((?SQLTYPE ?CN ?T) BINDINGS :EXCEPTION :ERROR)
+    (WITH-TRIE-DB ('|rdbms|)
+      (TRIE-ADD ` (|SimpleRDBMS|:|Table| , ?T))
+      (TRIE-ADD ` (|SimpleRDBMS|::|Table.column| , ?T , NIL))
+      (TRIE-ADD ` (|SimpleRDBMS|:|Column| , NIL))
+      (TRIE-ADD ` (|SimpleRDBMS|::|Column.name| , NIL , ?CN))
+      (TRIE-ADD ` (|SimpleRDBMS|::|Column.type| , NIL , ?SQLTYPE))
+      (TRIE-ADD ` (|SimpleRDBMS|::|Column.owner| , NIL , ?T)))))
+
+enforce domain rdbms t:Table {column=:Column {name=cn, type=sqltype, owner=t}};
+
+It ought to be possible to gensym variables to resolve this, but it's low priority.
+I'm tabling this issue. ToDO
+
+
+=== The other problem (HOW DOES THIS DESCRIBE THE MISSING ?CL PROBLEM?!?!)
+
+QVT-SETQ is getting back multiple values from the relation-executor of 
+PrimitiveAttributeToColumn. If it were a top-level relation, you'd really
+expect this (and shouldn't care). If it is only called from within another
+relation, then you only want one thing back. As it happens, after filtering
+out all the other junk, there are three copies of the same set of three bindings:
+
+<= Relation PrimitiveAttributeToColumn returning sets:
+     Set: ((?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") (?T . #<|SimpleRDBMS|:|Table| 2275C187>)) 
+     Set: ((?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") (?T . #<|SimpleRDBMS|:|Table| 2275C187>)) 
+     Set: ((?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") (?T . #<|SimpleRDBMS|:|Table| 2275C187>)) 
+
+        (WITH-WHERE (|AttributeToColumn|)
+          (QVT-SETQ ((?C ?C) (?T ?T) (?PREFIX ?PREFIX))
+                    (RELATION-EXECUTOR '|PrimitiveAttributeToColumn|
+                                       (APPEND-BINDS KEYS
+                                                     (BIND-VARS-TO '?C
+                                                                   ?C
+                                                                   '?T
+                                                                   ?T
+                                                                   '?PREFIX
+                                                                   ?PREFIX))))
+
+I put owner on PrimitiveAttributeToColumn:
+    enforce domain rdbms t:Table {column=cl:Column {name=cn, type=sqltype, owner=t}};
+Is the checkonly underconstrained???
+
+I DO get 3 back
+
+     Set: ((?T . #<|SimpleRDBMS|:|Table| 2275C187>) (?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") 
+           (?PN . "INTEGER") (?P . #<|SimpleUML|:|PrimitiveDataType| 2275C0CB>) (?AN . "C1-A3") 
+           (?A . #<|SimpleUML|:|Attribute| 2275CC67>)) 
+     Set: ((?T . #<|SimpleRDBMS|:|Table| 2275C187>) (?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") 
+           (?PN . "BOOLEAN") (?P . #<|SimpleUML|:|PrimitiveDataType| 2275C53F>) (?AN . "C1-A2") 
+           (?A . #<|SimpleUML|:|Attribute| 2275C76F>)) 
+     Set: ((?T . #<|SimpleRDBMS|:|Table| 2275C187>) (?C . #<|SimpleUML|:|Class| 2275CEC7>) (?PREFIX . "") 
+           (?PN . "INTEGER") (?P . #<|SimpleUML|:|PrimitiveDataType| 2275C0CB>) (?AN . "C1-A1") 
+           (?A . #<|SimpleUML|:|Attribute| 2275C573>)) 
+
+... Different Attribute, and Attibute name. Same Prefix, Class and Table.
+Thus it would go through the check-set loop 3 times. 
+
+Should I be calling the relation with an additional parameter (the attribute or its name) 
+when I want a particular combination back?
+(and how would I do that, seeing that we are talking about adding domains). 
+There is a problem with my current design in that it only allows one of each domain. 
+
+(1) See if adding a domain can fix this problem.
+(2) Modify the design to enforce and check multiple domains (I think all the stuff
+    can be pushed in to the same methods, just add arguments. 
+
+
+
+... or just for further exploration, change the domains, since I don't see why 
+I need to send in Class. This works (gets me further). But I'm stuck on a similar problem
+of 
+
+REMINDER: It is the addition of PrimitiveDataTypes that got me in to this situation, right????
+Checking....Hmm, I don't know. If I go all the way back to yesterday's example.qvt I'm OK.
+If I use the new data I get the no binding for ?CL problem. I'm not sure how I got to the
+multi-bsets problem from the ?CL problem (see above). I'm just moving ahead, without remembering
+how I got here...
+
+I still have a multi- problem, but this one is on AssocToFKey (I think the changes I made
+were reasonable). 
+
+I'm getting confused here about :
+
+    enforce domain rdbms fk:ForeignKey {name=fkn,
+                                        owner=srcTbl,
+					column=fc:Column {name=fcn,type='NUMBER',owner=srcTbl},
+					refersTo=pKey};
+    when { 
+	PackageToSchema(p, s);
+	ClassToTable(sc, srcTbl);
+	ClassToTable(dc, destTbl);
+	pKey = destTbl.key; } // This IS an assignment. Always succeeds. 
+
+(1) I'm not sure that multiple binding sets on RelationCallExp is a bad thing.
+    I don't see any easy way out with what I've got.
+(2) I don't think that eliminating duplicates is necessarily wrong. The context
+    of the WHEN after all, is a set of bindings.
+(3) There isn't anything to throw out to the executor when there isn't any bindings.
+  
+First I'll eliminate duplicates. ....
+That fixes the immediate problem... we have a running program again (and mine is better). 
+
+Another problem: When check fails, it shouldn't pass on the bindings, it show throw. 
+
+;;;===================================
+;;; 2008-03-30 
+;;;===================================
+I'm  Writing an example qvt map for DELJIT to MOSScm.
+
+I add a bunch of error handling code to developers.lisp and add qvt/conditions.lisp.
+
+First problem isn't really here, it is that MOSSDataElements should be appended
+to the DELJIT model. It is already the case that (find-class '|DELJIT|::|ShipToPartyID|) works.
+(ShipToPartyID is in MOSSDataElements). This is simply because
+(ensure-model DELJIT ... :package-use-list '(:cl :pod :ocl :mofi :edifact #:|MossDataElements|))
+
+I think probably an 'inherit-types' slot with a vector would work best. 
+Yes that works, once you also inherit the accessors. Done.
+
+;;;===================================
+;;; 2008-03-31
+;;;===================================
+
+ key Party(partyID);
+ key ShipToParty(playedBy);
+ key PartyID(idString);
+
+--- (Party <MOSScm::Party, id=228>)
+--- (PartyID <MOSScm::PartyID, id=227>)
+--- (ShipToParty <MOSScm::ShipToParty, id=229>)
+
+--- (PartyID.idString <MOSScm::PartyID, id=227> "964475835")
+--- (Party.partyID <MOSScm::Party, id=228> <MOSScm::PartyID, id=227>)
+--- (ShipToParty.playedBy <MOSScm::ShipToParty, id=229> <MOSScm::Party, id=228>)
+
+
+EXAMPLE 1:
+
+Here I don't take advantage of knowing about identifier data types:
+
+(PartyID-FN "964475835")
+(Party-FN (PartyID-FN "964475835"))
+(ShipToParty-FN (Party-FN (PartyID-FN "964475835")))
+
+(PartyID (PartyID-FN "964475835"))
+(Party (Party-FN (PartyID-FN "964475835")))
+(ShipToParty (Party-FN (PartyID-FN "964475835")))
+
+(PartyID.idString (Party-FN (PartyID-FN "964475835")) "964475835")
+(Party.partyID (Party-FN (PartyID-FN "964475835")) (PartyID-FN "964475835"))
+(ShipToParty.playedBy (ShipToParty-FN (Party-FN (PartyID-FN "964475835")))
+                      (Party-FN (PartyID-FN "964475835"))
+
+
+EXAMPLE 2:
+
+Collapse functions for identifiers types. 
+
+ key Party(partyID); -- a string
+ key ShipToParty(playedBy);
+ key PartyID(idString);
+
+
+(Party-FN "964475835")
+(ShipToParty-FN (Party-FN "964475835"))
+
+(Party (Party-FN "964475835"))
+(ShipToParty (Party-FN "964475835"))
+(PartyID.idString (Party-FN "964475835") "964475835")
+(ShipToParty.playedBy (ShipToParty-FN (Party-FN "964475835")) (PartyID-FN "964475835"))
+
+... Now changing to Consignee, since ShipToParty isn't something that exists!
+
+(Party-FN "964475835")
+(Consignee-FN (Party-FN "964475835") <process>)
+
+(Party (Party-FN "964475835"))
+(Consignee (Party-FN "964475835") <process>)
+(Consignee.playedBy (Consignee-FN (Party-FN "964475835")) (Party-FN "964475835") <process>)
+
+;;;===================================
+;;; 2008-04-03
+;;;===================================
+
+I think I'll back out of any changes for Model.namespace(s). I was thinking
+of allowing lists, to support modelmorf/DNF, but that mapping is quite a bit
+different than anything I'll need soon -- the REPLACE notion essentially makes
+it a term rewriting system. Which is interesting but not what I need. The problem
+is that the spec is confusing.
+
+Text of Clause 7.2.3 is unclear:
+
+Suggested rewrite: 
+
+(1) Add the following as the first two sentences of the first 
+paragraph.
+
+"In the evaluation of a Transformation, one or more domains are 
+specified as target. The phrase 'executing in the direction of [some 
+domain]' refers to these domains."
+
+Then change a few words in the paragraph as suggest by the text in [] 
+below:
+
+"Whether or not the [change "the" to "a"] relationship maybe [should 
+be "is"] enforced is determined by the target domain, which may be 
+marked as checkonly or enforced. When a transformation 
+[change "transformation" to "relation"] is enforced 
+[change "enforced" to "evaluated"] in the direction of a checkonly 
+domain, it is simply checked to see if [change "if" to "whether"] 
+there exists a valid match in the relevant model that satisfies the 
+relationship. When a transformation executes in the direction of the 
+model of an enforced domain, if checking fails, the target model is 
+modified so as to satisfy the relationship, i.e. a 
+check-before-enforce semantics." 
+
+[Strike the words beginning with "i.e." "check-before-enforce" is new 
+terminology that is neither defined nor helpful.]
+
+;;;======================================
+;;;  
+;;;======================================
+
+THIS is the text the described the three approaches to binding elements of collections.
+It was replaced in 07-05-12 with this comment:
+
+Issue 10784: Replacing the description text and introduce member and rest replacing match and part. 
+Type of rest is a Variable (typo)
+
+A collection template expression specifies a pattern that matches a collection of elements. Removing the ’kind’ property
+It specifies a set of member expressions that match individual elements, and a collection-typed variable that matches the
+rest of the collection. The type of collection that a template matches is given by the referred collection type. If the
+referred collection type is a sequence then the matching member elements must be present at the head of the sequence in
+the order specified by the member expressions.
+A collection template expression specifies a pattern that matches a collection of elements. The type of collection that a
+template matches is given by the referred collection type. A collection template expression can be specified in three
+different ways : enumeration, comprehension and member selection. The interpretation of the model in the three different
+cases is as follows :
+
+   Enumeration   - The set of part expressions specify exactly the elements that must comprise the collection.
+  Comprehension  - The match expression, which can be either a variable or an object template, binds to one element of
+                   the collection. If an object template is used then every element in the collection must match 
+                   the pattern specified by the object template expression. Every element in the collection must 
+                   additionally satisfy the part expression.
+Member Selection - The match expression, which can only be a variable, binds to one element of the collection. 
+                   If the collection type is a sequence or an ordered set the match expression binds to the 
+                   first element of the sequence or the ordered set. The part expression, which can only 
+                   be a variable, binds to the rest of the collection.
+
+
+...But what the problem really is, is that the BNF hasn't kept pace with the MM. 
+The MM says member is an OCL expression. 
+
+
+;;;====================================
+;;; "2008-04-10 15:51:15"
+;;;====================================
+
+I'm at the point where it parses through collections in deljit2cm, but
+I have not generated code for collection templates:
+
+(DEFMETHOD RELATION-CHECK
+  ((REL (EQL '|NAD2Role|)) (DOM (EQL '|deljit|)) BINDINGS)
+  "Returns binding sets for a checked relation."
+  (WITH-BINDINGS ((?NAD) BINDINGS :EXCEPTION :SYMBOL)
+    (WITH-TRIE-DB ('DELJIT::|deljit|)
+      (LET ((RESULT
+             (QVT-QUERY BINDINGS
+                        `
+                        (EDIFACT:|SegmentContainer| , ?NAD)
+                        `
+                        (DELJIT::|SegmentContainer.ownedElement|
+                         ,
+                         ?NAD
+                         <QVT::CollectionTemplateExp, id=2066>))))
+        (IF (EQL RESULT :FAIL) (THROW :NO-MATCH NIL) RESULT)))))
+
+There is another problem here: SegmentContainer is a superclass of
+the trie in deljit. (e.g. ShipToParty_NAD). Thus I'm going to have
+to either add type inference, or add 'redundant' unaries for the 
+supertypes (probably the latter, at least for now). 
+
+QVT-QUERY is probably going to need additional :collection syntax
+to handle powerset over other bindings??? 
+(No thought went into that last statement!)
+
+;;;========================
+;;; "2008-04-17 17:34:53"
+;;;========================
+
+I'm finally back to this and my thinking is that it doesn't matter whether or
+not the QVT uses a collections or not. It is still just runninng against values in the
+relational form, which doesn't care about collections (except for ordered collections). 
+SOOO...
+
+What I DO need to fix is:
+DONE (1) Generate unary predicates for every type that an object includes
+DONE (2) Name binary predicates by the type at the end of the assocation, not
+         the type of the instance participating. 
+DONE (3) Make the QVT use the correctly binary predicates (and whatever unary).
+(4) Is it necessary to generate the target superclass unary predicates? I have not, 
+and at last the UML2Rdbms example doesn't seem to need it. 
+
+;;;========================
+;;; "2008-04-28 12:59:30"
+;;;========================
+
+Hardly anything getting done here! Now (having forgotten everything) I'm wondering
+whether the execution model is screwed up here. I have:
+
+top relation shipTo2Consignee
+ {
+    checkonly domain deljit stParty :ShipToParty_NAD { }; 
+    enforce   domain cm consignee   :Consignee { };
+
+    where { NAD2Role(stParty, consignee); }
+ }
+
+But I have a method called when-where, that runs after the check. The error is that
+there is no binding for ?consignee when the enforce is run. 
+
+1) do relation-check (get bindings)
+2) do when-where (get bindings) ... but I need a consignee to run the WHERE!
+3) create key completions ... that will give me a binding to consignee
+4) Do enforce.
+
+THIS IS NO DIFFERENT THAN THE OBJECT/RELATIONAL EXAMPLE!
+
+I think the problem is that I'm not providing the ID value that would be necessary
+to create the instance of Consignee. 
+
+    checkonly domain deljit stParty:ShipToParty_NAD 
+       { ownedElement = :Set(Container) 
+	   { :CompositeContainer
+	    {  compositeName = MOSSCompositeNumber::C082,
+               ownedElement  = :Set(Container)
+	       { :ElementContainer{ elementName = MOSSElementNumber::E3039, 
+			            value = dunsID } } } } };
+
+:type1 { ownedElement = set1:Set(Thing) { :type2 { property1 = val1 } } }
+
+I currently don't have a way to deal with 'set1' but let's assume a .collection property
+so the predicate will look like (type1.ownedElement.collection ?x ?y) if a that variable is used.
+
+(type1 ?x)
+(type1.ownedElement ?x ?y)
+(type2 ?y)
+(type2.property1 ?y val1)
+
+:type1 { property1 = :type2 { property2 = val3 } }
+
+(type1 ?x)
+(type1.property1 ?x ?y)
+(type2 ?y)
+(type2.property2 ?y val3)
+
+
+
+(in-package :qvt)
+
+(defun qvt::bigquery ()
+  (lt-query (?dunsid) 
+	    '(and 
+	      (deljit:|ShipToParty_NAD| ?stparty) 
+	      (DELJIT::|Element.ownedElement| ?STPARTY ?VAR47589)
+	      (EDIFACT:|CompositeContainer| ?VAR47589)  ; FROM ABOVE
+	      (DELJIT::|CompositeContainer.compositeName| ?VAR47589 :C082)
+	      (DELJIT::|Element.ownedElement| ?VAR47589 ?VAR47591)
+	      (EDIFACT:|ElementContainer| ?VAR47591) ; FROM ABOVE
+	      (DELJIT::|ElementContainer.elementName| ?VAR47591 :3039)
+	      (DELJIT::|ElementContainer.value| ?VAR47591 ?DUNSID))))
+
+Works! Just:
+(1) DONE: Create the elements thus :E3039, not :3039
+(2) Remove all the Container crap, pass in the element variable "from above" 
+
+    (WITH-TRIE-DB ('DELJIT::|deljit|)
+      (LET ((RESULT
+             (QVT-QUERY BINDINGS
+                        `(DELJIT:|ShipToParty_NAD| , ?STPARTY)
+                        `(DELJIT::|Element.ownedElement| ,?STPARTY ,?VAR47589)
+                        `(EDIFACT:|Container| , ?VAR47589)   ; WRONG !!!
+                        `(EDIFACT:|CompositeContainer| , ?VAR47590)
+                        `(DELJIT::|CompositeContainer.compositeName| ,?VAR47590 ,:C082)
+                        `(DELJIT::|Element.ownedElement| ,?VAR47590 ,?VAR47591)
+                        `(EDIFACT:|Container| , ?VAR47591)  ; WRONG !!!
+                        `(EDIFACT:|ElementContainer| , ?VAR47592)
+                        `(DELJIT::|ElementContainer.elementName| ,?VAR47592 ,:E3039)
+                        `(DELJIT::|ElementContainer.value| ,?VAR47592 ,?DUNSID))))
+        (IF (EQL RESULT :FAIL) (THROW :NO-MATCH NIL) RESULT)))))
+
+
+(defun qvt::bigquery ()
+  (lt-query (?VAR47590) 
+	    '(and 
+	      (deljit:|ShipToParty_NAD| ?stparty) 
+	      (DELJIT::|Element.ownedElement| ?STPARTY ?VAR47589)
+	      (EDIFACT:|Container| ?VAR47589)
+	      (EDIFACT:|CompositeContainer| ?VAR47590)
+	      (DELJIT::|CompositeContainer.compositeName| ?VAR47590 :C082)
+	      (DELJIT::|Element.ownedElement| ?VAR47590 ?VAR47591))))
+
+How does  (EDIFACT:|Container| ?VAR47589) work its way into this, and why 
+isn't the variable here: (EDIFACT:|CompositeContainer| ?VAR47590) ?VAR47589 ???
+
+I should be only looking at |Container| that are elements of ?VAR47589.
+This is the one place where working with collections should differ (???) and I'll
+
+;;; ===============================
+;;; Pre- 'get it'
+;;; ===============================
+
+The design decision I fretted over was whether it was OK to do the WHEN-WHERE after
+the relation-check, not whether I should do on the WHERE after the ENFORCE. 
+Why did I combine them? Will the obj2rel map work if they are split? 
+
+Hmmm. I think the reasoning was that the WHERE also supplies info for the complete enforcement ???
+
+I coded it such that the WHERE only occurs when the WHEN is true, and this then causes 
+the RELATION enforce. That seems reasonable!
+
+(DEFMETHOD RELATION-EXECUTOR
+  ((REL (EQL '|shipTo2Consignee|)) BINDINGS)
+  "The mapping function of the relation, returns a list of binding sets for the argument variables."
+  (LOOP FOR CHECKSET IN
+            (CATCH :NO-MATCH
+              (RELATION-CHECK '|shipTo2Consignee| '|deljit| BINDINGS))
+        FOR WHENBINDS =
+            (CATCH :WHEN-FAILED
+              (WHEN-WHERE '|shipTo2Consignee|
+                          (APPEND-BINDS BINDINGS CHECKSET)))
+        FOR KEY-COMPLETED =
+            (WHEN WHENBINDS
+              (KEY-COMPLETER '|shipTo2Consignee|
+                             (APPEND-BINDS BINDINGS
+                                           CHECKSET
+                                           WHENBINDS)))
+        FOR COMBINED =
+            (WHEN WHENBINDS
+              (APPEND-BINDS BINDINGS CHECKSET WHENBINDS KEY-COMPLETED))
+        WHEN WHENBINDS
+          DO (RELATION-ENFORCE '|shipTo2Consignee| '|cm| COMBINED)
+          AND COLLECT (BINDS-KEEP-ONLY COMBINED
+                                       '(?STPARTY ?CONSIGNEE))))
+
+;;; =========================
+;;; "2008-04-29 10:05:20"
+;;; =========================
+
+I clean up a bit the qvt2lisp methods for ObjectTemplateExp and CollectionTemplateExp
+and note that the latter requires:
+    ;; Predicate hooks it in to collection through second variable.
+    `((,predicate ,+cm+ ,object-var ,+cm+ ,(varname (%binds-to mem)))
+
+Now it looks OK:
+(defun qvt::bigquery ()
+  (lt-query (?dunsid) 
+	    '(and 
+	      (deljit:|ShipToParty_NAD| ?stparty) 
+	      (DELJIT::|Element.ownedElement| ?STPARTY ?OE1)
+	      (EDIFACT:|CompositeContainer| ?OE1)  ; FROM ABOVE
+	      (DELJIT::|CompositeContainer.compositeName| ?OE1 :C082)
+	      (DELJIT::|Element.ownedElement| ?OE1 ?OE2)
+	      (EDIFACT:|ElementContainer| ?OE2) ; FROM ABOVE
+	      (DELJIT::|ElementContainer.elementName| ?OE2 :3039)
+	      (DELJIT::|ElementContainer.value| ?OE2 ?DUNSID))))
+
+
+Two problems remaining:
+
+(1) I need to create objects every time when the type doesn't have a key specified. 
+(2) I need to substitute formal parameter names for binding variable names. 
+
+For example, in the call to NAD2Role, ?CONSIGNEE is ?ROLE. 
+
+=> Relation NAD2Role called with bindings 
+   ((|deljit2cm|::?CONSIGNEE . <MOSScm::Consignee, id=5219>) 
+    (|deljit2cm|::?VAR309953 . <MOSScm::Party, id=5218>) 
+    (|deljit2cm|::?VAR309954 . <MOSScm::PartyID, id=5217>) 
+    (|deljit2cm|::?DUNSID . "964475835") 
+    (|deljit2cm|::?NAD . <DELJIT::ShipToParty_NAD (SEG) NAD+ST+964475835::16++Any Logist... id=4790>))
+
+Must be careful to keep the scope of the substitution isolated to the call, and to
+switch back when the call completes. 
+
+Hmmm... Why is ?NAD already resolved?!?
+
+I already do it:
+
+        (WITH-WHERE (|shipTo2Consignee|)
+          (QVT-SETQ-WHERE ((?STPARTY ?NAD) (?CONSIGNEE ?ROLE))
+                          (RELATION-EXECUTOR '|NAD2Role|
+                                             (APPEND-BINDS KEYS
+                                                           (BIND-VARS-TO '?NAD
+                                                                         ?STPARTY
+                                                                         '?ROLE
+                                                                         ?CONSIGNEE)))))
+
+Though I think this is going to be buggy, because it keeps these bindings around. 
+But ignoring that, why doesn't it 
+
+UGH!!!
+
+    enforce domain cm consignee:Consignee { playedBy = :Party { partyID = :PartyID { idString=dunsID } } };
+    where { NAD2Role(stParty, consignee); }
+
+I don't HAVE a consignee until he enforce executes (it happens after the WHERE). 
+Back to yesterday's bewilderment! NOT TRUE. NOT TRUE. I have consignee after key completion, right?
+
+whew! Yes:
+((|deljit2cm|::?CONSIGNEE . <#1=MOSScm::Consignee, id=5244>)
+ (|deljit2cm|::?VAR309953 . <#1#::Party, id=5243>)
+ (|deljit2cm|::?VAR309954 . <#1#::PartyID, id=5242>)
+ (|deljit2cm|::?DUNSID . "964475835"))
+
+
+I think doing another with-bindings, after the key-completer might do it.
+
+Yup: #<Population tryme-too (of MOSScm) members:5>
+
+But to generate it I did something I'm not sure of:
+
+	   (enforce-formal (intersection (mapcar #'varname formals) enforce-all))
+        ...	 (with-bindings (,enforce-formal keys :exception :unbound)
+		   ,@(qvt2lisp |where|)))
+
+;;; ========================
+;;; "2008-04-30 11:14:39"
+;;; ========================
+
+I'm rewriting deljit2cm in order to simplify the access to the DUNS id (using a function). Done.
+
+;;; ============================================================
+;;; "2009-03-23 (Crystal City OMG meeting --- how time flies!)
+;;; ============================================================
+
+I'm changing package reference :edifact to :edi in 0Transformation in 0parser.lisp, 
+but this is not a solution!
+
+

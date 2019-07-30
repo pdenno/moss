@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">ACS </FONT><FONT SIZE="+1">Ancillary Charges</FONT><BLOCKQUOTE>To identify additional charges and payment terms for shipment charges that may or may not be directly related to a line item</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/104.htm">104</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/110.htm">110</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/215.htm">215</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/610.htm"> 610</A></TD>
+<TD WIDTH="300"><A HREF="../de/610.htm">Amount</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>N2</TD><TD>1/15</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/150.htm"> 150</A></TD>
+<TD WIDTH="300"><A HREF="../de/150.htm">Special Charge or Allowance Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/352.htm"> 352</A></TD>
+<TD WIDTH="300"><A HREF="../de/352.htm">Description</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/80</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/146.htm"> 146</A></TD>
+<TD WIDTH="300"><A HREF="../de/146.htm">Shipment Method of Payment</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/2</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">ACS01 for a line item: is the freight or special charge; for the total invoice: the total charges -- expressed in the standard monetary denomination for the currency specified.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">If ACS02 contains the value "999" (indicating Other), then ACS03 is required to identify the charge.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

@@ -1,0 +1,57 @@
+            <fo:table-cell xmlns:fo='http://www.w3.org/1999/XSL/Format' 
+              border-style='inset' border-width='1pt' display-align='before'>
+             <fo:block>
+              <fo:table table-layout='fixed' height='100%' border-style='outset' border-width='1pt'>
+               <fo:table-column />
+               <fo:table-column />
+               <fo:table-body>
+
+                <fo:table-row>
+		  <!-- Invoice Number -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+                  <fo:block font-size='8pt' font-style='italic' margin-top='.02in' margin-left='.05in'>
+                   Invoice Number</fo:block>
+                  <fo:block margin-left='.05in'>MessageNumbeer</fo:block>
+                 </fo:table-cell>
+
+		  <!-- Blank cell in upper LH corner -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='before'>
+		 <fo:block/> </fo:table-cell>
+               </fo:table-row>
+
+               <fo:table-row>
+		  <!-- Invoice Date -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+                  <fo:block font-size='8pt' font-style='italic' margin-top='.02in' margin-left='.05in'>
+                   Invoice date (yyyy-mm-dd)</fo:block>
+                  <fo:block margin-left='.05in'>MessageIssueDtm</fo:block>
+                 </fo:table-cell>
+
+        	  <!-- Seller's Reference -->
+                  <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+		   <fo:block font-size='8pt' font-style='italic' margin-top='.02in' margin-left='.05in'>
+                    Seller's reference</fo:block>
+		    <fo:block margin-left='.05in'>SellerRefNumber</fo:block>
+                  </fo:table-cell>
+               </fo:table-row>
+
+                <fo:table-row>
+		  <!-- Buyer's Reference -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+                  <fo:block font-size='8pt' font-style='italic' margin-top='.02in' margin-left='.05in'>
+                   Buyer's reference</fo:block>
+                 <fo:block margin-left='.05in'>BuyersRefNum</fo:block>
+                 </fo:table-cell>
+
+        	  <!-- Other Reference -->
+                 <fo:table-cell border-style='inset' border-width='1pt' display-align='center'>
+		  <fo:block font-size='8pt' font-style='italic' margin-top='.02in' margin-left='.05in'>
+                   Other Reference</fo:block>
+		    <fo:block margin-left='.05in'>SellerReferenceNumber</fo:block>
+                 </fo:table-cell>
+             </fo:table-row>
+
+            </fo:table-body>
+           </fo:table>
+          </fo:block>
+         </fo:table-cell>

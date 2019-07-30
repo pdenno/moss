@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">MTX </FONT><FONT SIZE="+1">Text</FONT><BLOCKQUOTE>To specify textual data</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/105.htm">105</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/113.htm">113</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/150.htm">150</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/155.htm">155</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/179.htm">179</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/194.htm">194</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/251.htm">251</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/274.htm">274</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/284.htm">284</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/500.htm">500</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/620.htm">620</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/625.htm">625</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/650.htm">650</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/805.htm">805</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/806.htm">806</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/814.htm">814</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/832.htm">832</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/836.htm">836</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/840.htm">840</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/843.htm">843</A></FONT></TD></TR>
+<TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/850.htm">850</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/855.htm">855</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/860.htm">860</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/865.htm">865</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/363.htm"> 363</A></TD>
+<TD WIDTH="300"><A HREF="../de/363.htm">Note Reference Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/1551.htm">1551</A></TD>
+<TD WIDTH="300"><A HREF="../de/1551.htm">Textual Data</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/4096</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/1551.htm">1551</A></TD>
+<TD WIDTH="300"><A HREF="../de/1551.htm">Textual Data</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/4096</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/934.htm"> 934</A></TD>
+<TD WIDTH="300"><A HREF="../de/934.htm">Printer Carriage Control Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/1470.htm">1470</A></TD>
+<TD WIDTH="300"><A HREF="../de/1470.htm">Number</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>N0</TD><TD>1/9</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/819.htm"> 819</A></TD>
+<TD WIDTH="300"><A HREF="../de/819.htm">Language Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/3</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">C0102 - If MTX01 is present, then MTX02 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">C0302 - If MTX03 is present, then MTX02 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">C0504 - If MTX05 is present, then MTX04 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">MTX05 is the number of lines to advance before printing.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">If MTX04 is "AA - Advance the specific number of lines before print", then MTX05 is required.</FONT></TD></TR></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

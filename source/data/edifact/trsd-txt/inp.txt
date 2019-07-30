@@ -1,0 +1,23 @@
+       INP  PARTIES AND INSTRUCTION
+
+       Function: To specify parties to an instruction, the
+                 instruction, or both.
+
+010    C849 PARTIES TO INSTRUCTION                     C    1
+       3301  Enacting party identifier                 M      an..35
+       3285  Instruction receiving party identifier    C      an..35
+
+020    C522 INSTRUCTION                                C    1
+       4403  Instruction type code qualifier           M      an..3
+       4401  Instruction description code              C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       4400  Instruction description                   C      an..35
+
+030    C850 STATUS OF INSTRUCTION                      C    1
+       4405  Status description code                   M      an..3
+       3036  Party name                                C      an..35
+
+040    1229 ACTION REQUEST/NOTIFICATION DESCRIPTION
+            CODE                                       C    1 an..3
+

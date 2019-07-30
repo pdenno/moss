@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">PAS </FONT><FONT SIZE="+1">Property Appraisal Summary</FONT><BLOCKQUOTE>To provide high-level information about the property valuation</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/872.htm">872</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1077.htm">1077</A></TD>
+<TD WIDTH="300"><A HREF="../de/1077.htm">Property Value Estimate Type Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/522.htm"> 522</A></TD>
+<TD WIDTH="300"><A HREF="../de/522.htm">Amount Qualifier Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/1090.htm">1090</A></TD>
+<TD WIDTH="300"><A HREF="../de/1090.htm">Improvement Status Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/1321.htm">1321</A></TD>
+<TD WIDTH="300"><A HREF="../de/1321.htm">Condition Indicator</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">P0405 - If either PAS04 or PAS05 is present, then the other is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">PAS01 defines the type of property valuation used.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">PAS02 qualifies the type of appraisal amount given in PAS03.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">PAS03 is the estimate of the property value.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">PAS04 is the estimated cost of property improvements.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">PAS05 is the estimated property value after improvements.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">PAS06 defines the status of property improvements.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">PAS07 defines whether the borrower is aware of the FHA valuation statement. A "Y" indicates awareness; an "N" indicates no awareness.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">PAS08 describes the condition under which the appraised value was determined.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">PAS09 is the Appraisal Completion Date.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">10</FONT></TD><TD><FONT SIZE="-2">PAS10 defines if comparable values are available.  A "Y" indicates that comparables are available, an "N" indicates that comparables are not available.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">TXI </FONT><FONT SIZE="+1">Tax Information</FONT><BLOCKQUOTE>To specify tax information</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/112.htm">112</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/124.htm">124</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/140.htm">140</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/142.htm">142</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/148.htm">148</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/154.htm">154</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/187.htm">187</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/215.htm">215</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/263.htm">263</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/283.htm">283</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/810.htm">810</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/811.htm">811</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/820.htm">820</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/823.htm">823</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/832.htm">832</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/850.htm">850</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/851.htm">851</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/855.htm">855</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/857.htm">857</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/860.htm">860</A></FONT></TD></TR>
+<TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/865.htm">865</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/963.htm"> 963</A></TD>
+<TD WIDTH="300"><A HREF="../de/963.htm">Tax Type Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/954.htm"> 954</A></TD>
+<TD WIDTH="300"><A HREF="../de/954.htm">Percentage as Decimal</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/955.htm"> 955</A></TD>
+<TD WIDTH="300"><A HREF="../de/955.htm">Tax Jurisdiction Code Qualifier</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/956.htm"> 956</A></TD>
+<TD WIDTH="300"><A HREF="../de/956.htm">Tax Jurisdiction Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/10</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/441.htm"> 441</A></TD>
+<TD WIDTH="300"><A HREF="../de/441.htm">Tax Exempt Code</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/662.htm"> 662</A></TD>
+<TD WIDTH="300"><A HREF="../de/662.htm">Relationship Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/828.htm"> 828</A></TD>
+<TD WIDTH="300"><A HREF="../de/828.htm">Dollar Basis For Percent</A></TD>
+<TD></TD>
+<TD>O</TD><TD>R</TD><TD>1/9</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/325.htm"> 325</A></TD>
+<TD WIDTH="300"><A HREF="../de/325.htm">Tax Identification Number</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/20</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/350.htm"> 350</A></TD>
+<TD WIDTH="300"><A HREF="../de/350.htm">Assigned Identification</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/20</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">R020306 - At least one of TXI02, TXI03 or TXI06 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">P0405 - If either TXI04 or TXI05 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">C0803 - If TXI08 is present, then TXI03 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">TXI02 is the monetary amount of the tax.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">TXI03 is the tax percent expressed as a decimal.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">TXI07 is a code indicating the relationship of the price or amount to the associated segment.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

@@ -1,0 +1,27 @@
+
+TODO : 
+       - Implement Instance navigation and test on umlToRdbms and the target population. 
+
+Problem getting svn.lisp working on syseng.
+I copied the directory and verified that I could run against it by hand using file:/// URLs
+
+It may be that the XML coming back from the commands differs between the
+different versions of svn I'm using on syseng and bigfuzz...maybe, but...
+
+The first problem encountered is that what ran correctly under 
+lispworks with :moss.exe pushed onto *features* doesn't run with the .exe
+
+cmd = "svn info -R --xml -rHEAD file:///srv/moss/poc/repo"
+path = |repo|
+filename = "repo"
+filename = "repo" cmd = "svn log --xml file:///srv/moss/poc/repo/repo"
+
+
+cmd = "svn info -R --xml -rHEAD file:///srv/moss/poc/repo" 
+path = |repo| 
+path = |trunk| 
+filename = "trunk" 
+filename = "trunk" cmd = "svn log --xml file:///srv/moss/poc/repo/trunk" 
+
+
+Perhaps the problem is the package of |repo|

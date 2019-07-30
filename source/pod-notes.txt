@@ -1,0 +1,626 @@
+TODO:
+
+Flavors of Mandatory:
+  - Enables a downstream business process (special one for customs?)
+  - Provides visibility into goods
+  - Provides visibility into process
+  - Needed to make a nice paper copy.
+
+Before 2008-02-05 release:
+      - Implement a view of the data matrix (or remove text saying it exists)
+      - DONE Review Mohammed's comments.
+      - DONE Complete description of the various tests
+      - Update title (is "NIST Interoperability Worksite")
+      - DONE Fix the problem with moss/developers -- particularly, Software Disclaimer is 
+        not viewable.
+      - NOT GONNA DO IT: Use new window when directing them to the repository.
+
+Pilot:
+  - Much nicer than just showing dm-view on example data, allow it on any population.
+  - Find a way to work EDI paths into the Reference views of EDIFACT.
+  - In the property mapping view, do a lookup of code values.
+  - Check whether I'm adding mandatory UNS segments. 
+  - ISO 9735-1 : "If one or more component data elements at the end of a composite data element are omitted, 
+    the component data element separators which would normally follow them shall also be omitted."
+    Neither the mn-segments edifact/parser.lisp or the edifact-postload.lisp one does this right.
+  - Find out why no error report on when for example, choose 2/3 as segment group qualifiers
+    on a NAD/CTA when in INVOIC they should be 2/5. EDIPath changes without showing the 
+    sgnum 3 or sgnum 5 constraint.
+  - mig-reader doesn't report error when one FTX (see invoic) doesn't have instance qualifiers
+    and others do. 
+  - Put headings on tables (WCO ID, WCO Name, etc). 
+  - DONE: find out why failed to find "declaration" in 1153/AAE using message INVOIC
+  - DONE: add "MOSS usage comments" and "EDI cross-reference" to the WCO view.
+  - Add choice boxes for SEGMENT/ELEMENT/CODE to string search
+  - learn how to keep the information in the forms. 
+  - DONE: put the Rec 24 stuff under search.
+  - add perl regular expression to string search
+  - fix the composite element hrefs so that they do something
+  - 2007-02-06 Investigate why read-edifact suddenly needs a huge stack.
+  - DONE: 2007-02-13 When a UNTDED element has a code list in EDIFACT, link to in in UNTDED view.
+  - Implement something beyond moss-page-wrapper that allows the RHS menu to expand without
+    changing the LHS. 
+  - Create a menu item for EDIFACT code lists, like http://www.stylusstudio.com/edifact/D99B/codelist.htm
+  - DONE In the MOSS Message view, on the empty cells to the right of the sgrp, describe the nesting. 
+  - DONE I'm not completing the (currently flawed) work to add control sections because I'm not 
+    certain that I understand the need (in INVOIC as long as intervening SGs are mandatory, 
+    there need not be ambiguity between MOA trigger of SG50 and MOA trigger of SG27.
+    These segment groups are mandatory in our messages (not mandatory in 05B). 
+    2008-08-08...NOPE
+    if it is a mandatory segment in the top-level it needs to be there, 
+    whether it is useful for disambiguation or not.
+
+ *** STUFF FOR PoC ***
+   - DONE : Fix clear-tries / reslist for multiple DBs (or UML will clobber edifact, untded). 
+   - make qvt:*proxy-obj-ht* per-thread.
+   - Borrow members-only area from sysml and reorganize as:
+          "MOSS Recommendation, Reference Views, Members Only, ???Validation Tools???
+   - Conformance checking: 
+      - DONE: Field Length
+      - DONE: Alpha / Numeric
+      - ??? There was a third. Perhaps look at warnings generated.
+
+ minor:
+  - put the reference positions into the code pages
+  - use the code reference positions in the url returned from search
+  - on search, (segments NAD) --> (segment NAD)
+  - on search (segments NAD, RFF) --> segments NAD, RFF and put this on element output too.
+
+
+;;;================================================
+;;; 2006-05-13:
+;;;================================================
+
+Based on ~/projects/expresso/mexico/pod-notes.txt
+
+STEP 3: 
+
+In /etc/apache2/default-server.conf  (for running multiple lisp programs):
+
+<Location /moss>
+ LispServer 127.0.0.1 3001 "moss"
+ SetHandler lisp-handler
+</Location>
+
+
+;;;================================================
+;;; 2006-05-17:
+;;;================================================
+
+I downloaded the d05bhtml EDIFACT directory and used tidy to convert the
+relevant documents to xml, adding a directory source/data/edifact.
+
+tidy --output-xml cusdec_c.htm > cusdec_c.xml
+
+Problems:
+ 1) I'd like to preserve newlines so that I can use regex easily
+
+;;;================================================
+;;; 2006-05-18:
+;;;================================================
+I roughed in the WCO pages.
+
+
+;;;================================================
+;;; 2006-07-19:
+;;;================================================
+Returning from Detroit. Mike C's request as I understand it:
+ (1) For INVOIC, find all UNTDED elements used that are also WCO elements
+ (2) For INVOIC, find all UNTDED elements used that are not WCO elements
+
+
+Done... But Mike's data says this should have 2001 Date.Date.DateTime in it. 
+That seems reasonable! Exit date, WCO 24 is a 2001 date....
+DTM uses C507 2005/2380/2397 I really can't find anything that uses 2001!
+
+;;;================================================
+;;; 2006-07-20:
+;;;================================================
+Search Capabilities:
+  - STRING SEARCH
+       - Search ALL/EDIFACT.../WCO/UNTDED for string STRING
+
+  - EDIFACT SEARCH
+      - Search CUSCAR../All for use of element ELEMENT-NUMBER
+      - element-where-used listing segment
+      - segment-where-used listing message
+      - List elements used by CUSCAR/etc. 
+
+;;;================================================
+;;; 2006-07-21:
+;;;================================================
+I am in another one of those situations where I am learning the hard way
+that I can't use just any text that generates an tbnl-like s-expression
+and expect that I'll get html out....go back and look at status-code-build-tree...
+
+Does it need to be wrapped in a (:<tbnl-thing> ???
+The problem comes to all of these things being macros...
+
+Looking at Edi's examples in cl-who, I come up with this:
+       (:form 
+	"Search segment, element, and referenceable code definitions of message type: " (:br)
+	(:select :name "message"
+		 (with-html-output-to-string (s) s ; ignore
+		     (loop for m in (all-messages)
+			   do (htm (:option :value (string m))) (str (string m))))
+		 (:option :value "ALL") "ALL")
+	 (:p) 
+	 "for string:" (:br)
+	 (:input :type "text" :name "search-string"))
+
+
+;;;===========================
+;;; "2006-10-17  13:50:03"
+;;;===========================
+Counting only .lisp code written for this project, it is 2166 lines of code (including comments). 
+
+<pdenno@bigfuzz:~/projects/moss/source/readers>wc -l edifact-reader.lisp 
+679 edifact-reader.lisp
+<pdenno@bigfuzz:~/projects/moss/source/readers>wc -l package.lisp 
+45 package.lisp
+<pdenno@bigfuzz:~/projects/moss/source/readers>wc -l status-code-reader.lisp 
+76 status-code-reader.lisp
+<pdenno@bigfuzz:~/projects/moss/source/readers>wc -l untded-reader.lisp 
+33 untded-reader.lisp
+<pdenno@bigfuzz:~/projects/moss/source/readers>wc -l wco2-reader.lisp 
+93 wco2-reader.lisp
+<pdenno@bigfuzz:~/projects/moss/source/readers>cd ../utils/
+<pdenno@bigfuzz:~/projects/moss/source/utils>wc -l debugging.lisp 
+123 debugging.lisp
+<pdenno@bigfuzz:~/projects/moss/source/utils>wc -l project-utils.lisp 
+159 project-utils.lisp
+<pdenno@bigfuzz:~/projects/moss/source/utils>wc -l utils.lisp 
+wc: utils.lisp: No such file or directory
+<pdenno@bigfuzz:~/projects/moss/source/utils>wc -l xml-utils.lisp 
+180 xml-utils.lisp
+<pdenno@bigfuzz:~/projects/moss/source/utils>cd ../views/
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l dispatch.lisp 
+90 dispatch.lisp
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l edi-view.lisp 
+307 edi-view.lisp
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l package.lisp 
+8 package.lisp
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l search.lisp 
+140 search.lisp
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l untded-view.lisp 
+53 untded-view.lisp
+<pdenno@bigfuzz:~/projects/moss/source/views>wc -l wco-view.lisp 
+180 wco-view.lisp
+
+;;;===========================
+;;; "2006-10-18  13:50:03"
+;;;===========================
+Some EDIFACT elements reference other edifact elements like this [nnnn]
+See tred6313, for example. 
+
+;;;===========================
+;;; "2007-10-28 ... one year, 10 days later
+;;;===========================
+
+S_LIN:
+0      {DataElement ActionRequestNotifcationCoded (row 247) EDIPath=DESADV.SG10.SG17.LIN.1229(660:10)}
+1      {DataElement LineItemNumber (row 246) EDIPath=DESADV.SG10.SG17.LIN.1082(660:20)}
+2      {DataElement ActionRequestCodeListResponsibleAgencty (row 248) EDIPath=DESADV.SG10.SG17.LIN.3055.C212(660:30:4)}
+
+LineItem (Composite)
+0      {DataElement LineItemPartNumber (row 223) EDIPath=DESADV.SG10.SG17.LIN.7140.C212(660:30:1)}
+1      {DataElement LineItemBuyersPartNumber (row 224) EDIPath=DESADV.SG10.SG17.LIN.7143.C212(660:30:2)}
+
+S_LIN_2:
+0      {DataElement LineItemIndicator (row 250) EDIPath=DESADV.SG10.SG17.LIN.1082(660:20)}
+1      {DataElement SublineIndicator (row 249) EDIPath=DESADV.SG10.SG17.LIN.5495.C829(660:40:1)}
+2      {DataElement ConfigurationLevel (row 251) EDIPath=DESADV.SG10.SG17.LIN.1222(660:50)}
+3      {DataElement ConfigurationCoded (row 252) EDIPath=DESADV.SG10.SG17.LIN.7083(660:60)}
+
+Why didn't this stuff combine?
+
+;;;================================================
+;;; "2008-01-06 13:27:53"
+;;;================================================
+
+STILL working on 'infrastructure'!!!
+Trying to get basic QVT working under developer view. 
+
+Problems:
+ (1) Can only run it once, on subsequent runs no data populated.
+  -- This was due to not clearing *proxy-obj-ht* ... which should be per-thread, BTW.
+
+ (2) Table has way too many columns (64 now) and keys
+  -- I made the push on collections in flush-model a pushnew :test #'equal.
+
+ (3) Some data fields not set. (e.g. Table.kind). 
+     -- Table.kind : Nothing in the QVT assigns to Table.kind (and what did they mean by that? Remove it!)
+     -- Table.foreignKey : ForeignKey points to the table.... I need to propagate opposites 
+        (or whatever it is called). ....but keys don't point to columns and columns don't point to keys!!!
+        Not quite, Key has both owner and column... What's that about? It doesn't correspond to the UML!:
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=156> <SimpleRDBMS:Column, id=155>)
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=150> <SimpleRDBMS:Column, id=149>)
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=144> <SimpleRDBMS:Column, id=143>)
+
+
+ (4) Lisp presentation, not mof object.
+     -- Made changed a print-object method that was specialized to mof:|Element|
+       to mm-root-supertype. 
+ 
+ (5) "broken link" on ocl:|String|.
+     -- Wrote stub for method url-class-browser ((obj Ocl-type-proxy)). 
+
+
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=161>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=145>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=151>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=149>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=163>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=155>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=157>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=143>)
+--- (|SimpleRDBMS|:|Column| <SimpleRDBMS:Column, id=160>)
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=161> "C1-A1")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=145> "C3-A1")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=151> "C2-A1")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=149> "C2_tid")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=155> "C1_tid")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=163> "C1_C1.C2_C2_tid")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=160> "C1-A2")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=143> "C3_tid")
+--- (|SimpleRDBMS|::|Column.name| <SimpleRDBMS:Column, id=157> "C1-A3")
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=161> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=145> <SimpleRDBMS:Table, id=142>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=151> <SimpleRDBMS:Table, id=148>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=149> <SimpleRDBMS:Table, id=148>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=155> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=163> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=160> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=143> <SimpleRDBMS:Table, id=142>)
+--- (|SimpleRDBMS|::|Column.owner| <SimpleRDBMS:Column, id=157> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=161> "VARCHAR")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=145> "VARCHAR")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=151> "BOOLEAN")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=149> "NUMBER")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=155> "NUMBER")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=163> "NUMBER")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=160> "BOOLEAN")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=143> "NUMBER")
+--- (|SimpleRDBMS|::|Column.type| <SimpleRDBMS:Column, id=157> "VARCHAR")
+--- (|SimpleRDBMS|:|ForeignKey| <SimpleRDBMS:ForeignKey, id=162>)
+--- (|SimpleRDBMS|::|ForeignKey.column| <SimpleRDBMS:ForeignKey, id=162> <SimpleRDBMS:Column, id=163>)
+--- (|SimpleRDBMS|::|ForeignKey.name| <SimpleRDBMS:ForeignKey, id=162> "C1_C1.C2_C2")
+--- (|SimpleRDBMS|::|ForeignKey.owner| <SimpleRDBMS:ForeignKey, id=162> <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|::|ForeignKey.refersTo| <SimpleRDBMS:ForeignKey, id=162> <Set of 1 OclAny, id=153>)
+--- (|SimpleRDBMS|:|Key| <SimpleRDBMS:Key, id=156>)
+--- (|SimpleRDBMS|:|Key| <SimpleRDBMS:Key, id=150>)
+--- (|SimpleRDBMS|:|Key| <SimpleRDBMS:Key, id=144>)
+--- (|SimpleRDBMS|::|Key.name| <SimpleRDBMS:Key, id=156> "C1_pk")
+--- (|SimpleRDBMS|::|Key.name| <SimpleRDBMS:Key, id=150> "C2_pk")
+--- (|SimpleRDBMS|::|Key.name| <SimpleRDBMS:Key, id=144> "C3_pk")
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=156> <SimpleRDBMS:Column, id=155>)
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=150> <SimpleRDBMS:Column, id=149>)
+--- (|SimpleRDBMS|::|Key.owner| <SimpleRDBMS:Key, id=144> <SimpleRDBMS:Column, id=143>)
+--- (|SimpleRDBMS|:|Schema| <SimpleRDBMS:Schema, id=141>)
+--- (|SimpleRDBMS|::|Schema.name| <SimpleRDBMS:Schema, id=141> "P1")
+--- (|SimpleRDBMS|:|Table| <SimpleRDBMS:Table, id=154>)
+--- (|SimpleRDBMS|:|Table| <SimpleRDBMS:Table, id=148>)
+--- (|SimpleRDBMS|:|Table| <SimpleRDBMS:Table, id=142>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Column, id=161>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Column, id=160>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Column, id=155>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Column, id=157>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=148> <SimpleRDBMS:Column, id=149>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=148> <SimpleRDBMS:Column, id=151>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=142> <SimpleRDBMS:Column, id=143>)
+--- (|SimpleRDBMS|::|Table.column| <SimpleRDBMS:Table, id=142> <SimpleRDBMS:Column, id=145>)
+--- (|SimpleRDBMS|::|Table.key| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Key, id=156>)
+--- (|SimpleRDBMS|::|Table.key| <SimpleRDBMS:Table, id=148> <SimpleRDBMS:Key, id=150>)
+--- (|SimpleRDBMS|::|Table.key| <SimpleRDBMS:Table, id=142> <SimpleRDBMS:Key, id=144>)
+--- (|SimpleRDBMS|::|Table.name| <SimpleRDBMS:Table, id=154> "C1")
+--- (|SimpleRDBMS|::|Table.name| <SimpleRDBMS:Table, id=148> "C2")
+--- (|SimpleRDBMS|::|Table.name| <SimpleRDBMS:Table, id=142> "C3")
+--- (|SimpleRDBMS|::|Table.schema| <SimpleRDBMS:Table, id=154> <SimpleRDBMS:Schema, id=141>)
+--- (|SimpleRDBMS|::|Table.schema| <SimpleRDBMS:Table, id=148> <SimpleRDBMS:Schema, id=141>)
+--- (|SimpleRDBMS|::|Table.schema| <SimpleRDBMS:Table, id=142> <SimpleRDBMS:Schema, id=141>)
+NIL
+QVT> 
+
+
+;;;======================================= 
+;;; 2008-08-26 (Chili's DTW) 
+;;;======================================= 
+
+Fixed some stuff
+
+;;;======================================= 
+;;; 2008-09-06
+;;;======================================= 
+
+Problem: Have two copies of many CTA segments
+
+(inspect (find-container nil :name "DeliveryParty_SG12"))
+
+#<segm-ctr DeliveryParty_CTA EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA(620)> is a SEGM-CTR
+0    {DataElement DeliveryPartyDeliveryContactPurposeCode (row 347) EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.3139(620:10)}
+1    #<comp-ctr DeliveryParty_CTA_C056 EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056(620:20)>
+
+
+#<comp-ctr DeliveryParty_CTA_C056 EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056(620:20)> :
+0    {DataElement DeliveryPartyDeliveryContactText (row 348) EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056.3412(620:20:2)}
+
+
+(inspect (find-container nil :name "DeliveryParty_SG12/2"))
+
+#<segm-ctr DeliveryParty_CTA EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA(620)> is a SEGM-CTR
+0      {DataElement DeliveryPartyDeliveryContactPurposeCode (row 347) EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.3139(620:10)}
+1      #<comp-ctr DeliveryParty_CTA_C056 EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056(620:20)>
+
+
+#<comp-ctr DeliveryParty_CTA_C056 EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056(620:20)> is a COMP-CTR
+0      {DataElement DeliveryPartyDeliveryContactText (row 348) EDIPath=IFTMIN.SG11[NAD.3035=DP].SG12.CTA.C056.3412(620:20:2)}
+
+... It simply created two segment groups for the same content. 
+The segm-ctrs are EQL.
+The comp-ctrs are EQL.
+
+
+;;;======================================= 
+;;; 2008-09-10
+;;;======================================= 
+
+http://localhost/moss/moss-views/msg-view?msg=IFTMIN&select=-12&open=2530*2544*-11#-12
+
+
+After the IF have (2530 2544 -11 -12) (adds 12) and then doing the 
+(join-closed-children :iftmin '(2530 2544 -11 -12)) results in all the extra, 
+incorrect things called 12 segment groups (things by those names are 11 segment groups anyway). 
+
+
+There may be a problem in the logic here: These minusp things are just named by their segment group number,
+but those may occur multiply. 
+
+
+;;;======================================= 
+;;; 2008-09-12
+;;;======================================= 
+
+0      #<segm-ctr ItemParty_NAD EDIPath=ORDERS.SG28.SG39.NAD(1660)>
+1      #<segm-ctr ItemPartyLocation_LOC EDIPath=ORDERS.SG28.SG39.LOC(1670)>
+2      #<sgrp-ctr (40) ItemAccountNumber_SG40/4>
+3      #<sgrp-ctr (42) ItemContactInformation_SG42/4>
+
+
+0      #<segm-ctr null_NAD/2 EDIPath=ORDERS.SG28.SG39.NAD(1660)>
+1      #<sgrp-ctr (40) ItemAccountNumber_SG40/2>
+2      #<sgrp-ctr (42) ItemContactInformation_SG42/2>
+3      #<segm-ctr ItemParty_NAD EDIPath=ORDERS.SG28.SG39.NAD(1660)>
+4      #<segm-ctr ItemPartyLocation_LOC EDIPath=ORDERS.SG28.SG39.LOC(1670)>
+
+It is instructive to trace segment-groups-at:
+
+
+0 SEGMENT-GROUPS-AT > ...
+  >> SG-NUM       : 39
+  >> PARENT-QUALS : ((28 "DTM" "2005=7"))
+0 SEGMENT-GROUPS-AT < ...
+  << VALUE-0 : (#<sgrp-ctr (39) ItemParty_SG39>)
+
+0 SEGMENT-GROUPS-AT > ...
+  >> SG-NUM       : 39
+  >> PARENT-QUALS : ((28 "DTM" "2005=18"))
+0 SEGMENT-GROUPS-AT < ...
+  << VALUE-0 : (#<sgrp-ctr (39) ItemParty_SG39/2>)
+
+0 SEGMENT-GROUPS-AT > ...
+  >> SG-NUM       : 39
+  >> PARENT-QUALS : ((28 "DTM" "2005=140"))
+0 SEGMENT-GROUPS-AT < ...
+  << VALUE-0 : (#<sgrp-ctr (39) ItemParty_SG39/3>)
+
+0 SEGMENT-GROUPS-AT > ...
+  >> SG-NUM       : 39
+  >> PARENT-QUALS : NIL
+0 SEGMENT-GROUPS-AT < ...
+  << VALUE-0 : (#<sgrp-ctr (39) ItemParty_SG39/4>)
+
+
+;;;==========================
+;;; "2008-10-05 11:11:10"
+;;;==========================
+
+
+
+The problem is that it isn't excluding the NAD.3035=UD:2 sgrp because it is at SG 5 and 
+UD is at 2.... HANG ON! Some properties are encoded as 2/3 not 2/5 ... and 
+nothing complains (yet the EDI path doesn't show the 5 nor the (erroneous) 3). 
+
+... That fixed nothing. Is it really operating as though UD is relevant? Shouldn't
+it only consider those in which it is already committed (NAD.3035=DL) ... at least
+before jumping out. It says it is in sgnum 5, so it must already have a (2 "NAD" 3035=DL").
+
+
+  1: MN-AT-CONSTRAINT (#<mn-segment (26) CTA+DL:Jane Delivery+'> (2 "NAD" "3035=UD") 
+                       #<segm-ctr UltimateConsigneeContact_CTA EDIPath=INVOIC.SG2[NAD.3035=UD].SG5[CTA.3139=NT].CTA(340)>)
+  2: SGRP-QUALIFYING-P (#<mn-segment (26) CTA+DL:Jane Delivery+'> 
+                        #<segm-ctr UltimateConsigneeContact_CTA EDIPath=INVOIC.SG2[NAD.3035=UD].SG5[CTA.3139=NT].CTA(340)>)
+  3: SELECT-SEGMENT (#<mn-segment (26) CTA+DL:Jane Delivery+'>)
+
+
+OK. 
+
+Problem with post-processing of certain NADs:
+
+This one is OK:
+
+(#<sa-mn-de ST (x:10)>
+ #<cp-mn-de 964475835 (x:20:1)>
+ #<cp-mn-de IGNORE (x:20:2)>
+ #<cp-mn-de 16 (x:20:3)>
+ #<cp-mn-de Any Logistics Mngt, Inc (x:40:1)>
+ #<cp-mn-de 3830 Main Street (x:50:1)>
+ #<sa-mn-de Cherry Hill (x:60)>
+ #<cp-mn-de TN (x:70:1)>
+ #<cp-mn-de IGNORE (x:70:2)>
+ #<cp-mn-de IGNORE (x:70:3)>
+ #<sa-mn-de 37174 (x:80)>
+ #<sa-mn-de US (x:90)>)
+
+
+This one has problems:
+        #<sa-mn-de UD (x:10)>
+        #<cp-mn-de 87203456 (x:20:1)>
+        #<cp-mn-de IGNORE (x:20:2)>
+        #<cp-mn-de 16 (x:20:3)>
+        #<cp-mn-de General Motors Corp.   c/o Another Logistics   Co. (x:40:1)>
+        #<cp-mn-de 417 West Rd (x:50:1)>
+        #<sa-mn-de Anytown (x:60)>
+        #<cp-mn-de MI (x:70:1)>
+        #<cp-mn-de IGNORE (x:70:2)>
+        #<cp-mn-de IGNORE (x:70:3)>
+        #<sa-mn-de 48111 (x:80)>
+        #<sa-mn-de US (x:90)>
+
+NAD+UD+87203456::16++General Motors Corp.   c/o Another Logistics   Co.+417 West Rd+Anytown+MI:::+48111+US'
+NAD+ST+964475835::16++Any Logistics Mngt, Inc+3830 Main Street+Cherry Hill+TN:::+37174+US'
+... same thing. 
+
+The bad one... Starting at x:40:1:
+----- Leaving composite loop with tokens: (#<cp-mn-de General Motors Corp.   c/o Another Logistics   Co. (x:40:1)> #<cp-mn-de 417 West Rd (x:50:1)> #<sa-mn-de Anytown (x:60)> #<cp-mn-de MI (x:70:1)> #<cp-mn-de IGNORE (x:70:2)> #<cp-mn-de IGNORE (x:70:3)> #<sa-mn-de 48111 (x:80)> #<sa-mn-de US (x:90)>)
+ token = #<cp-mn-de General Motors Corp.   c/o Another Logistics   Co. (x:40:1)> 
+ ctr = #<comp-ctr UltimateConsigneeParty_NAD_C058 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C058(230:30)>
+Warning: #<EDI-NO-MAPPING-FOR-VALUE (88)>
+
+The Good one.
+
+----- Leaving composite loop with tokens: (#<cp-mn-de Any Logistics Mngt, Inc (x:40:1)> #<cp-mn-de 3830 Main Street (x:50:1)> #<sa-mn-de Cherry Hill (x:60)> #<cp-mn-de TN (x:70:1)> #<cp-mn-de IGNORE (x:70:2)> #<cp-mn-de IGNORE (x:70:3)> #<sa-mn-de 37174 (x:80)> #<sa-mn-de US (x:90)>)
+ token = #<cp-mn-de Any Logistics Mngt, Inc (x:40:1)> 
+ ctr = #<comp-ctr ShipToParty_NAD_C080 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C080(230:40)>
+==== Entering composite loop: #<comp-ctr ShipToParty_NAD_C080 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C080(230:40)>
+Made a <INVOIC::ShipToParty_NAD_C080 (COMP) id=17437>, initargs = NIL
+ token = #<cp-mn-de Any Logistics Mngt, Inc (x:40:1)> 
+ ctr = {DataElement ShipToNameText (row 9) EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C080.3036(230:40:1)}
+Made a <INVOIC::ShipToNameText (ELEM) id=17438>, initargs = (:VALUE "Any Logistics Mngt, Inc")
+
+
+The Bad one:
+
+0      {DataElement UltimateConsigneePartyPurposeCode (row 170) EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.3035(230:10)}
+1      #<comp-ctr UltimateConsigneeParty_NAD_C082 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C082(230:20)>
+2      #<comp-ctr UltimateConsigneeParty_NAD_C058 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C058(230:30)>
+3      #<comp-ctr UltimateConsigneeParty_NAD_C080 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C080(230:40)>
+4      #<comp-ctr UltimateConsigneeParty_NAD_C059 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C059(230:50)>
+5      {DataElement UltimateConsigneeAddressCity (row 176) EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.3164(230:60)}
+6      #<comp-ctr UltimateConsigneeParty_NAD_C819 EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.C819(230:70)>
+7      {DataElement UltimateConsigneeAddressPostcode (row 179) EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.3251(230:80)}
+8      {DataElement UltimateConsigneeAddressCountryCode (row 180) EDIPath=INVOIC.SG2[NAD.3035=UD].NAD.3207(230:90)}
+
+The bad one had a C058 not in the good one.
+
+The Good one: 
+
+0       {DataElement ShipToPartyPurposeCode (row 5) EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.3035(230:10)}
+1       #<comp-ctr ShipToParty_NAD_C082 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C082(230:20)>
+333       #<comp-ctr ShipToParty_NAD_C080 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C080(230:40)>
+4       #<comp-ctr ShipToParty_NAD_C059 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C059(230:50)>
+5       {DataElement ShipToAddressCity (row 11) EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.3164(230:60)}
+6       #<comp-ctr ShipToParty_NAD_C819 EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.C819(230:70)>
+7       {DataElement ShipToAddressPostcode (row 14) EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.3251(230:80)}
+8       {DataElement ShipToAddressCountryCode (row 15) EDIPath=INVOIC.SG2[NAD.3035=ST].NAD.3207(230:90)}
+
+It is getting an error because it has nothing to fill up the C058. 
+Put something in and its OK????  Yes. So it is giving up too easily. 
+
+
+
+;;;===================================================================
+;;; "2008-10-21 15:22:01" -- Mapping of Entry and Manifest Documents
+;;;===================================================================
+
+CATAIR -Border Cargo Release-Input
+CATAIR -Border Cargo Release-output
+CAMIR Input
+CAMIR Output
+CATAIR Entry Summary Input
+CATAIR Entry Summary-Output
+CATAIR Cargo Release-Input
+CATAIR Cargo Release-Output
+
+There are two issues to resolve before doing any work in this area:
+
+(1) Q: Do CATAIR and CAMIR serve identical purposes, with the only distinction being the form of the exchange files?
+
+    A: NO. CAMIR is just the Sea manifest of the Automated manifest system (AMS). It tells CPB that the ship is 
+       coming in with your stuff on it. CATAIR does other stuff (to be investigated). 
+
+(2) Q: Are the output messages anything more than acknowledgements? Is there good reason for the information
+       provided in the output messages, or is just reiteration of the input information. 
+
+My initial thoughts are to do ENTRY FILING and MANIFEST REPORTING to CBP. These are business processes!
+
+ENTRY = The CBP documentation that secures the release of goods upon importation.  
+An AMS entry package can consist of the CBP Form (CBPF) 3461, Entry/Immediate Delivery, 
+or CF-3461A; CF-7512, Transportation Entry and Manifest of Goods Subject to CBP Inspection 
+and Permit, or the invoice, citations from tariff, any special release forms and a packing list. 
+[Note that entry filing is done through AMS (M=Manifest!). 
+
+MANIFEST = A written instrument containing a true account of imported cargo.  
+It must contain a list of all packages or separate items of freight including distinguishing 
+marks or numbers. 
+
+
+;;;===================================================================
+;;; "2008-12-01 16:00:03"
+;;;===================================================================
+
+Parsing #<mn-segment (75) CDI+1+2'>
+ sg-num = 21
+ Nothing in sg 21
+ sg-num = 20
+ Nothing in sg 20
+ sg-num = 16
+ Nothing in sg 16
+ sg-num = 0
+ Nothing in sg 0
+Warning: #<EDI-NO-MATCH-ON-QUALIFICATIONS (75)>
+
+Problem is that it should have recognized the CDI as the trigger element of a new segment group. 22
+
+Parsing #<mn-segment (76) CDI+1+2'>
+ sg-num = 21
+ container = #<sgrp-ctr (21) ShippingMarks_SG21>
+0 FORWARD-TRIGGER > ...
+  >> SG-NUM : 21
+  >> TAG    : :CDI
+0 FORWARD-TRIGGER < ...
+  << VALUE-0 : NIL
+
+If I understand what was intended by forward-trigger, it should have picked up the 22 CDI.
+
+But I'm perplexed as to what forward-trigger is trying to do:
+OK: (forward-trigger 1 :doc) ==> nil                                          [SG2 DOC IS NOT nested in SG1]
+OK: (forward-trigger 0 :doc) ==> (#<sgrp-ctr (2) DiscrepancyDocument_SG2>)    [SG2 DOC IS nested directly in SG0]
+OK: (forward-trigger 0 :nad) ==> (#<sgrp-ctr (4) UltimateConsigneeParty_SG4> ....) [SG4 NAD IS directly nested in SG0]
+BUT: (forward-trigger 4 :rff) ==> nil and [SG5 RFF IS directly nested in SG4] .. this may be the same problem I'm seeing???
+   ... OK I don't have any SG5s
+AND: (forward-trigger 5 :cta) ==> (#<sgrp-ctr (6) UltimateConsigneeContact_SG6/2> ...) and :CTA isn't directly nested in 5.
+AND: (forward-trigger 4 :cta) ==> nil and :CTA IS directly nested in 4.
+
+(visible-at-sg-num 0)  ==> (0 1 2 4 7 10 11 16)
+(visible-at-sg-num 21) ==> (21)  ... I think (21 22 23) 
+
+;;;===============================
+;;; 2008-12-02
+;;;===============================
+
+I change visible-at-sg-num to do what I think it should do (return sg-nums visible from the argument)
+but then stumble on a problem with mn-at-constraint not finding the instantiated parent
+
+It seems to be this: 
+
+  0: CONDITIONS::CONDITIONS-ERROR (:INVISIBLEP T "No starting segment: ~A" ("UltimateConsigneeParty_SG4"))
+  1: MN-AT-CONSTRAINT (#<mn-segment (34) CTA+IC+:Joe Buyer'> (4 :NAD "3035=UD")
+                       #<segm-ctr UltimateConsigneeContact_CTA EDIPath=RECADV.SG4[NAD.3035=UD].SG6[CTA.3139=NT].CTA(250)>)
+  2: SGRP-QUALIFYING-P (#<mn-segment (34) CTA+IC+:Joe Buyer'> 
+                        #<segm-ctr UltimateConsigneeContact_CTA EDIPath=RECADV.SG4[NAD.3035=UD].SG6[CTA.3139=NT].CTA(250)>)
+  3: SELECT-SEGMENT (#<mn-segment (34) CTA+IC+:Joe Buyer'>)
+
+mn-at-constraint should NOT be called with UltimateConsigneeContact_CTA because we are also operating
+under a constraint at SG4, [NAD.3035=BY], not UD. 
+
+2008:12-03: This was corrected in parent-qualifying-p, which d

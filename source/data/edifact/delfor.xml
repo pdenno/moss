@@ -1,0 +1,1068 @@
+<?xml version="1.0"?>
+<HTML><HEAD><META HTTP-EQUIV="Author" CONTENT="Claudio; Meza, e-Business Team"><META HTTP-EQUIV="Description" CONTENT="United Nations EDIFACT Directories on the WWW"><META HTTP-EQUIV="Keywords" CONTENT="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport"><TITLE>UN/EDIFACT Message  DELFOR Release: 05B</TITLE></META></META></META></HEAD>
+<PRE><BODY><TABLE WIDTH="460" BORDER="0"><TR><TD ALIGN="center" VALIGN="top"><BR>    <FONT SIZE="+1" COLOR="000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>    United Nations Directories <BR>for Electronic Data Interchange for<BR>     Administration, Commerce and Transport</BR></BR></B></FONT><BR><BR><IMG SRC="../pictures/unlog1.gif" WIDTH="142" HEIGHT="116" BORDER="0"> <BR><FONT SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>UN/EDIFACT</B></FONT>
+ </BR></IMG></BR></BR></BR></TD></TR></TABLE>
+<P><P>
+
+
+
+
+                                           Message Type : DELFOR
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 9
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                      Delivery schedule message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Delivery
+       schedule message (DELFOR) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       WARNING! This version of the DELFOR is not upward compatible
+       with versions prior to D02A.
+       
+       DELFOR is a message which is sent from a party who is planning
+       the use or consumption of products to a party who has to plan
+       for the supply of the products. The message gives the
+       requirements regarding details for short term delivery and/or
+       medium to long scheduling for products. The scheduling can be
+       used to authorize manufacturing and or the provision of
+       materials.
+       
+       This is based on the terms and conditions defined in a purchase
+       order or contract.
+       
+       The message may also be sent in response by a party which has
+       received a DELFOR message to indicate to the party which has
+       issued the message, the acceptance of, rejection of, or to
+       propose amendments to the previous message.
+
+1.2    Field of application
+
+       The Delivery schedule message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       1.3.1 DELFOR used for scheduling and forecasting.
+       
+       The Delivery schedule message shall be used to:
+       
+       - specify firm delivery dates and the quantities scheduled
+       (using segment SCC, data element Delivery plan commitment level
+       code (4017)= "Firm".
+       
+       - specify forecasted production requirements (using SCC, data
+       element Delivery plan commitment level code (4017)=either
+       "commitment for manufacturing and material (2)" or "commitment
+       for material (3)" or "planning/forecast (4)".
+       
+       - define the aspects that guarantee the synchronization between
+       the supplying and receiving parties, thus allowing the supplier
+       to plan for the resources necessary to fulfill customer
+       requirements.
+       
+       The Delivery schedule message provides the option to use one of
+       two scheduling methods.
+       
+       Method 1: delivery point driven
+       This is when for a given delivery point a number of different
+       products are to be delivered. This means that address
+       information triggers product information. Usage of segment
+       group NAD-LOC-FTX is consequently required for the
+       specification of delivery points.
+       
+       Method 2: product driven
+       This is when a given product is to be delivered to a number of
+       different delivery points. This means that product information
+       triggers address information.
+       Consequently, segment group NAD-LOC-FTX is not to be used.
+       Delivery point information shall be specified in segment group
+       NAD-LOC-FTX included in the segment group LIN-PIA-IMD.
+       
+       An initiating Delivery schedule message is identified in the
+       BGM with the "document name code (1001)" equal to "delivery
+       schedule (241)" and "message function code (1225)" equal to
+       "original (9)".
+       
+       A subsequent message may be used to replace the schedule
+       completely (quantities and dates). This is identified in the
+       BGM with the "message function code (1225)" equal to "replace
+       (5)". The replacement of a schedule requires the new schedule
+       to totally override the previous one.
+       Alternatively the message may be used to partially alter the
+       schedule. This is identified in the BGM with the "message
+       function code (1225)" equal to "change (4)". Such alteration to
+       the schedule shall adhere to the following recommendations:
+       
+       1.    All the date information in the QTY-DTM segment group
+       shall be systematically used to identify the group to be
+       changed.
+       
+       2.    How the information is to be changed:
+       
+       2.a. To change a quantity - where the date information matches
+       the current quantity is replaced with the new quantity.
+       
+       2.b. To change a date - the current quantity has to be changed
+       to zero and the new date information has to be given with the
+       quantity from the former schedule.
+       
+       2.c. To change a date and quantity - the current quantity has
+       to be changed to zero and the new date information has to be
+       given with appropriate new quantity.
+       
+       2.d. To delete quantities and dates - the current quantity has
+       to be changed to zero.
+       
+       2.e. To add quantities and dates - the new date information has
+       to be given with the appropriate new quantity.
+       
+       3.    Unchanged dates and quantities - unchanged dates and
+       quantities from the former schedule need to be resent.
+       
+       4.    Delivered quantities - delivered quantities are
+       automatically eliminated from the schedule.
+       
+       The association to the previous Delivery schedule message is
+       given by referencing the appropriate document/message number.
+       
+       1.3.2 DELFOR used for response purposes.
+       
+       The indication of a DELFOR message for response purposes is
+       achieved through the use of 'Delivery Schedule Response' code
+       value in data element 1001 of the BGM segment.
+       
+       When used as a response to a previous DELFOR message the
+       message may be used to indicate one of the following conditions
+       using code values in data element 1225 of the BGM segment:
+       
+       - Total acceptance;
+       - Total rejection;
+       - Not processed;
+       - Proposal for change.
+       
+       Total acceptance of a previous DELFOR message may be indicated
+       using code value '29, Accepted without amendment', in data
+       element 1225 of the BGM segment. Where a previous DELFOR
+       message is being totally accepted then only the EDIFACT
+       mandatory segments, and those agreed by the parties exchanging
+       the message which enable the identification of the previous
+       message, need be re-sent.
+       
+       Total rejection of a previous DELFOR message may be indicated
+       using code value '27, Not accepted', in data element 1225 of
+       the BGM segment. Where a previous DELFOR message is being
+       totally rejected then only the EDIFACT mandatory segments, and
+       those agreed by the parties exchanging the message which enable
+       the identification of the previous message, need be re-sent. If
+       required the reason for rejection may be indicated in the FTX
+       segment at header level using either a bi-laterally agreed
+       reason code, or a free text reason.
+       
+       Should a DELFOR message have been received but not yet
+       processed through the relevant internal application(s), a
+       response may be issued indicating this fact using code value
+       '12, Not processed', in data element 1225 of the BGM segment.
+       Where this code value is being used then only the EDIFACT
+       mandatory segments, and those agreed by the parties exchanging
+       the message which enable the identification of the previous
+       message, need be re-sent.
+       
+       When the party responding to a previous DELFOR message wishes
+       to propose changes to some of the information contained in the
+       previous message, then the code value '4, Change' should be
+       used in data element 1225 of the BGM segment.
+       
+       If no information at the detail level of the message changes
+       then only the EDIFACT mandatory segments, those agreed by the
+       parties exchanging the message which enable the identification
+       of the previous message, and the segments containing the data
+       proposed for change need be re-sent.
+       
+       When changes are proposed to data contained at the detail level
+       of the message then the following recommendations should be
+       applied:
+       
+       1. All the date information in the QTY-DTM segment group shall
+       be systematically used to identify the group to be changed.
+       
+       2. How the information is to be changed:
+       
+       2.a. To change a quantity - where the date information matches
+       the current quantity is replaced with the new quantity.
+       
+       2.b. To change a date - the current quantity has to be changed
+       to zero and the new date information has to be given with the
+       quantity from the former schedule.
+       
+       2.c. To change a date and quantity - the current quantity has
+       to be changed to zero and the new date information has to be
+       given with appropriate new quantity.
+       
+       2.d. To delete quantities and dates - the current quantity has
+       to be changed to zero.
+       
+       2.e. To add quantities and dates - the new date information has
+       to be given with the appropriate new quantity.
+       
+       3. Unchanged dates and quantities - unchanged dates and
+       quantities from the former schedule need to be resent.
+       
+       4. Delivered quantities - delivered quantities are
+       automatically eliminated from the schedule.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates/times should be in the format
+       'ccyymmdd'/'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format.
+       Periods should be specified as whole numbers representing the
+       required period as indicated in the format qualifier (weeks,
+       months, etc.)
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+<A NAME="0010"></A><A HREF="delfor_c.htm#0010_X">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Delivery schedule message is
+       DELFOR.
+
+       Note: Delivery schedule messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 DELFOR
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME="0020"></A><A HREF="delfor_c.htm#0020_X">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Delivery schedule
+       message by means of its name and its number and its function
+       (original, replacement, change).
+
+<A NAME="0030"></A><A HREF="delfor_c.htm#0030_X">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       The DTM segment shall be specified at least once to identify
+       the Delivery schedule message date. This segment can be
+       included to indicate the beginning and the end date of the
+       schedule.
+
+<A NAME="0040"></A><A HREF="delfor_c.htm#0040_X">0040</A>   <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text in coded or clear form to give further
+       clarification when required. In computer to computer exchanges
+       such text will normally require the receiver to process this
+       segment manually.
+
+
+<A NAME="0050"></A><A HREF="delfor_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments giving references relevant to the whole
+       message, e.g. contract number.
+
+<A NAME="0060"></A><A HREF="delfor_c.htm#0060_X">0060</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for giving references to the whole Delivery
+          schedule message, e.g. contract, original message number
+          (AGO), previous message number (ACW), import or export
+          licence.
+
+<A NAME="0070"></A><A HREF="delfor_c.htm#0070_X">0070</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date or time, or date and time of the reference.
+
+
+<A NAME="0080"></A><A HREF="delfor_c.htm#0080_X">0080</A>   Segment group 2:  NAD-SG3-SG4
+       A group of segments identifying parties by their names,
+       addresses, locations, references and contacts relevant to the
+       whole delivery schedule.
+
+<A NAME="0090"></A><A HREF="delfor_c.htm#0090_X">0090</A>      <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment for identifying names and addresses and their
+          functions relevant for the whole Delivery schedule. The
+          principal parties for the Delivery schedule message shall be
+          identified. The identification of the recipient of the goods
+          must be given in the NAD segment in the detail section. It
+          is recommended that where possible only the coded form of
+          the party ID should be specified.
+
+
+<A NAME="0100"></A><A HREF="delfor_c.htm#0100_X">0100</A>      Segment group 3:  RFF-DTM
+          A group of segments giving references relevant to the party.
+
+<A NAME="0110"></A><A HREF="delfor_c.htm#0110_X">0110</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment giving references related to the party.
+
+<A NAME="0120"></A><A HREF="delfor_c.htm#0120_X">0120</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             Date/time/period of the reference.
+
+
+<A NAME="0130"></A><A HREF="delfor_c.htm#0130_X">0130</A>      Segment group 4:  CTA-COM
+          A group of segments to identify person, function, or
+          department and appropriate numbers to whom communication
+          should be directed.
+
+<A NAME="0140"></A><A HREF="delfor_c.htm#0140_X">0140</A>         <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify the person, function, or department
+             to whom communication should be directed.
+
+<A NAME="0150"></A><A HREF="delfor_c.htm#0150_X">0150</A>         <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment identifying communication types and numbers for
+             the person, function, or department identified in the CTA
+             segment.
+
+
+<A NAME="0160"></A><A HREF="delfor_c.htm#0160_X">0160</A>   Segment group 5:  TDT-DTM
+       A group of segments specifying details of the mode and means of
+       transport, and date/time/period relating to the whole message.
+       This group of segments is used only when the requested mode and
+       means of transport deviates from the norm.
+
+<A NAME="0170"></A><A HREF="delfor_c.htm#0170_X">0170</A>      <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment specifying the carriage, and the mode and means of
+          transport.
+
+<A NAME="0180"></A><A HREF="delfor_c.htm#0180_X">0180</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment indicating the date/time/period details relating
+          to the TDT segment.
+
+
+<A NAME="0190"></A><A HREF="delfor_c.htm#0190_X">0190</A>   Segment group 6:  GEI-SG7-SG12
+       A group of segments providing details on delivery points and
+       products and related information using one of both scheduling
+       methods (as described in 1.3 Principles).
+
+<A NAME="0200"></A><A HREF="delfor_c.htm#0200_X">0200</A>      <A HREF="../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to indicate by the relevant processing indicator
+          code which scheduling method is used.
+
+
+<A NAME="0210"></A><A HREF="delfor_c.htm#0210_X">0210</A>      Segment group 7:  NAD-LOC-FTX-SG8-SG9-SG10-SG11
+          A group of segments needed to identify a delivery point and
+          its attached information when the delivery point method is
+          used.
+
+<A NAME="0220"></A><A HREF="delfor_c.htm#0220_X">0220</A>         <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment for identifying the consignee.
+
+<A NAME="0230"></A><A HREF="delfor_c.htm#0230_X">0230</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying a specific location at the
+             consignee address (e.g. dock, gate,..) to which product,
+             as specified in the LIN-Segment groups, should be
+             delivered.
+
+<A NAME="0240"></A><A HREF="delfor_c.htm#0240_X">0240</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text in coded or clear form to give
+             further clarification when required. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME="0250"></A><A HREF="delfor_c.htm#0250_X">0250</A>         Segment group 8:  RFF-DTM
+             A group of segments giving references relevant to the
+             consignee.
+
+<A NAME="0260"></A><A HREF="delfor_c.htm#0260_X">0260</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment giving references related to the consignee.
+
+<A NAME="0270"></A><A HREF="delfor_c.htm#0270_X">0270</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period of the reference.
+
+
+<A NAME="0280"></A><A HREF="delfor_c.htm#0280_X">0280</A>         Segment group 9:  DOC-DTM
+             A group of segments providing information relating to
+             documents required for the consignee.
+
+<A NAME="0290"></A><A HREF="delfor_c.htm#0290_X">0290</A>            <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment describing the documents required for the
+                specified consignee.
+
+<A NAME="0300"></A><A HREF="delfor_c.htm#0300_X">0300</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period of documents required.
+
+
+<A NAME="0310"></A><A HREF="delfor_c.htm#0310_X">0310</A>         Segment group 10: CTA-COM
+             A group of segments to identify a person, function or
+             department at the consignee and appropriate numbers to
+             whom communication should be directed.
+
+<A NAME="0320"></A><A HREF="delfor_c.htm#0320_X">0320</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify the person, function, or
+                department to whom communication should be directed.
+
+<A NAME="0330"></A><A HREF="delfor_c.htm#0330_X">0330</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                Communication types and numbers for the person,
+                function, or department identified in CTA segment.
+
+
+<A NAME="0340"></A><A HREF="delfor_c.htm#0340_X">0340</A>         Segment group 11: TDT-DTM
+             A group of segments specifying details of the mode and
+             means of transport, and date and/or time of departure and
+             destination relating to specified delivery point. This
+             group of segments is used only when the requested mode
+             and means of transport deviates from the norm.
+
+<A NAME="0350"></A><A HREF="delfor_c.htm#0350_X">0350</A>            <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+                A segment specifying the carriage, and the mode and
+                means of transport.
+
+<A NAME="0360"></A><A HREF="delfor_c.htm#0360_X">0360</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment indicating the date/time/period details of
+                departure or arrival relating to the TDT segment.
+
+
+<A NAME="0370"></A><A HREF="delfor_c.htm#0370_X">0370</A>      Segment group 12: LIN-PIA-IMD-MEA-ALI-GIN-GIR-LOC-DTM-FTX-
+                            SG13-SG14-SG15-SG16-SG18-SG21-SG23-SG32
+          A group of segments providing details of the individual line
+          items for both methods.
+
+<A NAME="0380"></A><A HREF="delfor_c.htm#0380_X">0380</A>         <A HREF="../trsd/trsdlin.htm">LIN</A>, Line item
+             A segment identifying the details of the product or
+             service to be delivered, e.g. product identification. All
+             other segments in the detail section following the LIN
+             segment refer to the line item.
+
+<A NAME="0390"></A><A HREF="delfor_c.htm#0390_X">0390</A>         <A HREF="../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment providing additional product identification.
+
+<A NAME="0400"></A><A HREF="delfor_c.htm#0400_X">0400</A>         <A HREF="../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment for describing the product or the service to be
+             delivered. This segment should be used for products that
+             cannot be identified by a product code or article number.
+
+<A NAME="0410"></A><A HREF="delfor_c.htm#0410_X">0410</A>         <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment specifying physical measurements of the item to
+             be delivered in original or unpacked form.
+
+<A NAME="0420"></A><A HREF="delfor_c.htm#0420_X">0420</A>         <A HREF="../trsd/trsdali.htm">ALI</A>, Additional information
+             A segment indicating that the line item is subject to
+             special conditions due to origin, customs preference, or
+             commercial factors.
+
+<A NAME="0430"></A><A HREF="delfor_c.htm#0430_X">0430</A>         <A HREF="../trsd/trsdgin.htm">GIN</A>, Goods identity number
+             A segment providing identity numbers to be applied to the
+             goods to be delivered, e.g. serial numbers.
+
+<A NAME="0440"></A><A HREF="delfor_c.htm#0440_X">0440</A>         <A HREF="../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment providing sets of related identification
+             numbers for a line item, e.g. engine number, chassis
+             number and transmission number for a vehicle.
+
+<A NAME="0450"></A><A HREF="delfor_c.htm#0450_X">0450</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying a specific location to which
+             products, as specified in the LIN-Segment group, should
+             be placed after delivery. This function should only be
+             used with the delivery point driven method.
+
+<A NAME="0460"></A><A HREF="delfor_c.htm#0460_X">0460</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             Date/time/period associated with the line item, such as
+             the date of the engineering change.
+
+<A NAME="0470"></A><A HREF="delfor_c.htm#0470_X">0470</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text in coded or clear form to give
+             further clarification, when required, to the line item to
+             be delivered. In computer to computer exchanges such text
+             will normally require the receiver to process this
+             segment manually.
+
+
+<A NAME="0480"></A><A HREF="delfor_c.htm#0480_X">0480</A>         Segment group 13: RFF-DTM
+             A group of segments giving references related to the line
+             item and where necessary, their dates.
+
+<A NAME="0490"></A><A HREF="delfor_c.htm#0490_X">0490</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for identifying references to the line item,
+                e.g. a contract and its appropriate line item,
+                original message number, previous message number if
+                different per line item.
+
+<A NAME="0500"></A><A HREF="delfor_c.htm#0500_X">0500</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period of the reference.
+
+
+<A NAME="0510"></A><A HREF="delfor_c.htm#0510_X">0510</A>         Segment group 14: CTA-COM
+             A group of segments to identify a person, function or
+             department and appropriate numbers to whom communication
+             should be directed. The information specified in this
+             group is related to the line item.
+
+<A NAME="0520"></A><A HREF="delfor_c.htm#0520_X">0520</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify the person, function, or
+                department to whom communication should be directed.
+
+<A NAME="0530"></A><A HREF="delfor_c.htm#0530_X">0530</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify communication types and numbers
+                for the person, function, or department identified in
+                CTA segment.
+
+
+<A NAME="0540"></A><A HREF="delfor_c.htm#0540_X">0540</A>         Segment group 15: TDT-TMD-DTM
+             A group of segments specifying details of the mode,
+             movement and means of transport, and date/time/period
+             related to the specified transport details. When using
+             the delivery point method this segment group overrides
+             for the product identified in the LIN segment the
+             information specified in higher level TDT-DTM Segments.
+
+<A NAME="0550"></A><A HREF="delfor_c.htm#0550_X">0550</A>            <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+                A segment specifying the carriage, and the mode and
+                means of transport of the goods for the specified
+                location.
+
+<A NAME="0560"></A><A HREF="delfor_c.htm#0560_X">0560</A>            <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+                A segment to specify transport movement details for an
+                item.
+
+<A NAME="0570"></A><A HREF="delfor_c.htm#0570_X">0570</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment indicating the date/time/period details
+                relating to the TDT segment.
+
+
+<A NAME="0580"></A><A HREF="delfor_c.htm#0580_X">0580</A>         Segment group 16: QTY-DTM-SG17
+             A group of segments specifying product quantities and
+             associated dates not related to schedules and where
+             relevant, references.
+
+<A NAME="0590"></A><A HREF="delfor_c.htm#0590_X">0590</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to specify pertinent quantities not related
+                to schedule(s) e.g. cumulative quantity, last quantity
+                considered.
+
+<A NAME="0600"></A><A HREF="delfor_c.htm#0600_X">0600</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment indicating the date/time/period details
+                relating to the quantity.
+
+
+<A NAME="0610"></A><A HREF="delfor_c.htm#0610_X">0610</A>            Segment group 17: RFF-DTM
+                A group of segments giving references related to the
+                quantity and where necessary, their date.
+
+<A NAME="0620"></A><A HREF="delfor_c.htm#0620_X">0620</A>               <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment for identifying reference to the
+                   quantity, e.g. despatch advice number.
+
+<A NAME="0630"></A><A HREF="delfor_c.htm#0630_X">0630</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   Date/time/period of the reference.
+
+
+<A NAME="0640"></A><A HREF="delfor_c.htm#0640_X">0640</A>         Segment group 18: SCC-SG19
+             A group of segments specifying the schedule information
+             for the product identified in the LIN segment. With the
+             delivery point driven method this segment group provides
+             the schedule for the identified delivery point and
+             product. With the product driven method this segment
+             group can be used to summarise all schedules provided
+             with the subsequent delivery point information given in
+             segment group NAD-LOC-FTX included in the segment group
+             LIN-PIA-IMD.
+
+<A NAME="0650"></A><A HREF="delfor_c.htm#0650_X">0650</A>            <A HREF="../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+                A segment specifying the status of the schedule.
+                Optionally a delivery pattern can be established, e.g.
+                firm or proposed delivery pattern.
+
+
+<A NAME="0660"></A><A HREF="delfor_c.htm#0660_X">0660</A>            Segment group 19: QTY-DTM-SG20
+                A group of segments specifying product quantities and
+                associated dates.
+
+<A NAME="0670"></A><A HREF="delfor_c.htm#0670_X">0670</A>               <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment to specify pertinent quantities which may
+                   relate to schedule(s) and, or pattern established
+                   in the SCC segment, e.g. delivery quantity for a
+                   specified date.
+
+<A NAME="0680"></A><A HREF="delfor_c.htm#0680_X">0680</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment indicating date/time/period details
+                   relating to the given quantity.
+
+
+<A NAME="0690"></A><A HREF="delfor_c.htm#0690_X">0690</A>               Segment group 20: RFF-DTM
+                   A group of segments for specifying references
+                   associated with the given schedule's quantity and
+                   date and where necessary the reference dates.
+
+<A NAME="0700"></A><A HREF="delfor_c.htm#0700_X">0700</A>                  <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment to provide reference for the given
+                      schedule's quantity and date.
+
+<A NAME="0710"></A><A HREF="delfor_c.htm#0710_X">0710</A>                  <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      Date/time/period of the reference.
+
+
+<A NAME="0720"></A><A HREF="delfor_c.htm#0720_X">0720</A>         Segment group 21: PAC-MEA-QTY-DTM-SG22
+             A group of segments identifying the packaging, physical
+             dimensions, and marks and numbers for goods referenced in
+             the line item to be delivered.
+
+<A NAME="0730"></A><A HREF="delfor_c.htm#0730_X">0730</A>            <A HREF="../trsd/trsdpac.htm">PAC</A>, Package
+                A segment specifying the number of package units and
+                the type of packaging for the line item, e.g. pallet.
+
+<A NAME="0740"></A><A HREF="delfor_c.htm#0740_X">0740</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment specifying physical measurements of packages
+                described in the PAC segment, e.g. pallet dimensions.
+
+<A NAME="0750"></A><A HREF="delfor_c.htm#0750_X">0750</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to specify pertinent quantities relating to
+                the physical units (packages) described in the PAC
+                segment.
+
+<A NAME="0760"></A><A HREF="delfor_c.htm#0760_X">0760</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying date/time/period details relating
+                to the physical units (packages) described in the PAC
+                segment, e.g. packaging specification date.
+
+
+<A NAME="0770"></A><A HREF="delfor_c.htm#0770_X">0770</A>            Segment group 22: PCI-GIN
+                A group of segments identifying markings and labels
+                and if relevant package numbers.
+
+<A NAME="0780"></A><A HREF="delfor_c.htm#0780_X">0780</A>               <A HREF="../trsd/trsdpci.htm">PCI</A>, Package identification
+                   A segment specifying markings and labels used on
+                   individual physical units (packages) described in
+                   the PAC segment.
+
+<A NAME="0790"></A><A HREF="delfor_c.htm#0790_X">0790</A>               <A HREF="../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                   A segment providing identity numbers to be applied
+                   to the packages to be delivered.
+
+
+<A NAME="0800"></A><A HREF="delfor_c.htm#0800_X">0800</A>         Segment group 23: NAD-LOC-FTX-SG24-SG25-SG26-SG28-SG31
+             A group of segments providing details of the individual
+             delivery points for the given product.
+
+<A NAME="0810"></A><A HREF="delfor_c.htm#0810_X">0810</A>            <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment for identifying names and addresses relevant
+                to the delivery point.
+
+<A NAME="0820"></A><A HREF="delfor_c.htm#0820_X">0820</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment identifying a specific location at the
+                address (e.g. dock, gate,..).
+
+<A NAME="0830"></A><A HREF="delfor_c.htm#0830_X">0830</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text in coded or clear form to
+                give further clarification when required. In computer
+                to computer exchanges such text will normally require
+                the receiver to process this segment manually.
+
+
+<A NAME="0840"></A><A HREF="delfor_c.htm#0840_X">0840</A>            Segment group 24: DOC-DTM
+                A group of segments providing information relating to
+                documents required for the delivery point.
+
+<A NAME="0850"></A><A HREF="delfor_c.htm#0850_X">0850</A>               <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                   A segment providing information relating to the
+                   documents required for specified delivery points.
+
+<A NAME="0860"></A><A HREF="delfor_c.htm#0860_X">0860</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   Date/time/period of documents required.
+
+
+<A NAME="0870"></A><A HREF="delfor_c.htm#0870_X">0870</A>            Segment group 25: CTA-COM
+                A group of segments to identify a person, function or
+                department and appropriate numbers to whom
+                communication should be directed. The information
+                specified in this group is related to the delivery
+                point.
+
+<A NAME="0880"></A><A HREF="delfor_c.htm#0880_X">0880</A>               <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify the person, function, or
+                   department to whom communication should be
+                   directed.
+
+<A NAME="0890"></A><A HREF="delfor_c.htm#0890_X">0890</A>               <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment to identify communication types and
+                   numbers for the person, function, or department
+                   identified in CTA segment.
+
+
+<A NAME="0900"></A><A HREF="delfor_c.htm#0900_X">0900</A>            Segment group 26: QTY-DTM-SG27
+                A group of segments specifying product quantities and
+                associated dates and where relevant, references
+                relating to the delivery point.
+
+<A NAME="0910"></A><A HREF="delfor_c.htm#0910_X">0910</A>               <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment to specify pertinent quantities for the
+                   delivery point not related to schedule(s), e.g.
+                   cumulative quantities, last quantity considered.
+
+<A NAME="0920"></A><A HREF="delfor_c.htm#0920_X">0920</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment indicating the date/time/period details
+                   relating to the given quantity.
+
+
+<A NAME="0930"></A><A HREF="delfor_c.htm#0930_X">0930</A>               Segment group 27: RFF-DTM
+                   A group of segments giving references related to
+                   the quantity and where necessary, their dates.
+
+<A NAME="0940"></A><A HREF="delfor_c.htm#0940_X">0940</A>                  <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment for identifying references to the
+                      quantity, e.g. despatch advice number.
+
+<A NAME="0950"></A><A HREF="delfor_c.htm#0950_X">0950</A>                  <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      Date/time/period of the reference.
+
+
+<A NAME="0960"></A><A HREF="delfor_c.htm#0960_X">0960</A>            Segment group 28: SCC-SG29
+                A group of segments specifying scheduling information
+                detailing quantities and date for the given delivery
+                point. This segment group also specifies references
+                and their associated dates related to the schedule as
+                required for the delivery point.
+
+<A NAME="0970"></A><A HREF="delfor_c.htm#0970_X">0970</A>               <A HREF="../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+                   A segment specifying the status of the schedule.
+                   Optionally a delivery pattern can be established,
+                   e.g. firm or proposed delivery schedule for a
+                   weekly pattern.
+
+
+<A NAME="0980"></A><A HREF="delfor_c.htm#0980_X">0980</A>               Segment group 29: QTY-DTM-SG30
+                   A group of segments specifying product quantities
+                   and associated dates.
+
+<A NAME="0990"></A><A HREF="delfor_c.htm#0990_X">0990</A>                  <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                      A segment to specify pertinent quantities which
+                      may relate to schedule(s) and/or pattern
+                      established in the SCC segment, e.g. delivery
+                      quantity for a specified date.
+
+<A NAME="1000"></A><A HREF="delfor_c.htm#1000_X">1000</A>                  <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment indicating the date/time/period
+                      details relating to the given quantity.
+
+
+<A NAME="1010"></A><A HREF="delfor_c.htm#1010_X">1010</A>                  Segment group 30: RFF-DTM
+                      A group of segments for specifying references
+                      associated with the given schedule and delivery
+                      point and where necessary their dates.
+
+<A NAME="1020"></A><A HREF="delfor_c.htm#1020_X">1020</A>                     <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                         A segment to provide references for the given
+                         schedules.
+
+<A NAME="1030"></A><A HREF="delfor_c.htm#1030_X">1030</A>                     <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                         Date/time/period of the reference.
+
+
+<A NAME="1040"></A><A HREF="delfor_c.htm#1040_X">1040</A>            Segment group 31: TDT-DTM
+                A group of segments specifying details of the mode and
+                means of transport, and date/time/period relating to
+                the delivery point. This segment's information
+                overrides transport detail information for the
+                identified delivery point given in a higher level.
+
+<A NAME="1050"></A><A HREF="delfor_c.htm#1050_X">1050</A>               <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+                   A segment specifying the carriage, and the mode and
+                   means of transport of the goods for the delivery
+                   point.
+
+<A NAME="1060"></A><A HREF="delfor_c.htm#1060_X">1060</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment indicating the date/time/period relating
+                   to the TDT segment.
+
+
+<A NAME="1070"></A><A HREF="delfor_c.htm#1070_X">1070</A>         Segment group 32: PRI-CUX-DTM
+             A group of segments to identify the unit price and the
+             related date for the line item.
+
+<A NAME="1080"></A><A HREF="delfor_c.htm#1080_X">1080</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify the price of the line item, e.g.
+                a contract unit price, a previous unit price, and so
+                on.
+
+<A NAME="1090"></A><A HREF="delfor_c.htm#1090_X">1090</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify the curreny of the price.
+
+<A NAME="1100"></A><A HREF="delfor_c.htm#1100_X">1100</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify the concluding Date/time of the
+                unit price.
+
+<A NAME="1110"></A><A HREF="delfor_c.htm#1110_X">1110</A>   <A HREF="../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH &amp; UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF="../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF="../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF="../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF="../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF="../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF="../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF="../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF="../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF="../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF="../trsd/trsdscc.htm">SCC</A> Scheduling conditions
+          <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF="../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P><P>4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME="0010_X"></A><A HREF="delfor_c.htm#0010">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME="0020_X"></A><A HREF="delfor_c.htm#0020">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME="0030_X"></A><A HREF="delfor_c.htm#0030">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   10    
+<A NAME="0040_X"></A><A HREF="delfor_c.htm#0040">0040</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+
+<A NAME="0050_X"></A><A HREF="delfor_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME="0060_X"></A><A HREF="delfor_c.htm#0060">0060</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME="0070_X"></A><A HREF="delfor_c.htm#0070">0070</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME="0080_X"></A><A HREF="delfor_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME="0090_X"></A><A HREF="delfor_c.htm#0090">0090</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME="0100_X"></A><A HREF="delfor_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   99---------+|
+<A NAME="0110_X"></A><A HREF="delfor_c.htm#0110">0110</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="0120_X"></A><A HREF="delfor_c.htm#0120">0120</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME="0130_X"></A><A HREF="delfor_c.htm#0130">0130</A>       ----- Segment group 4  ------------------ C   5----------+|
+<A NAME="0140_X"></A><A HREF="delfor_c.htm#0140">0140</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME="0150_X"></A><A HREF="delfor_c.htm#0150">0150</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME="0160_X"></A><A HREF="delfor_c.htm#0160">0160</A>       ----- Segment group 5  ------------------ C   10----------+
+<A NAME="0170_X"></A><A HREF="delfor_c.htm#0170">0170</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME="0180_X"></A><A HREF="delfor_c.htm#0180">0180</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME="0190_X"></A><A HREF="delfor_c.htm#0190">0190</A>       ----- Segment group 6  ------------------ C   9999--------+
+<A NAME="0200_X"></A><A HREF="delfor_c.htm#0200">0200</A>   <A HREF="../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+                                                                     |
+<A NAME="0210_X"></A><A HREF="delfor_c.htm#0210">0210</A>       ----- Segment group 7  ------------------ C   1----------+|
+<A NAME="0220_X"></A><A HREF="delfor_c.htm#0220">0220</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME="0230_X"></A><A HREF="delfor_c.htm#0230">0230</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   10         ||
+<A NAME="0240_X"></A><A HREF="delfor_c.htm#0240">0240</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5          ||
+                                                                    ||
+<A NAME="0250_X"></A><A HREF="delfor_c.htm#0250">0250</A>       ----- Segment group 8  ------------------ C   99--------+||
+<A NAME="0260_X"></A><A HREF="delfor_c.htm#0260">0260</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="0270_X"></A><A HREF="delfor_c.htm#0270">0270</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="0280_X"></A><A HREF="delfor_c.htm#0280">0280</A>       ----- Segment group 9  ------------------ C   10--------+||
+<A NAME="0290_X"></A><A HREF="delfor_c.htm#0290">0290</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME="0300_X"></A><A HREF="delfor_c.htm#0300">0300</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10--------+||
+                                                                    ||
+<A NAME="0310_X"></A><A HREF="delfor_c.htm#0310">0310</A>       ----- Segment group 10 ------------------ C   5---------+||
+<A NAME="0320_X"></A><A HREF="delfor_c.htm#0320">0320</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="0330_X"></A><A HREF="delfor_c.htm#0330">0330</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------+||
+                                                                    ||
+<A NAME="0340_X"></A><A HREF="delfor_c.htm#0340">0340</A>       ----- Segment group 11 ------------------ C   10--------+||
+<A NAME="0350_X"></A><A HREF="delfor_c.htm#0350">0350</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1         |||
+<A NAME="0360_X"></A><A HREF="delfor_c.htm#0360">0360</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------++|
+                                                                     |
+<A NAME="0370_X"></A><A HREF="delfor_c.htm#0370">0370</A>       ----- Segment group 12 ------------------ C   9999-------+|
+<A NAME="0380_X"></A><A HREF="delfor_c.htm#0380">0380</A>   <A HREF="../trsd/trsdlin.htm">LIN</A> Line item                                 M   1          ||
+<A NAME="0390_X"></A><A HREF="delfor_c.htm#0390">0390</A>   <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10         ||
+<A NAME="0400_X"></A><A HREF="delfor_c.htm#0400">0400</A>   <A HREF="../trsd/trsdimd.htm">IMD</A> Item description                          C   10         ||
+<A NAME="0410_X"></A><A HREF="delfor_c.htm#0410">0410</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   5          ||
+<A NAME="0420_X"></A><A HREF="delfor_c.htm#0420">0420</A>   <A HREF="../trsd/trsdali.htm">ALI</A> Additional information                    C   5          ||
+<A NAME="0430_X"></A><A HREF="delfor_c.htm#0430">0430</A>   <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   999        ||
+<A NAME="0440_X"></A><A HREF="delfor_c.htm#0440">0440</A>   <A HREF="../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   999        ||
+<A NAME="0450_X"></A><A HREF="delfor_c.htm#0450">0450</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   999        ||
+<A NAME="0460_X"></A><A HREF="delfor_c.htm#0460">0460</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME="0470_X"></A><A HREF="delfor_c.htm#0470">0470</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5          ||
+                                                                    ||
+<A NAME="0480_X"></A><A HREF="delfor_c.htm#0480">0480</A>       ----- Segment group 13 ------------------ C   99--------+||
+<A NAME="0490_X"></A><A HREF="delfor_c.htm#0490">0490</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="0500_X"></A><A HREF="delfor_c.htm#0500">0500</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="0510_X"></A><A HREF="delfor_c.htm#0510">0510</A>       ----- Segment group 14 ------------------ C   9---------+||
+<A NAME="0520_X"></A><A HREF="delfor_c.htm#0520">0520</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="0530_X"></A><A HREF="delfor_c.htm#0530">0530</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+||
+                                                                    ||
+<A NAME="0540_X"></A><A HREF="delfor_c.htm#0540">0540</A>       ----- Segment group 15 ------------------ C   10--------+||
+<A NAME="0550_X"></A><A HREF="delfor_c.htm#0550">0550</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1         |||
+<A NAME="0560_X"></A><A HREF="delfor_c.htm#0560">0560</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1         |||
+<A NAME="0570_X"></A><A HREF="delfor_c.htm#0570">0570</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+||
+                                                                    ||
+<A NAME="0580_X"></A><A HREF="delfor_c.htm#0580">0580</A>       ----- Segment group 16 ------------------ C   99--------+||
+<A NAME="0590_X"></A><A HREF="delfor_c.htm#0590">0590</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME="0600_X"></A><A HREF="delfor_c.htm#0600">0600</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2         |||
+                                                                   |||
+<A NAME="0610_X"></A><A HREF="delfor_c.htm#0610">0610</A>       ----- Segment group 17 ------------------ C   99-------+|||
+<A NAME="0620_X"></A><A HREF="delfor_c.htm#0620">0620</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME="0630_X"></A><A HREF="delfor_c.htm#0630">0630</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9--------++||
+                                                                    ||
+<A NAME="0640_X"></A><A HREF="delfor_c.htm#0640">0640</A>       ----- Segment group 18 ------------------ C   999-------+||
+<A NAME="0650_X"></A><A HREF="delfor_c.htm#0650">0650</A>   <A HREF="../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1         |||
+                                                                   |||
+<A NAME="0660_X"></A><A HREF="delfor_c.htm#0660">0660</A>       ----- Segment group 19 ------------------ C   999------+|||
+<A NAME="0670_X"></A><A HREF="delfor_c.htm#0670">0670</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1        ||||
+<A NAME="0680_X"></A><A HREF="delfor_c.htm#0680">0680</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+                                                                  ||||
+<A NAME="0690_X"></A><A HREF="delfor_c.htm#0690">0690</A>       ----- Segment group 20 ------------------ C   99------+||||
+<A NAME="0700_X"></A><A HREF="delfor_c.htm#0700">0700</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME="0710_X"></A><A HREF="delfor_c.htm#0710">0710</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-------+++||
+                                                                    ||
+<A NAME="0720_X"></A><A HREF="delfor_c.htm#0720">0720</A>       ----- Segment group 21 ------------------ C   99--------+||
+<A NAME="0730_X"></A><A HREF="delfor_c.htm#0730">0730</A>   <A HREF="../trsd/trsdpac.htm">PAC</A> Package                                   M   1         |||
+<A NAME="0740_X"></A><A HREF="delfor_c.htm#0740">0740</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   10        |||
+<A NAME="0750_X"></A><A HREF="delfor_c.htm#0750">0750</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5         |||
+<A NAME="0760_X"></A><A HREF="delfor_c.htm#0760">0760</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5         |||
+                                                                   |||
+<A NAME="0770_X"></A><A HREF="delfor_c.htm#0770">0770</A>       ----- Segment group 22 ------------------ C   10-------+|||
+<A NAME="0780_X"></A><A HREF="delfor_c.htm#0780">0780</A>   <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification                    M   1        ||||
+<A NAME="0790_X"></A><A HREF="delfor_c.htm#0790">0790</A>   <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   10-------++||
+                                                                    ||
+<A NAME="0800_X"></A><A HREF="delfor_c.htm#0800">0800</A>       ----- Segment group 23 ------------------ C   999-------+||
+<A NAME="0810_X"></A><A HREF="delfor_c.htm#0810">0810</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME="0820_X"></A><A HREF="delfor_c.htm#0820">0820</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   10        |||
+<A NAME="0830_X"></A><A HREF="delfor_c.htm#0830">0830</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   5         |||
+                                                                   |||
+<A NAME="0840_X"></A><A HREF="delfor_c.htm#0840">0840</A>       ----- Segment group 24 ------------------ C   10-------+|||
+<A NAME="0850_X"></A><A HREF="delfor_c.htm#0850">0850</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1        ||||
+<A NAME="0860_X"></A><A HREF="delfor_c.htm#0860">0860</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1--------+|||
+                                                                   |||
+<A NAME="0870_X"></A><A HREF="delfor_c.htm#0870">0870</A>       ----- Segment group 25 ------------------ C   5--------+|||
+<A NAME="0880_X"></A><A HREF="delfor_c.htm#0880">0880</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME="0890_X"></A><A HREF="delfor_c.htm#0890">0890</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   5--------+|||
+                                                                   |||
+<A NAME="0900_X"></A><A HREF="delfor_c.htm#0900">0900</A>       ----- Segment group 26 ------------------ C   10-------+|||
+<A NAME="0910_X"></A><A HREF="delfor_c.htm#0910">0910</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1        ||||
+<A NAME="0920_X"></A><A HREF="delfor_c.htm#0920">0920</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2        ||||
+                                                                  ||||
+<A NAME="0930_X"></A><A HREF="delfor_c.htm#0930">0930</A>       ----- Segment group 27 ------------------ C   99------+||||
+<A NAME="0940_X"></A><A HREF="delfor_c.htm#0940">0940</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME="0950_X"></A><A HREF="delfor_c.htm#0950">0950</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-------++|||
+                                                                   |||
+<A NAME="0960_X"></A><A HREF="delfor_c.htm#0960">0960</A>       ----- Segment group 28 ------------------ M   999------+|||
+<A NAME="0970_X"></A><A HREF="delfor_c.htm#0970">0970</A>   <A HREF="../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1        ||||
+                                                                  ||||
+<A NAME="0980_X"></A><A HREF="delfor_c.htm#0980">0980</A>       ----- Segment group 29 ------------------ M   999-----+||||
+<A NAME="0990_X"></A><A HREF="delfor_c.htm#0990">0990</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1       |||||
+<A NAME="1000_X"></A><A HREF="delfor_c.htm#1000">1000</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2       |||||
+                                                                 |||||
+<A NAME="1010_X"></A><A HREF="delfor_c.htm#1010">1010</A>       ----- Segment group 30 ------------------ C   99-----+|||||
+<A NAME="1020_X"></A><A HREF="delfor_c.htm#1020">1020</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1      ||||||
+<A NAME="1030_X"></A><A HREF="delfor_c.htm#1030">1030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9------+++|||
+                                                                   |||
+<A NAME="1040_X"></A><A HREF="delfor_c.htm#1040">1040</A>       ----- Segment group 31 ------------------ C   10-------+|||
+<A NAME="1050_X"></A><A HREF="delfor_c.htm#1050">1050</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1        ||||
+<A NAME="1060_X"></A><A HREF="delfor_c.htm#1060">1060</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5--------++||
+                                                                    ||
+<A NAME="1070_X"></A><A HREF="delfor_c.htm#1070">1070</A>       ----- Segment group 32 ------------------ C   9---------+||
+<A NAME="1080_X"></A><A HREF="delfor_c.htm#1080">1080</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             M   1         |||
+<A NAME="1090_X"></A><A HREF="delfor_c.htm#1090">1090</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="1100_X"></A><A HREF="delfor_c.htm#1100">1100</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+++
+<A NAME="1110_X"></A><A HREF="delfor_c.htm#1110">1110</A>   <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P><P>    <CENTER><FONT SIZE="-1" COLOR="#0000BD" FACE="arial, Helvetica"><A HREF="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <BR> <BR> <A HREF="http://www.unece.org"> UN Economic Commission for Europe</A><BR> Palais des Nations, CH-1211 Geneva 10, Switzerland <BR> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <A HREF="mailto:TradeMaster@unece.org">TradeMaster@unece.org</A><BR><BR><A HREF="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</A></BR></BR></BR></BR></BR></BR></FONT></CENTER></P></P></P></P></P></P></BODY></PRE></HTML>

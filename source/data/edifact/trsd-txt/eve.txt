@@ -1,0 +1,27 @@
+       EVE  EVENT
+
+       Function: To specify details about events.
+
+010    9635 EVENT DETAILS CODE QUALIFIER               C    1 an..3
+
+020    C004 EVENT CATEGORY                             C    1
+       9637  Event category description code           C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       9636  Event category description                C      an..70
+
+030    C030 EVENT TYPE                                 C    1
+       9171  Event type description code               C      an..3
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       9170  Event type description                    C      an..70
+
+040    C063 EVENT IDENTIFICATION                       C    5
+       9173  Event description code                    C      an..35
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       9172  Event                                     C      an..256
+
+050    1229 ACTION REQUEST/NOTIFICATION DESCRIPTION
+            CODE                                       C    1 an..3
+

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">SCT </FONT><FONT SIZE="+1">School Type</FONT><BLOCKQUOTE>To specify school type and associated information</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/133.htm">133</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/135.htm">135</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1141.htm">1141</A></TD>
+<TD WIDTH="300"><A HREF="../de/1141.htm">Academic Credit Type Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/380.htm"> 380</A></TD>
+<TD WIDTH="300"><A HREF="../de/380.htm">Quantity</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>R</TD><TD>1/15</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/1139.htm">1139</A></TD>
+<TD WIDTH="300"><A HREF="../de/1139.htm">Session Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/1250.htm">1250</A></TD>
+<TD WIDTH="300"><A HREF="../de/1250.htm">Date Time Period Format Qualifier</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/1251.htm">1251</A></TD>
+<TD WIDTH="300"><A HREF="../de/1251.htm">Date Time Period</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>AN</TD><TD>1/35</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/1134.htm">1134</A></TD>
+<TD WIDTH="300"><A HREF="../de/1134.htm">Institutional Governance or Funding Source Level Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/1270.htm">1270</A></TD>
+<TD WIDTH="300"><A HREF="../de/1270.htm">Code List Qualifier Code</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>1/3</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/1271.htm">1271</A></TD>
+<TD WIDTH="300"><A HREF="../de/1271.htm">Industry Code</A></TD>
+<TD>15</TD>
+<TD>X/Z</TD><TD>AN</TD><TD>1/30</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">P0405 - If either SCT04 or SCT05 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">P0809 - If either SCT08 or SCT09 is present, then the other is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">SCT02 is the number of credit hours.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">SCT05 is the date of the school term.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">SCT06 indicates whether this is a lender of last resort loan.  A "Y" means that the loan is an eligible lender of last resort loan; an "N" means the loan is not an eligible lender of last resort loan.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">SCT08 and SCT09 identify the code source and the industry code(s) for the institutional sector or level classification.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">All occurrences of SCT09 are codes from the list specified in SCT08.  The positionality of the occurrences of SCT09 is not significant.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">10</FONT></TD><TD><FONT SIZE="-2">SCT10 indicates if the postsecondary institution's IRS status is public.  A "Y" indicates that the institution's IRS status is public; an "N" indicates that the institution's IRS status is not public.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">SCT11 represents the Title 1 status for elementary/secondary schools.  A "Y" indicates that the Title 1 program is school-wide; an "N" indicates that it is not school-wide.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

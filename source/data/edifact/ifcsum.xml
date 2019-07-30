@@ -1,0 +1,2274 @@
+<?xml version="1.0"?>
+<HTML><HEAD><META HTTP-EQUIV="Author" CONTENT="Claudio; Meza, e-Business Team"><META HTTP-EQUIV="Description" CONTENT="United Nations EDIFACT Directories on the WWW"><META HTTP-EQUIV="Keywords" CONTENT="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport"><TITLE>UN/EDIFACT Message  IFCSUM Release: 05B</TITLE></META></META></META></HEAD>
+<PRE><BODY><TABLE WIDTH="460" BORDER="0"><TR><TD ALIGN="center" VALIGN="top"><BR>    <FONT SIZE="+1" COLOR="000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>    United Nations Directories <BR>for Electronic Data Interchange for<BR>     Administration, Commerce and Transport</BR></BR></B></FONT><BR><BR><IMG SRC="../pictures/unlog1.gif" WIDTH="142" HEIGHT="116" BORDER="0"> <BR><FONT SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>UN/EDIFACT</B></FONT>
+ </BR></IMG></BR></BR></BR></TD></TR></TABLE>
+<P><P>
+
+
+
+
+                                           Message Type : IFCSUM
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 14
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+             Forwarding and consolidation summary message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+       3.2   Message terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Forwarding
+       and consolidation summary message (IFCSUM) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to be used for consolidation purposes from a party
+       arranging forwarding and transport services to the party for
+       which the transport of the consolidated cargo is destined.
+       The message can be used to exchange information concerning the
+       consolidated cargo between forwarders, carriers and agents
+       enabling those parties to handle the consignments included in
+       this consolidation.
+       In addition it can be used for a collection of consignments
+       originating from one shipper for forwarding and transport
+       services.
+       In addition it can be used for an advice of insurance related
+       to a consolidation of consignments if the insured is the party
+       arranging forwarding and transport services.
+
+1.2    Field of application
+
+       The Forwarding and consolidation summary message may be used
+       for both national and international applications. It is based
+       on universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The IFCSUM message is a functionality in its own right,
+       distinguishable from the transport booking and instruction
+       messages.
+       IFCSUM focuses on separate business areas in transport where
+       the view on the operations is transport means or equipment
+       oriented rather than consignment oriented. These business areas
+       do not concentrate on concepts like booking or instruction. The
+       IFCSUM provides currently merely a statement for a means of
+       transport or equipment and their summary type information
+       regarding the consignment carried. The IFCSUM message also
+       provides a means to incorporate the control and auditability
+       information needed for the receiver of the message to perform
+       the operation to be carried out.
+       
+       IFCSUM is foreseen to be used:
+       - in the consolidation and deconsolidation industry (stuffing
+       and stripping of consignments in containers)
+       - in the groupage and degroupage industry (the full load
+       description of rail-cars and road vehicles)
+       - in the collection and distribution industry (as the
+       description of all consignments to be collected together (maybe
+       from different places) and delivered at possibly different
+       places in a certain region)
+       - for the declaration of dangerous cargo by ship's agents to
+       their Port Authorities (as listing of the dangerous cargo
+       carried or to be carried by as means of transport).
+       
+       The message provides information concerning cargo carried on a
+       voyage specifying details regarding carrier, mode of transport,
+       means of transport, equipment and the necessary details of the
+       consignments included in the consolidated cargo.
+       Under given circumstances a cargo manifest can be obtained
+       through the use of the IFCSUM.
+       For example, a IFCSUM message can be used in groupage traffic,
+       where it may correspond to a loading list indicating the
+       consignments that have been loaded on a truck.
+       
+       There is a need for FUNCTIONAL SUBSETS to be derived from the
+       message, for example:
+       
+       - CONSOLIDATION ADVICE giving information about the departure
+       of a voyage/flight or consolidation to the receiver.
+       
+       - CONSOLIDATION STATUS giving information about the departure
+       of a voyage/flight or consolidation to principals (e.g. carrier
+       to freight forwarder, consolidator to co-loader etc.).
+       
+       - CONSOLIDATION REPORT giving information about the arrival and
+       unloading, clearance, etc. from the receiver to the sender.
+       According to the different information requirements of
+       carriers, carrier's agents, and freight forwarders for the
+       different modes of transport like air, deep sea, inland
+       waterways, rail, road, combined- and/or multimodal- transport
+       different modal subsets can be derived from this message.
+       
+       There is a need for INTRAMODAL SUBSETS to be transmitted
+       between partners of the same mode of transport (e.g. railway to
+       railway in different countries, deep-sea-carrier to deep-sea
+       carrier, freight forwarder to freight forwarder etc.).
+       
+       There is another need for INTERMODAL SUBSETS to be transmitted
+       between partners in a multimodal transport (e.g. freight
+       forwarder to trucker, trucker to railway, railway to port
+       authority, port authority to carrier's agent, carrier's agent
+       to carrier etc.).
+       
+       - A consignment may contain several goods items.
+       
+       - Goods items may or may not be containerized.
+       
+       - A goods item may be transported in one or more containers,
+       and a single container may contain one or more goods items.
+       
+       - One goods item may be related to one or more customs tariff
+       codes.
+       
+       - Goods items related to one customs tariff code may be carried
+       in one or more containers.
+       
+       - Goods items may reflect either the contractual or operational
+       description of the goods.
+       
+       - Pre-carriage (advanced haulage) and/or on-carriage
+       (destination haulage) of goods items or equipment within one
+       booking or instruction may take place in different steps, each
+       step specified with its own transport details group.
+       
+       - Equipment may have other types of equipment attached to it,
+       e.g. a temperature control unit attached to a container.
+       
+       - Equipment and/or goods items may be attached to or
+       transported on another load or transport device, which as such
+       may be attached to or transported on yet another load or
+       transport device, e.g. a container on a chassis on a rail-car.
+       
+       - Transport devices, which have the ability of powered movement
+       on their own, are specified in the transport details group.
+       Other load or transport devices are specified as equipment.
+       
+       - The expression of packaging for goods items can be expressed
+       at up to three levels.
+       
+       For insurance purposes the message can be used by the carrier
+       to inform the insurer and/or the insurance intermediary about a
+       consolidation of consignments.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+3.2    Message terms and definitions
+
+       A number of generic transport terms are used in this
+       specification, to be described as:
+       
+       * MODE OF TRANSPORT: the method of transport used for the
+       conveyance of goods or persons, e.g. by rail, by road, by sea.
+       
+       * MEANS OF TRANSPORT: the vehicle used for the transport of
+       goods or persons, e.g. aircraft, truck, vessel.
+       
+       * TYPE OF MEANS OF TRANSPORT: the type of vehicle used in the
+       transport process, e.g. wide body, tank truck, passenger
+       vessel.
+       
+       * EQUIPMENT: material resources necessary.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME="0010"></A><A HREF="ifcsum_c.htm#0010_X">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Forwarding and consolidation
+       summary message is IFCSUM.
+
+       Note: Forwarding and consolidation summary messages conforming
+       to this document must contain the following data in segment
+       UNH, composite S009:
+
+       Data element  0065 IFCSUM
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME="0020"></A><A HREF="ifcsum_c.htm#0020_X">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of the message and to
+       transmit identifying number (e.g. Master B/L, Master AWB etc.),
+       type, date and the function of the message.
+
+<A NAME="0030"></A><A HREF="ifcsum_c.htm#0030_X">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to specify date/time of the document/message.
+
+<A NAME="0040"></A><A HREF="ifcsum_c.htm#0040_X">0040</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+       A segment to specify a monetary total associated to the whole
+       consolidation.
+
+<A NAME="0050"></A><A HREF="ifcsum_c.htm#0050_X">0050</A>   <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to give information and/or processable instructions
+       in addition to that in other segments.
+
+<A NAME="0060"></A><A HREF="ifcsum_c.htm#0060_X">0060</A>   <A HREF="../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to specify totals of the consolidation (e.g. total
+       number of equipment, total number of consignments, total gross
+       weight and/or dimensions of the whole consolidation etc.).
+
+<A NAME="0070"></A><A HREF="ifcsum_c.htm#0070_X">0070</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+       A segment to indicate a percentage for the entire
+       consolidation, e.g. the percentage of the total sum insured
+       that is certified by the message.
+
+<A NAME="0080"></A><A HREF="ifcsum_c.htm#0080_X">0080</A>   <A HREF="../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+       A segment to describe the nature of cargo.
+
+
+<A NAME="0090"></A><A HREF="ifcsum_c.htm#0090_X">0090</A>   Segment group 1:  RFF-DTM
+       A group of segments containing references and constants which
+       apply to the entire message.
+
+<A NAME="0100"></A><A HREF="ifcsum_c.htm#0100_X">0100</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the entire
+          message.
+
+<A NAME="0110"></A><A HREF="ifcsum_c.htm#0110_X">0110</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and time relating to the
+          reference.
+
+
+<A NAME="0120"></A><A HREF="ifcsum_c.htm#0120_X">0120</A>   Segment group 2:  GOR-DTM-LOC-SEL-FTX-SG3
+       A group of segments to give information about the current
+       customs procedure under which the transport is moving or to
+       indicate applicable governmental procedures related to import,
+       export and transit of the voyage/flight or consolidation.
+
+<A NAME="0130"></A><A HREF="ifcsum_c.htm#0130_X">0130</A>      <A HREF="../trsd/trsdgor.htm">GOR</A>, Governmental requirements
+          A segment to give information about the current customs
+          procedure under which the transport is moving or to indicate
+          applicable governmental procedures to import, export and
+          transit of the voyage/flight or consolidation.
+
+<A NAME="0140"></A><A HREF="ifcsum_c.htm#0140_X">0140</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s) related to
+          documents and/ or customs- and/or governmental procedures
+          (e.g. date of issuing of customs document, expiration date
+          of customs document etc.).
+
+<A NAME="0150"></A><A HREF="ifcsum_c.htm#0150_X">0150</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify locations associated with customs-
+          and/or governmental-procedures (e.g. customs office of exit,
+          customs office of destination etc.).
+
+<A NAME="0160"></A><A HREF="ifcsum_c.htm#0160_X">0160</A>      <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment to identify seals and seal issuer associated with
+          the customs procedure and/or customs document specified in
+          this segment group.
+
+<A NAME="0170"></A><A HREF="ifcsum_c.htm#0170_X">0170</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify additional governmental requirements
+          information.
+
+
+<A NAME="0180"></A><A HREF="ifcsum_c.htm#0180_X">0180</A>      Segment group 3:  DOC-DTM
+          A group of segments to indicate document(s) required.
+
+<A NAME="0190"></A><A HREF="ifcsum_c.htm#0190_X">0190</A>         <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment to indicate document(s) required by government
+             or related to a specified customs- and/or other
+             governmental procedure and/or accompanying goods.
+
+<A NAME="0200"></A><A HREF="ifcsum_c.htm#0200_X">0200</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify a date/time related to the indicated
+             document.
+
+
+<A NAME="0210"></A><A HREF="ifcsum_c.htm#0210_X">0210</A>   Segment group 4:  NAD-SG5-SG6
+       A group of segments to identify a party and related contacts
+       and references.
+
+<A NAME="0220"></A><A HREF="ifcsum_c.htm#0220_X">0220</A>      <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party's name, address and
+          function.
+
+
+<A NAME="0230"></A><A HREF="ifcsum_c.htm#0230_X">0230</A>      Segment group 5:  CTA-COM
+          A group of segments to identify a contact and its
+          communications related to the party.
+
+<A NAME="0240"></A><A HREF="ifcsum_c.htm#0240_X">0240</A>         <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within the
+             party.
+
+<A NAME="0250"></A><A HREF="ifcsum_c.htm#0250_X">0250</A>         <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom communication should be directed.
+
+
+<A NAME="0260"></A><A HREF="ifcsum_c.htm#0260_X">0260</A>      Segment group 6:  RFF-DTM
+          A group of segments to specify a reference related to the
+          party, and its associated dates and/or times.
+
+<A NAME="0270"></A><A HREF="ifcsum_c.htm#0270_X">0270</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to specify a reference related to the party.
+
+<A NAME="0280"></A><A HREF="ifcsum_c.htm#0280_X">0280</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and/or time associated to the
+             reference.
+
+
+<A NAME="0290"></A><A HREF="ifcsum_c.htm#0290_X">0290</A>   Segment group 7:  TCC-CUX-PRI-EQN-PCD-MOA-QTY-LOC
+       A group of segments to specify charges associated with the
+       transport of the consolidation.
+
+<A NAME="0300"></A><A HREF="ifcsum_c.htm#0300_X">0300</A>      <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+          A segment to specify a charge.
+
+<A NAME="0310"></A><A HREF="ifcsum_c.htm#0310_X">0310</A>      <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment to specify currency details related to the
+          freight.
+
+<A NAME="0320"></A><A HREF="ifcsum_c.htm#0320_X">0320</A>      <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+          A segment to specify price details such as price (e.g. 100
+          dollar) and unit price basis (e.g. per 1000 kilogram).
+
+<A NAME="0330"></A><A HREF="ifcsum_c.htm#0330_X">0330</A>      <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of units to which the unit
+          price basis applies.
+
+<A NAME="0340"></A><A HREF="ifcsum_c.htm#0340_X">0340</A>      <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to indicate the applicable reduction or surcharge
+          percentage details.
+
+<A NAME="0350"></A><A HREF="ifcsum_c.htm#0350_X">0350</A>      <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment to specify an amount associated with the charges
+          and/or related to the transport of the consolidation.
+
+<A NAME="0360"></A><A HREF="ifcsum_c.htm#0360_X">0360</A>      <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to indicate a quantity, for example actual weight,
+          declared weight or chargeable weight.
+
+<A NAME="0370"></A><A HREF="ifcsum_c.htm#0370_X">0370</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate locations related to a charge (e.g.
+          beginning and/or end of a chargeable section).
+
+
+<A NAME="0380"></A><A HREF="ifcsum_c.htm#0380_X">0380</A>   Segment group 8:  ICD-DTM-FTX
+       A group of segments to specify insurance cover for the
+       consolidation of consignments.
+
+<A NAME="0390"></A><A HREF="ifcsum_c.htm#0390_X">0390</A>      <A HREF="../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+          A segment to specify an insurance cover.
+
+<A NAME="0400"></A><A HREF="ifcsum_c.htm#0400_X">0400</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate the release date of the terms and
+          conditions of insurance cover.
+
+<A NAME="0410"></A><A HREF="ifcsum_c.htm#0410_X">0410</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify special covers or provide cover
+          extensions or restrictions.
+
+
+<A NAME="0420"></A><A HREF="ifcsum_c.htm#0420_X">0420</A>   Segment group 9:  TDT-DTM-TSR-SG10-SEL-FTX-SG11-SG12-SG13-SG14-
+                         SG15-SG16-SG17
+       A group of segments to describe all transport details of the
+       voyage/flight or consolidation and of all parties involved.
+
+<A NAME="0430"></A><A HREF="ifcsum_c.htm#0430_X">0430</A>      <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to indicate information related to a certain stage
+          of the transport, such as mode, means, type of means of
+          transport, carrier, voyage/flight number, etc.
+
+<A NAME="0440"></A><A HREF="ifcsum_c.htm#0440_X">0440</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s) related to the
+          transport stage.
+
+<A NAME="0450"></A><A HREF="ifcsum_c.htm#0450_X">0450</A>      <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+          A segment to identify contract, conditions of carriage,
+          services and priority requirements for this stage of the
+          transport of the consolidation.
+
+
+<A NAME="0460"></A><A HREF="ifcsum_c.htm#0460_X">0460</A>      Segment group 10: LOC-DTM
+          A group of segments identifying the relevant locations as
+          well as date(s) and time(s) related to the transport stage.
+
+<A NAME="0470"></A><A HREF="ifcsum_c.htm#0470_X">0470</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate locations such as place of loading
+             and place of discharge.
+
+<A NAME="0480"></A><A HREF="ifcsum_c.htm#0480_X">0480</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify date(s) and time(s) related to a
+             location, such as arrival date and time of a means of
+             transport at the specified location.
+
+<A NAME="0490"></A><A HREF="ifcsum_c.htm#0490_X">0490</A>      <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment to identify seals and seal issuer associated with
+          the means of transport in the transport stage.
+
+<A NAME="0500"></A><A HREF="ifcsum_c.htm#0500_X">0500</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify processable instructions regarding
+          mode, means of transport, transhipment, unloading, direct
+          delivery, new documentation etc. related to the specified
+          transport stage.
+
+
+<A NAME="0510"></A><A HREF="ifcsum_c.htm#0510_X">0510</A>      Segment group 11: MEA-EQN
+          A group of segments indicating relevant weights.
+
+<A NAME="0520"></A><A HREF="ifcsum_c.htm#0520_X">0520</A>         <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment indicating relevant weights of the means of
+             transport used in the specified transport stage.
+
+<A NAME="0530"></A><A HREF="ifcsum_c.htm#0530_X">0530</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment indicating the number of transportable units
+             related to the information in the segment MEA.
+
+
+<A NAME="0540"></A><A HREF="ifcsum_c.htm#0540_X">0540</A>      Segment group 12: DIM-EQN
+          A group of segments indicating relevant dimensions.
+
+<A NAME="0550"></A><A HREF="ifcsum_c.htm#0550_X">0550</A>         <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+             A segment indicating relevant dimensions of the means of
+             transport used in the specified transport stage.
+
+<A NAME="0560"></A><A HREF="ifcsum_c.htm#0560_X">0560</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment indicating the number of transportable units
+             related to the information in the segment DIM.
+
+
+<A NAME="0570"></A><A HREF="ifcsum_c.htm#0570_X">0570</A>      Segment group 13: CTA-COM
+          A group of segments to indicate relevant contacts.
+
+<A NAME="0580"></A><A HREF="ifcsum_c.htm#0580_X">0580</A>         <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a relevant department and/or person
+             related to the carrier specified in the segment TDT.
+
+<A NAME="0590"></A><A HREF="ifcsum_c.htm#0590_X">0590</A>         <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment indicating the communication channel and the
+             relevant communication number of the department or
+             persons.
+
+
+<A NAME="0600"></A><A HREF="ifcsum_c.htm#0600_X">0600</A>      Segment group 14: TCC-MOA-PCD
+          A group of segments to specify charges (e.g. insurance
+          premium) associated to this stage of the transport.
+
+<A NAME="0610"></A><A HREF="ifcsum_c.htm#0610_X">0610</A>         <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+             A segment to specify the type of charge, e.g. insurance
+             premium.
+
+<A NAME="0620"></A><A HREF="ifcsum_c.htm#0620_X">0620</A>         <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to specify an amount associated with the
+             charge, e.g. insurance premium amount.
+
+<A NAME="0630"></A><A HREF="ifcsum_c.htm#0630_X">0630</A>         <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment to specify a percentage associated with the
+             charge, such as insurance premium rate.
+
+
+<A NAME="0640"></A><A HREF="ifcsum_c.htm#0640_X">0640</A>      Segment group 15: ICD-DTM-FTX
+          A group of segments to specify insurance cover for this
+          stage of the transport.
+
+<A NAME="0650"></A><A HREF="ifcsum_c.htm#0650_X">0650</A>         <A HREF="../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+             A segment to specify an insurance cover.
+
+<A NAME="0660"></A><A HREF="ifcsum_c.htm#0660_X">0660</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate the release date of the terms and
+             conditions of insurance cover.
+
+<A NAME="0670"></A><A HREF="ifcsum_c.htm#0670_X">0670</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify special covers or provide cover
+             extensions or restrictions.
+
+
+<A NAME="0680"></A><A HREF="ifcsum_c.htm#0680_X">0680</A>      Segment group 16: RFF-DTM
+          A group of segments specifying a reference related to the
+          means of transport, and its associated dates and/or times.
+
+<A NAME="0690"></A><A HREF="ifcsum_c.htm#0690_X">0690</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to specify a reference related to the means of
+             transport, such as the local ship stay reference number.
+
+<A NAME="0700"></A><A HREF="ifcsum_c.htm#0700_X">0700</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify a date and/or time associated with
+             the applied reference.
+
+
+<A NAME="0710"></A><A HREF="ifcsum_c.htm#0710_X">0710</A>      Segment group 17: NAD-LOC-SG18-SG19-SG20-SG21
+          A group of segments to specify the parties related to the
+          specified transport stage.
+
+<A NAME="0720"></A><A HREF="ifcsum_c.htm#0720_X">0720</A>         <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to specify the names and addresses of the
+             parties which are loading, sending, consolidating,
+             unloading, acting as transhipment agent, break bulk
+             agent, etc. related to the specified transport stage.
+
+<A NAME="0730"></A><A HREF="ifcsum_c.htm#0730_X">0730</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate any location relevant to the party
+             specified in the segment NAD.
+
+
+<A NAME="0740"></A><A HREF="ifcsum_c.htm#0740_X">0740</A>         Segment group 18: CTA-COM
+             A group of segments to indicate contacts related to the
+             party.
+
+<A NAME="0750"></A><A HREF="ifcsum_c.htm#0750_X">0750</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a relevant department and/or
+                person related to the party specified in the segment
+                NAD.
+
+<A NAME="0760"></A><A HREF="ifcsum_c.htm#0760_X">0760</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment indicating the communication channel and the
+                relevant communication number of the department or
+                persons mentioned in segment CTA.
+
+
+<A NAME="0770"></A><A HREF="ifcsum_c.htm#0770_X">0770</A>         Segment group 19: DOC-DTM
+             A group of segments to specify a document related to the
+             party.
+
+<A NAME="0780"></A><A HREF="ifcsum_c.htm#0780_X">0780</A>            <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment to identify a document required or
+                accompanying goods of, by, or for the party specified
+                in the segment NAD.
+
+<A NAME="0790"></A><A HREF="ifcsum_c.htm#0790_X">0790</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate a date/time related to the
+                required document.
+
+
+<A NAME="0800"></A><A HREF="ifcsum_c.htm#0800_X">0800</A>         Segment group 20: TCC-CUX-PRI-EQN-PCD-MOA-QTY
+             A group of segments to specify charges associated with
+             the party.
+
+<A NAME="0810"></A><A HREF="ifcsum_c.htm#0810_X">0810</A>            <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+                A segment to specify a charge associated with the
+                party.
+
+<A NAME="0820"></A><A HREF="ifcsum_c.htm#0820_X">0820</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify currency details related to the
+                freight.
+
+<A NAME="0830"></A><A HREF="ifcsum_c.htm#0830_X">0830</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify price details such as price (e.g.
+                100 dollar) and unit price basis (e.g. per 1000
+                kilogram).
+
+<A NAME="0840"></A><A HREF="ifcsum_c.htm#0840_X">0840</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of units to which the
+                unit price basis applies.
+
+<A NAME="0850"></A><A HREF="ifcsum_c.htm#0850_X">0850</A>            <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to indicate the applicable reduction or
+                surcharge percentage details.
+
+<A NAME="0860"></A><A HREF="ifcsum_c.htm#0860_X">0860</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify an amount associated with the
+                charges and/or related to the transport of the
+                consolidation.
+
+<A NAME="0870"></A><A HREF="ifcsum_c.htm#0870_X">0870</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to indicate a quantity, for example actual
+                weight, declared weight or chargeable weight.
+
+
+<A NAME="0880"></A><A HREF="ifcsum_c.htm#0880_X">0880</A>         Segment group 21: RFF-DTM
+             A group of segments to specify a reference related to the
+             party, and its associated dates and/or times.
+
+<A NAME="0890"></A><A HREF="ifcsum_c.htm#0890_X">0890</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to specify a reference related to the party.
+
+<A NAME="0900"></A><A HREF="ifcsum_c.htm#0900_X">0900</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify a date and/or time associated
+                with the reference.
+
+
+<A NAME="0910"></A><A HREF="ifcsum_c.htm#0910_X">0910</A>   Segment group 22: EQD-EQN-TPL-TMD-MEA-DIM-SEL-NAD-LOC-HAN-TMP-
+                         FTX-RFF-PCD-SG23-SG24
+       A group of segments to specify equipment in which consignments
+       are transported (e.g. trailer, railway wagon, ULD, etc.). This
+       segment group WILL NOT be used in the deep sea context. This is
+       because EQD in this context is used to define an extended
+       transport such as a trailer attached to a truck, containers
+       attached to a trailer etc. Containers in the deep sea context
+       ARE NOT part of an extended definition of transport but are
+       considered as integral with the consignment and are thus
+       described at the consignment level.
+
+<A NAME="0920"></A><A HREF="ifcsum_c.htm#0920_X">0920</A>      <A HREF="../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify equipment, and equipment size and type
+          used for the transport of the consolidation.
+
+<A NAME="0930"></A><A HREF="ifcsum_c.htm#0930_X">0930</A>      <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of pieces of equipment of
+          the same size and type if the equipment number in the
+          segment EQD is not specified (Composite C237).
+
+<A NAME="0940"></A><A HREF="ifcsum_c.htm#0940_X">0940</A>      <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+          A segment to identify transport details for the equipment.
+
+<A NAME="0950"></A><A HREF="ifcsum_c.htm#0950_X">0950</A>      <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+          A segment to specify transport movement details for the
+          equipment named in segment EQD.
+
+<A NAME="0960"></A><A HREF="ifcsum_c.htm#0960_X">0960</A>      <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify weights associated with the equipment
+          named in segment EQD which are not indicated in the segment
+          EQD.
+
+<A NAME="0970"></A><A HREF="ifcsum_c.htm#0970_X">0970</A>      <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify dimensions associated with the
+          equipment named in segment EQD which are not indicated in
+          the segment EQD.
+
+<A NAME="0980"></A><A HREF="ifcsum_c.htm#0980_X">0980</A>      <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment to specify seals and seal issuer associated with
+          the equipment named in segment EQD.
+
+<A NAME="0990"></A><A HREF="ifcsum_c.htm#0990_X">0990</A>      <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to specify parties associated with the equipment
+          named in segment EQD (e.g. owner of the equipment, party to
+          which the empty equipment has to be delivered etc.).
+
+<A NAME="1000"></A><A HREF="ifcsum_c.htm#1000_X">1000</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify locations associated with the party
+          and/or the equipment.
+
+<A NAME="1010"></A><A HREF="ifcsum_c.htm#1010_X">1010</A>      <A HREF="../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions for specified
+          equipment.
+
+<A NAME="1020"></A><A HREF="ifcsum_c.htm#1020_X">1020</A>      <A HREF="../trsd/trsdtmp.htm">TMP</A>, Temperature
+          A segment to specify a temperature setting for the
+          equipment.
+
+<A NAME="1030"></A><A HREF="ifcsum_c.htm#1030_X">1030</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify processable instructions associated
+          with the equipment named in segment EQD (e.g. instructions
+          related to the delivery of the empty equipment after
+          unloading of the consignments etc.).
+
+<A NAME="1040"></A><A HREF="ifcsum_c.htm#1040_X">1040</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference number to equipment.
+
+<A NAME="1050"></A><A HREF="ifcsum_c.htm#1050_X">1050</A>      <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to specify percentages related to the equipment
+          such as percentage humidity.
+
+
+<A NAME="1060"></A><A HREF="ifcsum_c.htm#1060_X">1060</A>      Segment group 23: EQA-EQN
+          A group of segments to identify attached or related
+          equipment.
+
+<A NAME="1070"></A><A HREF="ifcsum_c.htm#1070_X">1070</A>         <A HREF="../trsd/trsdeqa.htm">EQA</A>, Attached equipment
+             A segment to identify attached and/or related equipment
+             such as chassis attached to a container.
+
+<A NAME="1080"></A><A HREF="ifcsum_c.htm#1080_X">1080</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of pieces of equipment
+             named in the segment EQA attached to the equipment named
+             in the segment EQD.
+
+
+<A NAME="1090"></A><A HREF="ifcsum_c.htm#1090_X">1090</A>      Segment group 24: DGS-FTX-SG25
+          A group of segments to specify dangerous goods.
+
+<A NAME="1100"></A><A HREF="ifcsum_c.htm#1100_X">1100</A>         <A HREF="../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to indicate the dangerous goods regulations
+             which apply, the class of the dangerous goods, additional
+             dangerous goods codes, the United Nations Dangerous Goods
+             (UNDG) number and the shipment flash point.
+
+<A NAME="1110"></A><A HREF="ifcsum_c.htm#1110_X">1110</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify supplementary details regarding the
+             dangerous goods such as dangerous goods technical name
+             and other additional information.
+
+
+<A NAME="1120"></A><A HREF="ifcsum_c.htm#1120_X">1120</A>         Segment group 25: CTA-COM
+             A group of segments to specify contact information.
+
+<A NAME="1130"></A><A HREF="ifcsum_c.htm#1130_X">1130</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department to be
+                contacted regarding dangerous goods.
+
+<A NAME="1140"></A><A HREF="ifcsum_c.htm#1140_X">1140</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to specify communication details of the
+                dangerous goods contact.
+
+
+<A NAME="1150"></A><A HREF="ifcsum_c.htm#1150_X">1150</A>   Segment group 26: CNI-SG27-SG29-CTA-COM-DTM-CNT-TSR-CUX-PCD-
+                         MOA-FTX-GDS-SG31-SG32-SG33-SG34-SG36-SG37-
+                         SG38-SG39-SG44-SG51-SG71
+       A segment group to give information about all consignments
+       included in a voyage/flight or consolidation. The segment group
+       can be used in two different manners to serve different
+       approaches to consolidate messages: 
+       
+       - Short form consolidation message
+       
+       In this situation, single consignment based functional messages
+       (e.g. booking and/or instruction messages) have been sent on a
+       progressive basis between exchanging partners (e.g. freight
+       forwarder on the export side to freight forwarder on the import
+       side).
+       When the loading of the vessel/aircraft or consolidation is
+       complete the IFCSUM-message will be sent and will use the CNI-
+       segments to identify the transport document/message number
+       (e.g. bill of lading, air-way bill, etc.) of every consignment,
+       the details of which have already been sent as separate single
+       consignment based messages (e.g. booking and/or instruction
+       messages) or which will be sent as separate single consignment
+       based messages following the IFCSUM-message using the option of
+       grouping with the UNG-service-segment in a transmission.
+       When the carrier himself loads consignments in a container or
+       ULD the segment SGP and/or TPL following the CNI can be used to
+       indicate in which equipment specified in the EQD-group on top
+       level and/or which means of transport specified in the TDT-
+       group on top level the consignment is loaded.
+       
+       Thus the short form IFCSUM-message operates as a reconciliation
+       and control statement.
+       
+       - Extended form consolidation message
+       
+       In this situation, the data for each individual consignment has
+       NOT been sent to the receiving partner by means of single
+       consignment based messages (e.g. booking and/or instruction
+       messages) separate to the IFCSUM message. In these
+       circumstances it is possible to include the details of each
+       consignment into the IFCSUM-message. In that case the segment
+       (group) SGP and TPL following the segment CNI will not be used.
+       For every consignment the complete structure of a single
+       consignment based message can be used starting with the segment
+       CNI replacing the BGM.
+       
+       Thus the extended form IFCSUM-message has not the function of
+       referencing but to show as full a set of consignment data as is
+       necessary to meet the requirements of type of consolidation
+       message being constructed, e.g. Cargo vs. Full Freight.
+
+<A NAME="1160"></A><A HREF="ifcsum_c.htm#1160_X">1160</A>      <A HREF="../trsd/trsdcni.htm">CNI</A>, Consignment information
+          A segment to indicate consignments included in the
+          consolidation using the transport document/message number or
+          to replace the segment BGM of a single consignment based
+          message structure.
+
+
+<A NAME="1170"></A><A HREF="ifcsum_c.htm#1170_X">1170</A>      Segment group 27: SGP-SG28
+          A group of segments to specify the distribution of a
+          consignment among the transport equipment.
+
+<A NAME="1180"></A><A HREF="ifcsum_c.htm#1180_X">1180</A>         <A HREF="../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+             A segment to identify the equipment in which a
+             consignment is loaded.
+
+
+<A NAME="1190"></A><A HREF="ifcsum_c.htm#1190_X">1190</A>         Segment group 28: MEA-EQN
+             A group of segments to identify measurements.
+
+<A NAME="1200"></A><A HREF="ifcsum_c.htm#1200_X">1200</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify measurements of that portion of
+                the consignment in the equipment.
+
+<A NAME="1210"></A><A HREF="ifcsum_c.htm#1210_X">1210</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of equipment units to
+                each of which the given measurement applies.
+
+
+<A NAME="1220"></A><A HREF="ifcsum_c.htm#1220_X">1220</A>      Segment group 29: TPL-SG30
+          A group of segments to identify transport details and
+          associated measurements for this consignment. This group may
+          be repeated to indicate the different phases of the
+          movement.
+
+<A NAME="1230"></A><A HREF="ifcsum_c.htm#1230_X">1230</A>         <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+             A segment to identify transport details for the
+             consignment.
+
+
+<A NAME="1240"></A><A HREF="ifcsum_c.htm#1240_X">1240</A>         Segment group 30: MEA-EQN
+             A group of segments to identify measurements.
+
+<A NAME="1250"></A><A HREF="ifcsum_c.htm#1250_X">1250</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify the distribution of the
+                consignment among the transport details.
+
+<A NAME="1260"></A><A HREF="ifcsum_c.htm#1260_X">1260</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of equipment units to
+                each of which the given measurement applies.
+
+<A NAME="1270"></A><A HREF="ifcsum_c.htm#1270_X">1270</A>      <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment to identify a person or department to whom
+          communication should be directed.
+
+<A NAME="1280"></A><A HREF="ifcsum_c.htm#1280_X">1280</A>      <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment to identify a communication number of a person or
+          department to whom communication should be directed.
+
+<A NAME="1290"></A><A HREF="ifcsum_c.htm#1290_X">1290</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate a date and time applying to the whole
+          consignment, e.g., date and time of document issue.
+
+<A NAME="1300"></A><A HREF="ifcsum_c.htm#1300_X">1300</A>      <A HREF="../trsd/trsdcnt.htm">CNT</A>, Control total
+          A segment to specify totals for a consignment.
+
+<A NAME="1310"></A><A HREF="ifcsum_c.htm#1310_X">1310</A>      <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+          A segment to identify the contract, conditions of carriage,
+          services, and priority requirements for the transport.
+
+<A NAME="1320"></A><A HREF="ifcsum_c.htm#1320_X">1320</A>      <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment to indicate default currencies and exchange rates.
+
+<A NAME="1330"></A><A HREF="ifcsum_c.htm#1330_X">1330</A>      <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to indicate a percentage for the consignment, e.g.
+          the percentage of the total sum insured that is certified by
+          this consignment group.
+
+<A NAME="1340"></A><A HREF="ifcsum_c.htm#1340_X">1340</A>      <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment to indicate a monetary value for entire
+          consignment, e.g. insured value, invoice amount,
+          disbursements, etc.
+
+<A NAME="1350"></A><A HREF="ifcsum_c.htm#1350_X">1350</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify free form or processable supplementary
+          information, such as status of transport, remarks to be
+          printed on the transport documents (where required),
+          consignment remarks, insurance instructions, etc., or any
+          other additional information.
+
+<A NAME="1360"></A><A HREF="ifcsum_c.htm#1360_X">1360</A>      <A HREF="../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+          A segment to describe the nature of cargo.
+
+
+<A NAME="1370"></A><A HREF="ifcsum_c.htm#1370_X">1370</A>      Segment group 31: LOC-DTM
+          A group of segments to specify locations and related
+          date(s)/time(s) which apply to the entire consignment, e.g.
+          place of transhipment.
+
+<A NAME="1380"></A><A HREF="ifcsum_c.htm#1380_X">1380</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify a location applying to the entire
+             consignment.
+
+<A NAME="1390"></A><A HREF="ifcsum_c.htm#1390_X">1390</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date(s) and time(s) relating to the
+             location.
+
+
+<A NAME="1400"></A><A HREF="ifcsum_c.htm#1400_X">1400</A>      Segment group 32: TOD-LOC
+          A group of segments to specify terms of delivery and related
+          locations.
+
+<A NAME="1410"></A><A HREF="ifcsum_c.htm#1410_X">1410</A>         <A HREF="../trsd/trsdtod.htm">TOD</A>, Terms of delivery or transport
+             A segment to specify the applicable terms of delivery.
+
+<A NAME="1420"></A><A HREF="ifcsum_c.htm#1420_X">1420</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to specify a location related to the terms of
+             delivery.
+
+
+<A NAME="1430"></A><A HREF="ifcsum_c.htm#1430_X">1430</A>      Segment group 33: RFF-DTM
+          A group of segments containing a reference and constants
+          which apply to the entire consignment.
+
+<A NAME="1440"></A><A HREF="ifcsum_c.htm#1440_X">1440</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to express a reference which applies to the
+             entire consignment such as: the document/message number
+             that is to be updated by this very message (according to
+             data element 1225 Message function code in segment BGM),
+             booking reference, order number, insurance contract, etc.
+
+<A NAME="1450"></A><A HREF="ifcsum_c.htm#1450_X">1450</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and time relating to the
+             reference.
+
+
+<A NAME="1460"></A><A HREF="ifcsum_c.htm#1460_X">1460</A>      Segment group 34: GOR-DTM-LOC-SEL-FTX-SG35
+          A group of segments to identify customs and other
+          governmental procedures and required documents.
+
+<A NAME="1470"></A><A HREF="ifcsum_c.htm#1470_X">1470</A>         <A HREF="../trsd/trsdgor.htm">GOR</A>, Governmental requirements
+             A segment to indicate applicable governmental procedures
+             related to import, export and transport of the goods.
+
+<A NAME="1480"></A><A HREF="ifcsum_c.htm#1480_X">1480</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and time related to documents
+             and/or customs- and/or governmental procedures for the
+             consignment (e.g. date of issuing of customs document,
+             expiration date of customs document etc.).
+
+<A NAME="1490"></A><A HREF="ifcsum_c.htm#1490_X">1490</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to specify locations associated with customs-
+             and/or governmental procedures for this consignment (e.g.
+             customs office of exit, customs office of destination
+             etc.).
+
+<A NAME="1500"></A><A HREF="ifcsum_c.htm#1500_X">1500</A>         <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+             A segment to identify seals and seal issuer associated
+             with the customs procedure and/or customs document for
+             this consignment.
+
+<A NAME="1510"></A><A HREF="ifcsum_c.htm#1510_X">1510</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide supplementary governmental
+             requirements information for this consignment.
+
+
+<A NAME="1520"></A><A HREF="ifcsum_c.htm#1520_X">1520</A>         Segment group 35: DOC-DTM
+             A group of segments to specify required documents by
+             government.
+
+<A NAME="1530"></A><A HREF="ifcsum_c.htm#1530_X">1530</A>            <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment to indicate a document required by
+                government.
+
+<A NAME="1540"></A><A HREF="ifcsum_c.htm#1540_X">1540</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify the date/time related to the
+                required document.
+
+
+<A NAME="1550"></A><A HREF="ifcsum_c.htm#1550_X">1550</A>      Segment group 36: CPI-RFF-CUX-LOC-MOA
+          A group of segments to indicate charge methodology which
+          applies to the entire consignment.
+
+<A NAME="1560"></A><A HREF="ifcsum_c.htm#1560_X">1560</A>         <A HREF="../trsd/trsdcpi.htm">CPI</A>, Charge payment instructions
+             A segment to indicate default charge methodology.
+
+<A NAME="1570"></A><A HREF="ifcsum_c.htm#1570_X">1570</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to indicate a reference relating to the CPI
+             segment, such as charge reference number.
+
+<A NAME="1580"></A><A HREF="ifcsum_c.htm#1580_X">1580</A>         <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to specify the payment currency related to the
+             charge methodology.
+
+<A NAME="1590"></A><A HREF="ifcsum_c.htm#1590_X">1590</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify the place of charge collection.
+
+<A NAME="1600"></A><A HREF="ifcsum_c.htm#1600_X">1600</A>         <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to identify the monetary amount associated with
+             the charges.
+
+
+<A NAME="1610"></A><A HREF="ifcsum_c.htm#1610_X">1610</A>      Segment group 37: TCC-LOC-FTX-CUX-PRI-EQN-PCD-MOA-QTY
+          A group of segments to specify charge calculations
+          associated with the transport.
+
+<A NAME="1620"></A><A HREF="ifcsum_c.htm#1620_X">1620</A>         <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+             A segment to specify charge.
+
+<A NAME="1630"></A><A HREF="ifcsum_c.htm#1630_X">1630</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate a location.
+
+<A NAME="1640"></A><A HREF="ifcsum_c.htm#1640_X">1640</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify processable supplementary
+             information associated with charge.
+
+<A NAME="1650"></A><A HREF="ifcsum_c.htm#1650_X">1650</A>         <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to specify currencies associated with charge.
+
+<A NAME="1660"></A><A HREF="ifcsum_c.htm#1660_X">1660</A>         <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+             A segment to specify price details such as price (e.g.
+             100 dollar) and unit price basis (e.g. per 1000
+             kilograms).
+
+<A NAME="1670"></A><A HREF="ifcsum_c.htm#1670_X">1670</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of units to which the
+             unit price basis applies.
+
+<A NAME="1680"></A><A HREF="ifcsum_c.htm#1680_X">1680</A>         <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment to indicate the applicable reduction or
+             surcharge percentage details.
+
+<A NAME="1690"></A><A HREF="ifcsum_c.htm#1690_X">1690</A>         <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to specify a monetary amount, such as prepaid
+             amount, discount or total amount.
+
+<A NAME="1700"></A><A HREF="ifcsum_c.htm#1700_X">1700</A>         <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to indicate a quantity, for example actual
+             weight, declared weight or chargeable weight.
+
+
+<A NAME="1710"></A><A HREF="ifcsum_c.htm#1710_X">1710</A>      Segment group 38: ICD-DTM-FTX
+          A group of segments to specify insurance cover for this
+          consignment.
+
+<A NAME="1720"></A><A HREF="ifcsum_c.htm#1720_X">1720</A>         <A HREF="../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+             A segment to specify an insurance cover.
+
+<A NAME="1730"></A><A HREF="ifcsum_c.htm#1730_X">1730</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate the release date of the terms and
+             conditions of insurance cover.
+
+<A NAME="1740"></A><A HREF="ifcsum_c.htm#1740_X">1740</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify special covers or provide cover
+             extensions or restrictions.
+
+
+<A NAME="1750"></A><A HREF="ifcsum_c.htm#1750_X">1750</A>      Segment group 39: TDT-DTM-TSR-SG40-SG41-SG42-SG43
+          A group of segments to indicate details of the movement of
+          goods such as mode and means of transport, locations,
+          departure, and arrival date(s) and time(s).
+
+<A NAME="1760"></A><A HREF="ifcsum_c.htm#1760_X">1760</A>         <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment to indicate information related to a certain
+             stage of the transport, such as mode, means and carrier.
+
+<A NAME="1770"></A><A HREF="ifcsum_c.htm#1770_X">1770</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate departure/arrival date and time.
+
+<A NAME="1780"></A><A HREF="ifcsum_c.htm#1780_X">1780</A>         <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+             A segment to identify contract, conditions of carriage,
+             services, priority requirements for this stage of
+             transport.
+
+
+<A NAME="1790"></A><A HREF="ifcsum_c.htm#1790_X">1790</A>         Segment group 40: LOC-DTM
+             A group of segments to specify a location and date/time
+             related to this leg of transport.
+
+<A NAME="1800"></A><A HREF="ifcsum_c.htm#1800_X">1800</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate a location such as origin,
+                destination, stop off, etc. related to this leg of
+                transport.
+
+<A NAME="1810"></A><A HREF="ifcsum_c.htm#1810_X">1810</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify a date/time related to the
+                location, such as arrival date/time of a means of
+                transport at a specific location.
+
+
+<A NAME="1820"></A><A HREF="ifcsum_c.htm#1820_X">1820</A>         Segment group 41: RFF-DTM
+             A group of segments to specify an additional reference
+             related to the stage of the transport.
+
+<A NAME="1830"></A><A HREF="ifcsum_c.htm#1830_X">1830</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to specify an additional reference.
+
+<A NAME="1840"></A><A HREF="ifcsum_c.htm#1840_X">1840</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to identify date and time relating to the
+                reference.
+
+
+<A NAME="1850"></A><A HREF="ifcsum_c.htm#1850_X">1850</A>         Segment group 42: TCC-MOA-PCD
+             A group of segments to specify charges (e.g. insurance
+             premium) associated to this stage of the transport.
+
+<A NAME="1860"></A><A HREF="ifcsum_c.htm#1860_X">1860</A>            <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+                A segment to specify the type of charge, e.g.
+                insurance premium.
+
+<A NAME="1870"></A><A HREF="ifcsum_c.htm#1870_X">1870</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify an amount associated with the
+                charge, e.g. insurance premium amount.
+
+<A NAME="1880"></A><A HREF="ifcsum_c.htm#1880_X">1880</A>            <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to specify a percentage associated with the
+                charge, such as insurance premium rate.
+
+
+<A NAME="1890"></A><A HREF="ifcsum_c.htm#1890_X">1890</A>         Segment group 43: ICD-DTM-FTX
+             A group of segments to specify insurance cover for this
+             stage of the consignment transport.
+
+<A NAME="1900"></A><A HREF="ifcsum_c.htm#1900_X">1900</A>            <A HREF="../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+                A segment to specify an insurance cover.
+
+<A NAME="1910"></A><A HREF="ifcsum_c.htm#1910_X">1910</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate the release date of the terms
+                and conditions of insurance cover.
+
+<A NAME="1920"></A><A HREF="ifcsum_c.htm#1920_X">1920</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify special covers or provide cover
+                extensions or restrictions.
+
+
+<A NAME="1930"></A><A HREF="ifcsum_c.htm#1930_X">1930</A>      Segment group 44: NAD-LOC-MOA-SG45-SG46-SG47-SG48-SG49-SG50
+          A group of segments to identify a party, related references,
+          locations contacts, required documents, and charges to be
+          paid by the party.
+
+<A NAME="1940"></A><A HREF="ifcsum_c.htm#1940_X">1940</A>         <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to identify the party's name, address, and
+             function.
+
+<A NAME="1950"></A><A HREF="ifcsum_c.htm#1950_X">1950</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate location where a specific function
+             will be performed.
+
+<A NAME="1960"></A><A HREF="ifcsum_c.htm#1960_X">1960</A>         <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to identify the monetary amount associated with
+             the party.
+
+
+<A NAME="1970"></A><A HREF="ifcsum_c.htm#1970_X">1970</A>         Segment group 45: CTA-COM
+             A group of segments identifying a contact and its
+             communications related to the party.
+
+<A NAME="1980"></A><A HREF="ifcsum_c.htm#1980_X">1980</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department within a
+                party.
+
+<A NAME="1990"></A><A HREF="ifcsum_c.htm#1990_X">1990</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communication number of a
+                person or department to whom communication should be
+                directed.
+
+
+<A NAME="2000"></A><A HREF="ifcsum_c.htm#2000_X">2000</A>         Segment group 46: DOC-DTM
+             A group of segments to identify required documents.
+
+<A NAME="2010"></A><A HREF="ifcsum_c.htm#2010_X">2010</A>            <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment to identify a document required of, by or
+                for the party.
+
+<A NAME="2020"></A><A HREF="ifcsum_c.htm#2020_X">2020</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to identify date and time relating to the
+                reference.
+
+
+<A NAME="2030"></A><A HREF="ifcsum_c.htm#2030_X">2030</A>         Segment group 47: TCC-CUX-PRI-EQN-PCD-MOA-QTY
+             A group of segments to specify charges associated with
+             the party.
+
+<A NAME="2040"></A><A HREF="ifcsum_c.htm#2040_X">2040</A>            <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+                A segment to specify charges associated with the
+                party.
+
+<A NAME="2050"></A><A HREF="ifcsum_c.htm#2050_X">2050</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify currency details related to the
+                freight.
+
+<A NAME="2060"></A><A HREF="ifcsum_c.htm#2060_X">2060</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify price details such as price (e.g.
+                100 dollar) and unit price basis (e.g. per 1000
+                kilograms).
+
+<A NAME="2070"></A><A HREF="ifcsum_c.htm#2070_X">2070</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of units to which the
+                unit price basis applies.
+
+<A NAME="2080"></A><A HREF="ifcsum_c.htm#2080_X">2080</A>            <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to indicate the applicable reduction or
+                surcharge percentage details.
+
+<A NAME="2090"></A><A HREF="ifcsum_c.htm#2090_X">2090</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify a monetary amount, such as
+                prepaid amount, discount or total amount.
+
+<A NAME="2100"></A><A HREF="ifcsum_c.htm#2100_X">2100</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to indicate a quantity, for example actual
+                weight, declared weight or chargeable weight.
+
+
+<A NAME="2110"></A><A HREF="ifcsum_c.htm#2110_X">2110</A>         Segment group 48: RFF-DTM
+             A group of segments to specify a reference related to the
+             party.
+
+<A NAME="2120"></A><A HREF="ifcsum_c.htm#2120_X">2120</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify a reference used by a party.
+
+<A NAME="2130"></A><A HREF="ifcsum_c.htm#2130_X">2130</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date and time relating to the
+                reference.
+
+
+<A NAME="2140"></A><A HREF="ifcsum_c.htm#2140_X">2140</A>         Segment group 49: CPI-RFF-CUX-LOC-MOA
+             A group of segments to identify the charge and its amount
+             to be paid by the party.
+
+<A NAME="2150"></A><A HREF="ifcsum_c.htm#2150_X">2150</A>            <A HREF="../trsd/trsdcpi.htm">CPI</A>, Charge payment instructions
+                A segment to identify default charge methodology.
+
+<A NAME="2160"></A><A HREF="ifcsum_c.htm#2160_X">2160</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to indicate a reference relating to the CPI
+                segment, such as charge reference number.
+
+<A NAME="2170"></A><A HREF="ifcsum_c.htm#2170_X">2170</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to indicate payment currency related to the
+                charge methodology.
+
+<A NAME="2180"></A><A HREF="ifcsum_c.htm#2180_X">2180</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to identify the place of charge collection.
+
+<A NAME="2190"></A><A HREF="ifcsum_c.htm#2190_X">2190</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to identify the monetary amount associated
+                with the charges.
+
+
+<A NAME="2200"></A><A HREF="ifcsum_c.htm#2200_X">2200</A>         Segment group 50: TSR-RFF-LOC-TPL-FTX
+             A group of segments to specify a transport service
+             requirement and its associated details (such as
+             applicable commercial agreement) related to the party.
+
+<A NAME="2210"></A><A HREF="ifcsum_c.htm#2210_X">2210</A>            <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+                A segment to specify a required service for the
+                transport, such as re-icing.
+
+<A NAME="2220"></A><A HREF="ifcsum_c.htm#2220_X">2220</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify a commercial agreement related
+                to the service requirement.
+
+<A NAME="2230"></A><A HREF="ifcsum_c.htm#2230_X">2230</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate the location where the required
+                service must be performed, such as place of re-icing.
+
+<A NAME="2240"></A><A HREF="ifcsum_c.htm#2240_X">2240</A>            <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+                A segment to indicate the location where the required
+                service must be performed, such as place of re-icing.
+
+<A NAME="2250"></A><A HREF="ifcsum_c.htm#2250_X">2250</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide any additional information
+                related to the service requirement.
+
+
+<A NAME="2260"></A><A HREF="ifcsum_c.htm#2260_X">2260</A>      Segment group 51: GID-HAN-TMP-RNG-TMD-LOC-MOA-PIA-GIN-FTX-
+                            SG52-GDS-SG53-SG54-SG55-SG56-SG57-SG58-
+                            SG60-SG62-SG64-SG65-SG66
+          A group of segments to describe the goods items for which
+          transport is undertaken.
+
+<A NAME="2270"></A><A HREF="ifcsum_c.htm#2270_X">2270</A>         <A HREF="../trsd/trsdgid.htm">GID</A>, Goods item details
+             A segment to identify a goods item for which transport is
+             undertaken. A goods item can be identified by up to three
+             levels of packaging.
+
+<A NAME="2280"></A><A HREF="ifcsum_c.htm#2280_X">2280</A>         <A HREF="../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment to specify handling instructions relating to
+             the goods item.
+
+<A NAME="2290"></A><A HREF="ifcsum_c.htm#2290_X">2290</A>         <A HREF="../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to specify a temperature setting for a goods
+             item.
+
+<A NAME="2300"></A><A HREF="ifcsum_c.htm#2300_X">2300</A>         <A HREF="../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to specify a temperature range setting for a
+             goods item.
+
+<A NAME="2310"></A><A HREF="ifcsum_c.htm#2310_X">2310</A>         <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+             A segment to specify transport movement details for a
+             goods item.
+
+<A NAME="2320"></A><A HREF="ifcsum_c.htm#2320_X">2320</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to specify a country associated with a goods
+             item, such as country of origin, or country of
+             destination.
+
+<A NAME="2330"></A><A HREF="ifcsum_c.htm#2330_X">2330</A>         <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to specify a monetary amount associated with a
+             goods item, such as declared value, FOB value, etc.
+
+<A NAME="2340"></A><A HREF="ifcsum_c.htm#2340_X">2340</A>         <A HREF="../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment to specify article numbers.
+
+<A NAME="2350"></A><A HREF="ifcsum_c.htm#2350_X">2350</A>         <A HREF="../trsd/trsdgin.htm">GIN</A>, Goods identity number
+             A segment providing the identity of goods being
+             transported.
+
+<A NAME="2360"></A><A HREF="ifcsum_c.htm#2360_X">2360</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify processable supplementary
+             information relating to the goods item.
+
+
+<A NAME="2370"></A><A HREF="ifcsum_c.htm#2370_X">2370</A>         Segment group 52: NAD-DTM
+             A group of segments to identify different places of
+             collection and/or delivery for the goods item.
+
+<A NAME="2380"></A><A HREF="ifcsum_c.htm#2380_X">2380</A>            <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment to specify an address of a place of
+                collection or delivery for a goods item.
+
+<A NAME="2390"></A><A HREF="ifcsum_c.htm#2390_X">2390</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date and time relating to the
+                place of collection or delivery.
+
+<A NAME="2400"></A><A HREF="ifcsum_c.htm#2400_X">2400</A>         <A HREF="../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+             A segment to describe the nature of cargo.
+
+
+<A NAME="2410"></A><A HREF="ifcsum_c.htm#2410_X">2410</A>         Segment group 53: MEA-EQN
+             A group of segments to specify measurements applicable to
+             a goods item.
+
+<A NAME="2420"></A><A HREF="ifcsum_c.htm#2420_X">2420</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify measurements, other than
+                dimensions, applicable to a goods item.
+
+<A NAME="2430"></A><A HREF="ifcsum_c.htm#2430_X">2430</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of equipment units to
+                each of which the given measurement applies.
+
+
+<A NAME="2440"></A><A HREF="ifcsum_c.htm#2440_X">2440</A>         Segment group 54: DIM-EQN
+             A group of segments to specify dimensions applicable to a
+             goods item.
+
+<A NAME="2450"></A><A HREF="ifcsum_c.htm#2450_X">2450</A>            <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+                To specify dimensions applicable to a goods item.
+
+<A NAME="2460"></A><A HREF="ifcsum_c.htm#2460_X">2460</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of equipment units to
+                each of which the given dimension applies.
+
+
+<A NAME="2470"></A><A HREF="ifcsum_c.htm#2470_X">2470</A>         Segment group 55: RFF-DTM
+             A group of segments to identify references to a goods
+             item.
+
+<A NAME="2480"></A><A HREF="ifcsum_c.htm#2480_X">2480</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify a reference to a goods item.
+
+<A NAME="2490"></A><A HREF="ifcsum_c.htm#2490_X">2490</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date and time relating to the
+                reference.
+
+
+<A NAME="2500"></A><A HREF="ifcsum_c.htm#2500_X">2500</A>         Segment group 56: PCI-RFF-DTM-GIN-MEA-DIM-FTX
+             A group of segments to specify marks and numbers of a
+             goods item.
+
+<A NAME="2510"></A><A HREF="ifcsum_c.htm#2510_X">2510</A>            <A HREF="../trsd/trsdpci.htm">PCI</A>, Package identification
+                A segment to specify marks and numbers of a good item.
+
+<A NAME="2520"></A><A HREF="ifcsum_c.htm#2520_X">2520</A>            <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify a reference relating to the
+                marks and numbers.
+
+<A NAME="2530"></A><A HREF="ifcsum_c.htm#2530_X">2530</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to identify date and time of the reference.
+
+<A NAME="2540"></A><A HREF="ifcsum_c.htm#2540_X">2540</A>            <A HREF="../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                A segment to specify identifying numbers related to
+                transport units, such as batch numbers, serial
+                numbers, etc.
+
+<A NAME="2550"></A><A HREF="ifcsum_c.htm#2550_X">2550</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify measurements, other than
+                dimensions, applicable to a package.
+
+<A NAME="2560"></A><A HREF="ifcsum_c.htm#2560_X">2560</A>            <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+                A segment to specify dimensions applicable to a
+                specific package.
+
+<A NAME="2570"></A><A HREF="ifcsum_c.htm#2570_X">2570</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify free text remarks relating to the
+                packaging of the goods, such as details of any damage
+                effecting the transport of a goods handling unit.
+
+
+<A NAME="2580"></A><A HREF="ifcsum_c.htm#2580_X">2580</A>         Segment group 57: DOC-DTM
+             A group of segments to specify documents and associated
+             date(s) and time(s) for a goods item.
+
+<A NAME="2590"></A><A HREF="ifcsum_c.htm#2590_X">2590</A>            <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment to specify a document prepared for a goods
+                item.
+
+<A NAME="2600"></A><A HREF="ifcsum_c.htm#2600_X">2600</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to associate date and time with the prepared
+                document.
+
+
+<A NAME="2610"></A><A HREF="ifcsum_c.htm#2610_X">2610</A>         Segment group 58: GOR-DTM-LOC-SEL-FTX-SG59
+             A group of segments to identify customs and other
+             governmental procedures and required documents relating
+             to the goods item.
+
+<A NAME="2620"></A><A HREF="ifcsum_c.htm#2620_X">2620</A>            <A HREF="../trsd/trsdgor.htm">GOR</A>, Governmental requirements
+                A segment to indicate applicable governmental
+                procedures related to import, export and transport of
+                the goods item.
+
+<A NAME="2630"></A><A HREF="ifcsum_c.htm#2630_X">2630</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date and time related to
+                documents and/or customs- and/or governmental
+                procedures for the goods item.
+
+<A NAME="2640"></A><A HREF="ifcsum_c.htm#2640_X">2640</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to specify locations associated with
+                customs- and/or governmental procedures.
+
+<A NAME="2650"></A><A HREF="ifcsum_c.htm#2650_X">2650</A>            <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+                A segment to identify seals and seal issuer associated
+                with the customs procedure and/or customs document for
+                the goods item.
+
+<A NAME="2660"></A><A HREF="ifcsum_c.htm#2660_X">2660</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide additional governmental
+                requirements information for the goods item.
+
+
+<A NAME="2670"></A><A HREF="ifcsum_c.htm#2670_X">2670</A>            Segment group 59: DOC-DTM
+                A group of segments to specify required documents by
+                government for the goods item.
+
+<A NAME="2680"></A><A HREF="ifcsum_c.htm#2680_X">2680</A>               <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+                   A segment to indicate a document required by
+                   government.
+
+<A NAME="2690"></A><A HREF="ifcsum_c.htm#2690_X">2690</A>               <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to specify the date/time related to the
+                   required document.
+
+
+<A NAME="2700"></A><A HREF="ifcsum_c.htm#2700_X">2700</A>         Segment group 60: TPL-SG61
+             A group of segments to identify transport details and
+             associated measurements for a goods item. This group may
+             be repeated to indicate the different phases of the
+             movement.
+
+<A NAME="2710"></A><A HREF="ifcsum_c.htm#2710_X">2710</A>            <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+                A segment to identify transport details for a goods
+                item.
+
+
+<A NAME="2720"></A><A HREF="ifcsum_c.htm#2720_X">2720</A>            Segment group 61: MEA-EQN
+                A group of segments to identify measurements.
+
+<A NAME="2730"></A><A HREF="ifcsum_c.htm#2730_X">2730</A>               <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify the distribution of a goods
+                   item among the transport details.
+
+<A NAME="2740"></A><A HREF="ifcsum_c.htm#2740_X">2740</A>               <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                   A segment to specify the number of equipment units
+                   to each of which the given measurement applies.
+
+
+<A NAME="2750"></A><A HREF="ifcsum_c.htm#2750_X">2750</A>         Segment group 62: SGP-SEQ-SG63
+             A group of segments to specify the distribution of a
+             goods item among the transport equipment.
+
+<A NAME="2760"></A><A HREF="ifcsum_c.htm#2760_X">2760</A>            <A HREF="../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+                A segment to identify the equipment in which goods are
+                transported.
+
+<A NAME="2770"></A><A HREF="ifcsum_c.htm#2770_X">2770</A>            <A HREF="../trsd/trsdseq.htm">SEQ</A>, Sequence details
+                A segment to indicate the order in which cargo is
+                stowed in a container by use of a sequence number. The
+                lowest number indicates stowage in the front of the
+                container with higher numbers indicating that the
+                cargo is stowed more toward the rear door.
+
+
+<A NAME="2780"></A><A HREF="ifcsum_c.htm#2780_X">2780</A>            Segment group 63: MEA-EQN
+                A group of segments to identify measurements.
+
+<A NAME="2790"></A><A HREF="ifcsum_c.htm#2790_X">2790</A>               <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify measurements of that portion
+                   of the goods item in the equipment.
+
+<A NAME="2800"></A><A HREF="ifcsum_c.htm#2800_X">2800</A>               <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                   A segment to specify the number of equipment units
+                   to each of which the given measurement applies.
+
+
+<A NAME="2810"></A><A HREF="ifcsum_c.htm#2810_X">2810</A>         Segment group 64: TCC-CUX-PRI-EQN-PCD-MOA-QTY-LOC
+             A group of segments to specify charge associated with the
+             goods item.
+
+<A NAME="2820"></A><A HREF="ifcsum_c.htm#2820_X">2820</A>            <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+                A segment to specify charge associated with the goods
+                item.
+
+<A NAME="2830"></A><A HREF="ifcsum_c.htm#2830_X">2830</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify the currency associated with a
+                freight charge.
+
+<A NAME="2840"></A><A HREF="ifcsum_c.htm#2840_X">2840</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify price details such as price (e.g.
+                100 dollar) and unit price basis (e.g. per 1000
+                kilograms).
+
+<A NAME="2850"></A><A HREF="ifcsum_c.htm#2850_X">2850</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of units to which the
+                unit price basis applies.
+
+<A NAME="2860"></A><A HREF="ifcsum_c.htm#2860_X">2860</A>            <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to indicate the applicable reduction or
+                surcharge percentage details.
+
+<A NAME="2870"></A><A HREF="ifcsum_c.htm#2870_X">2870</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify a monetary amount, such as
+                prepaid amount, discount or total amount.
+
+<A NAME="2880"></A><A HREF="ifcsum_c.htm#2880_X">2880</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to indicate a quantity, for example actual
+                weight, declared weight or chargeable weight.
+
+<A NAME="2890"></A><A HREF="ifcsum_c.htm#2890_X">2890</A>            <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate location where a specific
+                function will be performed.
+
+
+<A NAME="2900"></A><A HREF="ifcsum_c.htm#2900_X">2900</A>         Segment group 65: ICD-DTM-FTX
+             A group of segments to specify insurance cover related to
+             the goods item.
+
+<A NAME="2910"></A><A HREF="ifcsum_c.htm#2910_X">2910</A>            <A HREF="../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+                A segment to specify an insurance cover.
+
+<A NAME="2920"></A><A HREF="ifcsum_c.htm#2920_X">2920</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate the release date of the terms
+                and conditions of insurance cover.
+
+<A NAME="2930"></A><A HREF="ifcsum_c.htm#2930_X">2930</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify special covers or provide cover
+                extensions or restrictions.
+
+
+<A NAME="2940"></A><A HREF="ifcsum_c.htm#2940_X">2940</A>         Segment group 66: DGS-FTX-SG67-SG68-SG69
+             A group of segments to specify dangerous goods details
+             related to the goods item. One goods item may be in
+             different dangerous goods classes.
+
+<A NAME="2950"></A><A HREF="ifcsum_c.htm#2950_X">2950</A>            <A HREF="../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+                A segment to indicate the class of dangerous goods,
+                packing group, etc.
+
+<A NAME="2960"></A><A HREF="ifcsum_c.htm#2960_X">2960</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify the dangerous goods technical
+                name and to specify any additional dangerous goods
+                information.
+
+
+<A NAME="2970"></A><A HREF="ifcsum_c.htm#2970_X">2970</A>            Segment group 67: CTA-COM
+                A group of segments to identify a contact to whom
+                communication regarding the dangerous goods can be
+                directed.
+
+<A NAME="2980"></A><A HREF="ifcsum_c.htm#2980_X">2980</A>               <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify a person or department.
+
+<A NAME="2990"></A><A HREF="ifcsum_c.htm#2990_X">2990</A>               <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment to identify a communication number of a
+                   person or department.
+
+
+<A NAME="3000"></A><A HREF="ifcsum_c.htm#3000_X">3000</A>            Segment group 68: MEA-EQN
+                A group of segments to identify dangerous goods
+                measurements.
+
+<A NAME="3010"></A><A HREF="ifcsum_c.htm#3010_X">3010</A>               <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify measurements of the dangerous
+                   goods.
+
+<A NAME="3020"></A><A HREF="ifcsum_c.htm#3020_X">3020</A>               <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                   A segment to specify the number of equipment units
+                   to each of which the given measurement applies.
+
+
+<A NAME="3030"></A><A HREF="ifcsum_c.htm#3030_X">3030</A>            Segment group 69: SGP-SG70
+                A group of segments to specify the distribution of the
+                dangerous goods among the transport equipment.
+
+<A NAME="3040"></A><A HREF="ifcsum_c.htm#3040_X">3040</A>               <A HREF="../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+                   A segment to identify the equipment in which the
+                   dangerous goods are transported.
+
+
+<A NAME="3050"></A><A HREF="ifcsum_c.htm#3050_X">3050</A>               Segment group 70: MEA-EQN
+                   A group of segments to identify dangerous goods
+                   measurements.
+
+<A NAME="3060"></A><A HREF="ifcsum_c.htm#3060_X">3060</A>                  <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                      A segment to specify measurements of that
+                      portion of the dangerous goods in the equipment.
+
+<A NAME="3070"></A><A HREF="ifcsum_c.htm#3070_X">3070</A>                  <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                      A segment to specify the number of equipment
+                      units to each of which the given measurement
+                      applies.
+
+
+<A NAME="3080"></A><A HREF="ifcsum_c.htm#3080_X">3080</A>      Segment group 71: EQD-EQN-TMD-MEA-DIM-SEL-TPL-HAN-TMP-FTX-
+                            PCD-SG72-SG73-SG74-SG75
+          A group of segments to specify equipment in which goods are
+          transported.
+
+<A NAME="3090"></A><A HREF="ifcsum_c.htm#3090_X">3090</A>         <A HREF="../trsd/trsdeqd.htm">EQD</A>, Equipment details
+             A segment to specify equipment, and equipment size and
+             type used in the transport.
+
+<A NAME="3100"></A><A HREF="ifcsum_c.htm#3100_X">3100</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify number of pieces of equipment
+             required.
+
+<A NAME="3110"></A><A HREF="ifcsum_c.htm#3110_X">3110</A>         <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+             A segment to specify transport movement details for the
+             equipment.
+
+<A NAME="3120"></A><A HREF="ifcsum_c.htm#3120_X">3120</A>         <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements, other than dimensions,
+             associated with the equipment, such as weight.
+
+<A NAME="3130"></A><A HREF="ifcsum_c.htm#3130_X">3130</A>         <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+             A segment to specify dimensions applicable to equipment.
+
+<A NAME="3140"></A><A HREF="ifcsum_c.htm#3140_X">3140</A>         <A HREF="../trsd/trsdsel.htm">SEL</A>, Seal number
+             A segment to identify seal and seal issuer associated
+             with the equipment.
+
+<A NAME="3150"></A><A HREF="ifcsum_c.htm#3150_X">3150</A>         <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+             A segment to identify transport details for the
+             equipment.
+
+<A NAME="3160"></A><A HREF="ifcsum_c.htm#3160_X">3160</A>         <A HREF="../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment to specify handling instructions for specified
+             equipment.
+
+<A NAME="3170"></A><A HREF="ifcsum_c.htm#3170_X">3170</A>         <A HREF="../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to specify a temperature setting for the
+             equipment.
+
+<A NAME="3180"></A><A HREF="ifcsum_c.htm#3180_X">3180</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify processable supplementary
+             information associated with the equipment.
+
+<A NAME="3190"></A><A HREF="ifcsum_c.htm#3190_X">3190</A>         <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment to specify percentages related to the equipment
+             such as percentage humidity.
+
+
+<A NAME="3200"></A><A HREF="ifcsum_c.htm#3200_X">3200</A>         Segment group 72: TCC-CUX-PRI-EQN-PCD-MOA-QTY
+             A group of segments to specify charges associated with
+             the equipment.
+
+<A NAME="3210"></A><A HREF="ifcsum_c.htm#3210_X">3210</A>            <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+                A segment to specify a charge associated with the
+                equipment.
+
+<A NAME="3220"></A><A HREF="ifcsum_c.htm#3220_X">3220</A>            <A HREF="../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify currency details related to the
+                freight charge.
+
+<A NAME="3230"></A><A HREF="ifcsum_c.htm#3230_X">3230</A>            <A HREF="../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify price details such as price (e.g.
+                100 dollar) and unit price basis (e.g. per 1000
+                kilograms).
+
+<A NAME="3240"></A><A HREF="ifcsum_c.htm#3240_X">3240</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of units to which the
+                unit price basis applies.
+
+<A NAME="3250"></A><A HREF="ifcsum_c.htm#3250_X">3250</A>            <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to indicate the applicable reduction or
+                surcharge percentage details.
+
+<A NAME="3260"></A><A HREF="ifcsum_c.htm#3260_X">3260</A>            <A HREF="../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify a monetary amount, such as
+                prepaid amount, discount or total amount.
+
+<A NAME="3270"></A><A HREF="ifcsum_c.htm#3270_X">3270</A>            <A HREF="../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to indicate a quantity, for example actual
+                weight, declared weight or chargeable weight.
+
+
+<A NAME="3280"></A><A HREF="ifcsum_c.htm#3280_X">3280</A>         Segment group 73: NAD-DTM
+             A group of segments to identify different equipment pick-
+             up or drop-off places.
+
+<A NAME="3290"></A><A HREF="ifcsum_c.htm#3290_X">3290</A>            <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment to specify a pick-up or drop-off address.
+
+<A NAME="3300"></A><A HREF="ifcsum_c.htm#3300_X">3300</A>            <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date and time relating to pick-
+                up or drop-off.
+
+
+<A NAME="3310"></A><A HREF="ifcsum_c.htm#3310_X">3310</A>         Segment group 74: EQA-EQN
+             A group of segments to specify the attached equipment and
+             related number of pieces.
+
+<A NAME="3320"></A><A HREF="ifcsum_c.htm#3320_X">3320</A>            <A HREF="../trsd/trsdeqa.htm">EQA</A>, Attached equipment
+                A segment to identify attached or related equipment
+                such as a chassis attached to a container.
+
+<A NAME="3330"></A><A HREF="ifcsum_c.htm#3330_X">3330</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify number of pieces of equipment
+                required.
+
+
+<A NAME="3340"></A><A HREF="ifcsum_c.htm#3340_X">3340</A>         Segment group 75: DGS-FTX-SG76
+             A group of segments to specify dangerous goods.
+
+<A NAME="3350"></A><A HREF="ifcsum_c.htm#3350_X">3350</A>            <A HREF="../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+                A segment to indicate the dangerous goods regulations
+                which apply, the class of the dangerous goods,
+                additional dangerous goods codes, the United Nations
+                Dangerous Goods (UNDG) number and the shipment flash
+                point.
+
+<A NAME="3360"></A><A HREF="ifcsum_c.htm#3360_X">3360</A>            <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify supplementary details regarding
+                the dangerous goods such as dangerous goods technical
+                name and other additional information.
+
+
+<A NAME="3370"></A><A HREF="ifcsum_c.htm#3370_X">3370</A>            Segment group 76: CTA-COM
+                A group of segments to specify contact information.
+
+<A NAME="3380"></A><A HREF="ifcsum_c.htm#3380_X">3380</A>               <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify a person or department to be
+                   contacted regarding dangerous goods.
+
+<A NAME="3390"></A><A HREF="ifcsum_c.htm#3390_X">3390</A>               <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment to specify communication details of the
+                   dangerous goods contact.
+
+<A NAME="3400"></A><A HREF="ifcsum_c.htm#3400_X">3400</A>   <A HREF="../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH &amp; UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF="../trsd/trsdcni.htm">CNI</A> Consignment information
+          <A HREF="../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF="../trsd/trsdcpi.htm">CPI</A> Charge payment instructions
+          <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF="../trsd/trsdeqa.htm">EQA</A> Attached equipment
+          <A HREF="../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF="../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo
+          <A HREF="../trsd/trsdgid.htm">GID</A> Goods item details
+          <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF="../trsd/trsdgor.htm">GOR</A> Governmental requirements
+          <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description
+          <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF="../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF="../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF="../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number
+          <A HREF="../trsd/trsdseq.htm">SEQ</A> Sequence details
+          <A HREF="../trsd/trsdsgp.htm">SGP</A> Split goods placement
+          <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations
+          <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF="../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport
+          <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement
+          <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements
+          <A HREF="../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P><P>4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME="0010_X"></A><A HREF="ifcsum_c.htm#0010">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME="0020_X"></A><A HREF="ifcsum_c.htm#0020">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME="0030_X"></A><A HREF="ifcsum_c.htm#0030">0030</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME="0040_X"></A><A HREF="ifcsum_c.htm#0040">0040</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   99    
+<A NAME="0050_X"></A><A HREF="ifcsum_c.htm#0050">0050</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME="0060_X"></A><A HREF="ifcsum_c.htm#0060">0060</A>   <A HREF="../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+<A NAME="0070_X"></A><A HREF="ifcsum_c.htm#0070">0070</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1     
+<A NAME="0080_X"></A><A HREF="ifcsum_c.htm#0080">0080</A>   <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo                           C   9     
+
+<A NAME="0090_X"></A><A HREF="ifcsum_c.htm#0090">0090</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME="0100_X"></A><A HREF="ifcsum_c.htm#0100">0100</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME="0110_X"></A><A HREF="ifcsum_c.htm#0110">0110</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME="0120_X"></A><A HREF="ifcsum_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ C   9-----------+
+<A NAME="0130_X"></A><A HREF="ifcsum_c.htm#0130">0130</A>   <A HREF="../trsd/trsdgor.htm">GOR</A> Governmental requirements                 M   1           |
+<A NAME="0140_X"></A><A HREF="ifcsum_c.htm#0140">0140</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME="0150_X"></A><A HREF="ifcsum_c.htm#0150">0150</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME="0160_X"></A><A HREF="ifcsum_c.htm#0160">0160</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   9           |
+<A NAME="0170_X"></A><A HREF="ifcsum_c.htm#0170">0170</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+                                                                     |
+<A NAME="0180_X"></A><A HREF="ifcsum_c.htm#0180">0180</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME="0190_X"></A><A HREF="ifcsum_c.htm#0190">0190</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME="0200_X"></A><A HREF="ifcsum_c.htm#0200">0200</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------++
+
+<A NAME="0210_X"></A><A HREF="ifcsum_c.htm#0210">0210</A>       ----- Segment group 4  ------------------ C   9-----------+
+<A NAME="0220_X"></A><A HREF="ifcsum_c.htm#0220">0220</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME="0230_X"></A><A HREF="ifcsum_c.htm#0230">0230</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME="0240_X"></A><A HREF="ifcsum_c.htm#0240">0240</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME="0250_X"></A><A HREF="ifcsum_c.htm#0250">0250</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------+|
+                                                                     |
+<A NAME="0260_X"></A><A HREF="ifcsum_c.htm#0260">0260</A>       ----- Segment group 6  ------------------ C   9----------+|
+<A NAME="0270_X"></A><A HREF="ifcsum_c.htm#0270">0270</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="0280_X"></A><A HREF="ifcsum_c.htm#0280">0280</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------++
+
+<A NAME="0290_X"></A><A HREF="ifcsum_c.htm#0290">0290</A>       ----- Segment group 7  ------------------ C   9-----------+
+<A NAME="0300_X"></A><A HREF="ifcsum_c.htm#0300">0300</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1           |
+<A NAME="0310_X"></A><A HREF="ifcsum_c.htm#0310">0310</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1           |
+<A NAME="0320_X"></A><A HREF="ifcsum_c.htm#0320">0320</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1           |
+<A NAME="0330_X"></A><A HREF="ifcsum_c.htm#0330">0330</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1           |
+<A NAME="0340_X"></A><A HREF="ifcsum_c.htm#0340">0340</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1           |
+<A NAME="0350_X"></A><A HREF="ifcsum_c.htm#0350">0350</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+<A NAME="0360_X"></A><A HREF="ifcsum_c.htm#0360">0360</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9           |
+<A NAME="0370_X"></A><A HREF="ifcsum_c.htm#0370">0370</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9-----------+
+
+<A NAME="0380_X"></A><A HREF="ifcsum_c.htm#0380">0380</A>       ----- Segment group 8  ------------------ C   99----------+
+<A NAME="0390_X"></A><A HREF="ifcsum_c.htm#0390">0390</A>   <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1           |
+<A NAME="0400_X"></A><A HREF="ifcsum_c.htm#0400">0400</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME="0410_X"></A><A HREF="ifcsum_c.htm#0410">0410</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9-----------+
+
+<A NAME="0420_X"></A><A HREF="ifcsum_c.htm#0420">0420</A>       ----- Segment group 9  ------------------ C   9-----------+
+<A NAME="0430_X"></A><A HREF="ifcsum_c.htm#0430">0430</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME="0440_X"></A><A HREF="ifcsum_c.htm#0440">0440</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME="0450_X"></A><A HREF="ifcsum_c.htm#0450">0450</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9           |
+                                                                     |
+<A NAME="0460_X"></A><A HREF="ifcsum_c.htm#0460">0460</A>       ----- Segment group 10 ------------------ C   9----------+|
+<A NAME="0470_X"></A><A HREF="ifcsum_c.htm#0470">0470</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME="0480_X"></A><A HREF="ifcsum_c.htm#0480">0480</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+<A NAME="0490_X"></A><A HREF="ifcsum_c.htm#0490">0490</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   9           |
+<A NAME="0500_X"></A><A HREF="ifcsum_c.htm#0500">0500</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+                                                                     |
+<A NAME="0510_X"></A><A HREF="ifcsum_c.htm#0510">0510</A>       ----- Segment group 11 ------------------ C   9----------+|
+<A NAME="0520_X"></A><A HREF="ifcsum_c.htm#0520">0520</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1          ||
+<A NAME="0530_X"></A><A HREF="ifcsum_c.htm#0530">0530</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1----------+|
+                                                                     |
+<A NAME="0540_X"></A><A HREF="ifcsum_c.htm#0540">0540</A>       ----- Segment group 12 ------------------ C   9----------+|
+<A NAME="0550_X"></A><A HREF="ifcsum_c.htm#0550">0550</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                M   1          ||
+<A NAME="0560_X"></A><A HREF="ifcsum_c.htm#0560">0560</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1----------+|
+                                                                     |
+<A NAME="0570_X"></A><A HREF="ifcsum_c.htm#0570">0570</A>       ----- Segment group 13 ------------------ C   9----------+|
+<A NAME="0580_X"></A><A HREF="ifcsum_c.htm#0580">0580</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME="0590_X"></A><A HREF="ifcsum_c.htm#0590">0590</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------+|
+                                                                     |
+<A NAME="0600_X"></A><A HREF="ifcsum_c.htm#0600">0600</A>       ----- Segment group 14 ------------------ C   99---------+|
+<A NAME="0610_X"></A><A HREF="ifcsum_c.htm#0610">0610</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1          ||
+<A NAME="0620_X"></A><A HREF="ifcsum_c.htm#0620">0620</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+<A NAME="0630_X"></A><A HREF="ifcsum_c.htm#0630">0630</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1----------+|
+                                                                     |
+<A NAME="0640_X"></A><A HREF="ifcsum_c.htm#0640">0640</A>       ----- Segment group 15 ------------------ C   99---------+|
+<A NAME="0650_X"></A><A HREF="ifcsum_c.htm#0650">0650</A>   <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1          ||
+<A NAME="0660_X"></A><A HREF="ifcsum_c.htm#0660">0660</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME="0670_X"></A><A HREF="ifcsum_c.htm#0670">0670</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME="0680_X"></A><A HREF="ifcsum_c.htm#0680">0680</A>       ----- Segment group 16 ------------------ C   9----------+|
+<A NAME="0690_X"></A><A HREF="ifcsum_c.htm#0690">0690</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="0700_X"></A><A HREF="ifcsum_c.htm#0700">0700</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="0710_X"></A><A HREF="ifcsum_c.htm#0710">0710</A>       ----- Segment group 17 ------------------ C   9----------+|
+<A NAME="0720_X"></A><A HREF="ifcsum_c.htm#0720">0720</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME="0730_X"></A><A HREF="ifcsum_c.htm#0730">0730</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+                                                                    ||
+<A NAME="0740_X"></A><A HREF="ifcsum_c.htm#0740">0740</A>       ----- Segment group 18 ------------------ C   9---------+||
+<A NAME="0750_X"></A><A HREF="ifcsum_c.htm#0750">0750</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="0760_X"></A><A HREF="ifcsum_c.htm#0760">0760</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+||
+                                                                    ||
+<A NAME="0770_X"></A><A HREF="ifcsum_c.htm#0770">0770</A>       ----- Segment group 19 ------------------ C   9---------+||
+<A NAME="0780_X"></A><A HREF="ifcsum_c.htm#0780">0780</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME="0790_X"></A><A HREF="ifcsum_c.htm#0790">0790</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME="0800_X"></A><A HREF="ifcsum_c.htm#0800">0800</A>       ----- Segment group 20 ------------------ C   9---------+||
+<A NAME="0810_X"></A><A HREF="ifcsum_c.htm#0810">0810</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1         |||
+<A NAME="0820_X"></A><A HREF="ifcsum_c.htm#0820">0820</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="0830_X"></A><A HREF="ifcsum_c.htm#0830">0830</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1         |||
+<A NAME="0840_X"></A><A HREF="ifcsum_c.htm#0840">0840</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1         |||
+<A NAME="0850_X"></A><A HREF="ifcsum_c.htm#0850">0850</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME="0860_X"></A><A HREF="ifcsum_c.htm#0860">0860</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME="0870_X"></A><A HREF="ifcsum_c.htm#0870">0870</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9---------+||
+                                                                    ||
+<A NAME="0880_X"></A><A HREF="ifcsum_c.htm#0880">0880</A>       ----- Segment group 21 ------------------ C   9---------+||
+<A NAME="0890_X"></A><A HREF="ifcsum_c.htm#0890">0890</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="0900_X"></A><A HREF="ifcsum_c.htm#0900">0900</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+++
+
+<A NAME="0910_X"></A><A HREF="ifcsum_c.htm#0910">0910</A>       ----- Segment group 22 ------------------ C   9999--------+
+<A NAME="0920_X"></A><A HREF="ifcsum_c.htm#0920">0920</A>   <A HREF="../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME="0930_X"></A><A HREF="ifcsum_c.htm#0930">0930</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1           |
+<A NAME="0940_X"></A><A HREF="ifcsum_c.htm#0940">0940</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       C   1           |
+<A NAME="0950_X"></A><A HREF="ifcsum_c.htm#0950">0950</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1           |
+<A NAME="0960_X"></A><A HREF="ifcsum_c.htm#0960">0960</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME="0970_X"></A><A HREF="ifcsum_c.htm#0970">0970</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME="0980_X"></A><A HREF="ifcsum_c.htm#0980">0980</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   9           |
+<A NAME="0990_X"></A><A HREF="ifcsum_c.htm#0990">0990</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          C   9           |
+<A NAME="1000_X"></A><A HREF="ifcsum_c.htm#1000">1000</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME="1010_X"></A><A HREF="ifcsum_c.htm#1010">1010</A>   <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1           |
+<A NAME="1020_X"></A><A HREF="ifcsum_c.htm#1020">1020</A>   <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature                               C   1           |
+<A NAME="1030_X"></A><A HREF="ifcsum_c.htm#1030">1030</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME="1040_X"></A><A HREF="ifcsum_c.htm#1040">1040</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME="1050_X"></A><A HREF="ifcsum_c.htm#1050">1050</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+                                                                     |
+<A NAME="1060_X"></A><A HREF="ifcsum_c.htm#1060">1060</A>       ----- Segment group 23 ------------------ C   99---------+|
+<A NAME="1070_X"></A><A HREF="ifcsum_c.htm#1070">1070</A>   <A HREF="../trsd/trsdeqa.htm">EQA</A> Attached equipment                        M   1          ||
+<A NAME="1080_X"></A><A HREF="ifcsum_c.htm#1080">1080</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1----------+|
+                                                                     |
+<A NAME="1090_X"></A><A HREF="ifcsum_c.htm#1090">1090</A>       ----- Segment group 24 ------------------ C   99---------+|
+<A NAME="1100_X"></A><A HREF="ifcsum_c.htm#1100">1100</A>   <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME="1110_X"></A><A HREF="ifcsum_c.htm#1110">1110</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME="1120_X"></A><A HREF="ifcsum_c.htm#1120">1120</A>       ----- Segment group 25 ------------------ M   1---------+||
+<A NAME="1130_X"></A><A HREF="ifcsum_c.htm#1130">1130</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="1140_X"></A><A HREF="ifcsum_c.htm#1140">1140</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+++
+
+<A NAME="1150_X"></A><A HREF="ifcsum_c.htm#1150">1150</A>       ----- Segment group 26 ------------------ C   9999--------+
+<A NAME="1160_X"></A><A HREF="ifcsum_c.htm#1160">1160</A>   <A HREF="../trsd/trsdcni.htm">CNI</A> Consignment information                   M   1           |
+                                                                     |
+<A NAME="1170_X"></A><A HREF="ifcsum_c.htm#1170">1170</A>       ----- Segment group 27 ------------------ C   9----------+|
+<A NAME="1180_X"></A><A HREF="ifcsum_c.htm#1180">1180</A>   <A HREF="../trsd/trsdsgp.htm">SGP</A> Split goods placement                     M   1          ||
+                                                                    ||
+<A NAME="1190_X"></A><A HREF="ifcsum_c.htm#1190">1190</A>       ----- Segment group 28 ------------------ C   9---------+||
+<A NAME="1200_X"></A><A HREF="ifcsum_c.htm#1200">1200</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1         |||
+<A NAME="1210_X"></A><A HREF="ifcsum_c.htm#1210">1210</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------++|
+                                                                     |
+<A NAME="1220_X"></A><A HREF="ifcsum_c.htm#1220">1220</A>       ----- Segment group 29 ------------------ C   9----------+|
+<A NAME="1230_X"></A><A HREF="ifcsum_c.htm#1230">1230</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       M   1          ||
+                                                                    ||
+<A NAME="1240_X"></A><A HREF="ifcsum_c.htm#1240">1240</A>       ----- Segment group 30 ------------------ C   9---------+||
+<A NAME="1250_X"></A><A HREF="ifcsum_c.htm#1250">1250</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1         |||
+<A NAME="1260_X"></A><A HREF="ifcsum_c.htm#1260">1260</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------++|
+<A NAME="1270_X"></A><A HREF="ifcsum_c.htm#1270">1270</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME="1280_X"></A><A HREF="ifcsum_c.htm#1280">1280</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+<A NAME="1290_X"></A><A HREF="ifcsum_c.htm#1290">1290</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME="1300_X"></A><A HREF="ifcsum_c.htm#1300">1300</A>   <A HREF="../trsd/trsdcnt.htm">CNT</A> Control total                             C   9           |
+<A NAME="1310_X"></A><A HREF="ifcsum_c.htm#1310">1310</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9           |
+<A NAME="1320_X"></A><A HREF="ifcsum_c.htm#1320">1320</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   9           |
+<A NAME="1330_X"></A><A HREF="ifcsum_c.htm#1330">1330</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+<A NAME="1340_X"></A><A HREF="ifcsum_c.htm#1340">1340</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   99          |
+<A NAME="1350_X"></A><A HREF="ifcsum_c.htm#1350">1350</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+<A NAME="1360_X"></A><A HREF="ifcsum_c.htm#1360">1360</A>   <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo                           C   9           |
+                                                                     |
+<A NAME="1370_X"></A><A HREF="ifcsum_c.htm#1370">1370</A>       ----- Segment group 31 ------------------ C   99---------+|
+<A NAME="1380_X"></A><A HREF="ifcsum_c.htm#1380">1380</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME="1390_X"></A><A HREF="ifcsum_c.htm#1390">1390</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="1400_X"></A><A HREF="ifcsum_c.htm#1400">1400</A>       ----- Segment group 32 ------------------ C   2----------+|
+<A NAME="1410_X"></A><A HREF="ifcsum_c.htm#1410">1410</A>   <A HREF="../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport            M   1          ||
+<A NAME="1420_X"></A><A HREF="ifcsum_c.htm#1420">1420</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9----------+|
+                                                                     |
+<A NAME="1430_X"></A><A HREF="ifcsum_c.htm#1430">1430</A>       ----- Segment group 33 ------------------ C   999--------+|
+<A NAME="1440_X"></A><A HREF="ifcsum_c.htm#1440">1440</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="1450_X"></A><A HREF="ifcsum_c.htm#1450">1450</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="1460_X"></A><A HREF="ifcsum_c.htm#1460">1460</A>       ----- Segment group 34 ------------------ C   9----------+|
+<A NAME="1470_X"></A><A HREF="ifcsum_c.htm#1470">1470</A>   <A HREF="../trsd/trsdgor.htm">GOR</A> Governmental requirements                 M   1          ||
+<A NAME="1480_X"></A><A HREF="ifcsum_c.htm#1480">1480</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME="1490_X"></A><A HREF="ifcsum_c.htm#1490">1490</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME="1500_X"></A><A HREF="ifcsum_c.htm#1500">1500</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   9          ||
+<A NAME="1510_X"></A><A HREF="ifcsum_c.htm#1510">1510</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME="1520_X"></A><A HREF="ifcsum_c.htm#1520">1520</A>       ----- Segment group 35 ------------------ C   9---------+||
+<A NAME="1530_X"></A><A HREF="ifcsum_c.htm#1530">1530</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME="1540_X"></A><A HREF="ifcsum_c.htm#1540">1540</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------++|
+                                                                     |
+<A NAME="1550_X"></A><A HREF="ifcsum_c.htm#1550">1550</A>       ----- Segment group 36 ------------------ C   9----------+|
+<A NAME="1560_X"></A><A HREF="ifcsum_c.htm#1560">1560</A>   <A HREF="../trsd/trsdcpi.htm">CPI</A> Charge payment instructions               M   1          ||
+<A NAME="1570_X"></A><A HREF="ifcsum_c.htm#1570">1570</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   99         ||
+<A NAME="1580_X"></A><A HREF="ifcsum_c.htm#1580">1580</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME="1590_X"></A><A HREF="ifcsum_c.htm#1590">1590</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME="1600_X"></A><A HREF="ifcsum_c.htm#1600">1600</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9----------+|
+                                                                     |
+<A NAME="1610_X"></A><A HREF="ifcsum_c.htm#1610">1610</A>       ----- Segment group 37 ------------------ C   99---------+|
+<A NAME="1620_X"></A><A HREF="ifcsum_c.htm#1620">1620</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1          ||
+<A NAME="1630_X"></A><A HREF="ifcsum_c.htm#1630">1630</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+<A NAME="1640_X"></A><A HREF="ifcsum_c.htm#1640">1640</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   1          ||
+<A NAME="1650_X"></A><A HREF="ifcsum_c.htm#1650">1650</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME="1660_X"></A><A HREF="ifcsum_c.htm#1660">1660</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1          ||
+<A NAME="1670_X"></A><A HREF="ifcsum_c.htm#1670">1670</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1          ||
+<A NAME="1680_X"></A><A HREF="ifcsum_c.htm#1680">1680</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1          ||
+<A NAME="1690_X"></A><A HREF="ifcsum_c.htm#1690">1690</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+<A NAME="1700_X"></A><A HREF="ifcsum_c.htm#1700">1700</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9----------+|
+                                                                     |
+<A NAME="1710_X"></A><A HREF="ifcsum_c.htm#1710">1710</A>       ----- Segment group 38 ------------------ C   99---------+|
+<A NAME="1720_X"></A><A HREF="ifcsum_c.htm#1720">1720</A>   <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1          ||
+<A NAME="1730_X"></A><A HREF="ifcsum_c.htm#1730">1730</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME="1740_X"></A><A HREF="ifcsum_c.htm#1740">1740</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME="1750_X"></A><A HREF="ifcsum_c.htm#1750">1750</A>       ----- Segment group 39 ------------------ C   99---------+|
+<A NAME="1760_X"></A><A HREF="ifcsum_c.htm#1760">1760</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+<A NAME="1770_X"></A><A HREF="ifcsum_c.htm#1770">1770</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME="1780_X"></A><A HREF="ifcsum_c.htm#1780">1780</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9          ||
+                                                                    ||
+<A NAME="1790_X"></A><A HREF="ifcsum_c.htm#1790">1790</A>       ----- Segment group 40 ------------------ C   99--------+||
+<A NAME="1800_X"></A><A HREF="ifcsum_c.htm#1800">1800</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME="1810_X"></A><A HREF="ifcsum_c.htm#1810">1810</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="1820_X"></A><A HREF="ifcsum_c.htm#1820">1820</A>       ----- Segment group 41 ------------------ C   9---------+||
+<A NAME="1830_X"></A><A HREF="ifcsum_c.htm#1830">1830</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="1840_X"></A><A HREF="ifcsum_c.htm#1840">1840</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME="1850_X"></A><A HREF="ifcsum_c.htm#1850">1850</A>       ----- Segment group 42 ------------------ C   99--------+||
+<A NAME="1860_X"></A><A HREF="ifcsum_c.htm#1860">1860</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1         |||
+<A NAME="1870_X"></A><A HREF="ifcsum_c.htm#1870">1870</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME="1880_X"></A><A HREF="ifcsum_c.htm#1880">1880</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1---------+||
+                                                                    ||
+<A NAME="1890_X"></A><A HREF="ifcsum_c.htm#1890">1890</A>       ----- Segment group 43 ------------------ C   99--------+||
+<A NAME="1900_X"></A><A HREF="ifcsum_c.htm#1900">1900</A>   <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1         |||
+<A NAME="1910_X"></A><A HREF="ifcsum_c.htm#1910">1910</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1         |||
+<A NAME="1920_X"></A><A HREF="ifcsum_c.htm#1920">1920</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------++|
+                                                                     |
+<A NAME="1930_X"></A><A HREF="ifcsum_c.htm#1930">1930</A>       ----- Segment group 44 ------------------ C   99---------+|
+<A NAME="1940_X"></A><A HREF="ifcsum_c.htm#1940">1940</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME="1950_X"></A><A HREF="ifcsum_c.htm#1950">1950</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME="1960_X"></A><A HREF="ifcsum_c.htm#1960">1960</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+                                                                    ||
+<A NAME="1970_X"></A><A HREF="ifcsum_c.htm#1970">1970</A>       ----- Segment group 45 ------------------ C   9---------+||
+<A NAME="1980_X"></A><A HREF="ifcsum_c.htm#1980">1980</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="1990_X"></A><A HREF="ifcsum_c.htm#1990">1990</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+||
+                                                                    ||
+<A NAME="2000_X"></A><A HREF="ifcsum_c.htm#2000">2000</A>       ----- Segment group 46 ------------------ C   9---------+||
+<A NAME="2010_X"></A><A HREF="ifcsum_c.htm#2010">2010</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME="2020_X"></A><A HREF="ifcsum_c.htm#2020">2020</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME="2030_X"></A><A HREF="ifcsum_c.htm#2030">2030</A>       ----- Segment group 47 ------------------ C   99--------+||
+<A NAME="2040_X"></A><A HREF="ifcsum_c.htm#2040">2040</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1         |||
+<A NAME="2050_X"></A><A HREF="ifcsum_c.htm#2050">2050</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="2060_X"></A><A HREF="ifcsum_c.htm#2060">2060</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1         |||
+<A NAME="2070_X"></A><A HREF="ifcsum_c.htm#2070">2070</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1         |||
+<A NAME="2080_X"></A><A HREF="ifcsum_c.htm#2080">2080</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME="2090_X"></A><A HREF="ifcsum_c.htm#2090">2090</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME="2100_X"></A><A HREF="ifcsum_c.htm#2100">2100</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9---------+||
+                                                                    ||
+<A NAME="2110_X"></A><A HREF="ifcsum_c.htm#2110">2110</A>       ----- Segment group 48 ------------------ C   9---------+||
+<A NAME="2120_X"></A><A HREF="ifcsum_c.htm#2120">2120</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="2130_X"></A><A HREF="ifcsum_c.htm#2130">2130</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="2140_X"></A><A HREF="ifcsum_c.htm#2140">2140</A>       ----- Segment group 49 ------------------ C   9---------+||
+<A NAME="2150_X"></A><A HREF="ifcsum_c.htm#2150">2150</A>   <A HREF="../trsd/trsdcpi.htm">CPI</A> Charge payment instructions               M   1         |||
+<A NAME="2160_X"></A><A HREF="ifcsum_c.htm#2160">2160</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   99        |||
+<A NAME="2170_X"></A><A HREF="ifcsum_c.htm#2170">2170</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="2180_X"></A><A HREF="ifcsum_c.htm#2180">2180</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME="2190_X"></A><A HREF="ifcsum_c.htm#2190">2190</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9---------+||
+                                                                    ||
+<A NAME="2200_X"></A><A HREF="ifcsum_c.htm#2200">2200</A>       ----- Segment group 50 ------------------ C   99--------+||
+<A NAME="2210_X"></A><A HREF="ifcsum_c.htm#2210">2210</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            M   1         |||
+<A NAME="2220_X"></A><A HREF="ifcsum_c.htm#2220">2220</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   1         |||
+<A NAME="2230_X"></A><A HREF="ifcsum_c.htm#2230">2230</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1         |||
+<A NAME="2240_X"></A><A HREF="ifcsum_c.htm#2240">2240</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       C   1         |||
+<A NAME="2250_X"></A><A HREF="ifcsum_c.htm#2250">2250</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------++|
+                                                                     |
+<A NAME="2260_X"></A><A HREF="ifcsum_c.htm#2260">2260</A>       ----- Segment group 51 ------------------ C   999--------+|
+<A NAME="2270_X"></A><A HREF="ifcsum_c.htm#2270">2270</A>   <A HREF="../trsd/trsdgid.htm">GID</A> Goods item details                        M   1          ||
+<A NAME="2280_X"></A><A HREF="ifcsum_c.htm#2280">2280</A>   <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1          ||
+<A NAME="2290_X"></A><A HREF="ifcsum_c.htm#2290">2290</A>   <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature                               C   1          ||
+<A NAME="2300_X"></A><A HREF="ifcsum_c.htm#2300">2300</A>   <A HREF="../trsd/trsdrng.htm">RNG</A> Range details                             C   1          ||
+<A NAME="2310_X"></A><A HREF="ifcsum_c.htm#2310">2310</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1          ||
+<A NAME="2320_X"></A><A HREF="ifcsum_c.htm#2320">2320</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME="2330_X"></A><A HREF="ifcsum_c.htm#2330">2330</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+<A NAME="2340_X"></A><A HREF="ifcsum_c.htm#2340">2340</A>   <A HREF="../trsd/trsdpia.htm">PIA</A> Additional product id                     C   9          ||
+<A NAME="2350_X"></A><A HREF="ifcsum_c.htm#2350">2350</A>   <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   99         ||
+<A NAME="2360_X"></A><A HREF="ifcsum_c.htm#2360">2360</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME="2370_X"></A><A HREF="ifcsum_c.htm#2370">2370</A>       ----- Segment group 52 ------------------ C   9---------+||
+<A NAME="2380_X"></A><A HREF="ifcsum_c.htm#2380">2380</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME="2390_X"></A><A HREF="ifcsum_c.htm#2390">2390</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+<A NAME="2400_X"></A><A HREF="ifcsum_c.htm#2400">2400</A>   <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo                           C   9          ||
+                                                                    ||
+<A NAME="2410_X"></A><A HREF="ifcsum_c.htm#2410">2410</A>       ----- Segment group 53 ------------------ C   99--------+||
+<A NAME="2420_X"></A><A HREF="ifcsum_c.htm#2420">2420</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1         |||
+<A NAME="2430_X"></A><A HREF="ifcsum_c.htm#2430">2430</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------+||
+                                                                    ||
+<A NAME="2440_X"></A><A HREF="ifcsum_c.htm#2440">2440</A>       ----- Segment group 54 ------------------ C   99--------+||
+<A NAME="2450_X"></A><A HREF="ifcsum_c.htm#2450">2450</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                M   1         |||
+<A NAME="2460_X"></A><A HREF="ifcsum_c.htm#2460">2460</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------+||
+                                                                    ||
+<A NAME="2470_X"></A><A HREF="ifcsum_c.htm#2470">2470</A>       ----- Segment group 55 ------------------ C   9---------+||
+<A NAME="2480_X"></A><A HREF="ifcsum_c.htm#2480">2480</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME="2490_X"></A><A HREF="ifcsum_c.htm#2490">2490</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="2500_X"></A><A HREF="ifcsum_c.htm#2500">2500</A>       ----- Segment group 56 ------------------ C   999-------+||
+<A NAME="2510_X"></A><A HREF="ifcsum_c.htm#2510">2510</A>   <A HREF="../trsd/trsdpci.htm">PCI</A> Package identification                    M   1         |||
+<A NAME="2520_X"></A><A HREF="ifcsum_c.htm#2520">2520</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   1         |||
+<A NAME="2530_X"></A><A HREF="ifcsum_c.htm#2530">2530</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1         |||
+<A NAME="2540_X"></A><A HREF="ifcsum_c.htm#2540">2540</A>   <A HREF="../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9999      |||
+<A NAME="2550_X"></A><A HREF="ifcsum_c.htm#2550">2550</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   9         |||
+<A NAME="2560_X"></A><A HREF="ifcsum_c.htm#2560">2560</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                C   1         |||
+<A NAME="2570_X"></A><A HREF="ifcsum_c.htm#2570">2570</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------+||
+                                                                    ||
+<A NAME="2580_X"></A><A HREF="ifcsum_c.htm#2580">2580</A>       ----- Segment group 57 ------------------ C   9---------+||
+<A NAME="2590_X"></A><A HREF="ifcsum_c.htm#2590">2590</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME="2600_X"></A><A HREF="ifcsum_c.htm#2600">2600</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME="2610_X"></A><A HREF="ifcsum_c.htm#2610">2610</A>       ----- Segment group 58 ------------------ C   9---------+||
+<A NAME="2620_X"></A><A HREF="ifcsum_c.htm#2620">2620</A>   <A HREF="../trsd/trsdgor.htm">GOR</A> Governmental requirements                 M   1         |||
+<A NAME="2630_X"></A><A HREF="ifcsum_c.htm#2630">2630</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME="2640_X"></A><A HREF="ifcsum_c.htm#2640">2640</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME="2650_X"></A><A HREF="ifcsum_c.htm#2650">2650</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   9         |||
+<A NAME="2660_X"></A><A HREF="ifcsum_c.htm#2660">2660</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+                                                                   |||
+<A NAME="2670_X"></A><A HREF="ifcsum_c.htm#2670">2670</A>       ----- Segment group 59 ------------------ C   9--------+|||
+<A NAME="2680_X"></A><A HREF="ifcsum_c.htm#2680">2680</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1        ||||
+<A NAME="2690_X"></A><A HREF="ifcsum_c.htm#2690">2690</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1--------++||
+                                                                    ||
+<A NAME="2700_X"></A><A HREF="ifcsum_c.htm#2700">2700</A>       ----- Segment group 60 ------------------ C   9---------+||
+<A NAME="2710_X"></A><A HREF="ifcsum_c.htm#2710">2710</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       M   1         |||
+                                                                   |||
+<A NAME="2720_X"></A><A HREF="ifcsum_c.htm#2720">2720</A>       ----- Segment group 61 ------------------ C   9--------+|||
+<A NAME="2730_X"></A><A HREF="ifcsum_c.htm#2730">2730</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME="2740_X"></A><A HREF="ifcsum_c.htm#2740">2740</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1--------++||
+                                                                    ||
+<A NAME="2750_X"></A><A HREF="ifcsum_c.htm#2750">2750</A>       ----- Segment group 62 ------------------ C   999-------+||
+<A NAME="2760_X"></A><A HREF="ifcsum_c.htm#2760">2760</A>   <A HREF="../trsd/trsdsgp.htm">SGP</A> Split goods placement                     M   1         |||
+<A NAME="2770_X"></A><A HREF="ifcsum_c.htm#2770">2770</A>   <A HREF="../trsd/trsdseq.htm">SEQ</A> Sequence details                          C   1         |||
+                                                                   |||
+<A NAME="2780_X"></A><A HREF="ifcsum_c.htm#2780">2780</A>       ----- Segment group 63 ------------------ C   9--------+|||
+<A NAME="2790_X"></A><A HREF="ifcsum_c.htm#2790">2790</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME="2800_X"></A><A HREF="ifcsum_c.htm#2800">2800</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1--------++||
+                                                                    ||
+<A NAME="2810_X"></A><A HREF="ifcsum_c.htm#2810">2810</A>       ----- Segment group 64 ------------------ C   99--------+||
+<A NAME="2820_X"></A><A HREF="ifcsum_c.htm#2820">2820</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1         |||
+<A NAME="2830_X"></A><A HREF="ifcsum_c.htm#2830">2830</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="2840_X"></A><A HREF="ifcsum_c.htm#2840">2840</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1         |||
+<A NAME="2850_X"></A><A HREF="ifcsum_c.htm#2850">2850</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1         |||
+<A NAME="2860_X"></A><A HREF="ifcsum_c.htm#2860">2860</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME="2870_X"></A><A HREF="ifcsum_c.htm#2870">2870</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME="2880_X"></A><A HREF="ifcsum_c.htm#2880">2880</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9         |||
+<A NAME="2890_X"></A><A HREF="ifcsum_c.htm#2890">2890</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9---------+||
+                                                                    ||
+<A NAME="2900_X"></A><A HREF="ifcsum_c.htm#2900">2900</A>       ----- Segment group 65 ------------------ C   99--------+||
+<A NAME="2910_X"></A><A HREF="ifcsum_c.htm#2910">2910</A>   <A HREF="../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1         |||
+<A NAME="2920_X"></A><A HREF="ifcsum_c.htm#2920">2920</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1         |||
+<A NAME="2930_X"></A><A HREF="ifcsum_c.htm#2930">2930</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------+||
+                                                                    ||
+<A NAME="2940_X"></A><A HREF="ifcsum_c.htm#2940">2940</A>       ----- Segment group 66 ------------------ C   99--------+||
+<A NAME="2950_X"></A><A HREF="ifcsum_c.htm#2950">2950</A>   <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1         |||
+<A NAME="2960_X"></A><A HREF="ifcsum_c.htm#2960">2960</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+                                                                   |||
+<A NAME="2970_X"></A><A HREF="ifcsum_c.htm#2970">2970</A>       ----- Segment group 67 ------------------ C   9--------+|||
+<A NAME="2980_X"></A><A HREF="ifcsum_c.htm#2980">2980</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME="2990_X"></A><A HREF="ifcsum_c.htm#2990">2990</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9--------+|||
+                                                                   |||
+<A NAME="3000_X"></A><A HREF="ifcsum_c.htm#3000">3000</A>       ----- Segment group 68 ------------------ C   9--------+|||
+<A NAME="3010_X"></A><A HREF="ifcsum_c.htm#3010">3010</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME="3020_X"></A><A HREF="ifcsum_c.htm#3020">3020</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1--------+|||
+                                                                   |||
+<A NAME="3030_X"></A><A HREF="ifcsum_c.htm#3030">3030</A>       ----- Segment group 69 ------------------ C   999------+|||
+<A NAME="3040_X"></A><A HREF="ifcsum_c.htm#3040">3040</A>   <A HREF="../trsd/trsdsgp.htm">SGP</A> Split goods placement                     M   1        ||||
+                                                                  ||||
+<A NAME="3050_X"></A><A HREF="ifcsum_c.htm#3050">3050</A>       ----- Segment group 70 ------------------ C   9-------+||||
+<A NAME="3060_X"></A><A HREF="ifcsum_c.htm#3060">3060</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1       |||||
+<A NAME="3070_X"></A><A HREF="ifcsum_c.htm#3070">3070</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1-------++++|
+                                                                     |
+<A NAME="3080_X"></A><A HREF="ifcsum_c.htm#3080">3080</A>       ----- Segment group 71 ------------------ C   999--------+|
+<A NAME="3090_X"></A><A HREF="ifcsum_c.htm#3090">3090</A>   <A HREF="../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1          ||
+<A NAME="3100_X"></A><A HREF="ifcsum_c.htm#3100">3100</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1          ||
+<A NAME="3110_X"></A><A HREF="ifcsum_c.htm#3110">3110</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1          ||
+<A NAME="3120_X"></A><A HREF="ifcsum_c.htm#3120">3120</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+<A NAME="3130_X"></A><A HREF="ifcsum_c.htm#3130">3130</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                C   9          ||
+<A NAME="3140_X"></A><A HREF="ifcsum_c.htm#3140">3140</A>   <A HREF="../trsd/trsdsel.htm">SEL</A> Seal number                               C   99         ||
+<A NAME="3150_X"></A><A HREF="ifcsum_c.htm#3150">3150</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       C   9          ||
+<A NAME="3160_X"></A><A HREF="ifcsum_c.htm#3160">3160</A>   <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1          ||
+<A NAME="3170_X"></A><A HREF="ifcsum_c.htm#3170">3170</A>   <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature                               C   1          ||
+<A NAME="3180_X"></A><A HREF="ifcsum_c.htm#3180">3180</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME="3190_X"></A><A HREF="ifcsum_c.htm#3190">3190</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9          ||
+                                                                    ||
+<A NAME="3200_X"></A><A HREF="ifcsum_c.htm#3200">3200</A>       ----- Segment group 72 ------------------ C   99--------+||
+<A NAME="3210_X"></A><A HREF="ifcsum_c.htm#3210">3210</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  M   1         |||
+<A NAME="3220_X"></A><A HREF="ifcsum_c.htm#3220">3220</A>   <A HREF="../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME="3230_X"></A><A HREF="ifcsum_c.htm#3230">3230</A>   <A HREF="../trsd/trsdpri.htm">PRI</A> Price details                             C   1         |||
+<A NAME="3240_X"></A><A HREF="ifcsum_c.htm#3240">3240</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1         |||
+<A NAME="3250_X"></A><A HREF="ifcsum_c.htm#3250">3250</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME="3260_X"></A><A HREF="ifcsum_c.htm#3260">3260</A>   <A HREF="../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME="3270_X"></A><A HREF="ifcsum_c.htm#3270">3270</A>   <A HREF="../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9---------+||
+                                                                    ||
+<A NAME="3280_X"></A><A HREF="ifcsum_c.htm#3280">3280</A>       ----- Segment group 73 ------------------ C   9---------+||
+<A NAME="3290_X"></A><A HREF="ifcsum_c.htm#3290">3290</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME="3300_X"></A><A HREF="ifcsum_c.htm#3300">3300</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME="3310_X"></A><A HREF="ifcsum_c.htm#3310">3310</A>       ----- Segment group 74 ------------------ C   99--------+||
+<A NAME="3320_X"></A><A HREF="ifcsum_c.htm#3320">3320</A>   <A HREF="../trsd/trsdeqa.htm">EQA</A> Attached equipment                        M   1         |||
+<A NAME="3330_X"></A><A HREF="ifcsum_c.htm#3330">3330</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------+||
+                                                                    ||
+<A NAME="3340_X"></A><A HREF="ifcsum_c.htm#3340">3340</A>       ----- Segment group 75 ------------------ C   99--------+||
+<A NAME="3350_X"></A><A HREF="ifcsum_c.htm#3350">3350</A>   <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1         |||
+<A NAME="3360_X"></A><A HREF="ifcsum_c.htm#3360">3360</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+                                                                   |||
+<A NAME="3370_X"></A><A HREF="ifcsum_c.htm#3370">3370</A>       ----- Segment group 76 ------------------ C   9--------+|||
+<A NAME="3380_X"></A><A HREF="ifcsum_c.htm#3380">3380</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME="3390_X"></A><A HREF="ifcsum_c.htm#3390">3390</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9--------++++
+<A NAME="3400_X"></A><A HREF="ifcsum_c.htm#3400">3400</A>   <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P><P>    <CENTER><FONT SIZE="-1" COLOR="#0000BD" FACE="arial, Helvetica"><A HREF="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <BR> <BR> <A HREF="http://www.unece.org"> UN Economic Commission for Europe</A><BR> Palais des Nations, CH-1211 Geneva 10, Switzerland <BR> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <A HREF="mailto:TradeMaster@unece.org">TradeMaster@unece.org</A><BR><BR><A HREF="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</A></BR></BR></BR></BR></BR></BR></FONT></CENTER></P></P></P></P></P></P></BODY></PRE></HTML>

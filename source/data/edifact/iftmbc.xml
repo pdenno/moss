@@ -1,0 +1,803 @@
+<?xml version="1.0"?>
+<HTML><HEAD><META HTTP-EQUIV="Author" CONTENT="Claudio; Meza, e-Business Team"><META HTTP-EQUIV="Description" CONTENT="United Nations EDIFACT Directories on the WWW"><META HTTP-EQUIV="Keywords" CONTENT="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport"><TITLE>UN/EDIFACT Message  IFTMBC Release: 05B</TITLE></META></META></META></HEAD>
+<PRE><BODY><TABLE WIDTH="460" BORDER="0"><TR><TD ALIGN="center" VALIGN="top"><BR>    <FONT SIZE="+1" COLOR="000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>    United Nations Directories <BR>for Electronic Data Interchange for<BR>     Administration, Commerce and Transport</BR></BR></B></FONT><BR><BR><IMG SRC="../pictures/unlog1.gif" WIDTH="142" HEIGHT="116" BORDER="0"> <BR><FONT SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><B>UN/EDIFACT</B></FONT>
+ </BR></IMG></BR></BR></BR></TD></TR></TABLE>
+<P><P>
+
+
+
+
+                                           Message Type : IFTMBC
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 8
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+                     Booking confirmation message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+       3.2   Message terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Booking
+       confirmation message (IFTMBC) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+       This paper provides the definition of the Booking Confirmation
+       Message to be used in fulfilling the requirements of trading
+       partners in the  transport chain worldwide, in the interchange
+       of cargo and transport related information using Electronic
+       Data Interchange (EDI).
+       
+       This message is a single consignment based message, being
+       aligned with other single consignment based messages such as
+       the other two booking messages (IFTMBP and IFTMBF), the
+       instruction messages (IFTMIN and IFTMCS) and the Arrival Notice
+       Message (IFTMAN).
+       The single consignment based messages can be used by all modes
+       of transport for the forwarding and transport of goods from any
+       origin to any destination, regardless of route or prevailing
+       commercial practice.
+       These messages are suitable for the arrangement of the
+       transport of goods between all parties to the movement of the
+       consignment (including the consignor/shipper and consignee as
+       well as the forwarders, brokers, and carriers involved) as well
+       as providing the information necessary to perform that
+       transport and delivery of the goods.
+       They should be used in the same way by each mode of transport
+       when the requirements are common even if functionally similar
+       information is known by different names.
+
+1.1    Functional definition
+
+       A message from the party providing forwarding and/or transport
+       services to the party booking those services giving the
+       confirmation information to the booking of the consignment
+       concerned. A confirmation might read that the booking of a
+       consignment is accepted, pending, conditionally accepted or
+       rejected.
+       
+       The conditions under which requested services take place may be
+       given in this message.
+       
+       This message can also be used between vessel operators, vessel
+       sharing partners and cargo receiving and handling facilities
+       such as marine terminals, inland receiving depots, rail ramps
+       and truck terminals to confirm cargo particulars and equipment
+       requirements of the transport provider to the service provider
+       responsible for dispatching empty equipment and receiving the
+       cargo.
+
+1.2    Field of application
+
+       The Booking confirmation message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       The message can be used whenever a confirmation of the booking
+       of a consignment is deemed necessary as an answer to a booking
+       provisional or booking firm message concerning a certain
+       consignment. It can also be used to confirm cargo particulars
+       and equipment requirements.
+       
+       The use of a Booking Confirmation Message is not compulsory.
+       
+       - A consignment may contain several goods items.
+       
+       - Goods items may or may not be containerized.
+       
+       - A goods item may be transported in one or more containers,
+       and a single container may contain one or more goods items.
+       
+       - One goods item may be related to one or more customs tariff
+       codes.
+       
+       - Goods items related to one customs tariff code may be carried
+       in one or more containers.
+       
+       - Goods items may reflect either the contractual or operational
+       description of the goods.
+       
+       - A party to the movement of the consignment may book or order
+       transport for one or more goods items.
+       
+       - A party to the movement of the consignment may book or issue
+       instructions of transport to be arranged for several goods
+       items by means of one or several of the following messages:
+       IFTMBP, IFTMBF, IFTMBC, IFTMIN, IFTMCS, IFTMAN.
+       
+       - Pre-carriage (advanced haulage) and/or on-carriage
+       (destination haulage) of goods items or equipment within one
+       booking or instruction may take place in different steps, each
+       step specified with its own transport details group.
+       
+       - Equipment may have other types of equipment attached to it,
+       e.g. a temperature control unit attached to a container.
+       
+       - Equipment and/or goods items may be attached to or
+       transported on another load or transport device, which as such
+       may be attached to or transported on yet another load or
+       transport device, e.g. a container on a chassis on a rail-car.
+       
+       - Transport devices, which have the ability of powered movement
+       on their own, are specified in the transport details group.
+       Other load or transport devices are specified as equipment.
+       
+       - The expression of packaging for goods items can be expressed
+       at up to three levels.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+3.2    Message terms and definitions
+
+       A number of generic transport terms are used in this
+       specification, to be described as:
+       
+       * MODE OF TRANSPORT: The method of transport used for the
+       conveyance of goods or persons, e.g. by rail, by road, by sea.
+       
+       * MEANS OF TRANSPORT: The vehicle used for the transport of
+       goods or persons, e.g. aircraft, truck, vessel.
+       
+       * TYPE OF MEANS OF TRANSPORT: The type of vehicle used in the
+       transport process, e.g. wide body, tank truck, passenger
+       vessel.
+       
+       * EQUIPMENT: Material resources necessary to facilitate the
+       transport and handling of cargo. Transport equipment does under
+       the given circumstances not have the ability to move by its own
+       propulsion
+       (e.g. sea container, trailer, unit load device, pallet).
+       
+       * TYPE OF EQUIPMENT: The type of material used, e.g. 40 feet
+       container, four any pallet, mafi trailer.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME="0010"></A><A HREF="iftmbc_c.htm#0010_X">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Booking confirmation message is
+       IFTMBC.
+
+       Note: Booking confirmation messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 IFTMBC
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME="0020"></A><A HREF="iftmbc_c.htm#0020_X">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit identifying number and type of the message.
+
+<A NAME="0030"></A><A HREF="iftmbc_c.htm#0030_X">0030</A>   <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+       A segment to identify a person or department to whom
+       communication should be directed.
+
+<A NAME="0040"></A><A HREF="iftmbc_c.htm#0040_X">0040</A>   <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+       A segment to identify a communication number of a person or
+       department to whom communication should be directed.
+
+<A NAME="0050"></A><A HREF="iftmbc_c.htm#0050_X">0050</A>   <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate a date and time applying to the whole
+       message, e.g., date and time of document issue.
+
+<A NAME="0060"></A><A HREF="iftmbc_c.htm#0060_X">0060</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+       A segment to provide confirmation details of the required
+       transport services.
+
+<A NAME="0070"></A><A HREF="iftmbc_c.htm#0070_X">0070</A>   <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to specify free form or processable supplementary
+       information, such as status of transport, remarks to be printed
+       on the transport documents (where required), consignment
+       remarks, insurance instructions, etc., or any other additional
+       information.
+
+<A NAME="0080"></A><A HREF="iftmbc_c.htm#0080_X">0080</A>   <A HREF="../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to specify totals for a consignment.
+
+<A NAME="0090"></A><A HREF="iftmbc_c.htm#0090_X">0090</A>   <A HREF="../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+       A segment to describe the nature of cargo.
+
+
+<A NAME="0100"></A><A HREF="iftmbc_c.htm#0100_X">0100</A>   Segment group 1:  LOC-DTM
+       A group of segments to specify locations and related
+       date(s)/time(s) which apply to the entire message, e.g. place
+       of transhipment.
+
+<A NAME="0110"></A><A HREF="iftmbc_c.htm#0110_X">0110</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to identify a location applying to the entire
+          message.
+
+<A NAME="0120"></A><A HREF="iftmbc_c.htm#0120_X">0120</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s) relating to the
+          location.
+
+
+<A NAME="0130"></A><A HREF="iftmbc_c.htm#0130_X">0130</A>   Segment group 2:  RFF-DTM
+       A group of segments containing a reference and constants which
+       apply to the entire message.
+
+<A NAME="0140"></A><A HREF="iftmbc_c.htm#0140_X">0140</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the entire
+          message such as: the document/message number that is to be
+          updated by this very message (according to data element 1225
+          Message function code in segment BGM), booking reference,
+          order number, insurance contract, etc.
+
+<A NAME="0150"></A><A HREF="iftmbc_c.htm#0150_X">0150</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and time relating to the
+          reference.
+
+<A NAME="0160"></A><A HREF="iftmbc_c.htm#0160_X">0160</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A>, Charge/rate calculations
+       A segment to provide information on the charges associated with
+       the transport.
+
+
+<A NAME="0170"></A><A HREF="iftmbc_c.htm#0170_X">0170</A>   Segment group 3:  TDT-DTM-TSR-SG4-SG5
+       A group of segments to indicate details of the movement of
+       goods such as mode and means of transport, locations,
+       departure, and arrival date(s) and time(s).
+
+<A NAME="0180"></A><A HREF="iftmbc_c.htm#0180_X">0180</A>      <A HREF="../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to indicate information related to a certain stage
+          of the transport, such as mode, means and carrier.
+
+<A NAME="0190"></A><A HREF="iftmbc_c.htm#0190_X">0190</A>      <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate departure/arrival date and time.
+
+<A NAME="0200"></A><A HREF="iftmbc_c.htm#0200_X">0200</A>      <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+          A segment to identify contract, conditions of carriage,
+          services, priority requirements for this stage of transport.
+
+
+<A NAME="0210"></A><A HREF="iftmbc_c.htm#0210_X">0210</A>      Segment group 4:  LOC-DTM
+          A group of segments to specify a location and date/time
+          related to this leg of transport.
+
+<A NAME="0220"></A><A HREF="iftmbc_c.htm#0220_X">0220</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate a location such as origin,
+             destination, stop off, etc. related to this leg of
+             transport.
+
+<A NAME="0230"></A><A HREF="iftmbc_c.htm#0230_X">0230</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify a date/time related to the location,
+             such as arrival date/time of a means of transport at a
+             specific location.
+
+
+<A NAME="0240"></A><A HREF="iftmbc_c.htm#0240_X">0240</A>      Segment group 5:  RFF-DTM
+          A group of segments to specify an additional reference
+          related to the stage of the transport.
+
+<A NAME="0250"></A><A HREF="iftmbc_c.htm#0250_X">0250</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to specify the additional reference.
+
+<A NAME="0260"></A><A HREF="iftmbc_c.htm#0260_X">0260</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to identify date and time relating to the
+             reference.
+
+
+<A NAME="0270"></A><A HREF="iftmbc_c.htm#0270_X">0270</A>   Segment group 6:  NAD-LOC-SG7-SG8
+       A group of segments to identify a party, related references,
+       locations contacts, required documents, and charges to be paid
+       by the party.
+
+<A NAME="0280"></A><A HREF="iftmbc_c.htm#0280_X">0280</A>      <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party's name, address, and
+          function.
+
+<A NAME="0290"></A><A HREF="iftmbc_c.htm#0290_X">0290</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate location where a specific function
+          will be performed.
+
+
+<A NAME="0300"></A><A HREF="iftmbc_c.htm#0300_X">0300</A>      Segment group 7:  CTA-COM
+          A group of segments to identify a contact and its
+          communications related to the party.
+
+<A NAME="0310"></A><A HREF="iftmbc_c.htm#0310_X">0310</A>         <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within the
+             party.
+
+<A NAME="0320"></A><A HREF="iftmbc_c.htm#0320_X">0320</A>         <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom communication should be directed.
+
+
+<A NAME="0330"></A><A HREF="iftmbc_c.htm#0330_X">0330</A>      Segment group 8:  TSR-RFF-LOC-TPL-FTX
+          A group of segments to specify a transport service
+          requirement and its associated details (such as applicable
+          commercial agreement) related to the party.
+
+<A NAME="0340"></A><A HREF="iftmbc_c.htm#0340_X">0340</A>         <A HREF="../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+             A segment to specify a required service for the
+             transport, such as re-icing.
+
+<A NAME="0350"></A><A HREF="iftmbc_c.htm#0350_X">0350</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to identify a commercial agreement related to
+             the service requirement.
+
+<A NAME="0360"></A><A HREF="iftmbc_c.htm#0360_X">0360</A>         <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate the location where the required
+             service must be performed, such as place of re-icing.
+
+<A NAME="0370"></A><A HREF="iftmbc_c.htm#0370_X">0370</A>         <A HREF="../trsd/trsdtpl.htm">TPL</A>, Transport placement
+             A segment to identify the means of transport to which the
+             service requirement applies.
+
+<A NAME="0380"></A><A HREF="iftmbc_c.htm#0380_X">0380</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide any additional information related
+             to the service requirement.
+
+
+<A NAME="0390"></A><A HREF="iftmbc_c.htm#0390_X">0390</A>   Segment group 9:  GID-HAN-TMP-RNG-TMD-LOC-FTX-PCD-SG10-GDS-
+                         SG11-SG12-SG13-SG14-SG15
+       A group of segments to describe the goods items for which
+       transport is undertaken.
+
+<A NAME="0400"></A><A HREF="iftmbc_c.htm#0400_X">0400</A>      <A HREF="../trsd/trsdgid.htm">GID</A>, Goods item details
+          A segment to identify a goods item for which transport is
+          undertaken. A goods item can be identified by up to three
+          levels of packaging.
+
+<A NAME="0410"></A><A HREF="iftmbc_c.htm#0410_X">0410</A>      <A HREF="../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions relating to the
+          goods item.
+
+<A NAME="0420"></A><A HREF="iftmbc_c.htm#0420_X">0420</A>      <A HREF="../trsd/trsdtmp.htm">TMP</A>, Temperature
+          A segment to specify a temperature setting for a goods item.
+
+<A NAME="0430"></A><A HREF="iftmbc_c.htm#0430_X">0430</A>      <A HREF="../trsd/trsdrng.htm">RNG</A>, Range details
+          A segment to specify a temperature range setting for a goods
+          item.
+
+<A NAME="0440"></A><A HREF="iftmbc_c.htm#0440_X">0440</A>      <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+          A segment to specify transport movement details for a goods
+          item.
+
+<A NAME="0450"></A><A HREF="iftmbc_c.htm#0450_X">0450</A>      <A HREF="../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify a country associated with a goods item,
+          such as country of origin, or country of destination.
+
+<A NAME="0460"></A><A HREF="iftmbc_c.htm#0460_X">0460</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify processable supplementary information
+          relating to the goods item.
+
+<A NAME="0470"></A><A HREF="iftmbc_c.htm#0470_X">0470</A>      <A HREF="../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to specify percentages related to cargo shipped in
+          controlled atmosphere equipment such as percentage humidity.
+
+
+<A NAME="0480"></A><A HREF="iftmbc_c.htm#0480_X">0480</A>      Segment group 10: NAD-DTM
+          A group of segments to identify different places of
+          collection and/or delivery for the goods item.
+
+<A NAME="0490"></A><A HREF="iftmbc_c.htm#0490_X">0490</A>         <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to specify an address of a place of collection
+             or delivery for a goods item.
+
+<A NAME="0500"></A><A HREF="iftmbc_c.htm#0500_X">0500</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and time relating to the place
+             of collection or delivery.
+
+<A NAME="0510"></A><A HREF="iftmbc_c.htm#0510_X">0510</A>      <A HREF="../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+          A segment to describe the nature of cargo.
+
+
+<A NAME="0520"></A><A HREF="iftmbc_c.htm#0520_X">0520</A>      Segment group 11: MEA-EQN
+          A group of segments to specify measurements applicable to a
+          goods item.
+
+<A NAME="0530"></A><A HREF="iftmbc_c.htm#0530_X">0530</A>         <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements, other than dimensions,
+             applicable to a goods item.
+
+<A NAME="0540"></A><A HREF="iftmbc_c.htm#0540_X">0540</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of equipment units to
+             each of which the given measurement applies.
+
+
+<A NAME="0550"></A><A HREF="iftmbc_c.htm#0550_X">0550</A>      Segment group 12: DIM-EQN
+          A group of segments to specify dimensions applicable to a
+          goods item.
+
+<A NAME="0560"></A><A HREF="iftmbc_c.htm#0560_X">0560</A>         <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+             A segment to specify dimensions applicable to a goods
+             item.
+
+<A NAME="0570"></A><A HREF="iftmbc_c.htm#0570_X">0570</A>         <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of equipment units to
+             each of which the given dimension applies.
+
+
+<A NAME="0580"></A><A HREF="iftmbc_c.htm#0580_X">0580</A>      Segment group 13: RFF-DTM
+          A group of segments to identify references to a goods item.
+
+<A NAME="0590"></A><A HREF="iftmbc_c.htm#0590_X">0590</A>         <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to identify a reference to a goods item.
+
+<A NAME="0600"></A><A HREF="iftmbc_c.htm#0600_X">0600</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and time relating to the
+             reference.
+
+
+<A NAME="0610"></A><A HREF="iftmbc_c.htm#0610_X">0610</A>      Segment group 14: DOC-DTM
+          A group of segments to specify documents and associated
+          date(s) and time(s) for a goods item.
+
+<A NAME="0620"></A><A HREF="iftmbc_c.htm#0620_X">0620</A>         <A HREF="../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment to specify a document prepared for a goods
+             item.
+
+<A NAME="0630"></A><A HREF="iftmbc_c.htm#0630_X">0630</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to associate date and time with the prepared
+             document.
+
+
+<A NAME="0640"></A><A HREF="iftmbc_c.htm#0640_X">0640</A>      Segment group 15: DGS-FTX-SG16-SG17
+          A group of segments to specify dangerous goods details
+          related to the goods item. One goods item may be in
+          different dangerous goods classes.
+
+<A NAME="0650"></A><A HREF="iftmbc_c.htm#0650_X">0650</A>         <A HREF="../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to indicate the class of dangerous goods,
+             packing group, etc.
+
+<A NAME="0660"></A><A HREF="iftmbc_c.htm#0660_X">0660</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify the dangerous goods technical name
+             and to specify any additional dangerous goods
+             information.
+
+
+<A NAME="0670"></A><A HREF="iftmbc_c.htm#0670_X">0670</A>         Segment group 16: CTA-COM
+             A group of segments to identify a contact to whom
+             communication regarding the dangerous goods can be
+             directed.
+
+<A NAME="0680"></A><A HREF="iftmbc_c.htm#0680_X">0680</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department.
+
+<A NAME="0690"></A><A HREF="iftmbc_c.htm#0690_X">0690</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communication number of a
+                person or department.
+
+
+<A NAME="0700"></A><A HREF="iftmbc_c.htm#0700_X">0700</A>         Segment group 17: MEA-EQN
+             A group of segments to identify dangerous goods
+             measurements.
+
+<A NAME="0710"></A><A HREF="iftmbc_c.htm#0710_X">0710</A>            <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify measurements of the dangerous
+                goods.
+
+<A NAME="0720"></A><A HREF="iftmbc_c.htm#0720_X">0720</A>            <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to specify the number of equipment units to
+                each of which the given measurement applies.
+
+
+<A NAME="0730"></A><A HREF="iftmbc_c.htm#0730_X">0730</A>   Segment group 18: EQD-EQN-TMD-MEA-DIM-HAN-TMP-RNG-FTX-RFF-SG19-
+                         SG20
+       A group of segments to specify equipment in which goods are
+       transported.
+
+<A NAME="0740"></A><A HREF="iftmbc_c.htm#0740_X">0740</A>      <A HREF="../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify equipment, and equipment size and type
+          used in the transport.
+
+<A NAME="0750"></A><A HREF="iftmbc_c.htm#0750_X">0750</A>      <A HREF="../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify number of pieces of equipment required.
+
+<A NAME="0760"></A><A HREF="iftmbc_c.htm#0760_X">0760</A>      <A HREF="../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+          A segment to specify transport movement details for the
+          equipment.
+
+<A NAME="0770"></A><A HREF="iftmbc_c.htm#0770_X">0770</A>      <A HREF="../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify measurements, other than dimensions,
+          associated with the equipment, such as weight.
+
+<A NAME="0780"></A><A HREF="iftmbc_c.htm#0780_X">0780</A>      <A HREF="../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify dimensions applicable to equipment.
+
+<A NAME="0790"></A><A HREF="iftmbc_c.htm#0790_X">0790</A>      <A HREF="../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions for specified
+          equipment.
+
+<A NAME="0800"></A><A HREF="iftmbc_c.htm#0800_X">0800</A>      <A HREF="../trsd/trsdtmp.htm">TMP</A>, Temperature
+          A segment to specify a temperature setting for the
+          equipment.
+
+<A NAME="0810"></A><A HREF="iftmbc_c.htm#0810_X">0810</A>      <A HREF="../trsd/trsdrng.htm">RNG</A>, Range details
+          A segment to indicate a temperature range setting for the
+          equipment.
+
+<A NAME="0820"></A><A HREF="iftmbc_c.htm#0820_X">0820</A>      <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify processable supplementary information
+          associated with the equipment.
+
+<A NAME="0830"></A><A HREF="iftmbc_c.htm#0830_X">0830</A>      <A HREF="../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference number to equipment.
+
+
+<A NAME="0840"></A><A HREF="iftmbc_c.htm#0840_X">0840</A>      Segment group 19: NAD-DTM
+          A group of segments to identify different equipment pick-up
+          or drop-off places.
+
+<A NAME="0850"></A><A HREF="iftmbc_c.htm#0850_X">0850</A>         <A HREF="../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to specify a pick-up or drop-off address.
+
+<A NAME="0860"></A><A HREF="iftmbc_c.htm#0860_X">0860</A>         <A HREF="../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date and time relating to pick-up
+             or drop-off.
+
+
+<A NAME="0870"></A><A HREF="iftmbc_c.htm#0870_X">0870</A>      Segment group 20: DGS-FTX-SG21
+          A group of segments to specify dangerous goods.
+
+<A NAME="0880"></A><A HREF="iftmbc_c.htm#0880_X">0880</A>         <A HREF="../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to indicate the dangerous goods regulations
+             which apply, the class of the dangerous goods, additional
+             dangerous goods codes, the United Nations Dangerous Goods
+             (UNDG) number and the shipment flash point.
+
+<A NAME="0890"></A><A HREF="iftmbc_c.htm#0890_X">0890</A>         <A HREF="../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify supplementary details regarding the
+             dangerous goods such as dangerous goods technical name
+             and other additional information.
+
+
+<A NAME="0900"></A><A HREF="iftmbc_c.htm#0900_X">0900</A>         Segment group 21: CTA-COM
+             A group of segments to specify contact information.
+
+<A NAME="0910"></A><A HREF="iftmbc_c.htm#0910_X">0910</A>            <A HREF="../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department to be
+                contacted regarding dangerous goods.
+
+<A NAME="0920"></A><A HREF="iftmbc_c.htm#0920_X">0920</A>            <A HREF="../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to specify communication details of the
+                dangerous goods contact.
+
+<A NAME="0930"></A><A HREF="iftmbc_c.htm#0930_X">0930</A>   <A HREF="../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH &amp; UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF="../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF="../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF="../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo
+          <A HREF="../trsd/trsdgid.htm">GID</A> Goods item details
+          <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF="../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF="../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations
+          <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement
+          <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements
+          <A HREF="../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P><P>4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME="0010_X"></A><A HREF="iftmbc_c.htm#0010">0010</A>   <A HREF="../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME="0020_X"></A><A HREF="iftmbc_c.htm#0020">0020</A>   <A HREF="../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME="0030_X"></A><A HREF="iftmbc_c.htm#0030">0030</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       C   1     
+<A NAME="0040_X"></A><A HREF="iftmbc_c.htm#0040">0040</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9     
+<A NAME="0050_X"></A><A HREF="iftmbc_c.htm#0050">0050</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME="0060_X"></A><A HREF="iftmbc_c.htm#0060">0060</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9     
+<A NAME="0070_X"></A><A HREF="iftmbc_c.htm#0070">0070</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME="0080_X"></A><A HREF="iftmbc_c.htm#0080">0080</A>   <A HREF="../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+<A NAME="0090_X"></A><A HREF="iftmbc_c.htm#0090">0090</A>   <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo                           C   9     
+
+<A NAME="0100_X"></A><A HREF="iftmbc_c.htm#0100">0100</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME="0110_X"></A><A HREF="iftmbc_c.htm#0110">0110</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME="0120_X"></A><A HREF="iftmbc_c.htm#0120">0120</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME="0130_X"></A><A HREF="iftmbc_c.htm#0130">0130</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME="0140_X"></A><A HREF="iftmbc_c.htm#0140">0140</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME="0150_X"></A><A HREF="iftmbc_c.htm#0150">0150</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+<A NAME="0160_X"></A><A HREF="iftmbc_c.htm#0160">0160</A>   <A HREF="../trsd/trsdtcc.htm">TCC</A> Charge/rate calculations                  C   9     
+
+<A NAME="0170_X"></A><A HREF="iftmbc_c.htm#0170">0170</A>       ----- Segment group 3  ------------------ C   99----------+
+<A NAME="0180_X"></A><A HREF="iftmbc_c.htm#0180">0180</A>   <A HREF="../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME="0190_X"></A><A HREF="iftmbc_c.htm#0190">0190</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME="0200_X"></A><A HREF="iftmbc_c.htm#0200">0200</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9           |
+                                                                     |
+<A NAME="0210_X"></A><A HREF="iftmbc_c.htm#0210">0210</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME="0220_X"></A><A HREF="iftmbc_c.htm#0220">0220</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME="0230_X"></A><A HREF="iftmbc_c.htm#0230">0230</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="0240_X"></A><A HREF="iftmbc_c.htm#0240">0240</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME="0250_X"></A><A HREF="iftmbc_c.htm#0250">0250</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="0260_X"></A><A HREF="iftmbc_c.htm#0260">0260</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------++
+
+<A NAME="0270_X"></A><A HREF="iftmbc_c.htm#0270">0270</A>       ----- Segment group 6  ------------------ C   99----------+
+<A NAME="0280_X"></A><A HREF="iftmbc_c.htm#0280">0280</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME="0290_X"></A><A HREF="iftmbc_c.htm#0290">0290</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+                                                                     |
+<A NAME="0300_X"></A><A HREF="iftmbc_c.htm#0300">0300</A>       ----- Segment group 7  ------------------ C   9----------+|
+<A NAME="0310_X"></A><A HREF="iftmbc_c.htm#0310">0310</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME="0320_X"></A><A HREF="iftmbc_c.htm#0320">0320</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------+|
+                                                                     |
+<A NAME="0330_X"></A><A HREF="iftmbc_c.htm#0330">0330</A>       ----- Segment group 8  ------------------ C   99---------+|
+<A NAME="0340_X"></A><A HREF="iftmbc_c.htm#0340">0340</A>   <A HREF="../trsd/trsdtsr.htm">TSR</A> Transport service requirements            M   1          ||
+<A NAME="0350_X"></A><A HREF="iftmbc_c.htm#0350">0350</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   1          ||
+<A NAME="0360_X"></A><A HREF="iftmbc_c.htm#0360">0360</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+<A NAME="0370_X"></A><A HREF="iftmbc_c.htm#0370">0370</A>   <A HREF="../trsd/trsdtpl.htm">TPL</A> Transport placement                       C   1          ||
+<A NAME="0380_X"></A><A HREF="iftmbc_c.htm#0380">0380</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+
+<A NAME="0390_X"></A><A HREF="iftmbc_c.htm#0390">0390</A>       ----- Segment group 9  ------------------ C   999---------+
+<A NAME="0400_X"></A><A HREF="iftmbc_c.htm#0400">0400</A>   <A HREF="../trsd/trsdgid.htm">GID</A> Goods item details                        M   1           |
+<A NAME="0410_X"></A><A HREF="iftmbc_c.htm#0410">0410</A>   <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1           |
+<A NAME="0420_X"></A><A HREF="iftmbc_c.htm#0420">0420</A>   <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature                               C   1           |
+<A NAME="0430_X"></A><A HREF="iftmbc_c.htm#0430">0430</A>   <A HREF="../trsd/trsdrng.htm">RNG</A> Range details                             C   1           |
+<A NAME="0440_X"></A><A HREF="iftmbc_c.htm#0440">0440</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1           |
+<A NAME="0450_X"></A><A HREF="iftmbc_c.htm#0450">0450</A>   <A HREF="../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME="0460_X"></A><A HREF="iftmbc_c.htm#0460">0460</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME="0470_X"></A><A HREF="iftmbc_c.htm#0470">0470</A>   <A HREF="../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+                                                                     |
+<A NAME="0480_X"></A><A HREF="iftmbc_c.htm#0480">0480</A>       ----- Segment group 10 ------------------ C   9----------+|
+<A NAME="0490_X"></A><A HREF="iftmbc_c.htm#0490">0490</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME="0500_X"></A><A HREF="iftmbc_c.htm#0500">0500</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+<A NAME="0510_X"></A><A HREF="iftmbc_c.htm#0510">0510</A>   <A HREF="../trsd/trsdgds.htm">GDS</A> Nature of cargo                           C   9           |
+                                                                     |
+<A NAME="0520_X"></A><A HREF="iftmbc_c.htm#0520">0520</A>       ----- Segment group 11 ------------------ C   99---------+|
+<A NAME="0530_X"></A><A HREF="iftmbc_c.htm#0530">0530</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1          ||
+<A NAME="0540_X"></A><A HREF="iftmbc_c.htm#0540">0540</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1----------+|
+                                                                     |
+<A NAME="0550_X"></A><A HREF="iftmbc_c.htm#0550">0550</A>       ----- Segment group 12 ------------------ C   99---------+|
+<A NAME="0560_X"></A><A HREF="iftmbc_c.htm#0560">0560</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                M   1          ||
+<A NAME="0570_X"></A><A HREF="iftmbc_c.htm#0570">0570</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1----------+|
+                                                                     |
+<A NAME="0580_X"></A><A HREF="iftmbc_c.htm#0580">0580</A>       ----- Segment group 13 ------------------ C   9----------+|
+<A NAME="0590_X"></A><A HREF="iftmbc_c.htm#0590">0590</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME="0600_X"></A><A HREF="iftmbc_c.htm#0600">0600</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="0610_X"></A><A HREF="iftmbc_c.htm#0610">0610</A>       ----- Segment group 14 ------------------ C   9----------+|
+<A NAME="0620_X"></A><A HREF="iftmbc_c.htm#0620">0620</A>   <A HREF="../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME="0630_X"></A><A HREF="iftmbc_c.htm#0630">0630</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME="0640_X"></A><A HREF="iftmbc_c.htm#0640">0640</A>       ----- Segment group 15 ------------------ C   99---------+|
+<A NAME="0650_X"></A><A HREF="iftmbc_c.htm#0650">0650</A>   <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME="0660_X"></A><A HREF="iftmbc_c.htm#0660">0660</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME="0670_X"></A><A HREF="iftmbc_c.htm#0670">0670</A>       ----- Segment group 16 ------------------ C   9---------+||
+<A NAME="0680_X"></A><A HREF="iftmbc_c.htm#0680">0680</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="0690_X"></A><A HREF="iftmbc_c.htm#0690">0690</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+||
+                                                                    ||
+<A NAME="0700_X"></A><A HREF="iftmbc_c.htm#0700">0700</A>       ----- Segment group 17 ------------------ C   9---------+||
+<A NAME="0710_X"></A><A HREF="iftmbc_c.htm#0710">0710</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              M   1         |||
+<A NAME="0720_X"></A><A HREF="iftmbc_c.htm#0720">0720</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1---------+++
+
+<A NAME="0730_X"></A><A HREF="iftmbc_c.htm#0730">0730</A>       ----- Segment group 18 ------------------ C   999---------+
+<A NAME="0740_X"></A><A HREF="iftmbc_c.htm#0740">0740</A>   <A HREF="../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME="0750_X"></A><A HREF="iftmbc_c.htm#0750">0750</A>   <A HREF="../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1           |
+<A NAME="0760_X"></A><A HREF="iftmbc_c.htm#0760">0760</A>   <A HREF="../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   1           |
+<A NAME="0770_X"></A><A HREF="iftmbc_c.htm#0770">0770</A>   <A HREF="../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME="0780_X"></A><A HREF="iftmbc_c.htm#0780">0780</A>   <A HREF="../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME="0790_X"></A><A HREF="iftmbc_c.htm#0790">0790</A>   <A HREF="../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1           |
+<A NAME="0800_X"></A><A HREF="iftmbc_c.htm#0800">0800</A>   <A HREF="../trsd/trsdtmp.htm">TMP</A> Temperature                               C   1           |
+<A NAME="0810_X"></A><A HREF="iftmbc_c.htm#0810">0810</A>   <A HREF="../trsd/trsdrng.htm">RNG</A> Range details                             C   9           |
+<A NAME="0820_X"></A><A HREF="iftmbc_c.htm#0820">0820</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME="0830_X"></A><A HREF="iftmbc_c.htm#0830">0830</A>   <A HREF="../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME="0840_X"></A><A HREF="iftmbc_c.htm#0840">0840</A>       ----- Segment group 19 ------------------ C   9----------+|
+<A NAME="0850_X"></A><A HREF="iftmbc_c.htm#0850">0850</A>   <A HREF="../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME="0860_X"></A><A HREF="iftmbc_c.htm#0860">0860</A>   <A HREF="../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME="0870_X"></A><A HREF="iftmbc_c.htm#0870">0870</A>       ----- Segment group 20 ------------------ C   99---------+|
+<A NAME="0880_X"></A><A HREF="iftmbc_c.htm#0880">0880</A>   <A HREF="../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME="0890_X"></A><A HREF="iftmbc_c.htm#0890">0890</A>   <A HREF="../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME="0900_X"></A><A HREF="iftmbc_c.htm#0900">0900</A>       ----- Segment group 21 ------------------ C   9---------+||
+<A NAME="0910_X"></A><A HREF="iftmbc_c.htm#0910">0910</A>   <A HREF="../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME="0920_X"></A><A HREF="iftmbc_c.htm#0920">0920</A>   <A HREF="../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+++
+<A NAME="0930_X"></A><A HREF="iftmbc_c.htm#0930">0930</A>   <A HREF="../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P><P>    <CENTER><FONT SIZE="-1" COLOR="#0000BD" FACE="arial, Helvetica"><A HREF="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <BR> <BR> <A HREF="http://www.unece.org"> UN Economic Commission for Europe</A><BR> Palais des Nations, CH-1211 Geneva 10, Switzerland <BR> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <A HREF="mailto:TradeMaster@unece.org">TradeMaster@unece.org</A><BR><BR><A HREF="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</A></BR></BR></BR></BR></BR></BR></FONT></CENTER></P></P></P></P></P></P></BODY></PRE></HTML>

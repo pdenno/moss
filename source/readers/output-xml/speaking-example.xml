@@ -1,0 +1,422 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+
+<!-- POD, note that this example never goes beyond using TDED-style name for properties. -->
+<!-- It does not, for example, show the  -->
+<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' nsp-1='http://www.w3.org/2001/XMLSchema-datatypes'>
+ <xsd:element name='Order'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='OrderNumber' />
+    <xsd:element ref='OrderDates' minOccurs='1' maxOccurs='2' />
+    <xsd:element ref='OrderParties' minOccurs='1' maxOccurs='2' />
+    <xsd:element ref='OrderCurreny' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='LineItems' minOccurs='1' maxOccurs='10' />
+    <xsd:element ref='TotalOrderValue' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='OrderDates'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='DateQualifier' />
+    <xsd:element ref='Date' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.DTM(0030)' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='OrderParties'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='PartyQualifier' />
+    <xsd:element ref='Name' />
+    <xsd:element ref='Street' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='City' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='PostCode' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='AccountInformation' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='VATNumber' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='ContactName' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='Communication' minOccurs='0' maxOccurs='2' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2(0110)' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='LineItems'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='LineItemNumber' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='SuppliersArticleNumber' />
+    <xsd:element ref='ItemTextLine1' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='ItemTextLine2' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='QuantityOrdered' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='MeasureUnit' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='LineItemAmount' minOccurs='0' maxOccurs='1' />
+    <xsd:element ref='UnitPrice' minOccurs='0' maxOccurs='1' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25(0930)' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='AccountInformation'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='AccountNumber' />
+    <xsd:element ref='BIC' />
+    <xsd:element ref='BankName' minOccurs='0' maxOccurs='1' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.FII(0140)' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='Communication'>
+  <xsd:complexType>
+   <xsd:sequence>
+    <xsd:element ref='CommunicationNumber' />
+    <xsd:element ref='CommunicationChannel' />
+</xsd:sequence>
+   <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.SG5.COM(0230)' />
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='OrderNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..8'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.BGM.1004(0020:020)' /> <!-- POD that's wrong -->
+  </xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='OrderCurreny'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='OrderCurreny'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG7.CUX.C504.6345(0250:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='TotalOrderValue'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal1..12'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.MOA.C516.5004(2010:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='DateQualifier'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='DateQualifier'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.DTM.C507.2005(0030:010:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='Date'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal8'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.DTM.C507.2380(0030:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='PartyQualifier'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='PartyQualifier'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.NAD.3035(0120:010)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='Name'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..10'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.NAD.C080.3036(0120:040:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='Street'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..35'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.NAD.C059.3042(0120:050:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='City'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..35'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.NAD.3164(0120:060)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='PostCode'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal5'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.NAD.3251(0120:080)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='VATNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..35'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.SG3.RFF.C506.1154(0160:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='ContactName'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..15'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.SG5.CTA.C056.3413(0220:020:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='AccountNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal10'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.FII.C078.3194(0140:020:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='BIC'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal8'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.FII.C088.3433(0140:030:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='BankName'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..70'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.FII.C088.3432(0140:030:07)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='CommunicationNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..12'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.SG5.COM.C076.3148(0230:010:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='CommunicationChannel'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='CommunicationChannel'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG2.SG5.COM.C076.3155(0230:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='LineItemNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal1..5'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.LIN.1082(0940:010)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='SuppliersArticleNumber'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..10'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.LIN.C212.7140(0940:030:01)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='ItemTextLine1'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..20'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.IMD.C273.7008(0960:030:04)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='ItemTextLine2'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='string1..20'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.IMD.C273.7008(0960:030:05)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='QuantityOrdered'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal1..5'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.QTY.C186.6060(0970:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='MeasureUnit'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='MeasureUnit'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.QTY.C186.6411(0970:010:03)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='LineItemAmount'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal1..18'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.MOA.C516.5004(0980:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element name='UnitPrice'>
+  <xsd:complexType>
+   <xsd:simpleContent>
+    <xsd:extension base='decimal1..12'>
+     <xsd:attribute name='EDIPath' type='xsd:string' fixed='ORDERS.SG25.SG27.PRI.C509.5118(1150:010:02)' />
+</xsd:extension>
+</xsd:simpleContent>
+</xsd:complexType>
+</xsd:element>
+ <xsd:simpleType name='string1..8'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='8' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='DateQualifier'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:enumeration value='4' />
+   <xsd:enumeration value='2' />
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='3' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal8'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='8' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='PartyQualifier'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:enumeration value='BY' />
+   <xsd:enumeration value='SE' />
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='3' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..10'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='10' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..35'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='35' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal5'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='5' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal10'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='10' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..70'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='70' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..15'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='15' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..12'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='12' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='CommunicationChannel'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:enumeration value='TE' />
+   <xsd:enumeration value='FX' />
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='3' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal1..5'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='5' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='string1..20'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='20' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='MeasureUnit'>
+  <xsd:restriction base='xsd:string'>
+   <xsd:enumeration value='TNE' />
+   <xsd:enumeration value='KGM' />
+   <xsd:enumeration value='GRM' />
+   <xsd:enumeration value='LBR' />
+   <xsd:enumeration value='LTR' />
+   <xsd:enumeration value='DZN' />
+   <xsd:whiteSpace value='preserve' />
+   <xsd:minLength value='1' />
+   <xsd:maxLength value='3' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal1..18'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='18' />
+</xsd:restriction>
+</xsd:simpleType>
+ <xsd:simpleType name='decimal1..12'>
+  <xsd:restriction base='xsd:decimal'>
+   <xsd:totalDigits value='12' />
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:schema>

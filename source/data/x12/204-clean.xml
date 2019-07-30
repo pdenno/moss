@@ -1,0 +1,577 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<HTML><HEAD><TITLE>X12 Workbook: Transaction Set Tables</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER><HR>204 Motor Carrier Load Tender<BR>FUNCTIONAL GROUP=SM<BLOCKQUOTE>This X12 Transaction Set contains the format and establishes the data contents of the Motor Carrier Load Tender Transaction Set (204) for use within the context of an Electronic Data Interchange (EDI) environment. This transaction set can be used to allow shippers or other interested parties to offer (tender) a shipment to a full load (truckload) motor carrier including detailed scheduling, equipment requirements, commodities, and shipping instructions pertinent to a load tender. It is not to be used to provide a motor carrier with data relative to a Less-than-Truckload bill of lading, pickup notification, or manifest.</BLOCKQUOTE>
+<TABLE BORDER='0' CELLPADDING='0' CELLSPACING='0'><TR><TH COLSTART='1' COLSPAN='2' ALIGN='left'>Table 1</TH></TR>
+<TH /><TH>pos.no</TH><TH>seg.id</TH>
+<TH>name</TH><TH>req.des</TH><TH>max</TH>
+<TH>loop.rep</TH><TH />
+<TR><TD />
+<TD ALIGN='center'>0100</TD>
+<TD><A HREF='../se/se_ST.htm'>ST</A></TD>
+<TD><A HREF='../se/se_ST.htm'>Transaction Set Header</A></TD>
+<TD ALIGN='center'>M</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0200</TD>
+<TD><A HREF='../se/se_B2.htm'>B2</A></TD>
+<TD><A HREF='../se/se_B2.htm'>Beginning Segment for Shipment Information Transaction</A></TD>
+<TD ALIGN='center'>M</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0300</TD>
+<TD><A HREF='../se/se_B2A.htm'>B2A</A></TD>
+<TD><A HREF='../se/se_B2A.htm'>Set Purpose</A></TD>
+<TD ALIGN='center'>M</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0800</TD>
+<TD><A HREF='../se/se_L11.htm'>L11</A></TD>
+<TD><A HREF='../se/se_L11.htm'>Business Instructions and Reference Number</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>99999</TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>0900</TD>
+<TD><A HREF='../se/se_G62.htm'>G62</A></TD>
+<TD><A HREF='../se/se_G62.htm'>Date/Time</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1000</TD>
+<TD><A HREF='../se/se_MS3.htm'>MS3</A></TD>
+<TD><A HREF='../se/se_MS3.htm'>Interline Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1100</TD>
+<TD><A HREF='../se/se_AT5.htm'>AT5</A></TD>
+<TD><A HREF='../se/se_AT5.htm'>Bill of Lading Handling Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>6</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1200</TD>
+<TD><A HREF='../se/se_PLD.htm'>PLD</A></TD>
+<TD><A HREF='../se/se_PLD.htm'>Pallet Shipment Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1250</TD>
+<TD><A HREF='../se/se_LH6.htm'>LH6</A></TD>
+<TD><A HREF='../se/se_LH6.htm'>Hazardous Certification</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>6</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1300</TD>
+<TD><A HREF='../se/se_NTE.htm'>NTE</A></TD>
+<TD><A HREF='../se/se_NTE.htm'>Note/Special Instruction</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>10</TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0100</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>5</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1400</TD>
+<TD><A HREF='../se/se_N1.htm'>N1</A></TD>
+<TD><A HREF='../se/se_N1.htm'>Party Identification</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1500</TD>
+<TD><A HREF='../se/se_N2.htm'>N2</A></TD>
+<TD><A HREF='../se/se_N2.htm'>Additional Name Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1600</TD>
+<TD><A HREF='../se/se_N3.htm'>N3</A></TD>
+<TD><A HREF='../se/se_N3.htm'>Party Location</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1700</TD>
+<TD><A HREF='../se/se_N4.htm'>N4</A></TD>
+<TD><A HREF='../se/se_N4.htm'>Geographic Location</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1800</TD>
+<TD><A HREF='../se/se_L11.htm'>L11</A></TD>
+<TD><A HREF='../se/se_L11.htm'>Business Instructions and Reference Number</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1900</TD>
+<TD><A HREF='../se/se_G61.htm'>G61</A></TD>
+<TD><A HREF='../se/se_G61.htm'>Contact</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0200</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>10</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2000</TD>
+<TD><A HREF='../se/se_N7.htm'>N7</A></TD>
+<TD><A HREF='../se/se_N7.htm'>Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2030</TD>
+<TD><A HREF='../se/se_N7A.htm'>N7A</A></TD>
+<TD><A HREF='../se/se_N7A.htm'>Accessorial Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2050</TD>
+<TD><A HREF='../se/se_N7B.htm'>N7B</A></TD>
+<TD><A HREF='../se/se_N7B.htm'>Additional Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2080</TD>
+<TD><A HREF='../se/se_MEA.htm'>MEA</A></TD>
+<TD><A HREF='../se/se_MEA.htm'>Measurements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2100</TD>
+<TD><A HREF='../se/se_M7.htm'>M7</A></TD>
+<TD><A HREF='../se/se_M7.htm'>Seal Numbers</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TH COLSTART='1' COLSPAN='2' ALIGN='left'>Table 2</TH></TR>
+<TH /><TH>pos.no</TH><TH>seg.id</TH>
+<TH>name</TH><TH>req.des</TH><TH>max</TH>
+<TH>loop.rep</TH><TH />
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0300</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>999</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0100</TD>
+<TD><A HREF='../se/se_S5.htm'>S5</A></TD>
+<TD><A HREF='../se/se_S5.htm'>Stop-off Details</A></TD>
+<TD ALIGN='center'>M</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0200</TD>
+<TD><A HREF='../se/se_L11.htm'>L11</A></TD>
+<TD><A HREF='../se/se_L11.htm'>Business Instructions and Reference Number</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>99999</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>0300</TD>
+<TD><A HREF='../se/se_G62.htm'>G62</A></TD>
+<TD><A HREF='../se/se_G62.htm'>Date/Time</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>0400</TD>
+<TD><A HREF='../se/se_AT8.htm'>AT8</A></TD>
+<TD><A HREF='../se/se_AT8.htm'>Shipment Weight, Packaging and Quantity Data</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>0500</TD>
+<TD><A HREF='../se/se_LAD.htm'>LAD</A></TD>
+<TD><A HREF='../se/se_LAD.htm'>Lading Detail</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>99999</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0600</TD>
+<TD><A HREF='../se/se_AT5.htm'>AT5</A></TD>
+<TD><A HREF='../se/se_AT5.htm'>Bill of Lading Handling Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>6</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0630</TD>
+<TD><A HREF='../se/se_PLD.htm'>PLD</A></TD>
+<TD><A HREF='../se/se_PLD.htm'>Pallet Shipment Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0650</TD>
+<TD><A HREF='../se/se_NTE.htm'>NTE</A></TD>
+<TD><A HREF='../se/se_NTE.htm'>Note/Special Instruction</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>20</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0310</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>1</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0700</TD>
+<TD><A HREF='../se/se_N1.htm'>N1</A></TD>
+<TD><A HREF='../se/se_N1.htm'>Party Identification</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0800</TD>
+<TD><A HREF='../se/se_N2.htm'>N2</A></TD>
+<TD><A HREF='../se/se_N2.htm'>Additional Name Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0900</TD>
+<TD><A HREF='../se/se_N3.htm'>N3</A></TD>
+<TD><A HREF='../se/se_N3.htm'>Party Location</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1000</TD>
+<TD><A HREF='../se/se_N4.htm'>N4</A></TD>
+<TD><A HREF='../se/se_N4.htm'>Geographic Location</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1200</TD>
+<TD><A HREF='../se/se_G61.htm'>G61</A></TD>
+<TD><A HREF='../se/se_G61.htm'>Contact</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif'><IMG SRC='vv.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0320</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>99999</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1300</TD>
+<TD><A HREF='../se/se_L5.htm'>L5</A></TD>
+<TD><A HREF='../se/se_L5.htm'>Description, Marks and Numbers</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1350</TD>
+<TD><A HREF='../se/se_AT8.htm'>AT8</A></TD>
+<TD><A HREF='../se/se_AT8.htm'>Shipment Weight, Packaging and Quantity Data</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1355</TD>
+<TD><A HREF='../se/se_AT5.htm'>AT5</A></TD>
+<TD><A HREF='../se/se_AT5.htm'>Bill of Lading Handling Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1360</TD>
+<TD><A HREF='../se/se_MEA.htm'>MEA</A></TD>
+<TD><A HREF='../se/se_MEA.htm'>Measurements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>10</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1370</TD>
+<TD><A HREF='../se/se_PER.htm'>PER</A></TD>
+<TD><A HREF='../se/se_PER.htm'>Administrative Communications Contact</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1375</TD>
+<TD><A HREF='../se/se_L4.htm'>L4</A></TD>
+<TD><A HREF='../se/se_L4.htm'>Measurement</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0325</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>99</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1400</TD>
+<TD><A HREF='../se/se_G61.htm'>G61</A></TD>
+<TD><A HREF='../se/se_G61.htm'>Contact</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1410</TD>
+<TD><A HREF='../se/se_L11.htm'>L11</A></TD>
+<TD><A HREF='../se/se_L11.htm'>Business Instructions and Reference Number</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>5</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1420</TD>
+<TD><A HREF='../se/se_LH6.htm'>LH6</A></TD>
+<TD><A HREF='../se/se_LH6.htm'>Hazardous Certification</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>6</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0330</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>25</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1430</TD>
+<TD><A HREF='../se/se_LH1.htm'>LH1</A></TD>
+<TD><A HREF='../se/se_LH1.htm'>Hazardous Identification Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1440</TD>
+<TD><A HREF='../se/se_LH2.htm'>LH2</A></TD>
+<TD><A HREF='../se/se_LH2.htm'>Hazardous Classification Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>4</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1450</TD>
+<TD><A HREF='../se/se_LH3.htm'>LH3</A></TD>
+<TD><A HREF='../se/se_LH3.htm'>Hazardous Material Shipping Name Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>10</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1460</TD>
+<TD><A HREF='../se/se_LFH.htm'>LFH</A></TD>
+<TD><A HREF='../se/se_LFH.htm'>Free-form Hazardous Material Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>20</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1470</TD>
+<TD><A HREF='../se/se_LEP.htm'>LEP</A></TD>
+<TD><A HREF='../se/se_LEP.htm'>EPA Required Data</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1480</TD>
+<TD><A HREF='../se/se_LH4.htm'>LH4</A></TD>
+<TD><A HREF='../se/se_LH4.htm'>Canadian Dangerous Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1490</TD>
+<TD><A HREF='../se/se_LHT.htm'>LHT</A></TD>
+<TD><A HREF='../se/se_LHT.htm'>Transborder Hazardous Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif'><IMG SRC='vv.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0350</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>99999</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1500</TD>
+<TD><A HREF='../se/se_OID.htm'>OID</A></TD>
+<TD><A HREF='../se/se_OID.htm'>Order Information Detail</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1600</TD>
+<TD><A HREF='../se/se_G62.htm'>G62</A></TD>
+<TD><A HREF='../se/se_G62.htm'>Date/Time</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1800</TD>
+<TD><A HREF='../se/se_LAD.htm'>LAD</A></TD>
+<TD><A HREF='../se/se_LAD.htm'>Lading Detail</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>99999</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0360</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>99999</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1900</TD>
+<TD><A HREF='../se/se_L5.htm'>L5</A></TD>
+<TD><A HREF='../se/se_L5.htm'>Description, Marks and Numbers</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>1950</TD>
+<TD><A HREF='../se/se_AT8.htm'>AT8</A></TD>
+<TD><A HREF='../se/se_AT8.htm'>Shipment Weight, Packaging and Quantity Data</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>1955</TD>
+<TD><A HREF='../se/se_L4.htm'>L4</A></TD>
+<TD><A HREF='../se/se_L4.htm'>Measurement</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0365</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>99</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>2000</TD>
+<TD><A HREF='../se/se_G61.htm'>G61</A></TD>
+<TD><A HREF='../se/se_G61.htm'>Contact</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD>N</TD>
+<TD ALIGN='center'>2010</TD>
+<TD><A HREF='../se/se_L11.htm'>L11</A></TD>
+<TD><A HREF='../se/se_L11.htm'>Business Instructions and Reference Number</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>5</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2020</TD>
+<TD><A HREF='../se/se_LH6.htm'>LH6</A></TD>
+<TD><A HREF='../se/se_LH6.htm'>Hazardous Certification</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>6</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0370</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>25</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2030</TD>
+<TD><A HREF='../se/se_LH1.htm'>LH1</A></TD>
+<TD><A HREF='../se/se_LH1.htm'>Hazardous Identification Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2040</TD>
+<TD><A HREF='../se/se_LH2.htm'>LH2</A></TD>
+<TD><A HREF='../se/se_LH2.htm'>Hazardous Classification Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>4</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2050</TD>
+<TD><A HREF='../se/se_LH3.htm'>LH3</A></TD>
+<TD><A HREF='../se/se_LH3.htm'>Hazardous Material Shipping Name Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>10</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2060</TD>
+<TD><A HREF='../se/se_LFH.htm'>LFH</A></TD>
+<TD><A HREF='../se/se_LFH.htm'>Free-form Hazardous Material Information</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>20</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2070</TD>
+<TD><A HREF='../se/se_LEP.htm'>LEP</A></TD>
+<TD><A HREF='../se/se_LEP.htm'>EPA Required Data</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2080</TD>
+<TD><A HREF='../se/se_LH4.htm'>LH4</A></TD>
+<TD><A HREF='../se/se_LH4.htm'>Canadian Dangerous Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2090</TD>
+<TD><A HREF='../se/se_LHT.htm'>LHT</A></TD>
+<TD><A HREF='../se/se_LHT.htm'>Transborder Hazardous Requirements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>3</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif'><IMG SRC='vv.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD COLSTART='2' COLSPAN='2'>LOOP ID - 0380</TD>
+<TD COLSPAN='3'><IMG SRC='linetop.gif' /></TD><TD ALIGN='center'>10</TD>
+<TD><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='hot.gif'><IMG SRC='ur.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2100</TD>
+<TD><A HREF='../se/se_N7.htm'>N7</A></TD>
+<TD><A HREF='../se/se_N7.htm'>Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2200</TD>
+<TD><A HREF='../se/se_N7A.htm'>N7A</A></TD>
+<TD><A HREF='../se/se_N7A.htm'>Accessorial Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2300</TD>
+<TD><A HREF='../se/se_N7B.htm'>N7B</A></TD>
+<TD><A HREF='../se/se_N7B.htm'>Additional Equipment Details</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2400</TD>
+<TD><A HREF='../se/se_MEA.htm'>MEA</A></TD>
+<TD><A HREF='../se/se_MEA.htm'>Measurements</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD />
+<TD ALIGN='center'>2500</TD>
+<TD><A HREF='../se/se_M7.htm'>M7</A></TD>
+<TD><A HREF='../se/se_M7.htm'>Seal Numbers</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>2</TD>
+<TD /><TD><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='blank.gif'><IMG SRC='ve.gif'><IMG SRC='ve.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TD /><TD /><TD /><TD COLSPAN='3'><IMG SRC='linebot.gif' /></TD><TD><IMG SRC='slinbot.gif' /></TD>
+<TD><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='hob.gif'><IMG SRC='ll.gif'><IMG SRC='ll.gif' /></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></IMG></TD></TR>
+<TR><TH COLSTART='1' COLSPAN='2' ALIGN='left'>Table 3</TH></TR>
+<TH /><TH>pos.no</TH><TH>seg.id</TH>
+<TH>name</TH><TH>req.des</TH><TH>max</TH>
+<TH>loop.rep</TH><TH />
+<TR><TD />
+<TD ALIGN='center'>0100</TD>
+<TD><A HREF='../se/se_L3.htm'>L3</A></TD>
+<TD><A HREF='../se/se_L3.htm'>Total Weight and Charges</A></TD>
+<TD ALIGN='center'>O</TD>
+<TD ALIGN='center'>1</TD></TR>
+<TR><TD />
+<TD ALIGN='center'>0200</TD>
+<TD><A HREF='../se/se_SE.htm'>SE</A></TD>
+<TD><A HREF='../se/se_SE.htm'>Transaction Set Trailer</A></TD>
+<TD ALIGN='center'>M</TD>
+<TD ALIGN='center'>1</TD></TR></TABLE>
+<TABLE BORDER='0' WIDTH='75%'><TR><TD COLSPAN='2'>Notes</TD></TR>
+<TR><TD VALIGN='top'>1/0900</TD><TD>Segment G62 in header is used to convey the must-respond-by date and time when responding to a 204 transaction.</TD></TR>
+<TR><TD VALIGN='top'>1/1400</TD><TD>Loop 0100 is used to convey name and address detail relative to bill-to, party controlling freight, or other shipment level name and address information. It is not used to convey ship from or ship to detail which should be handled within loop 0300 in table 2.</TD></TR>
+<TR><TD VALIGN='top'>2/0300</TD><TD>Use G62 segment either in loop 0300 or loop 0350, but not both.</TD></TR>
+<TR><TD VALIGN='top'>2/0400</TD><TD>Segment AT8 in loop 0300 is intended for the transmitting of total weight, quantity, and volume relative to the specific stop-off. Should weight, quantity, and volume also be sent in segment AT8 in loop 0320 and tied to commodity detail, then the accumulated amounts of weight, quantity, and volume in the AT8 segment in loop 0320 should equal the amounts in the single AT8 occurrence in loop 0300.</TD></TR>
+<TR><TD VALIGN='top'>2/0500</TD><TD>Use LAD segment either in loop 0300 or loop 0350, but not both.</TD></TR>
+<TR><TD VALIGN='top'>2/1370</TD><TD>The PER segment is used to specify the sales representative for the product shipped.</TD></TR>
+<TR><TD VALIGN='top'>2/1400</TD><TD>The G61 segment contains the person or company to be contacted by the carrier in case of emergency.</TD></TR>
+<TR><TD VALIGN='top'>2/1410</TD><TD>The L11 segment contains the specific hazardous material reference numbers. Used in loop 0325 it pertains to all iterations of loop 0330 following.</TD></TR>
+<TR><TD VALIGN='top'>2/1500</TD><TD>Use loop 0350 for conveying seller's order/invoice level detail or buyer's purchase order level detail. If not using order level detail, this loop should not be used.</TD></TR>
+<TR><TD VALIGN='top'>2/1900</TD><TD>If sending order level detail within the 0350 loop, then use L5 and AT8 segments in loop 0360 to relay commodity detail. Otherwise, use L5 and AT8 segments within the 0320 loop to relay commodity detail. Use either loop 0320 or loop 0360, but not both.</TD></TR>
+<TR><TD VALIGN='top'>2/1950</TD><TD>Accumulated weights, quantities, and volumes sent in the AT8 segment in loop 0360 should total to the weight, quantity, and volume in the OID segment in loop 0350. Accumulated weights and quantities in the LAD segment in loop 0350 should total to the weight and quantity in the OID segment in loop 0350.</TD></TR>
+<TR><TD VALIGN='top'>2/2000</TD><TD>The G61 segment contains the person or company to be contacted by the carrier in case of emergency.</TD></TR>
+<TR><TD VALIGN='top'>2/2010</TD><TD>The L11 segment contains the specific hazardous material reference numbers. Used in loop 0365 it pertains to all iterations of loop 0370 following.</TD></TR></TABLE>
+<HR><A HREF='../dm/dm_index.htm'>DM Index</A> -- <A HREF='../ts/index.htm'>Transaction Set Index</A> -- <A HREF='../se/sindex.htm'>Segment Index</A> -- <A HREF='../cm/cindex.htm'>Composite Index</A> -- <A HREF='../de/index.htm'>Data Element Index</A> -- <A HREF='../cs/index.htm'>Code Source Index</A>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></BODY></HTML>

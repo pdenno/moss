@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">DED </FONT><FONT SIZE="+1">Deductions</FONT><BLOCKQUOTE>To specify payment related information for child support payment deductions</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/820.htm">820</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/823.htm">823</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1511.htm">1511</A></TD>
+<TD WIDTH="300"><A HREF="../de/1511.htm">Type of Deduction</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/610.htm"> 610</A></TD>
+<TD WIDTH="300"><A HREF="../de/610.htm">Amount</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>N2</TD><TD>1/15</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/93.htm">  93</A></TD>
+<TD WIDTH="300"><A HREF="../de/93.htm">Name</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/60</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">DED01 is the type of deduction.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">DED02 is the code indicating the case identifier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">DED03 is the pay date.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">DED04 is the payment amount.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">DED05 is the social security number of the absent parent.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">DED06 indicates if the obligor has family medical insurance coverage available through their employer. A "Y" indicates medical coverage is available. An "N" indicates there is no coverage. A "W" indicates that the disposition of medical insurance is not applicable to the deduction.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">DED07 is the name of the absent parent. The absent parent's name contains the first seven letters of the obligor's last name followed by the first three letters of the obligor's first name. A comma must be used to separate the last name from the first name of the absent parent when the last name is less than seven characters.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">DED08 contains the Federal Information Process Standard (FIPS) Code. The FIPS code is 5 characters when indicating both the state and county codes. It is seven characters when indicating state, county and local codes.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">DED09 identifies to the child support enforcement agency that an individual's employment has terminated. A "Y" is used if the employee has been terminated otherwise the field is not used. DED04 may contain zero if this field is used.</FONT></TD></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

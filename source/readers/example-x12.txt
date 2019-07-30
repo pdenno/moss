@@ -1,0 +1,77 @@
+ISA*00*          *00*          *02*ZZZZ           *02*USCS*041021*1730*~*00406*000000079*0*T*:
+
+
+ISA01 Authorization Information Qualifier
+ISA02 Authorization Information
+ISA03 Security Information Qualifier
+ISA04 Security Information
+ISA05 Interchange ID Qualifier
+ISA06 Interchange Sender ID
+ISA07 Interchange ID Qualifier
+ISA08 Interchange Receiver ID
+ISA09 Interchange Date
+ISA10 Interchange Time
+ISA11 Interchange Control Standards ID
+ISA12 Interchange Control Version Number
+ISA13 Interchange Control Number
+ISA14 Acknowledgement Requested
+ISA15 Test Indicator
+ISA16 Subelement Separator
+
+
+GS*AQ*ZZZZ*USCS*20050625*1615*79*X*00406USCBP
+
+GS01 Functional ID code          -- (should use SH)
+GS02 Application Sender's Code
+GS03 Application Receiver's Code
+GS04 Date
+GS05 Time
+GS06 Group Control Number
+GS07 Responsible Agency Code
+GS08 Version/Rel. Ind. ID Code -- (should be using 004010USCPB)
+
+
+ST*309*0079
+
+ST01 Transaction set ID code
+ST02 Transaction set control number
+
+
+M10*ZZZZ*J***RH02TRIP202*TRUCK***W***OPSYS*****8
+VEH**2HSCAAMR73C061407*******P53561********CA***TR*****290357*BC
+M7*Seal1*Seal2*Seal3*Seal4
+CII*STATE FARM*POLICY888*2004**30000
+NM1*EJ*1*JOHNSON*ANTHONY*C
+DMG*DB*07201967*M***8*CA
+REF*BCN*31220 (G67)***PH
+REF*5K*6170363*BC**CA
+N3*1313 MOCKINGBIRD LANE
+N4*ORLANDO**32837*US***FL
+P4*0901*06302005***1542
+LX*001
+M11*RH02SHIP402*ORLANDO*40*BAG*124*L****ORLANDO**ZZZZ*************ZZ
+N1*SH*ACME SHIPPING CO LTD
+N3*123 LONGMEAD CROSSING*
+N4*SILVER SPRING**20906*US***MD
+PER*IC**EM*mzq-comcast.net
+N1*CN*ACME CONSIGNEE LTD1**
+N3*2 RUNMOBILE DRIVE*SUITE 309
+N4*ST PAUL**12345*US***MN
+PER*IC**TE*(202)927-0001
+VID*FT**35567890*******B****D14197*123RH*US**IL
+M7*seal1
+N10*80*BLUE HATS*MRKS66547*J*01012020**L*100**BOX***
+SE*26*0079
+
+SE01 Number of included segments (ST to this SE inclusive)
+SE02 Transaction set control number (same as ST02)
+
+GE*1*79
+
+GE01 Number of Transaction Sets Included in this Function Group
+GE02 Group Control Number (same as GS06)
+
+IEA*1*000000079
+
+IEA01 Number of Included Functional Groups
+IEA02 Interchange Control Number (same as ISA13)

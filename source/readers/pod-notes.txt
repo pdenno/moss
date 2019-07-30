@@ -1,0 +1,264 @@
+
+
+2007-10-28: Add edifact-all-elem-usage capability to the UNTDED view.
+
+;;;=======================
+;;; 2008-01-10 
+;;;=======================
+
+TODO: 
+  - Fix the problem with 2 FTX -- one is for Line Item, other is mistake: Terms of Delivery Row 94.
+  - Write a validation function that compares EDIPATH read with that calculated.
+
+I'm trying to make the mig-reader, which currently only reads desadv-cleanup.csv
+now read the data-matrix. 
+
+I'm removing the extra stuff from row 116.
+
+
+;;;=======================
+;;; 2008-01-12
+;;;=======================
+
+- Lots of orphan de-ctrs. These should have been picked up in their outer-nested segments. 
+{DataElement QuantityShortShippedTypeCode (row 215) EDIPath=DELJIT.SG4.SG7.SG12[QTY.6063=119].QTY.C186.6063(460:10:1)} is a DE-CTR
+ROW                 215
+SEG-NAME            QTY
+SG-QUALIFIERS       ((12 "QTY" "6063=119"))
+ELEM-NUM            6063
+CELEM-NUM           C186
+NESTING             (4 7 12)
+CONDITIONS          NIL
+NAME                "QuantityShortShippedTypeCode"
+PARENT              NIL
+POS-IN-MSG          460
+POS-IN-SEG          10
+POS-IN-CELEM        1
+SG-NUM              12
+CATEGORY-NAMES      ("LineItemDetail" "LineItem")
+ROW-OF-SEG          215
+CONTENT             NIL
+XSD                 #<XML-QUERY-DATA-MODEL:ELEM-NODE "xsd:element" 22D5FEEB>
+
+... A segment group 4 is the "delivery sequence details" there should be a SEQ...
+There is the property "Action Request" which should have been SEQ, with element 1129,
+typcial value is 39="new"
+
+
+;;;=======================
+;;; 2008-01-26
+;;;=======================
+
+Cannot start (views:moss-start) from scratch. When I do this, I get a message
+about deljit:|Message_DTM_C5072| not being found. 
+After some screwing around, it works. What is this screwing around? 
+Simply run (toplevel-example-ISO-9735 :deljit) which reads the data matrix first. 
+--> However, that is exactly what jam-moss-cm loads. 
+
+I placed a break on uniqify-string on this, and it does catch it. I'm leaving
+it in to debug each time it happens. ...on to edifact/post-processing.
+This was due to not having the composite name on the data matrix 
+Message_DTM_C507
+
+ALSO NOTE: Cannot start without doing an rmfasl (on uml-utils?) Complaint here
+is that readers:Container not found while loading edifact/post-process.lisp
+2008-01-27 this went away. 
+
+;;;=======================
+;;; 2008-05-24
+;;;=======================
+
+Been a while!
+
+Problem: The code is creating sub-segment group containers for all segment groups
+for which there is at least one instance that has a sub-segment group.
+Example: Only one IFTBMF SG10 NAD has a SG15 TSR (the freight forwarder), 
+yet the code provides SG15 TSR for ALL the SG10s. 
+
+It may be the case that I'll need to specify * in every situation where I mean
+every one gets one of these. (Or is #\Space my #\* ?)
+
+
+;;;=======================
+;;; 2008-06-01
+;;;=======================
+
+I've read Ed's stuff and I'd like to create a MIG for it. 
+
+So far I've read in the MMM with instance-reader, but I think I want 
+to read it in the uml2clos (or should I write something to generate the
+CLOS lisp from instance-reader output?)
+
+<mmm::ElementModel, id=10867> is a |mmm|:|ElementModel|
+nillable            NIL
+compType            "DataElement"
+contentModel        <mmm::SimpleContent, id=10868>
+isRef               NIL
+defines             <Set of 1 {mmm ContentModel}, id=14596> ... this leads to a set of the enum vals
+desc                NIL
+inModel             NIL
+inSchema            NIL
+localNamespace      NIL
+name                <mmm::Name, id=389> ...    the Name.name is 9303, the TDED element called "Sealing party name code"
+title               "Sealing party name code"
+of-model            #<Population EDIFACT-2008-05-30 (of mmm) members:11506>
+
+... that was referenced from here:
+
+<mmm::ContentUse, id=10863> is a |mmm|:|ContentUse|
+content             <mmm::ElementModel, id=10867>  <------- ElementModel is a ContentModel
+isConditional       :TRUE
+maxOccurs           1
+minOccurs           NIL
+restrictions        <Set of 0 {mmm UseRestriction}, id=14592>
+seqId               1
+of-model            #<Population EDIFACT-2008-05-30 (of mmm) members:11506>
+
+Note that ALL of Message, Segment Group, Segment and Data Element are ElementModel.
+
+I want to create a Configuration:
+
+Configuration.forMessage = [Find the Element Model that is the 'message model' or 'document type' 
+                            for the standard messages that the Configuration specializes.]
+Configuration.name = "MOSS DELJIT"
+Configuration.paths = .... I don't think this matters, just collect them. 
+Configuration.restrictions = This is where the work comes in!
+
+
+These cannot be imported: %CONTENT %VALUE |value| ID %QUALIFIERS |name| |qualifiers|.
+
+
+Edbark: How is this suppose to work? Is the Configuration.restrictions all restrictions
+for the MIG? Would that include data elements and segments that are not used
+
+
+Edbark: How is this suppose to work? Is the Configuartion.restrictions all Restrictions
+for the MIG? Would this include data elements and segment that are not used? 
+Would I do this 'hierarchically'? If a segment group isn't used, you don't need
+to say its segments aren't used. Etc. 
+
+Edbark: There is no ContentUse for Messages. [I assume I need to make one.]
+Edbark: What is ContentUse.content? The documentation string says: 
+  "The ContentModel represented by the ContentUse -- the description of the 
+   information unit(s) that appear in an occurrence of this ContentUse."
+
+  (1) Isn't it "The ContentModel *representing* the ContentUse..." ?
+  (2) If so, why not call the property "contentMmodel" or "model" ?
+  (3) Since it is (1,1) isn't it *information unit* not "units" ?
+
+
+(defun no-msg-content-use? ()
+  (let ((em (find-if #'(lambda (x)
+			 (and (typep x '|ElementModel|)
+			      (string= (%comp-type x) "Message")
+			      (%name x)
+			      (string= :deljit (%name (%name x)))))
+		     (popu))))
+    (loop for obj across (popu)
+	  when (and (typep obj '|ContentUse|)
+		    (eql (%content obj) em))
+	  return obj)))
+
+		   
+msg is an ElementModel...
+* ...ElementModel.contentModel (1,1) -- defines the structure of SELF, it might be StructuredContent...
+* ...StructuredContent.contains is an OrderedSet of ContentUse -- it references e.g. segments and segment groups, 
+* msg.defines (1,*) -- contains the msg.contentModel (described above) and the ElementModels of 
+  all the segment groups defined in the msg (not just the toplevel ones). This is why I can 
+  navigate %defines for the segment groups ContentModels. 
+
+
+... But I think finding the ContentUse of a container (other than segment group) is more useful. 
+ContentUses show up as StructuredContent.contains, StructuredContent is a kind of ContentModel. 
+
+I needed to create ContentUses for messages. Will I need to create them for segment groups too?
+
+
+;;;===========================
+;;; 2008-06-03
+;;;===========================
+
+The schema structure is:
+
+X1 is a Schema, language = "EDIFACT", namespace = xxx with URI = ... 
+EDIFACT/D05B (or something like that)
+
+E1 is a ElementModel, type = Message, Name = DELJIT, inSchema = X1, 
+contentModel = S1
+
+S1 is a StructuredContent, no Name, inModel = E1, with a lot of 
+.contains (ContentUses), including U3
+
+U3 is a ContentUse, maxOccurs = 20, content = E2
+
+E2 is a ElementModel, type=Segment Group, Name = SG2, inModel = S1, 
+contentModel = S2
+
+S2 is a StructuredContent, no Name, inModel = E2, with a lot of 
+.contains (ContentUses), including U61
+
+U61 is a ContentUse, minOccurs=1, maxOccurs=1, content = E3
+
+E3 is a ElementModel, type = Segment, Name = NAD, inSchema = X1, 
+contentModel = S3
+
+S3 is a StructuredContent, no Name, inModel = E3, with a lot of 
+.contains (ContentUses), including U220, U298
+
+U220 is a ContentUse, minOccurs=1, maxOccurs = 1, content = E4
+
+E4 is a ElementModel, type = DataElement, Name = 3035, inSchema = X1,
+contentModel = S4
+
+S4 is a SimpleContent, base = code, length=3, lots of ownedValues
+
+U298 is a ContentUse, minOccurs=0, maxOccurs=1, isConditional, content = E5
+
+E5 is a ElementModel, type = Composite, Name = C082, inSchema = X1, 
+contentModel = S5
+
+S5 is a StructuredContent, no Name, inModel = E3, with 3 .contains 
+(ContentUses), including U301, U302, U303
+
+U301 is a ContentUse, minOccurs=1, maxOccurs = 1, content = E6
+
+E6 is a ElementModel, type = DataElement, Name = 3039, inSchema = X1, 
+contentModel = S6
+
+S6 is a SimpleContent, base = string, length=35, inModel = E6
+
+...
+
+Now, there will be a PathRestriction, minOccurs=1, maxOccurs=1, applies 
+to = P1.  This Restriction specifies the (1,1) requirement on an SG2 for 
+a ShipToParty.
+
+P1 is a Path type=EDIPath, expression="DELJIT.SG2[NAD.3035=ST]", and 
+firstLeg = L1, endLeg = L1, source = E1, end=E2
+
+L1 is a PathLeg, nextLeg = none, selects=U3, qualifiers=C1
+C1 is a Condition, comparator=equal, keyValue=V1, keyPath=P2
+V1 is a SimpleValue: "ST"
+
+P2 is a Path, type=EDIPath, expression="NAD.3035", source=E2, end=E4, 
+firstLeg=L2, endLeg=L3
+
+L2 is a PathLeg, nextLeg = L3, selects = U61, qualifiers=none
+L3 is a PathLeg, nextLeg=none, selects = U220, qualifiers=none
+
+And there will be a TypeRestriction, base = string, length=9, 
+restricts=S6, applies to = P3.  This Restriction specifies the length=9 
+change to the 3039 (Party identifier) for a ShipToParty.
+
+P3 is a Path, type=EDIPath, 
+expression=DELJIT.SG2[NAD.3035=ST].NAD.C082.3039,
+firstLeg=L4, endLeg=L7, source=E1, end=E6
+
+L4 is a PathLeg, nextLeg=L5, selects=U3, qualifiers=C1
+L5 is a PathLeg, nextLeg=L6, selects=U61, qualifiers=none
+L6 is a PathLeg, nextLeg=L7, selects=U298, qualifiers=none
+L7 is a PathLeg, nextLeg=none, selects=U301, qualifiers=none
+
+Note that P3 reuses the C1 Condition that selects the ShipToParty, but 
+it can't reuse the PathLegs (which are nothing more than the linking 
+structure).

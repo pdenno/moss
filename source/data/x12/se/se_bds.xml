@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">BDS </FONT><FONT SIZE="+1">Binary Data Structure</FONT><BLOCKQUOTE>To transfer binary data in a single data segment, convey a critical filter for transmission and allow identification of the end of the data segment through a count; there is no identification of the internal structure of the binary data in this segment</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/102.htm">102</A></FONT></TD><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/179.htm">179</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1570.htm">1570</A></TD>
+<TD WIDTH="300"><A HREF="../de/1570.htm">Filter ID Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/784.htm"> 784</A></TD>
+<TD WIDTH="300"><A HREF="../de/784.htm">Length of Binary Data</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>N0</TD><TD>1/15</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/785.htm"> 785</A></TD>
+<TD WIDTH="300"><A HREF="../de/785.htm">Binary Data</A></TD>
+<TD></TD>
+<TD>M</TD><TD>B</TD><TD>1/1E+16</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">BDS02 is the length of the data in BDS03 after application of the filter indicated by BDS01.  For example; a 1000 byte binary file that has been filtered using Base 64 encoding (value 'B64' in BDS01) will have a value of 1336 in the BDS02.</FONT></TD></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

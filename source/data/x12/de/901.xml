@@ -1,0 +1,1782 @@
+<?xml version="1.0"?>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>
+X12 Workbook: Data Elements
+</title>
+</head>
+<body>
+<center>
+<h2>
+NOT FOR IMPLEMENTATION
+</h2>
+</center>
+<hr/>
+<font size="+2"> 901 </font><font size="+1">Reject Reason Code</font> <br/><font
+size="-1">TYPE=</font><font size="+1">ID</font><font size="-1"> MIN=</font><font
+size="+1">2</font> <font size="-1"> MAX=</font><font size="+1">2</font><br/>
+<blockquote>
+Code assigned by issuer to identify reason for rejection
+</blockquote>
+<p>
+<b>SEGMENTS USED IN (AS SIMPLE):</b>
+</p>
+<hr noshade="noshade" width="100%" align="left"/>
+<table>
+<tr>
+<td width="30">
+<font size="-1"><a href="../se/se_AAA.htm">AAA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_HCP.htm">HCP</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_TRL.htm">TRL</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_XD.htm">XD</a></font>
+</td>
+</tr>
+</table>
+<p>
+<b>TRANSACTION SETS USED IN:</b>
+</p>
+<hr noshade="noshade" width="100%" align="left"/>
+<table>
+<tr>
+<td width="30">
+<font size="-1"><a href="../ts/147.htm">147</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/200.htm">200</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/227.htm">227</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/269.htm">269</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/271.htm">271</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/278.htm">278</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/423.htm">423</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/832.htm">832</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/837.htm">837</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/849.htm">849</a></font>
+</td>
+</tr>
+</table>
+<br/>
+<table border="0">
+<tr>
+<th>
+<font size="-1">CODE</font>
+</th>
+<th align="left">
+<font size="-1">DEFINITION &amp; EXPLANATION</font>
+</th>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>01</b>
+</td>
+<td>
+Price Authorization Invalid
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>02</b>
+</td>
+<td>
+Price Authorization Expired
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>03</b>
+</td>
+<td>
+Product not on the price authorization
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>04</b>
+</td>
+<td>
+Authorized Quantity Exceeded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>05</b>
+</td>
+<td>
+Zero Balance
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>06</b>
+</td>
+<td>
+Special Cost Incorrect
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>07</b>
+</td>
+<td>
+Catalog Cost Incorrect
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>08</b>
+</td>
+<td>
+Invalid Ship Location
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>09</b>
+</td>
+<td>
+No Credit Allowed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>10</b>
+</td>
+<td>
+Administrative Cancellation
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>11</b>
+</td>
+<td>
+Invalid Debit Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>12</b>
+</td>
+<td>
+Duplicate Sequence Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>13</b>
+</td>
+<td>
+Not Valid for Price Protection
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>14</b>
+</td>
+<td>
+Invalid part number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>15</b>
+</td>
+<td>
+Required application data missing
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>16</b>
+</td>
+<td>
+Unit resale higher than authorized
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>17</b>
+</td>
+<td>
+Negotiated price was not less than book price
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>18</b>
+</td>
+<td>
+Ship date must not be after current date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>19</b>
+</td>
+<td>
+Ship date cannot be prior to price authorization issue date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>20</b>
+</td>
+<td>
+Ship date should not be before price authorization date (for rebills)
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>21</b>
+</td>
+<td>
+Price authorization is a rebill type
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>23</b>
+</td>
+<td>
+Price authorization has been deleted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>24</b>
+</td>
+<td>
+Price authorization used on a sales order
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>25</b>
+</td>
+<td>
+Disposition pending vendor review.
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>26</b>
+</td>
+<td>
+Invalid Customer Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>27</b>
+</td>
+<td>
+Invalid Ship Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>28</b>
+</td>
+<td>
+Duplicate Invoice Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>29</b>
+</td>
+<td>
+Claim Submitted Past Exercise Period
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>30</b>
+</td>
+<td>
+Invalid Meet Competition Cost
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>31</b>
+</td>
+<td>
+Invalid Book Cost
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>32</b>
+</td>
+<td>
+Input Incomplete
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>33</b>
+</td>
+<td>
+Input Errors
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>34</b>
+</td>
+<td>
+No Coverage
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>35</b>
+</td>
+<td>
+Out of Network
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>36</b>
+</td>
+<td>
+Testing not Included
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>37</b>
+</td>
+<td>
+Request Forwarded To and Decision Response Forthcoming From an External Review
+Organization
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>38</b>
+</td>
+<td>
+Claim Can Not Be Identified for Verification
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>39</b>
+</td>
+<td>
+Actual Information Different than Reported
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>40</b>
+</td>
+<td>
+Actual Information Different - Claim Has Been Re-adjudicated Since Initial
+Payment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>41</b>
+</td>
+<td>
+Authorization/Access Restrictions
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>42</b>
+</td>
+<td>
+Unable to Respond at Current Time
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>43</b>
+</td>
+<td>
+Invalid/Missing Provider Identification
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>44</b>
+</td>
+<td>
+Invalid/Missing Provider Name
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>45</b>
+</td>
+<td>
+Invalid/Missing Provider Specialty
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>46</b>
+</td>
+<td>
+Invalid/Missing Provider Phone Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>47</b>
+</td>
+<td>
+Invalid/Missing Provider State
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>48</b>
+</td>
+<td>
+Invalid/Missing Referring Provider Identification Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>49</b>
+</td>
+<td>
+Provider is Not Primary Care Physician
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>50</b>
+</td>
+<td>
+Provider Ineligible for Inquiries
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>51</b>
+</td>
+<td>
+Provider Not on File
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>52</b>
+</td>
+<td>
+Service Dates Not Within Provider Plan Enrollment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>53</b>
+</td>
+<td>
+Inquired Benefit Inconsistent with Provider Type
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>54</b>
+</td>
+<td>
+Inappropriate Product/Service ID Qualifier
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>55</b>
+</td>
+<td>
+Inappropriate Product/Service ID
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>56</b>
+</td>
+<td>
+Inappropriate Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>57</b>
+</td>
+<td>
+Invalid/Missing Date(s) of Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>58</b>
+</td>
+<td>
+Invalid/Missing Date-of-Birth
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>59</b>
+</td>
+<td>
+Invalid/Missing Date-of-Death
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>60</b>
+</td>
+<td>
+Date of Birth Follows Date(s) of Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>61</b>
+</td>
+<td>
+Date of Death Precedes Date(s) of Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>62</b>
+</td>
+<td>
+Date of Service Not Within Allowable Inquiry Period
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>63</b>
+</td>
+<td>
+Date of Service in Future
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>64</b>
+</td>
+<td>
+Invalid/Missing Patient ID
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>65</b>
+</td>
+<td>
+Invalid/Missing Patient Name
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>66</b>
+</td>
+<td>
+Invalid/Missing Patient Gender Code
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>67</b>
+</td>
+<td>
+Patient Not Found
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>68</b>
+</td>
+<td>
+Duplicate Patient ID Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>69</b>
+</td>
+<td>
+Inconsistent with Patient's Age
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>70</b>
+</td>
+<td>
+Inconsistent with Patient's Gender
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>71</b>
+</td>
+<td>
+Patient Birth Date Does Not Match That for the Patient on the Database
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>72</b>
+</td>
+<td>
+Invalid/Missing Subscriber/Insured ID
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>73</b>
+</td>
+<td>
+Invalid/Missing Subscriber/Insured Name
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>74</b>
+</td>
+<td>
+Invalid/Missing Subscriber/Insured Gender Code
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>75</b>
+</td>
+<td>
+Subscriber/Insured Not Found
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>76</b>
+</td>
+<td>
+Duplicate Subscriber/Insured ID Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>77</b>
+</td>
+<td>
+Subscriber Found, Patient Not Found
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>78</b>
+</td>
+<td>
+Subscriber/Insured Not in Group/Plan Identified
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>79</b>
+</td>
+<td>
+Invalid Participant Identification
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>80</b>
+</td>
+<td>
+No Response received - Transaction Terminated
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>81</b>
+</td>
+<td>
+Invalid or Missing Case Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>82</b>
+</td>
+<td>
+Not Medically Necessary
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>83</b>
+</td>
+<td>
+Level of Care Not Appropriate
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>84</b>
+</td>
+<td>
+Certification Not Required for this Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>85</b>
+</td>
+<td>
+Certification Responsibility of External Review Organization
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>86</b>
+</td>
+<td>
+Primary Care Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>87</b>
+</td>
+<td>
+Exceeds Plan Maximums
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>88</b>
+</td>
+<td>
+Non-covered Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>89</b>
+</td>
+<td>
+No Prior Approval
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>90</b>
+</td>
+<td>
+Requested Information Not Received
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>91</b>
+</td>
+<td>
+Duplicate Request
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>92</b>
+</td>
+<td>
+Service Inconsistent with Diagnosis
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>95</b>
+</td>
+<td>
+Patient Not Eligible
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>96</b>
+</td>
+<td>
+Pre-existing Condition
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>97</b>
+</td>
+<td>
+Invalid or Missing Provider Address
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>98</b>
+</td>
+<td>
+Experimental Service or Procedure
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AA</b>
+</td>
+<td>
+Authorization Number Not Found
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AB</b>
+</td>
+<td>
+Air Brakes - Inoperative, etc.
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AD</b>
+</td>
+<td>
+Accident Damage - Derail/Sideswiped
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AE</b>
+</td>
+<td>
+Requires Primary Care Physician Authorization
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AF</b>
+</td>
+<td>
+Invalid/Missing Diagnosis Code(s)
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AG</b>
+</td>
+<td>
+Invalid/Missing Procedure Code(s)
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AH</b>
+</td>
+<td>
+Invalid/Missing Onset of Current Condition or Illness Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AI</b>
+</td>
+<td>
+Invalid/Missing Accident Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AJ</b>
+</td>
+<td>
+Invalid/Missing Last Menstrual Period Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AK</b>
+</td>
+<td>
+Invalid/Missing Expected Date of Birth
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AL</b>
+</td>
+<td>
+Invalid/Missing Surgery Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AM</b>
+</td>
+<td>
+Invalid/Missing Admission Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AN</b>
+</td>
+<td>
+Invalid/Missing Discharge Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AO</b>
+</td>
+<td>
+Additional Patient Condition Information Required
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AR</b>
+</td>
+<td>
+Arrivals
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BA</b>
+</td>
+<td>
+Reject Due to Air Bags
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BC</b>
+</td>
+<td>
+Reject Due to No Chains
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BD</b>
+</td>
+<td>
+Reject Due to Damps
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BG</b>
+</td>
+<td>
+Reject Due to Bearings
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BL</b>
+</td>
+<td>
+Reject Due to Load Divider Bad Order
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BO</b>
+</td>
+<td>
+Loaded Car, Unable to Load
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BP</b>
+</td>
+<td>
+Reject Due to Bridge Plate
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BR</b>
+</td>
+<td>
+Reject Due to Brake Rigging Beam, Lever
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BS</b>
+</td>
+<td>
+Reject Due to Bad Order Slides
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BV</b>
+</td>
+<td>
+Reject Due to Bad Order Valves/Piping
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>BW</b>
+</td>
+<td>
+Reject Due to Bad Order Walls
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CA</b>
+</td>
+<td>
+Reject Due to Crank Arm Application
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CB</b>
+</td>
+<td>
+Reject Due to Center Bowls, Plates and Pins
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CI</b>
+</td>
+<td>
+Certification Information Does Not Match Patient
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CL</b>
+</td>
+<td>
+Complete Loading
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CM</b>
+</td>
+<td>
+Released as Railroad Company Material
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CN</b>
+</td>
+<td>
+Car Not Ordered
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CP</b>
+</td>
+<td>
+Put on Constructive Placement
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CR</b>
+</td>
+<td>
+Wrong Consignee
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CS</b>
+</td>
+<td>
+Release Load Through Bill Connecting Road
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CT</b>
+</td>
+<td>
+Release as a Cross-town Load
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CU</b>
+</td>
+<td>
+Equipment Not Used
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CW</b>
+</td>
+<td>
+Wrong Car Type
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DD</b>
+</td>
+<td>
+Reject Due to Doors
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DG</b>
+</td>
+<td>
+Reject Due to Draft Gear - Yoke
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DM</b>
+</td>
+<td>
+Dismantle
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DP</b>
+</td>
+<td>
+Departed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DR</b>
+</td>
+<td>
+Reject Due to Dirty
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DS</b>
+</td>
+<td>
+Defective Safety Devices
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DV</b>
+</td>
+<td>
+Reject Due to Load Dividers, Side Filters, Special Equipment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E1</b>
+</td>
+<td>
+Requested Record Will Not Be Sent; Cannot Identify the Record
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>We cannot identify the record from the information you provided; please
+provide additional information or have the student contact us directly to make
+the request</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E2</b>
+</td>
+<td>
+Requested Record Will Not Be Sent; Need Student or Parent Permission
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>Institutional policy prohibits release without written permission of student
+or parent; have student or parent request record from us</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E3</b>
+</td>
+<td>
+Requested Record Will Not Be Sent
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>Requested record will not be sent; have student contact us to resolve a
+problem</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E4</b>
+</td>
+<td>
+Requested Record Will Not Be Sent; Never Enrolled
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>Requested record will not be sent; we have no record that the student ever
+enrolled</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E5</b>
+</td>
+<td>
+Requested Record Will Not Be Sent; No Degree Awarded
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>Requested record will not be sent; degree or diploma has not been awarded</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E6</b>
+</td>
+<td>
+Requested Record Will Not Be Sent; No Grades Posted
+</td>
+</tr>
+<tr>
+<td/>
+<td>
+<i>Requested record will not be sent; grades have not been posted for the
+current or most recent session</i>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E7</b>
+</td>
+<td>
+Requested Record Cannot Be Sent Electronically; Record Resides in Paper Format
+only which Will Be Sent by Mail
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>E8</b>
+</td>
+<td>
+Requires Medical Review
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>EA</b>
+</td>
+<td>
+Empty Equipment Available for Loading
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ER</b>
+</td>
+<td>
+Reject Due to Spotted in Error
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ET</b>
+</td>
+<td>
+Empty Trailer Flat Release
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FD</b>
+</td>
+<td>
+Freight Damage Claim
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FR</b>
+</td>
+<td>
+Reject Due to Bad Floor
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>GS</b>
+</td>
+<td>
+Release From Demurrage and Start Storage until Waybilled
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>HB</b>
+</td>
+<td>
+Reject Due to Handbrake
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>HH</b>
+</td>
+<td>
+Reject Due to Hand Hold, Ladder, Step, Running Boards, Platforms, etc.
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>HX</b>
+</td>
+<td>
+Reject Due to Hot Journal Box
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>IA</b>
+</td>
+<td>
+Invalid Authorization Number Format
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ID</b>
+</td>
+<td>
+Releases an Idler
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>II</b>
+</td>
+<td>
+Industrial Interchange
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>IP</b>
+</td>
+<td>
+Inappropriate Provider Role
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>KR</b>
+</td>
+<td>
+Reject Due to Couplers
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>LK</b>
+</td>
+<td>
+Reject Due to Leaking Contents
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>LS</b>
+</td>
+<td>
+Reject Due to Load Shifted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>LW</b>
+</td>
+<td>
+Light Weigh and Restencil
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>MA</b>
+</td>
+<td>
+Missing Authorization Number
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>MO</b>
+</td>
+<td>
+Move from Current Spot to Next
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>NC</b>
+</td>
+<td>
+No Certification Information Found
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OG</b>
+</td>
+<td>
+Reject Due to Outlet Gate/Valve Lo and Open Hopper
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OI</b>
+</td>
+<td>
+Released from Industry to be Inspected
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OR</b>
+</td>
+<td>
+Ordered for Replacement
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OV</b>
+</td>
+<td>
+Reject Due to Overloaded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PM</b>
+</td>
+<td>
+Preventative Maintenance
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RB</b>
+</td>
+<td>
+Released from Industry to Custody of Broker
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RD</b>
+</td>
+<td>
+To be Reloaded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RF</b>
+</td>
+<td>
+Reject Due to Refrigeration Unit
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RH</b>
+</td>
+<td>
+Reject Due to Roof Hatches
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RK</b>
+</td>
+<td>
+Reject Due to Racks (Bi or Tri Levels)
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RL</b>
+</td>
+<td>
+Released
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RN</b>
+</td>
+<td>
+Bad Order Reinitialing and Numbering
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RP</b>
+</td>
+<td>
+Released Partially Unloaded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RS</b>
+</td>
+<td>
+Released Loaded for Line Haul Shipment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RT</b>
+</td>
+<td>
+Run Through Equipment not Spotted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SC</b>
+</td>
+<td>
+Released from Demurrage after being Scrapped
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ST</b>
+</td>
+<td>
+Released from Shop Track
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SU</b>
+</td>
+<td>
+Reject Due to Superstructure - End, Roof and Sides
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SW</b>
+</td>
+<td>
+Local Waybill
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T1</b>
+</td>
+<td>
+Cannot Identify Provider as TPO (Third Party Organization) Participant
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T2</b>
+</td>
+<td>
+Cannot Identify Payer as TPO (Third Party Organization) Participant
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T3</b>
+</td>
+<td>
+Cannot Identify Insured as TPO (Third Party Organization) Participant
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T4</b>
+</td>
+<td>
+Payer Name or Identifier Missing
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T5</b>
+</td>
+<td>
+Certification Information Missing
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>T6</b>
+</td>
+<td>
+Claim does not contain enough information for re-pricing
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>TC</b>
+</td>
+<td>
+Bad Order to Transfer Lading
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>TD</b>
+</td>
+<td>
+Reject Due to Tie Down Devices
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>TH</b>
+</td>
+<td>
+Reject Due to Trailer Hitch
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>TL</b>
+</td>
+<td>
+Reject Due to Train Line, Air Hose, Anglecock
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>TR</b>
+</td>
+<td>
+Reject Due to Truck, S-Frame, Bolster
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>UC</b>
+</td>
+<td>
+Reject Due to Uncoupling Rod
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>UF</b>
+</td>
+<td>
+Reject Due to Underframe - Including Sills
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>UG</b>
+</td>
+<td>
+Bad Order for Upgrading of Car
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>WA</b>
+</td>
+<td>
+Reject Due to Wheel/Axle
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>WK</b>
+</td>
+<td>
+Bad Order Due to Wreck
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ZZ</b>
+</td>
+<td>
+Mutually Defined
+</td>
+</tr>
+</table>
+<hr/>
+<font size="-1"><a href="../dm/dm_index.htm">DM Index</a> -- <a
+href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment
+Index </a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a
+href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code
+Source Index</a></font>
+<hr/>
+<center>
+<h2>
+NOT FOR IMPLEMENTATION
+</h2>
+</center>
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+Tarek, Ali, Mike
+
+I finished the 315 based on the Honda examples. 
+
+The 315 presents some of problems WRT the way we code things. Here is a summary of what I did:
+
+1) There is no easy way to map the B4 event information into the data matrix. It could reference any of the milestone dates used, and to map them to all that information would miss the point of the message being to notify about 'this event'. The 'this event' would get confused with the R4 reference events and dates, which are just used to identify the context of the notication (The Honda examples seem to all use Actual Arrival Port of Loading DTM, Expected Delivery DTM, and Expected Arrival Port of Discharge. But, of course this wouldn't work for events before the Actual Arrival Port of Loading). 
+
+Example:
+B4***VD*20071012*2105*JPTYO*KKFU*105529*L*4200*TOKYO*CI*0
+
+New DM properties for this:
+Reporting Event Code Term  : VD -- Vessel Departure
+Reporting Event Date  :  20071012
+Reporting Event Time  : 2104
+Reporting Event Location Locode : JPTYO
+Reporting Container Prefix : KKFU
+Reporting Container No Prefix Number : 105529
+Reporting Container Check Digit : 0
+Reporting Container Status Code Term : L
+Reporting Container Type : 4200 -- I don't know what this means.
+Reporting Location Text : TOKYO
+Reporting Location Text Purpose Code : CI -- City.
+
+Note that breaking the DTMs in Date and Time and  Container Number into 3 pieces is also annoying. There are new DM MOSS Properties for these. 
+
+2) Events dates for R4/DTM segments are not specified as they would be in EDIFACT:
+
+R4 has the event place (not really event, just the place. For example "Port of Loading," from which you'd guess the event is "Arrive Port of Loading" (*maybe* It could be "Delivered on Ship" too). and the DTM 'Purpose Code' only specifies Estimated/Actual (or other modalities). 
+
+3) There may be some milestones in the Honda/K-Line examples that are not in MOSS. Here is what I saw:
+
+VD = Vessel Departure, 
+AR = Rail Arrival at Destination Intermodal Ramp, 
+VA = Vessel Arrival, 
+RL = Rail Departure from Origin Intermodal Ramp, 
+I = in-gate, 
+OA = out-gate, 
+P = Departed Terminal Location

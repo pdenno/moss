@@ -1,0 +1,43 @@
+
+Peter/Junho/Kim,
+
+I just updated the code for the EDI MMM Schema loader and the EDI MMM 
+message loader.
+
+The schema loader now properly processes the 2002 version of ISO 
+9735-10, including control codes (I think).  The corresponding XMI file 
+is in /proj/moss/edbark/EDIdata/EDIFACTns.xmi
+The "ns" is for non-standard, because the XMI has the EMF id management, 
+instead of the standard xmi:ids.  For the record, this behavior is 
+controlled by calling or not calling "generateIds" in EDIload.  The call 
+is currently commented out.  If I turn it on, EDIget (the message 
+loader) will stop working until I figure out the magic incantation for 
+the EMF XMIResource.load() function.
+
+The message loader has a new bug, which seems to be a problem with 
+Mandatory elements in Conditional segments.  It does not affect the 
+proper XMI rendition of the message; it just produces an erroneous 
+diagnostic.  (I greatly simplified that code in this edition, and 
+obviously lost something in the process.  I'll have to find and fix that 
+over the weekend.)
+
+Junho and I still need to talk about APIs.
+
+I used the test message files that I last copied on 22 July.  It is 
+possible that they are out of date.  I discovered two errors in the file 
+invoic.edi:
+
+The (sole) GEI segment in the test message has no content.  The schema 
+makes the first data element mandatory.  My code diagnoses this.
+
+The UNS segment is missing.  The schema says it is mandatory.  (And it 
+isn't shown as nested in any SegmentGroup.)  I didn't find any usage 
+note that says otherwise.
+
+My code currently produces one erroneous diagnostic for the DESADV test 
+message, and one for the INVOIC message.  Both of these are the bug 
+noted above, but the XMI output for the messages appears to be correct.
+
+-Ed
+
+

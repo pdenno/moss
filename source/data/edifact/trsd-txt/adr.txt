@@ -1,0 +1,35 @@
+       ADR  ADDRESS
+
+       Function: To specify an address.
+
+010    C817 ADDRESS USAGE                              C    1
+       3299  Address purpose code                      C      an..3
+       3131  Address type code                         C      an..3
+       3475  Address status code                       C      an..3
+
+020    C090 ADDRESS DETAILS                            C    1
+       3477  Address format code                       M      an..3
+       3286  Address component description             M      an..70
+       3286  Address component description             C      an..70
+       3286  Address component description             C      an..70
+       3286  Address component description             C      an..70
+       3286  Address component description             C      an..70
+
+030    3164 CITY NAME                                  C    1 an..35
+
+040    3251 POSTAL IDENTIFICATION CODE                 C    1 an..17
+
+050    3207 COUNTRY NAME CODE                          C    1 an..3
+
+060    C819 COUNTRY SUB-ENTITY DETAILS                 C    5
+       3229  Country sub-entity name code              C      an..9
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       3228  Country sub-entity name                   C      an..70
+
+070    C517 LOCATION IDENTIFICATION                    C    5
+       3225  Location name code                        C      an..35
+       1131  Code list identification code             C      an..17
+       3055  Code list responsible agency code         C      an..3
+       3224  Location name                             C      an..256
+

@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">S3A </FONT><FONT SIZE="+1">Assurance Header Level 1</FONT><BLOCKQUOTE>To allow for multiple assurances at the GS\GE level</BLOCKQUOTE>
+<BLOCKQUOTE><B>CONTROL SEGMENT</B></BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD><FONT SIZE="-1">None</FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/1621.htm">1621</A></TD>
+<TD WIDTH="300"><A HREF="../de/1621.htm">Security Version/Release Identifier Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>6/6</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/1432.htm">1432</A></TD>
+<TD WIDTH="300"><A HREF="../de/1432.htm">Business Purpose of Assurance</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../cm/C034.htm">C034</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C034.htm">Computation Methods</A></TD>
+<TD></TD>
+<TD>M</TD><TD><TR><TD>04</TD>
+<TD><A HREF="../de/1434.htm">1434</A></TD>
+<TD WIDTH="300"><A HREF="../de/1434.htm">Domain of Computation of Assurance</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/2</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/1435.htm">1435</A></TD>
+<TD WIDTH="300"><A HREF="../de/1435.htm">Assurance Originator</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/1436.htm">1436</A></TD>
+<TD WIDTH="300"><A HREF="../de/1436.htm">Assurance Recipient</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/1443.htm">1443</A></TD>
+<TD WIDTH="300"><A HREF="../de/1443.htm">Assurance Reference Number</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/35</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/1437.htm">1437</A></TD>
+<TD WIDTH="300"><A HREF="../de/1437.htm">Date Time Stamp</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>17/25</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/1438.htm">1438</A></TD>
+<TD WIDTH="300"><A HREF="../de/1438.htm">Assurance Text</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/64</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../cm/C050.htm">C050</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C050.htm">Certificate Look-up Information</A></TD>
+<TD></TD>
+<TD>O</TD><TD><TR><TD>11</TD>
+<TD><A HREF="../cm/C028.htm">C028</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C028.htm">Assurance Token Parameters</A></TD>
+<TD></TD>
+<TD>O</TD><TD></TD></TR></TD></TR></TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">X9 has a required minimum length of four characters for S3A05 (assurance originator). No mechanism, or registration method, is provided by X9 or X12 to guarantee uniqueness of the identifier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">X9 has a required minimum length of four characters for S3A06 (assurance recipient). No mechanism, or registration method, is provided by X9 or X12 to guarantee uniqueness of the identifier.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">The date/time stamp may determine which of several key values apply, depending on start and expiration date of different key values that may share the same keyname.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">Key distribution is performed by other means and thus only onetime keys are allowed in S3A11.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">The use of particular codes and corresponding values in S3A11 is dependent on the exigencies of the various cryptographic algorithms.</FONT></TD></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

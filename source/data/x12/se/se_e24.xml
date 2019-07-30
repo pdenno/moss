@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">E24 </FONT><FONT SIZE="+1">Data Element Sequence in a Segment or Composite</FONT><BLOCKQUOTE>To provide the detail information related to the sequence of the data elements in a segment or composite for the electronic form of the X12 standards</BLOCKQUOTE>
+<BLOCKQUOTE><B>MANAGEMENT SEGMENT</B></BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/868.htm">868</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/487.htm"> 487</A></TD>
+<TD WIDTH="300"><A HREF="../de/487.htm">Maintenance Operation Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/911.htm"> 911</A></TD>
+<TD WIDTH="300"><A HREF="../de/911.htm">Position in Segment or Composite</A></TD>
+<TD></TD>
+<TD>M</TD><TD>N0</TD><TD>1/2</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/725.htm"> 725</A></TD>
+<TD WIDTH="300"><A HREF="../de/725.htm">Data Element Reference Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>N0</TD><TD>1/4</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/904.htm"> 904</A></TD>
+<TD WIDTH="300"><A HREF="../de/904.htm">Requirement Designator</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/491.htm"> 491</A></TD>
+<TD WIDTH="300"><A HREF="../de/491.htm">Data Element Usage Type</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/490.htm"> 490</A></TD>
+<TD WIDTH="300"><A HREF="../de/490.htm">Note Identification Number</A></TD>
+<TD></TD>
+<TD>O</TD><TD>N0</TD><TD>1/6</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/609.htm"> 609</A></TD>
+<TD WIDTH="300"><A HREF="../de/609.htm">Count</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>N0</TD><TD>1/9</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">07 conveys the repetition designator for either the simple or composite data element being referenced in the E2407 instance.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">E2407 shall not be used when referencing a component data element.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">The absense of data in E2407 shall be interpreted to equal a repetition designator of one (1).</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">If E2404 contains code "C", then the conditional relationship must be defined in the E22 segment.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">E2406 contains segment syntax notes and comments.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

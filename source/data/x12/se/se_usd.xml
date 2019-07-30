@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">USD </FONT><FONT SIZE="+1">Usage-Sensitive Detail</FONT><BLOCKQUOTE>To specify usage-sensitive details which qualify for discounts or are subject to special rates</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/811.htm">811</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/662.htm"> 662</A></TD>
+<TD WIDTH="300"><A HREF="../de/662.htm">Relationship Code</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/350.htm"> 350</A></TD>
+<TD WIDTH="300"><A HREF="../de/350.htm">Assigned Identification</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/20</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/118.htm"> 118</A></TD>
+<TD WIDTH="300"><A HREF="../de/118.htm">Rate</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/9</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/954.htm"> 954</A></TD>
+<TD WIDTH="300"><A HREF="../de/954.htm">Percentage as Decimal</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../cm/C001.htm">C001</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C001.htm">Composite Unit of Measure</A></TD>
+<TD></TD>
+<TD>X</TD><TD><TR><TD>06</TD>
+<TD><A HREF="../de/380.htm"> 380</A></TD>
+<TD WIDTH="300"><A HREF="../de/380.htm">Quantity</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/15</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/380.htm"> 380</A></TD>
+<TD WIDTH="300"><A HREF="../de/380.htm">Quantity</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>R</TD><TD>1/15</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/782.htm"> 782</A></TD>
+<TD WIDTH="300"><A HREF="../de/782.htm">Monetary Amount</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/18</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/610.htm"> 610</A></TD>
+<TD WIDTH="300"><A HREF="../de/610.htm">Amount</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>N2</TD><TD>1/15</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../cm/C001.htm">C001</A></TD>
+<TD WIDTH="300"><A HREF="../cm/C001.htm">Composite Unit of Measure</A></TD>
+<TD></TD>
+<TD>X</TD><TD><TR><TD>11</TD>
+<TD><A HREF="../de/740.htm"> 740</A></TD>
+<TD WIDTH="300"><A HREF="../de/740.htm">Range Minimum</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/20</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/741.htm"> 741</A></TD>
+<TD WIDTH="300"><A HREF="../de/741.htm">Range Maximum</A></TD>
+<TD></TD>
+<TD>X</TD><TD>R</TD><TD>1/20</TD></TR></TD></TR></TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">E0304 - Only one of USD03 or USD04 may be present.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">L03060708 - If USD03 is present, then at least one of USD06, USD07 or USD08 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">L040809 - If USD04 is present, then at least one of USD08 or USD09 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">05</FONT></TD><TD><FONT SIZE="-2">P0506 - If either USD05 or USD06 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">C070506 - If USD07 is present, then USD05 and USD06 are required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">10</FONT></TD><TD><FONT SIZE="-2">L101112 - If USD10 is present, then at least one of USD11 or USD12 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">C1110 - If USD11 is present, then USD10 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">12</FONT></TD><TD><FONT SIZE="-2">C1210 - If USD12 is present, then USD10 is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">USD01 is a code indicating the relationship of the price or amount to the associated segment.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">USD03 is the allowance or charge rate per unit.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">USD04 is the discount percentage.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">USD06 is the quantity of usage.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">USD07 is a quantity of usage different than the quantity in USD06. When USD07 is present, it is used in conjunction with USD06, and then the rate USD03 is applied.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">USD09 is the total amount of terms discount.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">If both USD03 and USD08 are present, then USD08 takes precedence.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">If USD11 is present and USD12 is not present, then the range is open ended.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">12</FONT></TD><TD><FONT SIZE="-2">If USD12 is present and USD11 is not present, then the minimum is zero.</FONT></TD></TR></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

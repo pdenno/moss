@@ -1,0 +1,1629 @@
+<?xml version="1.0"?>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>
+X12 Workbook: Data Elements
+</title>
+</head>
+<body>
+<center>
+<h2>
+NOT FOR IMPLEMENTATION
+</h2>
+</center>
+<hr/>
+<font size="+2"> 546 </font><font size="+1">Status Code</font> <br/><font
+size="-1">TYPE=</font><font size="+1">ID</font><font size="-1"> MIN=</font><font
+size="+1">2</font> <font size="-1"> MAX=</font><font size="+1">2</font><br/>
+<blockquote>
+Code identifying the status of a business transaction, such as a claim, policy,
+real estate, or securities transaction
+</blockquote>
+<p>
+<b>SEGMENTS USED IN (AS SIMPLE):</b>
+</p>
+<hr noshade="noshade" width="100%" align="left"/>
+<table>
+<tr>
+<td width="30">
+<font size="-1"><a href="../se/se_CDA.htm">CDA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_DMA.htm">DMA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_F11.htm">F11</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_HAD.htm">HAD</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_HPL.htm">HPL</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_LIC.htm">LIC</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_MLA.htm">MLA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_PTS.htm">PTS</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_RET.htm">RET</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_SHI.htm">SHI</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_SPA.htm">SPA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_TA.htm">TA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_TDT.htm">TDT</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_TOA.htm">TOA</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../se/se_UD.htm">UD</a></font>
+</td>
+</tr>
+</table>
+<p>
+<b>TRANSACTION SETS USED IN:</b>
+</p>
+<hr noshade="noshade" width="100%" align="left"/>
+<table>
+<tr>
+<td width="30">
+<font size="-1"><a href="../ts/100.htm">100</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/101.htm">101</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/103.htm">103</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/111.htm">111</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/135.htm">135</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/158.htm">158</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/186.htm">186</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/187.htm">187</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/191.htm">191</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/198.htm">198</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/201.htm">201</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/245.htm">245</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/252.htm">252</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/255.htm">255</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/262.htm">262</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/267.htm">267</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/268.htm">268</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/273.htm">273</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/274.htm">274</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/284.htm">284</a></font>
+</td>
+</tr>
+<tr>
+<td width="30">
+<font size="-1"><a href="../ts/285.htm">285</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/833.htm">833</a></font>
+</td>
+<td width="30">
+<font size="-1"><a href="../ts/926.htm">926</a></font>
+</td>
+</tr>
+</table>
+<br/>
+<table border="0">
+<tr>
+<th>
+<font size="-1">CODE</font>
+</th>
+<th align="left">
+<font size="-1">DEFINITION &amp; EXPLANATION</font>
+</th>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>01</b>
+</td>
+<td>
+Accepted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>02</b>
+</td>
+<td>
+Approved
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>03</b>
+</td>
+<td>
+Back Bill
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>04</b>
+</td>
+<td>
+Conditional Issue
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>05</b>
+</td>
+<td>
+Converted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>06</b>
+</td>
+<td>
+Deceased
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>07</b>
+</td>
+<td>
+Deleted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>08</b>
+</td>
+<td>
+Delivery Pending
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>09</b>
+</td>
+<td>
+Double Jeopardy
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>10</b>
+</td>
+<td>
+Extended Term
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>11</b>
+</td>
+<td>
+Automatic
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>12</b>
+</td>
+<td>
+Follow Up
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>13</b>
+</td>
+<td>
+Facultative
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>14</b>
+</td>
+<td>
+Group Expired
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>15</b>
+</td>
+<td>
+Incomplete
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>16</b>
+</td>
+<td>
+In Force
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>17</b>
+</td>
+<td>
+Facultative Placed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>18</b>
+</td>
+<td>
+Issued
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>19</b>
+</td>
+<td>
+New Business
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>20</b>
+</td>
+<td>
+Lapsed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>21</b>
+</td>
+<td>
+Mailed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>22</b>
+</td>
+<td>
+Policy Change
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>23</b>
+</td>
+<td>
+Not Taken
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>24</b>
+</td>
+<td>
+Offer Final
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>25</b>
+</td>
+<td>
+Offer - First Subject To
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>26</b>
+</td>
+<td>
+Paid
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>27</b>
+</td>
+<td>
+Paid Up
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>28</b>
+</td>
+<td>
+Payor Death
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>29</b>
+</td>
+<td>
+Payor Disabled
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>30</b>
+</td>
+<td>
+Pending
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>31</b>
+</td>
+<td>
+Placed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>32</b>
+</td>
+<td>
+Postpone
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>33</b>
+</td>
+<td>
+Premium Paying
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>34</b>
+</td>
+<td>
+Quoted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>35</b>
+</td>
+<td>
+Reduced Paid up
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>36</b>
+</td>
+<td>
+Reinstatement
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>37</b>
+</td>
+<td>
+Reapproved
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>38</b>
+</td>
+<td>
+Receipted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>39</b>
+</td>
+<td>
+Reissue
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>40</b>
+</td>
+<td>
+Repended
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>41</b>
+</td>
+<td>
+Satisfied
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>42</b>
+</td>
+<td>
+Trial Application
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>43</b>
+</td>
+<td>
+Limited
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>44</b>
+</td>
+<td>
+Terminated
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>45</b>
+</td>
+<td>
+Waived
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>46</b>
+</td>
+<td>
+Contingent
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>47</b>
+</td>
+<td>
+Sold
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>48</b>
+</td>
+<td>
+Rented
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>49</b>
+</td>
+<td>
+On Probation
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>50</b>
+</td>
+<td>
+Under Contract
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>51</b>
+</td>
+<td>
+Deposit
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>52</b>
+</td>
+<td>
+Continue to Show
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>53</b>
+</td>
+<td>
+Temporarily off the Market
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>54</b>
+</td>
+<td>
+Leased
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>55</b>
+</td>
+<td>
+Off-Market
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>56</b>
+</td>
+<td>
+Forwarded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>57</b>
+</td>
+<td>
+Not Required
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>58</b>
+</td>
+<td>
+Ordered
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>59</b>
+</td>
+<td>
+Outstanding
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>60</b>
+</td>
+<td>
+Pending 1035 Exchange
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>61</b>
+</td>
+<td>
+Required
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>62</b>
+</td>
+<td>
+Do Not Mail
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>63</b>
+</td>
+<td>
+Do Not Rent or Exchange
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>64</b>
+</td>
+<td>
+Filed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>65</b>
+</td>
+<td>
+Facultative Submission
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>66</b>
+</td>
+<td>
+Additional Information
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>67</b>
+</td>
+<td>
+Status Request
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>68</b>
+</td>
+<td>
+Submission Change
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>69</b>
+</td>
+<td>
+Rating Reduction Requested
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>70</b>
+</td>
+<td>
+Facultative Opinion
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>71</b>
+</td>
+<td>
+Reserve Facilities
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>72</b>
+</td>
+<td>
+Offer Accepted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>73</b>
+</td>
+<td>
+Placed Other Carrier
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>74</b>
+</td>
+<td>
+Capacity Unavailable
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>75</b>
+</td>
+<td>
+Retained
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>76</b>
+</td>
+<td>
+Death
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>77</b>
+</td>
+<td>
+Disabled
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>78</b>
+</td>
+<td>
+Divorced
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>79</b>
+</td>
+<td>
+Free Look Canceled
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>80</b>
+</td>
+<td>
+Processed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>81</b>
+</td>
+<td>
+Rejected
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>82</b>
+</td>
+<td>
+Reversed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>83</b>
+</td>
+<td>
+Non-Transferable
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>84</b>
+</td>
+<td>
+Sent for Registration Transfer to be Delivered at a Later Date
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>85</b>
+</td>
+<td>
+In Transfer at Time of Request
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>86</b>
+</td>
+<td>
+Temporary
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>87</b>
+</td>
+<td>
+Legal Description Provided
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>88</b>
+</td>
+<td>
+Legal Description Incomplete
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>89</b>
+</td>
+<td>
+Legal Description Provided Via Paper
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>90</b>
+</td>
+<td>
+Inactive Taxing Authority
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>91</b>
+</td>
+<td>
+Inactive Taxing Authority - No longer collects separate city tax
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>92</b>
+</td>
+<td>
+Inactive Taxing Authority - No longer collects separate school tax
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>93</b>
+</td>
+<td>
+Inactive Taxing Authority - No longer collects separate special district tax
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>94</b>
+</td>
+<td>
+Inactive Taxing Authority - No longer collects separate combined city and school
+tax
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>95</b>
+</td>
+<td>
+Inactive Taxing Authority - No longer collects separate county tax
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>96</b>
+</td>
+<td>
+Foreclosure
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>98</b>
+</td>
+<td>
+Under Appeal
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>99</b>
+</td>
+<td>
+Other Status
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AA</b>
+</td>
+<td>
+Annuitized
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AB</b>
+</td>
+<td>
+Arrived
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AC</b>
+</td>
+<td>
+Active
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AD</b>
+</td>
+<td>
+Applicant Denied
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AE</b>
+</td>
+<td>
+Multiple Delinquency
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AF</b>
+</td>
+<td>
+Legal Description Not Provided
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AG</b>
+</td>
+<td>
+Partial Payment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AH</b>
+</td>
+<td>
+Deeded Property
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AI</b>
+</td>
+<td>
+Money In-house
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AJ</b>
+</td>
+<td>
+Returned Check
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AK</b>
+</td>
+<td>
+Bankruptcy
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AL</b>
+</td>
+<td>
+Current Tax Open
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AM</b>
+</td>
+<td>
+Current Tax Paid
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AN</b>
+</td>
+<td>
+Tax Delinquent
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AO</b>
+</td>
+<td>
+Tax Exception or Protest
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AP</b>
+</td>
+<td>
+Tax Paid
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>AR</b>
+</td>
+<td>
+Assuming Company Review
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>C1</b>
+</td>
+<td>
+Contemplated
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>C2</b>
+</td>
+<td>
+Contained in Record
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>C3</b>
+</td>
+<td>
+Current
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CC</b>
+</td>
+<td>
+Ceding Company Review - With Copy to Assuming Company
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CD</b>
+</td>
+<td>
+Canceled
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CE</b>
+</td>
+<td>
+Ceding Company Review - No Copy to Assuming Company
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CF</b>
+</td>
+<td>
+Canceled Free Look Cash
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CH</b>
+</td>
+<td>
+Changeable
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CI</b>
+</td>
+<td>
+Canceled by Internal Revenue Service
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CL</b>
+</td>
+<td>
+Closed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CO</b>
+</td>
+<td>
+Complete
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CR</b>
+</td>
+<td>
+Closed Record
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>CT</b>
+</td>
+<td>
+Contained in Transaction
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DC</b>
+</td>
+<td>
+Declined
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DN</b>
+</td>
+<td>
+Declined - No Response from Claimant to Correspondence
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DS</b>
+</td>
+<td>
+Declined/Paid Salvage Only
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>DU</b>
+</td>
+<td>
+Duplicate
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>EF</b>
+</td>
+<td>
+Equipment Failed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ES</b>
+</td>
+<td>
+Estimated
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>EW</b>
+</td>
+<td>
+Exchange or Transfer Withdrawn
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>EX</b>
+</td>
+<td>
+Expired
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F0</b>
+</td>
+<td>
+Follow Up 10 or More
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F1</b>
+</td>
+<td>
+Follow Up 1
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F2</b>
+</td>
+<td>
+Follow Up 2
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F3</b>
+</td>
+<td>
+Follow Up 3
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F4</b>
+</td>
+<td>
+Follow Up 4
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F5</b>
+</td>
+<td>
+Follow Up 5
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F6</b>
+</td>
+<td>
+Follow Up 6
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F7</b>
+</td>
+<td>
+Follow Up 7
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F8</b>
+</td>
+<td>
+Follow Up 8
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>F9</b>
+</td>
+<td>
+Follow Up 9
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FL</b>
+</td>
+<td>
+Free Look
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FP</b>
+</td>
+<td>
+Filed Pending Further Correspondence
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FT</b>
+</td>
+<td>
+Future
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>FX</b>
+</td>
+<td>
+Faxed
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>IA</b>
+</td>
+<td>
+Inactive
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>LA</b>
+</td>
+<td>
+Letter of Acceptance Sent
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>MT</b>
+</td>
+<td>
+Matured
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>NA</b>
+</td>
+<td>
+Not in Good Order
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>NP</b>
+</td>
+<td>
+New Premium Only
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>NR</b>
+</td>
+<td>
+No Record Claim Receipt
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>NT</b>
+</td>
+<td>
+No Longer Under Treatment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OF</b>
+</td>
+<td>
+On File
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OH</b>
+</td>
+<td>
+On Hand - Under Investigation
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>OP</b>
+</td>
+<td>
+Other Parties Obligations Have Been Excluded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PD</b>
+</td>
+<td>
+Pending Death
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PF</b>
+</td>
+<td>
+Paid in Full
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PM</b>
+</td>
+<td>
+Partial Payment Received
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PP</b>
+</td>
+<td>
+Paid in Part/Denied in Part
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PR</b>
+</td>
+<td>
+Paperwork Received
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>PW</b>
+</td>
+<td>
+Paperwork Pending
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RA</b>
+</td>
+<td>
+Rated
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RC</b>
+</td>
+<td>
+Rescinded
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RE</b>
+</td>
+<td>
+Received
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RQ</b>
+</td>
+<td>
+Request
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RS</b>
+</td>
+<td>
+Restricted
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>RV</b>
+</td>
+<td>
+Revoked
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SP</b>
+</td>
+<td>
+Suspense
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SR</b>
+</td>
+<td>
+Signature Required
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SS</b>
+</td>
+<td>
+Suspended
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>SU</b>
+</td>
+<td>
+Surrendered
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>UT</b>
+</td>
+<td>
+Under Treatment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>WD</b>
+</td>
+<td>
+Withdrawn
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>WI</b>
+</td>
+<td>
+Waiting Initial Payment
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>WP</b>
+</td>
+<td>
+Waiting Period
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+<b>ZZ</b>
+</td>
+<td>
+Mutually Defined
+</td>
+</tr>
+</table>
+<hr/>
+<font size="-1"><a href="../dm/dm_index.htm">DM Index</a> -- <a
+href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment
+Index </a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a
+href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code
+Source Index</a></font>
+<hr/>
+<center>
+<h2>
+NOT FOR IMPLEMENTATION
+</h2>
+</center>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">BCD </FONT><FONT SIZE="+1">Beginning Credit/Debit Adjustment</FONT><BLOCKQUOTE>To transmit identifying dates and numbers for the transaction set and indicate the monetary value to the receiver of the transaction</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/812.htm">812</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/475.htm"> 475</A></TD>
+<TD WIDTH="300"><A HREF="../de/475.htm">Credit/Debit Adjustment Number</A></TD>
+<TD></TD>
+<TD>M</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/305.htm"> 305</A></TD>
+<TD WIDTH="300"><A HREF="../de/305.htm">Transaction Handling Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/2</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/610.htm"> 610</A></TD>
+<TD WIDTH="300"><A HREF="../de/610.htm">Amount</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>N2</TD><TD>1/15</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/478.htm"> 478</A></TD>
+<TD WIDTH="300"><A HREF="../de/478.htm">Credit/Debit Flag Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/76.htm">  76</A></TD>
+<TD WIDTH="300"><A HREF="../de/76.htm">Invoice Number</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/424.htm"> 424</A></TD>
+<TD WIDTH="300"><A HREF="../de/424.htm">Vendor Order Number</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/373.htm"> 373</A></TD>
+<TD WIDTH="300"><A HREF="../de/373.htm">Date</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>DT</TD><TD>8/8</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/324.htm"> 324</A></TD>
+<TD WIDTH="300"><A HREF="../de/324.htm">Purchase Order Number</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/22</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/353.htm"> 353</A></TD>
+<TD WIDTH="300"><A HREF="../de/353.htm">Transaction Set Purpose Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/640.htm"> 640</A></TD>
+<TD WIDTH="300"><A HREF="../de/640.htm">Transaction Type Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>2/2</TD></TR>
+<TR><TD>13</TD>
+<TD><A HREF="../de/128.htm"> 128</A></TD>
+<TD WIDTH="300"><A HREF="../de/128.htm">Reference Identification Qualifier</A></TD>
+<TD></TD>
+<TD>X</TD><TD>ID</TD><TD>2/3</TD></TR>
+<TR><TD>14</TD>
+<TD><A HREF="../de/127.htm"> 127</A></TD>
+<TD WIDTH="300"><A HREF="../de/127.htm">Reference Identification</A></TD>
+<TD></TD>
+<TD>X</TD><TD>AN</TD><TD>1/50</TD></TR>
+<TR><TD>15</TD>
+<TD><A HREF="../de/306.htm"> 306</A></TD>
+<TD WIDTH="300"><A HREF="../de/306.htm">Action Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>ID</TD><TD>1/2</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">R071014 - At least one of BCD07, BCD10 or BCD14 is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">13</FONT></TD><TD><FONT SIZE="-2">P1314 - If either BCD13 or BCD14 is present, then the other is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">BCD01 is the credit/debit adjustment date.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">04</FONT></TD><TD><FONT SIZE="-2">BCD04 is the net amount of this complete transaction.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">BCD06 is the invoice date.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">BCD09 is the purchase order date.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Comments</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">If using BCD07 or BCD10, do not use BCD14 to identify invoice number or purchase order number.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">For BCD11, only codes 00, 05, 06, 07, and 15 are permitted to be used.</FONT></TD></TR></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

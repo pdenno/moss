@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<HTML><HEAD><TITLE>X12 Workbook: Data Segments</TITLE></HEAD><BODY><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER>
+<FONT SIZE="+2">AT2 </FONT><FONT SIZE="+1">Bill of Lading Line Item Detail</FONT><BLOCKQUOTE>To specify Bill of Lading quantity, weight, commodity classification and other details.</BLOCKQUOTE>
+<P><B>TRANSACTION SETS USED IN:</B>
+<HR WIDTH="100%" ALIGN="left"><TABLE><TR><TD WIDTH="30"><FONT SIZE="-1"><A HREF="../ts/211.htm">211</A></FONT></TD></TR></TABLE>
+<BR><TABLE BORDER="0"><TR><TH WIDTH="20"><FONT SIZE="-1">REF</FONT></TH><TH WIDTH="40"><FONT SIZE="-1">ELE ID</FONT></TH><TH WIDTH="300"><FONT SIZE="-1">NAME</FONT></TH><TH><FONT SIZE="-1">RPT</FONT></TH><TH COLSPAN="3"><FONT SIZE="-1">ATTRIBUTES</FONT></TH></TR>
+<TR><TD>01</TD>
+<TD><A HREF="../de/80.htm">  80</A></TD>
+<TD WIDTH="300"><A HREF="../de/80.htm">Lading Quantity</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>N0</TD><TD>1/7</TD></TR>
+<TR><TD>02</TD>
+<TD><A HREF="../de/211.htm"> 211</A></TD>
+<TD WIDTH="300"><A HREF="../de/211.htm">Packaging Form Code</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>03</TD>
+<TD><A HREF="../de/187.htm"> 187</A></TD>
+<TD WIDTH="300"><A HREF="../de/187.htm">Weight Qualifier</A></TD>
+<TD></TD>
+<TD>M/Z</TD><TD>ID</TD><TD>1/2</TD></TR>
+<TR><TD>04</TD>
+<TD><A HREF="../de/188.htm"> 188</A></TD>
+<TD WIDTH="300"><A HREF="../de/188.htm">Weight Unit Code</A></TD>
+<TD></TD>
+<TD>M</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>05</TD>
+<TD><A HREF="../de/81.htm">  81</A></TD>
+<TD WIDTH="300"><A HREF="../de/81.htm">Weight</A></TD>
+<TD></TD>
+<TD>M</TD><TD>R</TD><TD>1/10</TD></TR>
+<TR><TD>06</TD>
+<TD><A HREF="../de/80.htm">  80</A></TD>
+<TD WIDTH="300"><A HREF="../de/80.htm">Lading Quantity</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>N0</TD><TD>1/7</TD></TR>
+<TR><TD>07</TD>
+<TD><A HREF="../de/211.htm"> 211</A></TD>
+<TD WIDTH="300"><A HREF="../de/211.htm">Packaging Form Code</A></TD>
+<TD></TD>
+<TD>X/Z</TD><TD>ID</TD><TD>3/3</TD></TR>
+<TR><TD>08</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>09</TD>
+<TD><A HREF="../de/22.htm">  22</A></TD>
+<TD WIDTH="300"><A HREF="../de/22.htm">Commodity Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>AN</TD><TD>1/30</TD></TR>
+<TR><TD>10</TD>
+<TD><A HREF="../de/59.htm">  59</A></TD>
+<TD WIDTH="300"><A HREF="../de/59.htm">Freight Class Code</A></TD>
+<TD></TD>
+<TD>O</TD><TD>AN</TD><TD>2/5</TD></TR>
+<TR><TD>11</TD>
+<TD><A HREF="../de/1073.htm">1073</A></TD>
+<TD WIDTH="300"><A HREF="../de/1073.htm">Yes/No Condition or Response Code</A></TD>
+<TD></TD>
+<TD>O/Z</TD><TD>ID</TD><TD>1/1</TD></TR>
+<TR><TD>12</TD>
+<TD><A HREF="../de/148.htm"> 148</A></TD>
+<TD WIDTH="300"><A HREF="../de/148.htm">Lading Value</A></TD>
+<TD></TD>
+<TD>O</TD><TD>R</TD><TD>2/9</TD></TR></TABLE>
+<TABLE BORDER="0" WIDTH="75%"><TR><TD COLSPAN="2"><B>Syntax Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">P0102 - If either AT201 or AT202 is present, then the other is required.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">P0607 - If either AT206 or AT207 is present, then the other is required.</FONT></TD></TR>
+<TR><TD COLSPAN="2"><B>Semantic Notes</B></TD>
+<TR><TD VALIGN="top"><FONT SIZE="-2">01</FONT></TD><TD><FONT SIZE="-2">AT201 is the number of carrier handling units for the line item.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">02</FONT></TD><TD><FONT SIZE="-2">AT202 is the packaging form of the lading quantity in AT201.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">03</FONT></TD><TD><FONT SIZE="-2">AT203 and AT204 qualify AT205.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">AT206 is used only if AT202 contains the codes PLT, SKD, or SLP.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">06</FONT></TD><TD><FONT SIZE="-2">AT206 is the total number of pieces contained on the pallets, skids or slip sheets identified in AT201.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">07</FONT></TD><TD><FONT SIZE="-2">AT207 is the packaging form of the units contained on pallets, skids, or slip sheets.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">08</FONT></TD><TD><FONT SIZE="-2">AT208 indicates if the carrier is required to verify the number of cartons on the pallet, slip sheet, or skid. A "Y" indicates that the carrier is required to verify the number of cartons. An "N" indicates that the carrier is not required to verify the number of cartons. If AT208 is not present in the segment a code of "N" is assumed.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">09</FONT></TD><TD><FONT SIZE="-2">AT209 is the National Motor Freight Classification Number.</FONT></TD></TR>
+<TR><TD VALIGN="top"><FONT SIZE="-2">11</FONT></TD><TD><FONT SIZE="-2">AT211 is used to indicate a master handling unit line item.  A "Y" indicates the line item is a master handling unit describing lading quantity, packaging form code, and weight.  The commodity code, freight class, and weight would be contained in additional line items.  An "N" indicates that the line is a sub line item of a master handling unit line item.  Lading quantity and package type are not used for sub line items.  AT211 is used only when describing master handling unit and sub line items.</FONT></TD></TR></TR></TR></TABLE>
+<HR><FONT SIZE="-1"><A HREF="../dm/dm_index.htm">DM Index</A> -- <A HREF="../ts/index.htm">Transaction Set Index</A> -- <A HREF="../se/sindex.htm">Segment Index</A> -- <A HREF="../cm/cindex.htm">Composite Index</A> -- <A HREF="../de/index.htm">Data Element Index</A> -- <A HREF="../cs/index.htm">Code Source Index</A></FONT>
+<HR><CENTER><H2>NOT FOR IMPLEMENTATION</H2></CENTER></HR></HR></BR></HR></P></BODY></HTML>

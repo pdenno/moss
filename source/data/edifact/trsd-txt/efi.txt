@@ -1,0 +1,19 @@
+       EFI  EXTERNAL FILE LINK IDENTIFICATION
+
+       Function: To specify the link of one non-EDIFACT external
+                 file to an EDIFACT message.
+
+010    C077 FILE IDENTIFICATION                        M    1
+       1508  File name                                 C      an..35
+       7008  Item description                          C      an..256
+
+020    C099 FILE DETAILS                               C    1
+       1516  File format name                          M      an..17
+       1056  Version identifier                        C      an..9
+       1503  Data format description code              C      an..3
+       1502  Data format description                   C      an..35
+
+030    1050 SEQUENCE POSITION IDENTIFIER               C    1 an..10
+
+040    9450 FILE COMPRESSION TECHNIQUE NAME            C    1 an..35
+
