@@ -1,0 +1,591 @@
+<html><head><title>X12 Workbook: Transaction Set Tables</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>846 </font><font size=+1>Inventory Inquiry/Advice</font><br>
+<font size=-2>FUNCTIONAL GROUP=</font><font size=+1>IB</font><blockquote>This X12 Transaction Set contains the format and establishes the data contents of the Inventory Inquiry/Advice Transaction Set (846) for use within the context of an Electronic Data Interchange (EDI) environment. The transaction set can be used in the following ways: (1) for a seller of goods and services to provide inventory information to a prospective purchaser, with no obligation to the purchaser to acquire these goods or services; (2) for a representative of a seller of goods and services to supply inventory information to that seller; (3) for one location to supply another location with inventory information; and (4) for an inquiry as to the availability of inventory with no obligation on the seller of goods and services to reserve that inventory.</blockquote>
+<table border=0 cellpadding=0 cellspacing=0>
+<tr><th colstart=1 colspan=2 align="left">Table 1</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_ST.htm">ST</a></font></td>
+<td><font size=-2><a href="../se/se_ST.htm">Transaction Set Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0200</font></td>
+<td><font size=-1><a href="../se/se_BIA.htm">BIA</a></font></td>
+<td><font size=-2><a href="../se/se_BIA.htm">Beginning Segment for Inventory Inquiry/Advice</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0400</font></td>
+<td><font size=-1><a href="../se/se_CUR.htm">CUR</a></font></td>
+<td><font size=-2><a href="../se/se_CUR.htm">Currency</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0500</font></td>
+<td><font size=-1><a href="../se/se_DTM.htm">DTM</a></font></td>
+<td><font size=-2><a href="../se/se_DTM.htm">Date/Time Reference</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>10</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0600</font></td>
+<td><font size=-1><a href="../se/se_REF.htm">REF</a></font></td>
+<td><font size=-2><a href="../se/se_REF.htm">Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0700</font></td>
+<td><font size=-1><a href="../se/se_PER.htm">PER</a></font></td>
+<td><font size=-2><a href="../se/se_PER.htm">Administrative Communications Contact</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>3</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0750</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>20</font></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - N1</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>5</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0800</font></td>
+<td><font size=-1><a href="../se/se_N1.htm">N1</a></font></td>
+<td><font size=-2><a href="../se/se_N1.htm">Party Identification</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0900</font></td>
+<td><font size=-1><a href="../se/se_N2.htm">N2</a></font></td>
+<td><font size=-2><a href="../se/se_N2.htm">Additional Name Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>2</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1000</font></td>
+<td><font size=-1><a href="../se/se_N3.htm">N3</a></font></td>
+<td><font size=-2><a href="../se/se_N3.htm">Party Location</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>2</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1100</font></td>
+<td><font size=-1><a href="../se/se_N4.htm">N4</a></font></td>
+<td><font size=-2><a href="../se/se_N4.htm">Geographic Location</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1200</font></td>
+<td><font size=-1><a href="../se/se_REF.htm">REF</a></font></td>
+<td><font size=-2><a href="../se/se_REF.htm">Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1300</font></td>
+<td><font size=-1><a href="../se/se_PER.htm">PER</a></font></td>
+<td><font size=-2><a href="../se/se_PER.htm">Administrative Communications Contact</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>3</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - LM</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>10</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>1400</font></td>
+<td><font size=-1><a href="../se/se_LM.htm">LM</a></font></td>
+<td><font size=-2><a href="../se/se_LM.htm">Code Source Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1500</font></td>
+<td><font size=-1><a href="../se/se_LQ.htm">LQ</a></font></td>
+<td><font size=-2><a href="../se/se_LQ.htm">Industry Code Identification</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>100</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><th colstart=1 colspan=2 align="left">Table 2</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - LIN</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>10000</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_LIN.htm">LIN</a></font></td>
+<td><font size=-2><a href="../se/se_LIN.htm">Item Identification</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0300</font></td>
+<td><font size=-1><a href="../se/se_PID.htm">PID</a></font></td>
+<td><font size=-2><a href="../se/se_PID.htm">Product/Item Description</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>200</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0400</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>40</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0500</font></td>
+<td><font size=-1><a href="../se/se_PKG.htm">PKG</a></font></td>
+<td><font size=-2><a href="../se/se_PKG.htm">Marking, Packaging, Loading</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1000</font></td>
+<td><font size=-1><a href="../se/se_DTM.htm">DTM</a></font></td>
+<td><font size=-2><a href="../se/se_DTM.htm">Date/Time Reference</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>10</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1100</font></td>
+<td><font size=-1><a href="../se/se_CTP.htm">CTP</a></font></td>
+<td><font size=-2><a href="../se/se_CTP.htm">Pricing Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1200</font></td>
+<td><font size=-1><a href="../se/se_CUR.htm">CUR</a></font></td>
+<td><font size=-2><a href="../se/se_CUR.htm">Currency</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1300</font></td>
+<td><font size=-1><a href="../se/se_SAC.htm">SAC</a></font></td>
+<td><font size=-2><a href="../se/se_SAC.htm">Service, Promotion, Allowance, or Charge Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1400</font></td>
+<td><font size=-1><a href="../se/se_REF.htm">REF</a></font></td>
+<td><font size=-2><a href="../se/se_REF.htm">Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>1500</font></td>
+<td><font size=-1><a href="../se/se_PER.htm">PER</a></font></td>
+<td><font size=-2><a href="../se/se_PER.htm">Administrative Communications Contact</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>3</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2200</font></td>
+<td><font size=-1><a href="../se/se_SDQ.htm">SDQ</a></font></td>
+<td><font size=-2><a href="../se/se_SDQ.htm">Destination Quantity</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>500</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2300</font></td>
+<td><font size=-1><a href="../se/se_MAN.htm">MAN</a></font></td>
+<td><font size=-2><a href="../se/se_MAN.htm">Marks and Numbers Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2350</font></td>
+<td><font size=-1><a href="../se/se_UIT.htm">UIT</a></font></td>
+<td><font size=-2><a href="../se/se_UIT.htm">Unit Detail</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>5</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2400</font></td>
+<td><font size=-1><a href="../se/se_CS.htm">CS</a></font></td>
+<td><font size=-2><a href="../se/se_CS.htm">Contract Summary</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2500</font></td>
+<td><font size=-1><a href="../se/se_DD.htm">DD</a></font></td>
+<td><font size=-2><a href="../se/se_DD.htm">Demand Detail</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2550</font></td>
+<td><font size=-1><a href="../se/se_G53.htm">G53</a></font></td>
+<td><font size=-2><a href="../se/se_G53.htm">Maintenance Type</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2560</font></td>
+<td><font size=-1><a href="../se/se_PCT.htm">PCT</a></font></td>
+<td><font size=-2><a href="../se/se_PCT.htm">Percent Amounts</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2570</font></td>
+<td><font size=-1><a href="../se/se_LDT.htm">LDT</a></font></td>
+<td><font size=-2><a href="../se/se_LDT.htm">Lead Time</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - LM</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>10</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>2600</font></td>
+<td><font size=-1><a href="../se/se_LM.htm">LM</a></font></td>
+<td><font size=-2><a href="../se/se_LM.htm">Code Source Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2700</font></td>
+<td><font size=-1><a href="../se/se_LQ.htm">LQ</a></font></td>
+<td><font size=-2><a href="../se/se_LQ.htm">Industry Code Identification</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>100</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="vv.gif"></td></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - SLN</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>1000</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>2800</font></td>
+<td><font size=-1><a href="../se/se_SLN.htm">SLN</a></font></td>
+<td><font size=-2><a href="../se/se_SLN.htm">Subline Item Detail</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>2900</font></td>
+<td><font size=-1><a href="../se/se_PID.htm">PID</a></font></td>
+<td><font size=-2><a href="../se/se_PID.htm">Product/Item Description</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>200</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3000</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>40</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3100</font></td>
+<td><font size=-1><a href="../se/se_PKG.htm">PKG</a></font></td>
+<td><font size=-2><a href="../se/se_PKG.htm">Marking, Packaging, Loading</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - MAN</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>100</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>3120</font></td>
+<td><font size=-1><a href="../se/se_MAN.htm">MAN</a></font></td>
+<td><font size=-2><a href="../se/se_MAN.htm">Marks and Numbers Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3140</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>40</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="ll.gif"><img src="vv.gif"></td></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - QTY</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>99</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>3200</font></td>
+<td><font size=-1><a href="../se/se_QTY.htm">QTY</a></font></td>
+<td><font size=-2><a href="../se/se_QTY.htm">Quantity Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3300</font></td>
+<td><font size=-1><a href="../se/se_UIT.htm">UIT</a></font></td>
+<td><font size=-2><a href="../se/se_UIT.htm">Unit Detail</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3400</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3500</font></td>
+<td><font size=-1><a href="../se/se_LDT.htm">LDT</a></font></td>
+<td><font size=-2><a href="../se/se_LDT.htm">Lead Time</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3550</font></td>
+<td><font size=-1><a href="../se/se_DTM.htm">DTM</a></font></td>
+<td><font size=-2><a href="../se/se_DTM.htm">Date/Time Reference</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>10</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - SCH</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>25</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>3600</font></td>
+<td><font size=-1><a href="../se/se_SCH.htm">SCH</a></font></td>
+<td><font size=-2><a href="../se/se_SCH.htm">Line Item Schedule</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3700</font></td>
+<td><font size=-1><a href="../se/se_MEA.htm">MEA</a></font></td>
+<td><font size=-2><a href="../se/se_MEA.htm">Measurements</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>25</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="vv.gif"><img src="vv.gif"></td></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - LM</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>>1</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>3750</font></td>
+<td><font size=-1><a href="../se/se_LM.htm">LM</a></font></td>
+<td><font size=-2><a href="../se/se_LM.htm">Code Source Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>3760</font></td>
+<td><font size=-1><a href="../se/se_LQ.htm">LQ</a></font></td>
+<td><font size=-2><a href="../se/se_LQ.htm">Industry Code Identification</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>100</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="vv.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>3800</font></td>
+<td><font size=-1><a href="../se/se_LS.htm">LS</a></font></td>
+<td><font size=-2><a href="../se/se_LS.htm">Loop Header</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - REF</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>>1</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"><img src="ve.gif"></td></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>3900</font></td>
+<td><font size=-1><a href="../se/se_REF.htm">REF</a></font></td>
+<td><font size=-2><a href="../se/se_REF.htm">Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4000</font></td>
+<td><font size=-1><a href="../se/se_DTM.htm">DTM</a></font></td>
+<td><font size=-2><a href="../se/se_DTM.htm">Date/Time Reference</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4100</font></td>
+<td><font size=-1><a href="../se/se_N1.htm">N1</a></font></td>
+<td><font size=-2><a href="../se/se_N1.htm">Party Identification</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - LM</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>10</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>4200</font></td>
+<td><font size=-1><a href="../se/se_LM.htm">LM</a></font></td>
+<td><font size=-2><a href="../se/se_LM.htm">Code Source Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4300</font></td>
+<td><font size=-1><a href="../se/se_LQ.htm">LQ</a></font></td>
+<td><font size=-2><a href="../se/se_LQ.htm">Industry Code Identification</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>100</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="ll.gif"><img src="vv.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>4400</font></td>
+<td><font size=-1><a href="../se/se_LE.htm">LE</a></font></td>
+<td><font size=-2><a href="../se/se_LE.htm">Loop Trailer</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="vv.gif"></td></tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - N1</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>200</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>4500</font></td>
+<td><font size=-1><a href="../se/se_N1.htm">N1</a></font></td>
+<td><font size=-2><a href="../se/se_N1.htm">Party Identification</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4600</font></td>
+<td><font size=-1><a href="../se/se_N2.htm">N2</a></font></td>
+<td><font size=-2><a href="../se/se_N2.htm">Additional Name Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>2</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4700</font></td>
+<td><font size=-1><a href="../se/se_N3.htm">N3</a></font></td>
+<td><font size=-2><a href="../se/se_N3.htm">Party Location</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>2</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4800</font></td>
+<td><font size=-1><a href="../se/se_N4.htm">N4</a></font></td>
+<td><font size=-2><a href="../se/se_N4.htm">Geographic Location</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>4900</font></td>
+<td><font size=-1><a href="../se/se_REF.htm">REF</a></font></td>
+<td><font size=-2><a href="../se/se_REF.htm">Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>12</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>5000</font></td>
+<td><font size=-1><a href="../se/se_PER.htm">PER</a></font></td>
+<td><font size=-2><a href="../se/se_PER.htm">Administrative Communications Contact</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>3</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"><img src="ll.gif"></td></tr>
+<tr><th colstart=1 colspan=2 align="left">Table 3</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_CTT.htm">CTT</a></font></td>
+<td><font size=-2><a href="../se/se_CTT.htm">Transaction Totals</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0200</font></td>
+<td><font size=-1><a href="../se/se_SE.htm">SE</a></font></td>
+<td><font size=-2><a href="../se/se_SE.htm">Transaction Set Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Notes</b></td></tr>
+<tr><td valign=top><font size=-2>2/3900</font></td><td><font size=-2>The REF loop conveys serial number, lot number, and inventory data.</font></td></tr>
+<tr><td valign=top><font size=-2>3/0100</font></td><td><font size=-2>Number of line items (CTT01) is the accumulation of number of LIN segments. If used, hash total (CTT02) is the sum of the values of the quantities (QTY02) of each QTY segment.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

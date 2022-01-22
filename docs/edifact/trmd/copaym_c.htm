@@ -1,0 +1,514 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  COPAYM Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : COPAYM
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG11 Social Security, Employment and Education
+
+
+
+                               CONTENTS
+
+                      Contributions for payment
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Contributions
+       for payment (COPAYM) to be used in Electronic Data Interchange
+       (EDI) between trading partners involved in administration,
+       commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message from an enterprise to provide information that this
+       enterprise has to declare for the payment of its social 
+       contributions to the responsible authority.
+       This message may be used to declare contributions based on the 
+       salary amounts paid by the enterprise to its employees during a
+       given period (the reference period of the declaration). It is
+       also possible to declare contributions due only from the
+       employer.
+
+1.2    Field of application
+
+       The Contributions for payment may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       This message allows an enterprise to declare its social
+       contributions regarding all its employees or only a group of
+       them.
+       As a consequence, just one message only is sufficient to
+       transmit the detailed declaration of several entities within an
+       enterprise.
+       Information declared by the enterprise may be associated with
+       an administrative procedure identified by the document or
+       message name.
+       This message may be sent either directly by the enterprise or
+       by a third party representing the enterprise.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "copaym_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Contributions for payment is
+       COPAYM.
+
+       Note: Contributions for payments conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 COPAYM
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "copaym_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to identify the function of the message and to
+       transmit its identification number.
+
+<A NAME = "0030"></A><A HREF = "copaym_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment to specify a general processing indicator related to
+       the whole declaration.
+       The intended use of this segment is amongst others to:
+       - indicate if the message contains declarations for one or
+       several entities.
+
+<A NAME = "0040"></A><A HREF = "copaym_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying periods or dates related to the whole
+       message.
+       One of the intended uses of this segment is to provide the
+       default period of reference for the declaration.
+
+<A NAME = "0050"></A><A HREF = "copaym_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+       A segment to provide quantities at the message level.
+       One of the intended uses is to specify the number of salaries
+       covered by the declaration.
+
+<A NAME = "0060"></A><A HREF = "copaym_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment providing additional references related to the whole
+       message.
+       The intended use of this segment is amongst others to:
+       - provide application reference numbers,
+       - provide identification numbers related to the profile of the
+       enterprise.
+
+<A NAME = "0070"></A><A HREF = "copaym_c.htm#0070_X">0070</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment specifying the default currency used to express the
+       monetary amounts contained in the whole message.
+
+
+<A NAME = "0080"></A><A HREF = "copaym_c.htm#0080_X">0080</A>   Segment group 1:  PNA-ADR-CTA-COM-RFF-ATT
+       A group of segments to identify the parties involved in the
+       transmission of the message or in the submission of the
+       declaration.
+
+<A NAME = "0090"></A><A HREF = "copaym_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying the name of the party.
+
+<A NAME = "0100"></A><A HREF = "copaym_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment giving an address of the party.
+
+<A NAME = "0110"></A><A HREF = "copaym_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment giving contact information related to the party
+          and to whom communication should be directed.
+
+<A NAME = "0120"></A><A HREF = "copaym_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment identifying communication contact numbers for the
+          described party.
+
+<A NAME = "0130"></A><A HREF = "copaym_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment giving additional references related to the
+          described party.
+
+<A NAME = "0140"></A><A HREF = "copaym_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment specifying attributes for the described party.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0150"></A><A HREF = "copaym_c.htm#0150_X">0150</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment placed at the beginning of the detail section
+       to avoid segment collision.
+
+
+<A NAME = "0160"></A><A HREF = "copaym_c.htm#0160_X">0160</A>   Segment group 2:  PNA-ADR-CTA-COM-DTM-MOA-QTY-RFF-ATT-SG3-SG4
+       A group of segments to specify information about the
+       contributions declared for the whole enterprise. The
+       identification number can refer to the official identification
+       number of the company or a part of the concerned company for
+       identification purpose.
+
+<A NAME = "0170"></A><A HREF = "copaym_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment specifying the identity of the declared party,
+          such as a company or company's branch.
+
+<A NAME = "0180"></A><A HREF = "copaym_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment to provide addresses related to the described
+          party.
+
+<A NAME = "0190"></A><A HREF = "copaym_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment giving contact information to whom communication
+          should be directed.
+
+<A NAME = "0200"></A><A HREF = "copaym_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment identifying the communication number to whom the
+          communication should be directed.
+
+<A NAME = "0210"></A><A HREF = "copaym_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying periods or dates when different from
+          the default period or dates defined at the message level for
+          the whole declaration.
+
+<A NAME = "0220"></A><A HREF = "copaym_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment providing amounts related to the party.
+          The intended use of this segment is amongst others to:
+          - provide the contribution total amount,
+          - provide the total amount of contributions related to
+          locations (detailed in the segment group dedicated to the
+          geographical location) applying to the party.
+
+<A NAME = "0230"></A><A HREF = "copaym_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment providing quantities related to the party. One of
+          the intended uses is to specify the number of salaries.
+
+<A NAME = "0240"></A><A HREF = "copaym_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment providing additional identification references
+          related to the party.
+
+<A NAME = "0250"></A><A HREF = "copaym_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment specifying attributes related to the party.
+
+
+<A NAME = "0260"></A><A HREF = "copaym_c.htm#0260_X">0260</A>      Segment group 3:  COT-DLI-DTM-PCD-MOA-QTY-RFF-ATT
+          A group of segments to specify the contribution's amount
+          calculation details related to the party.
+
+<A NAME = "0270"></A><A HREF = "copaym_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdcot.htm">COT</A>, Contribution details
+             A segment identifying and describing the contribution.
+
+<A NAME = "0280"></A><A HREF = "copaym_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsddli.htm">DLI</A>, Document line identification
+             A segment identifying the line within the declaration.
+
+<A NAME = "0290"></A><A HREF = "copaym_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying a period or a date related to the
+             contribution.
+             This segment can provide a period of reference available
+             only at this level which is different from the period
+             indicated at the message level. This is the case when one
+             of the calculation's component may change within the
+             declaration period.
+
+<A NAME = "0300"></A><A HREF = "copaym_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment specifying the contribution percentage.
+
+<A NAME = "0310"></A><A HREF = "copaym_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment providing contribution related amounts.
+             The intended use of this segment is amongst others to:
+             - provide calculation basis amounts such as the salary
+             amount,
+             - provide the contribution sub-total.
+
+<A NAME = "0320"></A><A HREF = "copaym_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment providing contribution related quantities.
+             The intended use of this segment is amongst others to:
+             - provide a series of number of salaries according to
+             different criteria or categories.
+
+<A NAME = "0330"></A><A HREF = "copaym_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment specifying contribution related references.
+
+<A NAME = "0340"></A><A HREF = "copaym_c.htm#0340_X">0340</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment specifying contribution related attributes.
+
+
+<A NAME = "0350"></A><A HREF = "copaym_c.htm#0350_X">0350</A>      Segment group 4:  LOC-SG5
+          A group of segments providing contribution calculation
+          details according to geographical locations.
+
+<A NAME = "0360"></A><A HREF = "copaym_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying the location to which the
+             contribution applies.
+
+
+<A NAME = "0370"></A><A HREF = "copaym_c.htm#0370_X">0370</A>         Segment group 5:  PCD-MOA
+             A group of segments to specify the percentage and the
+             amount used as a basis for the calculation of the
+             contribution related to the reference location.
+
+<A NAME = "0380"></A><A HREF = "copaym_c.htm#0380_X">0380</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment providing the contribution percentage for
+                the given location.
+
+<A NAME = "0390"></A><A HREF = "copaym_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment providing the amounts used as a basis for
+                the calculation of the contribution.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0400"></A><A HREF = "copaym_c.htm#0400_X">0400</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment placed at the beginning of the summary
+       section to avoid segment collision.
+
+<A NAME = "0410"></A><A HREF = "copaym_c.htm#0410_X">0410</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+       A segment providing total amounts related to the whole message.
+       The intended use of this segment is when the message is dealing
+       with several entities, to provide the total amounts.
+
+<A NAME = "0420"></A><A HREF = "copaym_c.htm#0420_X">0420</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment providing a control total.
+
+
+<A NAME = "0430"></A><A HREF = "copaym_c.htm#0430_X">0430</A>   Segment group 6:  PAI-FII-MOA-RFF-DTM
+       A group of segments providing payment details.
+
+<A NAME = "0440"></A><A HREF = "copaym_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+          A segment to specify methods of payment of the contribution.
+
+<A NAME = "0450"></A><A HREF = "copaym_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment to identify the financial institution and the
+          account from which the amount will be paid.
+
+<A NAME = "0460"></A><A HREF = "copaym_c.htm#0460_X">0460</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying the amounts which will be paid using
+          the specified payment means.
+
+<A NAME = "0470"></A><A HREF = "copaym_c.htm#0470_X">0470</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment specifying payment related reference numbers.
+
+<A NAME = "0480"></A><A HREF = "copaym_c.htm#0480_X">0480</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying payment related dates.
+
+
+<A NAME = "0490"></A><A HREF = "copaym_c.htm#0490_X">0490</A>   Segment group 7:  AUT-DTM-RFF
+       A group of segments to provide information about
+       authentication.
+
+<A NAME = "0500"></A><A HREF = "copaym_c.htm#0500_X">0500</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment providing authentication details.
+
+<A NAME = "0510"></A><A HREF = "copaym_c.htm#0510_X">0510</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to provide the date and if necessary, the time of
+          the authentication.
+
+<A NAME = "0520"></A><A HREF = "copaym_c.htm#0520_X">0520</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to indicate any references related to the
+          authentication process.
+
+<A NAME = "0530"></A><A HREF = "copaym_c.htm#0530_X">0530</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcot.htm">COT</A> Contribution details
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddli.htm">DLI</A> Document line identification
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "copaym_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "copaym_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "copaym_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1     
+<A NAME = "0040_X"></A><A HREF = "copaym_c.htm#0040">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0050_X"></A><A HREF = "copaym_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1     
+<A NAME = "0060_X"></A><A HREF = "copaym_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9     
+<A NAME = "0070_X"></A><A HREF = "copaym_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1     
+
+<A NAME = "0080_X"></A><A HREF = "copaym_c.htm#0080">0080</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0090_X"></A><A HREF = "copaym_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0100_X"></A><A HREF = "copaym_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+<A NAME = "0110_X"></A><A HREF = "copaym_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0120_X"></A><A HREF = "copaym_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+<A NAME = "0130_X"></A><A HREF = "copaym_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0140_X"></A><A HREF = "copaym_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0150_X"></A><A HREF = "copaym_c.htm#0150">0150</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0160_X"></A><A HREF = "copaym_c.htm#0160">0160</A>       ----- Segment group 2  ------------------ M   9999--------+
+<A NAME = "0170_X"></A><A HREF = "copaym_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0180_X"></A><A HREF = "copaym_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9           |
+<A NAME = "0190_X"></A><A HREF = "copaym_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0200_X"></A><A HREF = "copaym_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+<A NAME = "0210_X"></A><A HREF = "copaym_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0220_X"></A><A HREF = "copaym_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+<A NAME = "0230_X"></A><A HREF = "copaym_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   99          |
+<A NAME = "0240_X"></A><A HREF = "copaym_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0250_X"></A><A HREF = "copaym_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+                                                                     |
+<A NAME = "0260_X"></A><A HREF = "copaym_c.htm#0260">0260</A>       ----- Segment group 3  ------------------ C   999--------+|
+<A NAME = "0270_X"></A><A HREF = "copaym_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdcot.htm">COT</A> Contribution details                      M   1          ||
+<A NAME = "0280_X"></A><A HREF = "copaym_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddli.htm">DLI</A> Document line identification              C   1          ||
+<A NAME = "0290_X"></A><A HREF = "copaym_c.htm#0290">0290</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0300_X"></A><A HREF = "copaym_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9          ||
+<A NAME = "0310_X"></A><A HREF = "copaym_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+<A NAME = "0320_X"></A><A HREF = "copaym_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9          ||
+<A NAME = "0330_X"></A><A HREF = "copaym_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0340_X"></A><A HREF = "copaym_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9----------+|
+                                                                     |
+<A NAME = "0350_X"></A><A HREF = "copaym_c.htm#0350">0350</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0360_X"></A><A HREF = "copaym_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+                                                                    ||
+<A NAME = "0370_X"></A><A HREF = "copaym_c.htm#0370">0370</A>       ----- Segment group 5  ------------------ M   9---------+||
+<A NAME = "0380_X"></A><A HREF = "copaym_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        M   1         |||
+<A NAME = "0390_X"></A><A HREF = "copaym_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   9---------+++
+
+           SUMMARY SECTION
+
+<A NAME = "0400_X"></A><A HREF = "copaym_c.htm#0400">0400</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+<A NAME = "0410_X"></A><A HREF = "copaym_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9     
+<A NAME = "0420_X"></A><A HREF = "copaym_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   1     
+
+<A NAME = "0430_X"></A><A HREF = "copaym_c.htm#0430">0430</A>       ----- Segment group 6  ------------------ C   9-----------+
+<A NAME = "0440_X"></A><A HREF = "copaym_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      M   1           |
+<A NAME = "0450_X"></A><A HREF = "copaym_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   1           |
+<A NAME = "0460_X"></A><A HREF = "copaym_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+<A NAME = "0470_X"></A><A HREF = "copaym_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0480_X"></A><A HREF = "copaym_c.htm#0480">0480</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0490_X"></A><A HREF = "copaym_c.htm#0490">0490</A>       ----- Segment group 7  ------------------ C   9-----------+
+<A NAME = "0500_X"></A><A HREF = "copaym_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0510_X"></A><A HREF = "copaym_c.htm#0510">0510</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0520_X"></A><A HREF = "copaym_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-----------+
+<A NAME = "0530_X"></A><A HREF = "copaym_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

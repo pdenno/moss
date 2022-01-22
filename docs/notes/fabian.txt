@@ -1,0 +1,39 @@
+Fabian, Don, Nenad, Conrad
+
+We've touched on (most recently at Wednesday meeting) the messy matter of tracking which message contains what information. In MOSS we have analyzed this issue from a business process viewpoint and we have a matrix indicating in what message an "element of information" is original, as opposed to being a reference to something originating in an earlier message. This knowledge is an important part of what must be validated, and that validation is part of what is planned for December. (At least in the sense that we are comparing strings provided in data elements from one message to the next.)
+
+There are a few concerns I have with the need to track this. The first is how it may complicate the expression of relationship between the element in the message view and element in the conceptual model view. An intended advantage of the system design I've been describing is that the mapping associates elements in the message type structure with elements in the conceptual model, thus providing definitions for those message elements. When that mapping can be expressed without explicit reference to the message in which the information element is found, it has a simpler form and might point the way to a better method (better than Core Components) of expressing the meaning of the element. Examples of the simple form is the sentence:
+
+(Invoice.orderItem xyz abc) 
+
+or in English "Invoice xyz contains OrderItem abc." where xyz is an invoice and abc an item. 
+
+Example of a "who said what tracking sentence" might be 
+
+(Message-asserts m123 (Invoice.orderItem xyz abc)) where m123 is a "Message". 
+
+If I understand first-orderness correctly, the latter is also a first order sentence. Nonetheless, I'm hoping we can avoid these complex sentences. And I don't know how we'd perform inference on them anyway, since that would probably involve quantifiation on parts of the "internal" sentence. 
+
+Satisfying the combined requirements of expressing the "tracking" sentences, maintaining the simplicity that makes the mapping useful documentation, and doing inference, looks to be difficult. One thing I had in mind was to define in the conceptual model which message types may "introduce" "reference" or "modify" which objects in the domain. This is, after all, exactly what MOSS documented about the business process. For example "Order introduces OrderItem." "Invoice reference OrderItem." "OrderChange modifies OrderItem" ...where Order Invoice and OrderChange are message types and OrderItem is an object type representing an item in a shipment. These are sentences which constrain what types can play which roles in the "introduces" "references" and "modifies" relationships. 
+
+That alone doesn't buy much though. Certainly you can write the message type mapping specification so that the target objects of the Order message mapping output "introduces" sentences for OrderItem. But what assurances do we have that an Invoice message is "referencing" a OrderItem as opposed to "introducing" a spurious one? This problem could be described as one of the knowledge knowledge required by the maping engine. In answer to that, the mapping engine can indeed be made to take the current knowledgebase as a source population and the mapping rules can be made to check that intended references have referents. But this is another complication. 
+
+Another approach is to wedge some processing into the merge process that increments the state of the knowledgebase. This might be done in OCL or datalog, I suppose. BTW Wednesday I could have additionally suggested OCL where I mentioned datalog. OCL might even be better for the December work. 
+
+A further problem is that "modifies" isn't so easy to describe. In either the solutions (mapping specifications that look at the current KB versus "processing" the increment into the KB) this is more complication. 
+
+I think we should have a meeting focused on these problems. Maybe not until next Thurday however, because I'm on travel and busy Monday through Wednesday. 
+
+
+PS At Wednesday's meeting I think I missed the point you (Fabian) were trying to make about the use of functions. But, since then I think I've figured it out: You'd prefer to use in relations functions that map "keys" to objects rather than use that key directly. So if there is an Invoice message that is identified as "Inv123" and it has an item we might key as "Inv123-item1" you'd rather see relations such as:
+
+(Invoice.containsItem (InvoiceNamedFn "Inv123") (ItemNamedFn &quot;Inv123" 1))
+Where something like this is also said:
+(equal (Invoice foo) (InvoiceNamedFn "Inv123"))
+(equal (Item bar) (ItemNamedFn "Inv123" 1)) 
+rather than:
+(Invoice.contains-item Inv123 Inv123-1)
+(Invoice Inv123)
+(Item Inv123-1)
+
+Does something like that work? If that's what you intended, I agree and we need only define a convention for the "namedFn" functions.

@@ -1,0 +1,70 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Segment: SCD Release: D.05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+<B>      Change indicators</B>
+
+        a plus sign (+)    for an addition
+        an asterisk (*)    for an amendment to structure
+        a hash sign (#)    for changes to names
+        a vertical bar (|) for changes to text for descriptions,
+                           notes and functions
+        a minus sign (-)   for a deletion
+        an X sign (X)      for marked for deletion
+
+
+<H3>       SCD  STRUCTURE COMPONENT DEFINITION</H3>
+
+       Function: To specify a component of a data structure (e.g.
+                 an array or table).
+
+010    <A HREF = "../tred/tred7497.htm">7497</A> STRUCTURE COMPONENT FUNCTION CODE
+            QUALIFIER                                  M    1 an..3
+
+020    <A HREF = "../trcd/trcdc786.htm">C786</A> STRUCTURE COMPONENT IDENTIFICATION         C    1
+       <A HREF = "../tred/tred7512.htm">7512</A>  Structure component identifier            M      an..35
+       <A HREF = "../tred/tred7405.htm">7405</A>  Object identification code qualifier      C      an..3
+
+030    <A HREF = "../trcd/trcdc082.htm">C082</A> PARTY IDENTIFICATION DETAILS               C    1
+       <A HREF = "../tred/tred3039.htm">3039</A>  Party identifier                          M      an..35
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+
+040    <A HREF = "../tred/tred4405.htm">4405</A> STATUS DESCRIPTION CODE                    C    1 an..3
+
+050    <A HREF = "../tred/tred1222.htm">1222</A> CONFIGURATION LEVEL NUMBER                 C    1 n..2
+
+060    <A HREF = "../trcd/trcdc778.htm">C778</A> POSITION IDENTIFICATION                    C    1
+       <A HREF = "../tred/tred7164.htm">7164</A>  Hierarchical structure level identifier   C      an..35
+       <A HREF = "../tred/tred1050.htm">1050</A>  Sequence position identifier              C      an..10
+
+070    <A HREF = "../trcd/trcdc240.htm">C240</A> CHARACTERISTIC DESCRIPTION                 C    1
+       <A HREF = "../tred/tred7037.htm">7037</A>  Characteristic description code           M      an..17
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+       <A HREF = "../tred/tred7036.htm">7036</A>  Characteristic description                C      an..35
+       <A HREF = "../tred/tred7036.htm">7036</A>  Characteristic description                C      an..35
+
+<P>
+<P>
+<P>Segment SCD is used in the following Messages: <P>
+<P>       <A HREF = "../trmd/claset_c.htm">CLASET</A>    <A HREF = "../trmd/gesmes_c.htm">GESMES</A>    <A HREF = "../trmd/rdrmes_c.htm">RDRMES</A>
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

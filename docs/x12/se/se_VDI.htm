@@ -1,0 +1,106 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>VDI </font><font size=+1>Value Description or Information</font><blockquote>To provide detailed description of a financial value</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/205.htm">205</a></font></td><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1136.htm">1136</a></td>
+<td width=300><a href="../de/1136.htm">Code Category</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../cm/C046.htm">C046</a></td>
+<td width=300><a href="../cm/C046.htm">Composite Qualifier Identifier</a></td>
+<td></td>
+<td>X/Z</td><td>
+<tr><td>03</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>05</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1470.htm">1470</a></td>
+<td width=300><a href="../de/1470.htm">Number</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/9</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1470.htm">1470</a></td>
+<td width=300><a href="../de/1470.htm">Number</a></td>
+<td></td>
+<td>O/Z</td><td>N0</td><td>1/9</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>10</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td width=300><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>12</td>
+<td><a href="../de/649.htm"> 649</a></td>
+<td width=300><a href="../de/649.htm">Multiplier</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1072.htm">1072</a></td>
+<td width=300><a href="../de/1072.htm">Rounding System Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/1085.htm">1085</a></td>
+<td width=300><a href="../de/1085.htm">Loan Payment Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>15</td>
+<td><a href="../de/1085.htm">1085</a></td>
+<td width=300><a href="../de/1085.htm">Loan Payment Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>L02030405 - If VDI02 is present, then at least one of VDI03, VDI04 or VDI05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>E0304 - Only one of VDI03 or VDI04 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If VDI03 is present, then VDI02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0402 - If VDI04 is present, then VDI02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0502 - If VDI05 is present, then VDI02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0706 - If VDI07 is present, then VDI06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either VDI08 or VDI09 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1011 - If VDI10 is present, then VDI11 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>VDI02 describes the value detail that qualifies the quantity in VDI03, the percent value in VDI04, and the monetary amount in VDI05.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>VDI06 indicates the sequential number of the payment at which a value detail option can occur or a value detail option period begins.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>VDI07 indicates the sequential number of the payment at which a value detail option period ends.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>VDI09 contains the date or time associated with the value detail.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>VDI11 contains the term associated with the value detail.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>VDI12 indicates the multiplier to be used in rounding the value.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

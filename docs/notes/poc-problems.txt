@@ -1,0 +1,39 @@
+
+2007-10-10:
+
+Validation requires that we know who said what. 
+
+The QVT mapping declares the relationships between elements of
+the message and elements of the conceptual model. This aspect
+is covered, IMO. 
+
+What remains is still "tracking who said what": 
+
+- QVT has pretty good ability to perform in-place updates. But
+  it only creates, updates or deletes. There are no provisions
+  for conditional creation of additional objects based on what
+  is already in the target population. 
+
+  ...So perhaps we won't use update ability so directly. 
+
+- We can write mapping specifications such they create 
+  objects resembling the UML in the case that the business process 
+  dictates that the information item is introduced. For each
+  of these we can also write an (introduces ?message ?obj)
+  relationship. WHAT ABOUT ASSOCIATIONS? -- Recall that QVT is
+  based on the MOF, and not UML. Associations aren't reified.
+
+- Enforcement semantics: A relation can be declare "enforce" or "checkonly".
+  - In enforcement mode, an object is created (if no match on key) or updated (if match on key). 
+  - In checkonly mode, non-existence of the target is noted (not existence). 
+  - There are actually three modes ("enforce, "checkonly" and "")
+
+
+- We can create "reiterate" associations where the 
+
+- Introduces : creates the object as it appears in the UML. 
+- Reiterates : 
+
+
+, but I don't see
+where it allows logic to determine whether the 

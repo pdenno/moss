@@ -1,0 +1,462 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  RELIST Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : RELIST
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 1
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG8 Insurance
+
+
+
+                               CONTENTS
+
+                    Reinsured objects list message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Reinsured
+       objects list message (RELIST) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The RELIST provides partners involved in the placing of a
+       reinsurance contract or endorsement structured details on
+       individual items to be reinsured (partly for facultative
+       risks); this generic item list can give details on any type of
+       item, ranging from individual vessels, buildings, industrial
+       sites, aircraft to exhibitions, fleets and groups of buildings
+       or employees to name a few.
+
+1.2    Field of application
+
+       The Reinsured objects list message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       As RELIST message is a supporting message to the RECORD message
+       it has therefore the same main structure (header, contract
+       identification, subdivisions). Per subdivision, a set of
+       generic and specific segments have been grouped to report any
+       relevant and structural information relating to individual
+       risks, such as type of aircraft or vessel, category, year,
+       built, relevant measurements, etc.
+       
+       RELIST is one of a complimentary pair of messages for the
+       placing of reinsurance business. The core business data for the
+       contract is carried in the message RECORD whilst RELIST carries
+       details of all the items covered under the terms of the
+       contract.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "relist_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Reinsured objects list message is
+       RELIST.
+
+       Note: Reinsured objects list messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 RELIST
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "relist_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       To specify name and reference of the message.
+
+<A NAME = "0030"></A><A HREF = "relist_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       To specify dates relating to the transaction and the contract
+       version.
+
+<A NAME = "0040"></A><A HREF = "relist_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A>, Agreement identification
+       To specify the placing stage.
+
+<A NAME = "0050"></A><A HREF = "relist_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       To specify the risk reference.
+
+
+<A NAME = "0060"></A><A HREF = "relist_c.htm#0060_X">0060</A>   Segment group 1:  PNA-ATT-RFF-SG2
+       To specify parties related to the transaction, their
+       references, contacts and communication means.
+
+<A NAME = "0070"></A><A HREF = "relist_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          To specify the sender and receiver of the transaction, and
+          optionally the information originator (in case the message
+          is simply passed on) and third parties that will receive a
+          courtesy copy or to whom this message needs to be
+          distributed by the receiver.
+
+<A NAME = "0080"></A><A HREF = "relist_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          To describe the business function of the party named.
+
+<A NAME = "0090"></A><A HREF = "relist_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          To specify party specific references to the contract.
+
+
+<A NAME = "0100"></A><A HREF = "relist_c.htm#0100_X">0100</A>      Segment group 2:  CTA-COM
+          This group is used to specify contact persons or departments
+          within the named party.
+
+<A NAME = "0110"></A><A HREF = "relist_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             To specify the contact within the named party.
+
+<A NAME = "0120"></A><A HREF = "relist_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             To specify the means of communicating with the named
+             party contact.
+
+
+<A NAME = "0130"></A><A HREF = "relist_c.htm#0130_X">0130</A>   Segment group 3:  IDE-SG4
+       To identify the contract or section to which the reinsured
+       object(s) pertain.
+
+<A NAME = "0140"></A><A HREF = "relist_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdide.htm">IDE</A>, Identity
+          To identify the section that the reinsured object/person
+          relates to, or the contract.
+
+
+<A NAME = "0150"></A><A HREF = "relist_c.htm#0150_X">0150</A>      Segment group 4:  ROD-RFF-FTX-PNA-DTM-QTY-NAT-SG5-SG7-SG8-
+                            SG9
+          To identify the reinsured object and all its relevant
+          characteristics.
+
+<A NAME = "0160"></A><A HREF = "relist_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdrod.htm">ROD</A>, Risk object type
+             To identify the type of reinsured object.
+
+<A NAME = "0170"></A><A HREF = "relist_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             Identification of the reinsured object via one or more
+             references.
+
+<A NAME = "0180"></A><A HREF = "relist_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             To give textual details regarding the reinsured object.
+
+<A NAME = "0190"></A><A HREF = "relist_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             To name the reinsured party and/or to specify parties
+             related to the reinsured object.
+
+<A NAME = "0200"></A><A HREF = "relist_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             To express dates and time indications relating to the
+             reinsured object (including age).
+
+<A NAME = "0210"></A><A HREF = "relist_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             To express quantities relating to the reinsured object or
+             person.
+
+<A NAME = "0220"></A><A HREF = "relist_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+             To express the nationality(ies) of a person or the flag
+             of a conveyance.
+
+
+<A NAME = "0230"></A><A HREF = "relist_c.htm#0230_X">0230</A>         Segment group 5:  PER-SG6
+             This group is used to specify any period relating to the
+             reinsured object or person - in particular various
+             coverage periods.
+
+<A NAME = "0240"></A><A HREF = "relist_c.htm#0240_X">0240</A>            <A HREF = "../trsd/trsdper.htm">PER</A>, Period related details
+                To specify the main period details.
+
+
+<A NAME = "0250"></A><A HREF = "relist_c.htm#0250_X">0250</A>            Segment group 6:  DTM-GEI
+                This group allows specification of dates or durations
+                related to the coverage period.
+
+<A NAME = "0260"></A><A HREF = "relist_c.htm#0260_X">0260</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To indicate dates and/or duration for the contract
+                   coverage. One repeat of the date/time/period
+                   segment will typically be used to render the 'start
+                   date' of the period. It can however also be used to
+                   specify the period duration. The other repeat is
+                   typically to be used to render the end date of the
+                   period. In case one repeat was used to specify the
+                   duration, then the other one will be used to
+                   specify the (estimated) end date/time.
+
+<A NAME = "0270"></A><A HREF = "relist_c.htm#0270_X">0270</A>               <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                   To give date or period related indicators such as
+                   'date included', 'date not known' etc.
+
+
+<A NAME = "0280"></A><A HREF = "relist_c.htm#0280_X">0280</A>         Segment group 7:  ADR-DTM
+             To express the address(es) of the reinsured person or
+             object. In case of cargo risks (including exhibitions and
+             concerts), each location may be linked to dates or
+             periods.
+
+<A NAME = "0290"></A><A HREF = "relist_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                To specify the location or address of the reinsured
+                object or person.
+
+<A NAME = "0300"></A><A HREF = "relist_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To express dates and periods related to the location.
+
+
+<A NAME = "0310"></A><A HREF = "relist_c.htm#0310_X">0310</A>         Segment group 8:  ATT-APP-DTM-PCD
+             To specify the type of activity(-ies) the reinsured
+             object or person is involved in and its applicability.
+             Per activity, the time spent on a yearly basis can be
+             expressed either as a number of time units or as a
+             percentage of the total.
+
+<A NAME = "0320"></A><A HREF = "relist_c.htm#0320_X">0320</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To describe the activity of the reinsured object or
+                person.
+
+<A NAME = "0330"></A><A HREF = "relist_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdapp.htm">APP</A>, Applicability
+                To specify the applicability of this activity in
+                relation to the contract, such as excluded.
+
+<A NAME = "0340"></A><A HREF = "relist_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To express the activity as a number of time units per
+                year.
+
+<A NAME = "0350"></A><A HREF = "relist_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                To express the activity as a percentage of the total
+                per year (total = 100%).
+
+
+<A NAME = "0360"></A><A HREF = "relist_c.htm#0360_X">0360</A>         Segment group 9:  PRV-APP-MOA-RTE-DTM-QTY-ATT-SG10
+             To express coverages, deductibles, deductions and
+             premiums related to a specific reinsured object or
+             person.
+
+<A NAME = "0370"></A><A HREF = "relist_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsdprv.htm">PRV</A>, Proviso details
+                To identify the proviso for which details will be
+                specified.
+
+<A NAME = "0380"></A><A HREF = "relist_c.htm#0380_X">0380</A>            <A HREF = "../trsd/trsdapp.htm">APP</A>, Applicability
+                To specify the applicability of the proviso in
+                relation to the contract.
+
+<A NAME = "0390"></A><A HREF = "relist_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                To express the proviso as an amount.
+
+<A NAME = "0400"></A><A HREF = "relist_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdrte.htm">RTE</A>, Rate details
+                To express the proviso as a rate.
+
+<A NAME = "0410"></A><A HREF = "relist_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To express dates, times and periods related to the
+                proviso.
+
+<A NAME = "0420"></A><A HREF = "relist_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                To express quantities related to the proviso.
+
+<A NAME = "0430"></A><A HREF = "relist_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To specify attributes of the proviso, such as type of
+                activity, origin of business and class of business.
+
+
+<A NAME = "0440"></A><A HREF = "relist_c.htm#0440_X">0440</A>            Segment group 10: BAS-APP
+                A group of segments to specify the basis for the
+                proviso and give details of how the basis is to be
+                applied.
+
+<A NAME = "0450"></A><A HREF = "relist_c.htm#0450_X">0450</A>               <A HREF = "../trsd/trsdbas.htm">BAS</A>, Basis
+                   To specify one basis for the proviso, such as
+                   deduction basis, premium basis.
+
+<A NAME = "0460"></A><A HREF = "relist_c.htm#0460_X">0460</A>               <A HREF = "../trsd/trsdapp.htm">APP</A>, Applicability
+                   To specify how the basis has been applied.
+
+<A NAME = "0470"></A><A HREF = "relist_c.htm#0470_X">0470</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification
+          <A HREF = "../trsd/trsdapp.htm">APP</A> Applicability
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbas.htm">BAS</A> Basis
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdide.htm">IDE</A> Identity
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdper.htm">PER</A> Period related details
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdprv.htm">PRV</A> Proviso details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrod.htm">ROD</A> Risk object type
+          <A HREF = "../trsd/trsdrte.htm">RTE</A> Rate details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "relist_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "relist_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "relist_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0040_X"></A><A HREF = "relist_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification                  M   1     
+<A NAME = "0050_X"></A><A HREF = "relist_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1     
+
+<A NAME = "0060_X"></A><A HREF = "relist_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ M   99----------+
+<A NAME = "0070_X"></A><A HREF = "relist_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0080_X"></A><A HREF = "relist_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   1           |
+<A NAME = "0090_X"></A><A HREF = "relist_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "relist_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "relist_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0120_X"></A><A HREF = "relist_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0130_X"></A><A HREF = "relist_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ M   99----------+
+<A NAME = "0140_X"></A><A HREF = "relist_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdide.htm">IDE</A> Identity                                  M   1           |
+                                                                     |
+<A NAME = "0150_X"></A><A HREF = "relist_c.htm#0150">0150</A>       ----- Segment group 4  ------------------ M   999--------+|
+<A NAME = "0160_X"></A><A HREF = "relist_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdrod.htm">ROD</A> Risk object type                          M   1          ||
+<A NAME = "0170_X"></A><A HREF = "relist_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0180_X"></A><A HREF = "relist_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME = "0190_X"></A><A HREF = "relist_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   99         ||
+<A NAME = "0200_X"></A><A HREF = "relist_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0210_X"></A><A HREF = "relist_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9          ||
+<A NAME = "0220_X"></A><A HREF = "relist_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9          ||
+                                                                    ||
+<A NAME = "0230_X"></A><A HREF = "relist_c.htm#0230">0230</A>       ----- Segment group 5  ------------------ C   9---------+||
+<A NAME = "0240_X"></A><A HREF = "relist_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdper.htm">PER</A> Period related details                    M   1         |||
+                                                                   |||
+<A NAME = "0250_X"></A><A HREF = "relist_c.htm#0250">0250</A>       ----- Segment group 6  ------------------ C   2--------+|||
+<A NAME = "0260_X"></A><A HREF = "relist_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1        ||||
+<A NAME = "0270_X"></A><A HREF = "relist_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1--------++||
+                                                                    ||
+<A NAME = "0280_X"></A><A HREF = "relist_c.htm#0280">0280</A>       ----- Segment group 7  ------------------ C   9---------+||
+<A NAME = "0290_X"></A><A HREF = "relist_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   M   1         |||
+<A NAME = "0300_X"></A><A HREF = "relist_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME = "0310_X"></A><A HREF = "relist_c.htm#0310">0310</A>       ----- Segment group 8  ------------------ C   99--------+||
+<A NAME = "0320_X"></A><A HREF = "relist_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0330_X"></A><A HREF = "relist_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdapp.htm">APP</A> Applicability                             C   1         |||
+<A NAME = "0340_X"></A><A HREF = "relist_c.htm#0340">0340</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0350_X"></A><A HREF = "relist_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9---------+||
+                                                                    ||
+<A NAME = "0360_X"></A><A HREF = "relist_c.htm#0360">0360</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0370_X"></A><A HREF = "relist_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdprv.htm">PRV</A> Proviso details                           M   1         |||
+<A NAME = "0380_X"></A><A HREF = "relist_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdapp.htm">APP</A> Applicability                             C   1         |||
+<A NAME = "0390_X"></A><A HREF = "relist_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME = "0400_X"></A><A HREF = "relist_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdrte.htm">RTE</A> Rate details                              C   9         |||
+<A NAME = "0410_X"></A><A HREF = "relist_c.htm#0410">0410</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0420_X"></A><A HREF = "relist_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9         |||
+<A NAME = "0430_X"></A><A HREF = "relist_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99        |||
+                                                                   |||
+<A NAME = "0440_X"></A><A HREF = "relist_c.htm#0440">0440</A>       ----- Segment group 10 ------------------ C   9--------+|||
+<A NAME = "0450_X"></A><A HREF = "relist_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdbas.htm">BAS</A> Basis                                     M   1        ||||
+<A NAME = "0460_X"></A><A HREF = "relist_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdapp.htm">APP</A> Applicability                             C   1--------++++
+<A NAME = "0470_X"></A><A HREF = "relist_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

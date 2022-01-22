@@ -1,0 +1,453 @@
+
+
+AIAG: Kevin Wade, Mike Comerford, Peter Denno, Jim Peterson (Honda)
+K-Line: Rick Gorman, Forrest Mackenzie, Joku Kimbara, Lina McLauglin
+Honda - Jakehiro Kawamoto (out sick), Jim Peterson
+
+Comerford was with Customs for years. Has huge background. 
+
+Kevin - Sr Staff Admin, responsible for budget and inbound freight, 
+from everywhere, freight coming in from 
+
+Jim Peterson - works with Kevin, day to day inbound from SE Asia 
+coordinates drayage, etc, with consolidation center
+
+Carlos Kawamoto - 
+Rick Gorman - Inland portion of movement Ky, Pa, 
+Kimbara - midwest sales, honda, 
+Linda - Richmond, customs service, documentation, 18 vessels per week
+2000 calls / day. Started Richmond Service center in 1997 - past that 
+was with a customer. 
+Forrest M - Richmond 28 years with K-Line. IT Business Manager assess changing business requirements.
+
+3 other guys = Kuni Kunihiro, 
+
+AES - not 1 step, not 2 step. 
+NCTS - european national customs tracking System. 
+
+
+;;; Kevin gives overview of project (presentation used elsewhere).
+
+AIAG - Honda modeled all of its inbound EDI 851, 824 from AIAG recommendations
+
+Honda has increased buffer stock by 5 days across NA last year. 
+Moving material by truck, by-passing rail.
+Spent $1M in US $2M elsewhere last year in expedite. 
+Keeps 8-10 days stock in yard. Worked until increased congestion in ports.
+
+
+Mike: Statistics show that if a container sits around for a few days either
+something has been put into it or taken out of it. Expect a tightening of
+security across the world. Forrest: Europe following US system design. 
+
+Mike: visibility problem --> security problem
+
+Forrest: Real-time visibility (is this global or NA)? -- Kevin: Global project,
+Actually started the project over here. HM = Honda Motor ... started a project
+so the NA stopped. One integrated project. NAL (NA Logistics) has the most 
+varibility of any Honda. Want to correlate HM project with MOSS. 
+
+Forrest: Toyota? did something similar 2 years ago. K-Line flooded them
+with data and they couldn't handle it. 
+
+K: NA is biggest or maybe second largest Honda. 
+
+M: Europe door to door US is 36 days, but SDev = 9, 36-63 days so GM has 4 weeks buffer stock. 
+
+F: K-line doesn't like expedite (air freight either)
+
+M: Those who decreased expedites increased buffer stock.
+
+Did Al see the communications slide (who is using what medium, and which 
+mediums generate the most errors- fax, phone, email.)
+
+Customs uses rule-based system to flag suspicious shipments, got
+lots of $ after 9/11, yet was written before it. 
+
+50% of OEMs (59% OEMs) stopped a production line last year because of 
+a ocean freight delay. GM didn't but it cost them dearly.
+
+F: How do we report that something didn't happen? Example - screwed up export
+docs holds up something. 
+
+Scope : containerized only
+
+F: has installed new IT system, very happy with it. has much more data
+than they had a few years ago. Why don't the autos ask for it like the Wal-mart does?
+91.9 % of messages sent were for Wal-mart. 
+
+Electronics or Trade Lane -
+
+Trade Lane Yokichi to  Nagoya - doc released, here visibility 
+container to tokoma on wednesday 2300 now has friday arrival into Marysville.
+
+F: IT side: right now we don't do anything for you - when bol is issued
+could tansmit details to customs broker, whoever you want . Suprress ocean
+freight if you want. We track container when empty comes in, 
+
+Their system : every itinery leg have transit and dwell time. (number of hours)
+all built-in. When an event occurs. Can give ETA at various spots.
+When an 'event' occurs will update all estimates, aways shows ETA, 
+constantly 
+
+Option that some customers like: if delays are over some threshold, new ETA
+and tells you what the delay is. Separate message telling what the delay is.
+Just updating ETAs doesn't alway create an alert. All done with EDI 315. 
+has a web-based product give visibility to shipments, can configure it for
+your use. set up for email alerts, Proprietary. K-line product only. 
+
+Can send tracking messages to 5 milestone points
+ - 
+ - 
+ - trans 
+ - final discharge 
+ - inland 
+ - final destination
+
+Generally sends estimate date, event they report (when gets domestic): 
+
+Doesn't report rail delay until...does manually. wants to IT for this
+Why is there a rail in-transit delay. Works from train to containers
+on the train, to who 
+
+We get 1M EDI transaction per day from RR. 
+
+Port of Arrival Customs : F: we capture BOL has itinary, is it there
+customs clearance point -- shoots out to customer -- very little 
+manual intervention. Customs uses X12 350. Canada uses CUSxxx.
+
+Oh no: Hold cargo release until ship arrival -- discussion about us.
+Will kill LA/long beach. Won't do it. 
+
+Toyota (Kentucky) - recovery plan --> might truck instead of rail.
+
+We flooded with 30,000 messages per day - each move might get 100
+messages. Don't recommend it -- so instead send intermediate rail 
+interchange -- Chicago -- cross town, CSX (change RR). 
+
+Honda: Once leaves port of arrival, would like 2 or 3 check points
+HAM would have 3 check points Honda 'bama Honda Canada 3 other
+F: very do-able. two system inter-modal / container
+
+
+
+STAKEHOLDER DISCUSSION
+
+Which aspects of this project would touch your operations? 
+Are there any potential benefits? 
+Are there any areas of the information driver that you would like to see addressed?
+
+
+NEXT STEPS
+
+develop future state models: Would you be willing to participate and or validate? 
+
+Would K-Line be interested in improving the information driver in its supply chain?
+(Say regardless of cost -- what would be the ideal situation for the information driver?
+
+Would you be willing to participate in a pilot project?
+
+What about a NY K-Line Trade Lane?
+
+1. What methods do you currently use to communicate with your trading partners? 
+   (Edifact, X12, XML, Fax, Email, Phone, etc.)
+
+M: supplier in japan, container load or LCL F: LCL use consolidator, handles
+everything, we get interested with booking of container 3 weeks in advance for Honda.
+
+Booking process. EDI booking is not effective -- can't give booking number.
+Most customers have dropped EDI booking after 3 months of trying it. 
+
+M: When you get a phone call for booking what do they tell you?
+F: Out of Japan "hey its honda 10 containers to Marysville, on this vessel,
+when delivered to port, driver has BOL label, that is rarely electronic
+China totally different story - BOL comes with booking, have to give China
+customs the BOL, Austrailia, Korea like this too. 
+
+US real easy - "Honda: I need 10 containers to Japan" -- Ok let's go. 
+
+L:Most are booked by phone -- 13% by email or EDI. Mostly FF are making
+the bookings. Changing to automation 
+
+90% of china is done by internet however. In Korea and Aus using tentative
+booking, send to customs, customs give ref number, then have firm booking.
+Europe is similar to that --- community port system. brokers, forwards,
+everyone transacts against it. --- more centralized -- US is behind
+on tis. 
+
+Japan to US booking : Phone and email. K-line japan 1 day turn-arround
+on booking number - don't need much detail. Faxes the booking detail.
+Less detail is required since 9/11 because 24 hour rule requires by
+other standpoint. 
+
+
+2. Do we need to differentiate between FCL and LCL 
+   (Full Container Load, Less than Container Load)
+
+Booking is always full container load. 40 foot container -- "Freight all kinds"
+We con't care what is in it until BOL instructions. Not involved with consolidation
+856 to supplier, copy to consolidator. 
+
+3. Booking instructions: When are you first contacted to arrange for booking?
+   How is this communicated?
+   Are there any pre-notifications or pre-advise?
+
+4. Booking confirmation -- How is this communicated to the Freight Forwarder, etc?
+
+5. Receipt of goods (container FCL & LCL), what types of documents are employed 
+   to effect such deliveries? 
+
+6. What interaction do you have with the Port Authority (and/or container station operator) 
+   at the Port of Departure?   - staging? loading?
+
+7. Export Customs Clearance -- How is this handled? 
+   How often does the lack of or inaccurate export doc cause delays?
+
+8. How do you comply with the CBP 24 hour rule?
+
+9. When is the BOL issued to the freight Forwarder? 
+   How and in what form?
+
+Documentation of the cargo. Arrival at port when container is turned in.
+M: What form? F: Paper, internet, EDI, fax. Will be transmitted to customs
+agency. 
+
+F: if consolicator one BOL "as per attached document" Is the consol all
+going to one person on De-consol -- use waybill if to one person.
+If goes to de-consol - consolidator issues waybills (reciept for cargo --
+"quarters )... not an issue with GM because they use their own DC. 
+
+M: On LCL shipment rekey? Yes if Fax and internet. Use imaging system.
+customer uses EDI. cut and paste to BOL form. They consider this error proof.
+Documentation 24 hours for NA. Rekey in japan -- have EDI to customs clearance
+
+F: prefer to receive everything (except above) by EDI. 
+
+M: in japan, how is P authority interact with trucking compnay that
+delivers the container - intermediary? 
+
+F: sure intermediary. Take receipt how? L: we have electronic 
+interchange message. We know what containers to expect, details from the
+booking -- all edi. trucker goes in with booking number. 
+
+F: port looks at trucker's info -- if different from K-Lines maybe the
+trucker is at the wrong port, flags go up. As container numbers, seal 
+numbers don't have to be rekeyed. 
+
+Export customs in Japan : M & L : we aren't involved with that.
+Its cleared, we support 24 hours 
+
+24 hour -- global visibility to everyone in ... can look at what
+is not authorized to load -- only see holds. If customs ....customs
+sends OK to load, but we assume in absence of hold that it was OK.
+
+If there is a do not load, customs hold, everyone is in the loop.
+can contact the shipper to 
+
+24 manifest use X12 309 to US customs for 24 hour. 
+
+L: Manifest to customs also goes to terminals in US. 
+
+M: On high seas, complied with 24 hour rule - : captain communicates
+with others to firm up actual arrival time. Maintain an history of this stuff.
+Original expected, Updates, actual. 
+
+If you want delay in transit due to storm. Update itinery, tell new ETA
+at POD (port of discharge).
+
+M: US FF gets copy of FF From whom? 
+L: we send arrival notice 2 days in sea. 97% of arrival goes email
+
+F: we send BOL
+
+"suppress freight" -- suppress the ocean freight -- it isn't the
+customs brokers business what the cost of freight is. 
+
+Can supply in-bond number, electronic 
+
+M: can you send a second 
+L: 24 hour manifest IS the manifest. Don't do supplementaries now that
+have 24 hour rule. 
+
+Can have various customs clear point : discharge point / in-land.
+
+M: get 350 back from customs? L: Yes 5 days from vessel arrival. 
+
+Once you send first arrival date you can't change it -- loses synch
+in customs. Even if it is wrong.
+
+IN BOL to FF for honda: are copies of waybills, sends to honda, hardcopy
+
+F: Can send a 310 unsolicited. But not sending it to honda presently. 
+called "BL invoice"
+
+M: port of entry... have containers... : F: arrives a customs clearance
+point, get constant updates from RR and motor freight. 1 M a day
+Is this their CClearance point. When customs comes back with release,
+fire it back to the facility, tell customer. 
+
+M : how communicate with RR? F: EDI, we know when trains are coming in
+query manager -- 322s coming in from rail road.  315 goes to customer. 
+
+F: Did we get the 322? Is the cargo really there?  300 depots in US
+any given day one is having a problem. Discharge offices do intermodal
+planning -- look at containers that are on hold, pull them out of the plan (on RR),
+customs issues ... 
+
+F: Any message customs sends to us send to terminal too. Depending on what
+it is we flip it to you. 
+
+M: any movement containers in-transit. F: everything moves under K-line bond. 
+
+M: what edi methods F: 309 extra record for in-bond. arrival at that
+location is a 353. 
+
+M: truck pick-up at POD? F: intermodal system creates dispatch fax or EDI,
+IMS = intermodal management system ... 
+
+F: IMS allows us to ... for rail billing can send 404 to RR, copy to terminal. 
+F: For trucking can do truck dispatch message, either fax or email --- some want
+to do 214s. Have DB, need triggers.
+
+10. Receipt of goods -- receive and delivery -- how, documentation?
+
+11. Customs Manifest: What data source do you use to create this doc?
+
+12. 2 day out notification how is this accomplished?
+
+13. Arrival notification: How is this accomplished, email?
+
+14. Unloading at POA: What types of communication take place with the Port Authority?
+
+15. Customs Release/hold/OGA: How are you notified?
+
+M Reasons: do you know them?
+F: If customs does their job we know. IMS is configurable -- can
+say who to send messages to
+
+If freight charges not paid not a "hold" just not "released"
+Flag set when ... eating.
+
+EC wants to do a 24-hour rule, but don't have the system. 
+YOu will get 124 manifest before the vessel loads .. who is
+going to review this? Scanning looks for ... secret. 
+
+16. When are status messages set? 
+    How is the information obtained? 
+    Is it corroborated?
+
+17. How are rail and truck notified with pickup instructions?
+
+18. How are customs documents transferred?  invoice? packing lists? BOL? OGA? etc?
+
+This stuff is strictly FF. We might send 310 to FF or Customs Broker. 
+Commercial Invoice is is between CB and ... Same with packing list
+
+19. What formats are you using with your customers: edifact, x12, xml, webXML, others? 
+    What about Port Authorities that have proprietary systems? 
+    How do you communicate and what information do you share?
+
+We suport edifact or x12, willing to do XML. Just give us a spec.
+Once we started looking at their spec (not good) they decided to go back to EDI.
+
+We have no problem working with proprietry systems ... reformatting for them is no problem.
+
+We communicate any way they want FTP (free, secure) VAN, MQ communications, MQ is fool-proof
+as far as we can tell. 
+
+20. Has increased government security and compliance concerns resulted in additional cost, concerns?
+    Is the level of data integrity a concern? 
+    24 hour rules, AEN, CTPAT, WCO security standards?   (POD AEN is what?)
+
+   F: the 24-hour rule...it cost us. A year after we started, things calmed down and
+   in fact we saw improved efficiency. Now even going F east to europe 50% faster BOL created.
+   In just increased our focus and awareness. L: before you never felt like things were
+   done . we know when we are finished. Better. Exams are going up, but we can deal with it. 
+   M:Physical exams or baccus going us? L : Baccus. 
+
+   L: don't know how many holds on cargo others are getting, but for us it has doubled (since 9/11?)
+
+21. What percent of your trading partners do you receive data in hard copy, 
+    email, fax, or paperless (EDI etc)?
+
+    F: define trading partner? We have 500 EDI trading partners... with  vendors
+    we have ~100%. Customers depends on region ....5-10% (customers sending us EDI) but gaining 
+    Outbound to customers... we send more 7000 customers --> 400 trading partners.
+    What % is EDI? ....anyone who wants it gets it. 
+    NA: 50,000 container tracking messges, 4000 container bookings, 2000 rail bookings, 3000 customs transactions.
+    will receive 1M container updates ... no human involvement in this. 
+
+22. What is your preferred communication medium?
+
+23. What is your preferred format to use with stakeholders? 
+
+24. What Communications do you have directly with CBP?
+    
+Use MQ. 
+
+25. For data definitions what are your thoughts and concerns regarding 
+    the WCO data model?
+
+Don't know much about it. Don't have a problem with it. Issues with europe
+and different way of thinking. US Customs BL number, commodity info, containsr
+but in Europe -  pieces in container.... looks more like BOL.
+US customs --- looks like BL essentials, descriptions. Sounds like Europe
+most statistical data. Run into a lot of proprietary codes for each country. 
+5 levels of codes - UN ISO,  US customs, toronto ... break down by country.
+IMS can convert any code to any code. 
+
+26. What would be the perceived value for implementing edi across the board 
+   (digitizing the entire process)?
+
+Bigger benefit for US and customer. Less phone, fax, ...increase speed. 
+Would increase reliability. 
+
+27. Are you currently participating in any initiatives to improve / enhance the 
+    communication levels with your trading partners?
+
+Working with China, Singapore, ... to improve interface our system with their EDI
+They haven't picked up on the level of EDI in the west. They can participate at
+any level and we retain it for them. Will be working with Europe on their 24-hour
+thing ... look forward to working with AIAG. 
+
+28. At which points in the trade lane do you find the greatest incidence of delays (avoidable delays)? 
+    What are the causes of these delays? E.g. Delays caused my inaccurate or incomplete documents, 
+    edi messages, etc.
+
+(Delays caused by deficient info) ... Equipment breakdown is something else. 
+Capacity of US rail is not good ... stressed out, port congestion. Tocoma WA is not so bad. 
+Pier pass .. Long Beach will reduce free time (time allowed setting somewhere?)
+Demerge rates are going up. They want it off dock immediately. Hollings: 48 hours to get out
+of terminals and into boats. Biggest impact is rail delays. 2nd trucker shortage everywhere.
+Will continue. Need 48h reservation. Down to 4 Hazmat trucking companies -- had 20. 
+
+M: In Europe EX1? F: not familiar with it. Most ports have that centralized electronic port
+authority system ... same general approach but might differ by nation. 
+
+Kevin: How willing are you to do future-state model: F: we are 100% behind it. 
+The sooner, the deeper, the better. 
+
+GM Trade lane Europe to Elizabeth. M: will do process with FF, will work with K-Line.
+
+K-line handles lots of GM freight too.
+
+Jim: Wants to track containers down to case level -- need to break down container
+ship some, keep some. Can my RFID project help ???
+
+PC number (purchase order number) - connected to BOL. Best if supplier gives us the data with EDI. 
+Instead of tracking on PO number, could do it on....
+
+Summary: K Line is willing to help in any way. Why not -- the more they can play a role
+in H's business process, the more they differentiate from competitors, the more they
+can't be 'swapped out' by one of their competitors. 
+
+K: if we break a case out of a container ... F: maybe this is a place where you want
+us to stay out of it. We can gather info from one and send it to you. ... 
+
+Honda: seal data base, new seals applied, when a seal is broken and wasn't expected. 
+This is info CT-PAT might need. 
+
+F: I can give process from Yokomichi to Tacoma to Marysville. Let's do Philippines to
+Alabama, for example. 
+
+GM takes 18 days to get goods from supplier to ship. F: astonished. We could do far better.

@@ -1,0 +1,70 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>ACT </font><font size=+1>Account Identification</font><blockquote>To specify account information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/148.htm">148</a></font></td><td width=30><font size=-1><a href="../ts/186.htm">186</a></font></td><td width=30><font size=-1><a href="../ts/198.htm">198</a></font></td><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/248.htm">248</a></font></td><td width=30><font size=-1><a href="../ts/252.htm">252</a></font></td><td width=30><font size=-1><a href="../ts/255.htm">255</a></font></td><td width=30><font size=-1><a href="../ts/267.htm">267</a></font></td><td width=30><font size=-1><a href="../ts/268.htm">268</a></font></td><td width=30><font size=-1><a href="../ts/273.htm">273</a></font></td><td width=30><font size=-1><a href="../ts/821.htm">821</a></font></td><td width=30><font size=-1><a href="../ts/822.htm">822</a></font></td><td width=30><font size=-1><a href="../ts/833.htm">833</a></font></td><td width=30><font size=-1><a href="../ts/834.htm">834</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/35</td></tr>
+<tr><td>02</td>
+<td><a href="../de/93.htm">  93</a></td>
+<td width=300><a href="../de/93.htm">Name</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/60</td></tr>
+<tr><td>03</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+<tr><td>05</td>
+<td><a href="../de/569.htm"> 569</a></td>
+<td width=300><a href="../de/569.htm">Account Number Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+<tr><td>07</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>08</td>
+<td><a href="../de/107.htm"> 107</a></td>
+<td width=300><a href="../de/107.htm">Payment Method Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1216.htm">1216</a></td>
+<td width=300><a href="../de/1216.htm">Benefit Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either ACT03 or ACT04 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0506 - If ACT05 is present, then ACT06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0705 - If ACT07 is present, then ACT05 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>ACT02 is the name of the account in ACT01.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>ACT07 is the name associated with the account identified in ACT06.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>ACT06 is an account associated with the account in ACT01.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>ACT08 indicates if the data for the account in ACT01 is used for billing or information purposes.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

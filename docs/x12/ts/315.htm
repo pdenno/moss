@@ -1,0 +1,85 @@
+<html><head><title>X12 Workbook: Transaction Set Tables</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>315 </font><font size=+1>Status Details (Ocean)</font><br>
+<font size=-2>FUNCTIONAL GROUP=</font><font size=+1>QO</font><blockquote>This X12 Transaction Set contains the format and establishes the data contents of the Status Details (Ocean) Transaction Set (315) for use within the context of an Electronic Data Interchange (EDI) environment. The transaction set can be used to provide all the information necessary to report status or event details for selected shipments or containers. It is intended to accommodate the details for one status or event associated with many shipments or containers, as well as more than one status or event for one shipment or container.</blockquote>
+<table border=0 cellpadding=0 cellspacing=0>
+<tr><th colstart=1 colspan=2 align="left">Table 1</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_ST.htm">ST</a></font></td>
+<td><font size=-2><a href="../se/se_ST.htm">Transaction Set Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0200</font></td>
+<td><font size=-1><a href="../se/se_B4.htm">B4</a></font></td>
+<td><font size=-2><a href="../se/se_B4.htm">Beginning Segment for Inquiry or Reply</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0300</font></td>
+<td><font size=-1><a href="../se/se_N9.htm">N9</a></font></td>
+<td><font size=-2><a href="../se/se_N9.htm">Extended Reference Information</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>30</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0400</font></td>
+<td><font size=-1><a href="../se/se_Q2.htm">Q2</a></font></td>
+<td><font size=-2><a href="../se/se_Q2.htm">Status Details (Ocean)</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0500</font></td>
+<td><font size=-1><a href="../se/se_SG.htm">SG</a></font></td>
+<td><font size=-2><a href="../se/se_SG.htm">Shipment Status</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>15</font></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - R4</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>20</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0600</font></td>
+<td><font size=-1><a href="../se/se_R4.htm">R4</a></font></td>
+<td><font size=-2><a href="../se/se_R4.htm">Port or Terminal</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0700</font></td>
+<td><font size=-1><a href="../se/se_DTM.htm">DTM</a></font></td>
+<td><font size=-2><a href="../se/se_DTM.htm">Date/Time Reference</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>15</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0800</font></td>
+<td><font size=-1><a href="../se/se_V9.htm">V9</a></font></td>
+<td><font size=-2><a href="../se/se_V9.htm">Event Detail</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>10</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0900</font></td>
+<td><font size=-1><a href="../se/se_SE.htm">SE</a></font></td>
+<td><font size=-2><a href="../se/se_SE.htm">Transaction Set Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+</table>
+<table border=0 width=75%>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

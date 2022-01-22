@@ -1,0 +1,61 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>SHP </font><font size=+1>Shipped/Received Information</font><blockquote>To specify shipment and/or receipt information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/830.htm">830</a></font></td><td width=30><font size=-1><a href="../ts/845.htm">845</a></font></td><td width=30><font size=-1><a href="../ts/847.htm">847</a></font></td><td width=30><font size=-1><a href="../ts/862.htm">862</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/673.htm"> 673</a></td>
+<td width=300><a href="../de/673.htm">Quantity Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/374.htm"> 374</a></td>
+<td width=300><a href="../de/374.htm">Date/Time Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>05</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>X</td><td>TM</td><td>4/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O</td><td>TM</td><td>4/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>C0102 - If SHP01 is present, then SHP02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>L030405 - If SHP03 is present, then at least one of SHP04 or SHP05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0403 - If SHP04 is present, then SHP03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0503 - If SHP05 is present, then SHP03 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>SHP04 is the date shipped, delivered, received, or the cumulative quantity start date (as qualified by SHP03).</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>SHP06 is the cumulative quantity end date.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>The SHP segment is used to communicate shipment, delivery, or receipt information and may include discrete or cumulative quantities, dates, and times.</font></td></tr>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>If SHP01 equals "02", "07", "08", "09", or "10" (indicating cumulative quantities), then SHP04 and SHP06 are required to identify the start and end dates of the quantity count.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

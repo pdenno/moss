@@ -1,0 +1,57 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>G12 </font><font size=+1>Coupon Physical Characteristics</font><blockquote>To describe physical characteristics and placement of coupons</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/887.htm">887</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/82.htm">  82</a></td>
+<td width=300><a href="../de/82.htm">Length</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/8</td></tr>
+<tr><td>02</td>
+<td><a href="../de/189.htm"> 189</a></td>
+<td width=300><a href="../de/189.htm">Width</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>05</td>
+<td><a href="../de/422.htm"> 422</a></td>
+<td width=300><a href="../de/422.htm">Promotion Condition Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/945.htm"> 945</a></td>
+<td width=300><a href="../de/945.htm">Position Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/945.htm"> 945</a></td>
+<td width=300><a href="../de/945.htm">Position Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P010203 - If either G1201, G1202 or G1203 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0706 - If G1207 is present, then G1206 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>G1204 is the number of coupons per advertisement.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>G1206 is the position of the coupon within the advertisement.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>G1207 is the location of the coupon within the distribution medium.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

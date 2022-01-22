@@ -1,0 +1,58 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CID </font><font size=+1>Characteristic/Class ID</font><blockquote>To specify the general class or specific characteristic upon which test results are being reported or are to be taken</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/112.htm">112</a></font></td><td width=30><font size=-1><a href="../ts/142.htm">142</a></font></td><td width=30><font size=-1><a href="../ts/143.htm">143</a></font></td><td width=30><font size=-1><a href="../ts/244.htm">244</a></font></td><td width=30><font size=-1><a href="../ts/625.htm">625</a></font></td><td width=30><font size=-1><a href="../ts/841.htm">841</a></font></td><td width=30><font size=-1><a href="../ts/842.htm">842</a></font></td><td width=30><font size=-1><a href="../ts/848.htm">848</a></font></td><td width=30><font size=-1><a href="../ts/863.htm">863</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/738.htm"> 738</a></td>
+<td width=300><a href="../de/738.htm">Measurement Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/750.htm"> 750</a></td>
+<td width=300><a href="../de/750.htm">Product/Process Characteristic Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/751.htm"> 751</a></td>
+<td width=300><a href="../de/751.htm">Product Description Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/12</td></tr>
+<tr><td>05</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/15</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R01020405 - At least one of CID01, CID02, CID04 or CID05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either CID03 or CID04 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C060304 - If CID06 is present, then CID03 and CID04 are required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>L070405 - If CID07 is present, then at least one of CID04 or CID05 is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>CID06 specifies the individual code list of the agency specified in CID03.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>CID07 refers to whether or not the characteristic identified in CID04 or CID05 or both is affected by the product change. If it is affected, the value is "Y". A value of "N" is used when it is known that it will not be affected. Any other value indicates it is indeterminate.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

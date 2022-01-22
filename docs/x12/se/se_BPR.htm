@@ -1,0 +1,140 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BPR </font><font size=+1>Beginning Segment for Payment Order/Remittance Advice</font><blockquote>To indicate the beginning of a Payment Order/Remittance Advice Transaction Set and total payment amount, or to enable related transfer of funds and/or information from payer to payee to occur</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/103.htm">103</a></font></td><td width=30><font size=-1><a href="../ts/521.htm">521</a></font></td><td width=30><font size=-1><a href="../ts/813.htm">813</a></font></td><td width=30><font size=-1><a href="../ts/820.htm">820</a></font></td><td width=30><font size=-1><a href="../ts/823.htm">823</a></font></td><td width=30><font size=-1><a href="../ts/835.htm">835</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/305.htm"> 305</a></td>
+<td width=300><a href="../de/305.htm">Transaction Handling Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>M/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/478.htm"> 478</a></td>
+<td width=300><a href="../de/478.htm">Credit/Debit Flag Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/591.htm"> 591</a></td>
+<td width=300><a href="../de/591.htm">Payment Method Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/812.htm"> 812</a></td>
+<td width=300><a href="../de/812.htm">Payment Format Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/10</td></tr>
+<tr><td>06</td>
+<td><a href="../de/506.htm"> 506</a></td>
+<td width=300><a href="../de/506.htm">(DFI) ID Number Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/507.htm"> 507</a></td>
+<td width=300><a href="../de/507.htm">(DFI) Identification Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>3/12</td></tr>
+<tr><td>08</td>
+<td><a href="../de/569.htm"> 569</a></td>
+<td width=300><a href="../de/569.htm">Account Number Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>09</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>10</td>
+<td><a href="../de/509.htm"> 509</a></td>
+<td width=300><a href="../de/509.htm">Originating Company Identifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>10/10</td></tr>
+<tr><td>11</td>
+<td><a href="../de/510.htm"> 510</a></td>
+<td width=300><a href="../de/510.htm">Originating Company Supplemental Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>9/9</td></tr>
+<tr><td>12</td>
+<td><a href="../de/506.htm"> 506</a></td>
+<td width=300><a href="../de/506.htm">(DFI) ID Number Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/507.htm"> 507</a></td>
+<td width=300><a href="../de/507.htm">(DFI) Identification Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>3/12</td></tr>
+<tr><td>14</td>
+<td><a href="../de/569.htm"> 569</a></td>
+<td width=300><a href="../de/569.htm">Account Number Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>15</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>16</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>17</td>
+<td><a href="../de/1048.htm">1048</a></td>
+<td width=300><a href="../de/1048.htm">Business Function Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>18</td>
+<td><a href="../de/506.htm"> 506</a></td>
+<td width=300><a href="../de/506.htm">(DFI) ID Number Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>19</td>
+<td><a href="../de/507.htm"> 507</a></td>
+<td width=300><a href="../de/507.htm">(DFI) Identification Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>3/12</td></tr>
+<tr><td>20</td>
+<td><a href="../de/569.htm"> 569</a></td>
+<td width=300><a href="../de/569.htm">Account Number Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>21</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P0607 - If either BPR06 or BPR07 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C0809 - If BPR08 is present, then BPR09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>P1213 - If either BPR12 or BPR13 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>C1415 - If BPR14 is present, then BPR15 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>18</font></td><td><font size=-2>P1819 - If either BPR18 or BPR19 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>20</font></td><td><font size=-2>C2021 - If BPR20 is present, then BPR21 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>BPR02 specifies the payment amount.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>When using this transaction set to initiate a payment, all or some of BPR06 through BPR16 may be required, depending on the conventions of the specific financial channel being used.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>BPR06 and BPR07 relate to the originating depository financial institution (ODFI).</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>BPR08 is a code identifying the type of bank account or other financial asset. </font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>BPR09 is the account of the company originating the payment. This account may be debited or credited depending on the type of payment order.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>BPR12 and BPR13 relate to the receiving depository financial institution (RDFI).</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>BPR14 is a code identifying the type of bank account or other financial asset.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>BPR15 is the account number of the receiving company to be debited or credited with the payment order. </font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>BPR16 is the date the originating company intends for the transaction to be settled (i.e., Payment Effective Date).</font></td></tr>
+<tr><td valign=top><font size=-2>17</font></td><td><font size=-2>BPR17 is a code identifying the business reason for this payment.</font></td></tr>
+<tr><td valign=top><font size=-2>18</font></td><td><font size=-2>BPR18, BPR19, BPR20 and BPR21, if used, identify a third bank identification number and account to be used for return items only.</font></td></tr>
+<tr><td valign=top><font size=-2>20</font></td><td><font size=-2>BPR20 is a code identifying the type of bank account or other financial asset.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

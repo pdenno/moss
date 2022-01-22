@@ -1,0 +1,81 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BFS </font><font size=+1>Borrower Financial Summary</font><blockquote>To provide summary totals for borrower's financial position</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>07</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>08</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1186.htm">1186</a></td>
+<td width=300><a href="../de/1186.htm">Type of Income Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>C0102 - If BFS01 is present, then BFS02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0304 - If BFS03 is present, then BFS04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0506 - If BFS05 is present, then BFS06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0708 - If BFS07 is present, then BFS08 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>BFS01 defines period for income total.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>BFS02 defines borrower income amount.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>BFS03 defines period for expense total.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>BFS04 defines borrower expense amount.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>BFS05 defines asset total effective date.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>BFS06 defines borrower asset total.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>BFS07 defines borrower liability total effective date.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>BFS08 defines borrower liability total.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>BFS09 is used to state the source of borrower income.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>BFS10 defines if the borrower is a non-occupant. A "Y" indicates the borrower is a non-occupant; an "N" indicates the borrower is an occupant.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,495 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  PAYDUC Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : PAYDUC
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 4
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG5 Finance
+
+
+
+                               CONTENTS
+
+                  Payroll deductions advice message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Payroll
+       deductions advice message (PAYDUC) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Payroll Deductions Advice is sent by a party (usually an
+       employer or its representative) to a service providing
+       organisation, to detail payments by payroll deductions, on
+       behalf of employees, made to the service providing
+       organisation.
+
+1.2    Field of application
+
+       The Payroll deductions advice message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+       
+       This message may be applied for both national and international
+       payment advices where payment is through payroll deductions.
+
+1.3    Principles
+
+       - a Payroll Deductions Advice gives detailed information about
+       a payment.
+       
+       - the payment is on behalf of one or more employees.
+       
+       - the payment may be for multiple services.
+       
+       - the payment may refer to multiple dates.
+       
+       - commission amounts may be deducted from gross payments.
+       
+       - a Payroll Deductions Advice is based on agreements between
+       the parties.
+       
+       - the message allows for the transmission in the details
+       section of either complete information of individual employee
+       payments, or only the information regarding changes from
+       nominated regular payments.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "payduc_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Payroll deductions advice message
+       is PAYDUC.
+
+       Note: Payroll deductions advice messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 PAYDUC
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "payduc_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Payroll Deductions
+       Advice message, the type of Payroll Deductions Advice and its
+       function.
+
+<A NAME = "0030"></A><A HREF = "payduc_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+       A segment specifying the payment means (e.g. cheque or direct
+       bank transfer) and, if required, the payment channel for the
+       Payroll Deductions Advice. The payment conditions may also be
+       specified.
+
+<A NAME = "0040"></A><A HREF = "payduc_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+       A segment identifying the financial institution (e.g. bank) and
+       account number of the issuing party, and, where required, the
+       receiving party.
+
+<A NAME = "0050"></A><A HREF = "payduc_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the date, and if required the time, that
+       the payment associated with this Payroll Deductions Advice
+       message has been sent. If needed, repeating segments may
+       include the message date, the date and time associated with any
+       validation keys and other dates relevant to the whole of the
+       message.
+
+<A NAME = "0060"></A><A HREF = "payduc_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment giving the currency and the associated exchange rate
+       of the total amount paid to the service organisation in
+       relation to this advice.
+
+<A NAME = "0070"></A><A HREF = "payduc_c.htm#0070_X">0070</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+       A segment to indicate payment terms applicable to the whole
+       message, such as the number of periods covered by the payroll
+       deductions advice.
+
+<A NAME = "0080"></A><A HREF = "payduc_c.htm#0080_X">0080</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment for free text information in coded or clear form, to
+       give further clarification when required to the Payroll
+       Deductions Advice message. It should be noted that the use of
+       clear text may require special processing of this segment.
+
+
+<A NAME = "0090"></A><A HREF = "payduc_c.htm#0090_X">0090</A>   Segment group 1:  RFF-DTM
+       A group of segments specifying references and issue dates of
+       payment instruments associated with this message. Examples are
+       check payments or bank transfers.
+
+<A NAME = "0100"></A><A HREF = "payduc_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing payment instruments, e.g. a
+          reference to a check payment or bank transfer.
+
+<A NAME = "0110"></A><A HREF = "payduc_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the issue date of a payment instrument
+          associated with this message, e.g. the date of a cheque.
+
+
+<A NAME = "0120"></A><A HREF = "payduc_c.htm#0120_X">0120</A>   Segment group 2:  NAD-SG3
+       A group of segments identifying names and addresses relevant to
+       the Payroll Deductions Advice.
+
+<A NAME = "0130"></A><A HREF = "payduc_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the name and address of the parties
+          associated with the Payroll Deductions Advice and their
+          functions. Examples are: the employer, the recipient system
+          and the name and address of the payer's financial
+          institution if required.
+
+
+<A NAME = "0140"></A><A HREF = "payduc_c.htm#0140_X">0140</A>      Segment group 3:  CTA-COM
+          A group of segments identifying contact persons or
+          department and their communication number.
+
+<A NAME = "0150"></A><A HREF = "payduc_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment giving additional contact information of a
+             person or department specified in the NAD segment and to
+             whom communication should be directed.
+
+<A NAME = "0160"></A><A HREF = "payduc_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying communication contact number.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0170"></A><A HREF = "payduc_c.htm#0170_X">0170</A>   Segment group 4:  GEI-RFF-MOA-BUS-CUX-SG5
+       A group of segments identifying individual service groups, and
+       the monetary amounts for each service group included in the
+       total payment. If necessary, the amounts for each individual
+       service group may be calculated in an agreed currency.
+
+<A NAME = "0180"></A><A HREF = "payduc_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment relevant to the processing of segment group 6, to
+          indicate whether all individual employee payment details, or
+          only changes from a nominated standard payment are provided.
+
+<A NAME = "0190"></A><A HREF = "payduc_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying each individual service group.
+
+<A NAME = "0200"></A><A HREF = "payduc_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment giving the monetary amounts for standard payments
+          (if applicable, both the previous and the new standard) for
+          a service group, the commission amounts if any, and the
+          (net) total payment amount for a service group included in
+          the total payment. If required, other monetary amounts
+          relevant to a service group may also be given.
+
+<A NAME = "0210"></A><A HREF = "payduc_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdbus.htm">BUS</A>, Business function
+          A segment to provide additional identification for each
+          individual service group.
+
+<A NAME = "0220"></A><A HREF = "payduc_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the currency and associated exchange
+          rate of the monetary amounts calculated for a service group.
+
+
+<A NAME = "0230"></A><A HREF = "payduc_c.htm#0230_X">0230</A>      Segment group 5:  DTM-SG6
+          A group of segments specifying dates when payments were
+          deducted from the payroll.
+
+<A NAME = "0240"></A><A HREF = "payduc_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date when a payment was deducted
+             from the payroll.
+
+
+<A NAME = "0250"></A><A HREF = "payduc_c.htm#0250_X">0250</A>         Segment group 6:  UGH-SG7-UGT
+             A segment group to avoid segment collision.
+
+<A NAME = "0260"></A><A HREF = "payduc_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdugh.htm">UGH</A>, Anti-collision segment group header
+                A segment to head, identify and specify an anti-
+                collision segment group.
+                Note: 0087, the value shall be the segment group
+                number of the UGH/UGT segment group as stated in the
+                message specification. It shall be identical to the
+                value in 0087 in the corresponding UGT segment.
+
+
+<A NAME = "0270"></A><A HREF = "payduc_c.htm#0270_X">0270</A>            Segment group 7:  NAD-RFF-MOA-AJT-PYT-FTX-DTM
+                A group of segments providing the details of
+                individual pay deductions made on behalf of each
+                employee (service group member) for payment to a
+                service group. Either complete details, or only
+                changes from a standard amount may be specified. For
+                changes, either the actual amount remitted for an
+                employee or the variation from the previous standard
+                may be provided. Variations may be of a temporary or
+                permanent type.
+
+<A NAME = "0280"></A><A HREF = "payduc_c.htm#0280_X">0280</A>               <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                   A segment identifying the name of the employee
+                   (service group member) for whom payments are made
+                   by pay deduction.
+
+<A NAME = "0290"></A><A HREF = "payduc_c.htm#0290_X">0290</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A repeating segment providing the reference
+                   identification of the employee as referred to by
+                   the originating party (e.g. the employer) and by
+                   the service group (these references may differ).
+
+<A NAME = "0300"></A><A HREF = "payduc_c.htm#0300_X">0300</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment giving the monetary amount deducted for
+                   an employee to pay the service group. When changes
+                   only are specified in the GEI segment of segment
+                   group 4, the previous standard amount needs to be
+                   stated together with either the actual payment
+                   included in the total remittance, or the variation
+                   from the standard amount. The status data element
+                   needs to be used to indicate a permanent or
+                   temporary variation. If required, the current
+                   standard amount may also be given.
+
+<A NAME = "0310"></A><A HREF = "payduc_c.htm#0310_X">0310</A>               <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+                   A segment indicating the reason for an adjustment
+                   to the standard payment amount.
+
+<A NAME = "0320"></A><A HREF = "payduc_c.htm#0320_X">0320</A>               <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+                   A segment giving the number of pay periods and, if
+                   required, the pay frequency (as part of the type of
+                   period).
+
+<A NAME = "0330"></A><A HREF = "payduc_c.htm#0330_X">0330</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment for free text information in coded or
+                   clear form, to give further information at the
+                   employee level if required. This may be used, for
+                   example, to further specify the reason for a
+                   variation from the standard monetary amount. It
+                   should be noted that the use of clear text may
+                   require special processing of the FTX segment
+                   information.
+
+<A NAME = "0340"></A><A HREF = "payduc_c.htm#0340_X">0340</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment indicating the dates.
+
+<A NAME = "0350"></A><A HREF = "payduc_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdugt.htm">UGT</A>, Anti-collision segment group trailer
+                A segment to end and check the completeness of an
+                anti-collision segment group.
+                Note: 0087, the value shall be the segment group
+                number of the UGH/UGT segment group as stated in the
+                message specification. It shall be identical to the
+                value in 0087 in the corresponding UGH segment.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0360"></A><A HREF = "payduc_c.htm#0360_X">0360</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment placed at the start of the summary section to
+       avoid segment collision.
+
+<A NAME = "0370"></A><A HREF = "payduc_c.htm#0370_X">0370</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+       A segment giving the total amount paid to the service
+       organisation in relation to this advice.
+
+<A NAME = "0380"></A><A HREF = "payduc_c.htm#0380_X">0380</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to provide message control totals as required. It
+       should be noted that a balancing monetary total is always
+       provided by the total amount paid to the service organisation.
+
+<A NAME = "0390"></A><A HREF = "payduc_c.htm#0390_X">0390</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+       A segment to specify the results of the application of an
+       authentication procedure, enabling to check the authenticity of
+       the sender and the integrity of the data.
+
+<A NAME = "0400"></A><A HREF = "payduc_c.htm#0400_X">0400</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdugh.htm">UGH</A> Anti-collision segment group header
+          <A HREF = "../trsd/trsdugt.htm">UGT</A> Anti-collision segment group trailer
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "payduc_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "payduc_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "payduc_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      M   1     
+<A NAME = "0040_X"></A><A HREF = "payduc_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         M   2     
+<A NAME = "0050_X"></A><A HREF = "payduc_c.htm#0050">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   4     
+<A NAME = "0060_X"></A><A HREF = "payduc_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1     
+<A NAME = "0070_X"></A><A HREF = "payduc_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1     
+<A NAME = "0080_X"></A><A HREF = "payduc_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+
+<A NAME = "0090_X"></A><A HREF = "payduc_c.htm#0090">0090</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0100_X"></A><A HREF = "payduc_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0110_X"></A><A HREF = "payduc_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME = "0120_X"></A><A HREF = "payduc_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ C   6-----------+
+<A NAME = "0130_X"></A><A HREF = "payduc_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0140_X"></A><A HREF = "payduc_c.htm#0140">0140</A>       ----- Segment group 3  ------------------ C   5----------+|
+<A NAME = "0150_X"></A><A HREF = "payduc_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0160_X"></A><A HREF = "payduc_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   1----------++
+
+           DETAIL SECTION
+
+<A NAME = "0170_X"></A><A HREF = "payduc_c.htm#0170">0170</A>       ----- Segment group 4  ------------------ M   9-----------+
+<A NAME = "0180_X"></A><A HREF = "payduc_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0190_X"></A><A HREF = "payduc_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0200_X"></A><A HREF = "payduc_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   9           |
+<A NAME = "0210_X"></A><A HREF = "payduc_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function                         C   1           |
+<A NAME = "0220_X"></A><A HREF = "payduc_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1           |
+                                                                     |
+<A NAME = "0230_X"></A><A HREF = "payduc_c.htm#0230">0230</A>       ----- Segment group 5  ------------------ M   99---------+|
+<A NAME = "0240_X"></A><A HREF = "payduc_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1          ||
+                                                                    ||
+<A NAME = "0250_X"></A><A HREF = "payduc_c.htm#0250">0250</A>       ----- Segment group 6  ------------------ C   1---------+||
+<A NAME = "0260_X"></A><A HREF = "payduc_c.htm#0260">0260</A>   UGH Anti-collision segment group header       M   1         |||
+                                                                   |||
+<A NAME = "0270_X"></A><A HREF = "payduc_c.htm#0270">0270</A>       ----- Segment group 7  ------------------ C   999999---+|||
+<A NAME = "0280_X"></A><A HREF = "payduc_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1        ||||
+<A NAME = "0290_X"></A><A HREF = "payduc_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9        ||||
+<A NAME = "0300_X"></A><A HREF = "payduc_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   9        ||||
+<A NAME = "0310_X"></A><A HREF = "payduc_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        C   9        ||||
+<A NAME = "0320_X"></A><A HREF = "payduc_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1        ||||
+<A NAME = "0330_X"></A><A HREF = "payduc_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   3        ||||
+<A NAME = "0340_X"></A><A HREF = "payduc_c.htm#0340">0340</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9--------+|||
+<A NAME = "0350_X"></A><A HREF = "payduc_c.htm#0350">0350</A>   UGT Anti-collision segment group trailer      M   1---------+++
+
+           SUMMARY SECTION
+
+<A NAME = "0360_X"></A><A HREF = "payduc_c.htm#0360">0360</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+<A NAME = "0370_X"></A><A HREF = "payduc_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1     
+<A NAME = "0380_X"></A><A HREF = "payduc_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+<A NAME = "0390_X"></A><A HREF = "payduc_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     C   1     
+<A NAME = "0400_X"></A><A HREF = "payduc_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

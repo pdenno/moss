@@ -1,0 +1,66 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PEX </font><font size=+1>Property or Housing Expense</font><blockquote>To provide housing expense information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/198.htm">198</a></font></td><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/202.htm">202</a></font></td><td width=30><font size=-1><a href="../ts/261.htm">261</a></font></td><td width=30><font size=-1><a href="../ts/262.htm">262</a></font></td><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1071.htm">1071</a></td>
+<td width=300><a href="../de/1071.htm">General Expense Qualifier</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>04</td>
+<td><a href="../de/963.htm"> 963</a></td>
+<td width=300><a href="../de/963.htm">Tax Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/98.htm">  98</a></td>
+<td width=300><a href="../de/98.htm">Entity Identifier Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/3</td></tr>
+<tr><td>07</td>
+<td><a href="../de/441.htm"> 441</a></td>
+<td width=300><a href="../de/441.htm">Tax Exempt Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>O</td><td>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>P0203 - If either PEX02 or PEX03 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>PEX01 defines the type of property or housing expense listed.</font></td></tr>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>IF PEX01 equals "TAX", then PEX04 is the detailed tax type.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PEX02 is the time period of expense frequency.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PEX03 is the amount of the expense.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PEX05 defines whether the expense is escrowed or impounded. A "Y" indicates the expense is escrowed or impounded; an "N" indicates the expense is not escrowed or impounded.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>If PEX01 = "TAX", then PEX07 defines the existing tax exemptions.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>PEX08 further qualifies PEX03.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

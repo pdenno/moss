@@ -1,0 +1,92 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BAX </font><font size=+1>Beginning Segment for Advance Consist and Transportation Automatic Equipment ID</font><blockquote>To transmit identifying numbers, dates, and other basic data relating to the transaction set</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/160.htm">160</a></font></td><td width=30><font size=-1><a href="../ts/418.htm">418</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>6/9</td></tr>
+<tr><td>02</td>
+<td><a href="../de/579.htm"> 579</a></td>
+<td width=300><a href="../de/579.htm">Type of Consist Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/374.htm"> 374</a></td>
+<td width=300><a href="../de/374.htm">Date/Time Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M</td><td>DT</td><td>8/8</td></tr>
+<tr><td>05</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>M</td><td>TM</td><td>4/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/41.htm">  41</a></td>
+<td width=300><a href="../de/41.htm">Interchange Train Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/10</td></tr>
+<tr><td>07</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>6/9</td></tr>
+<tr><td>08</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1280.htm">1280</a></td>
+<td width=300><a href="../de/1280.htm">Direction Identifier Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>10</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>11</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>X/Z</td><td>TM</td><td>4/8</td></tr>
+<tr><td>12</td>
+<td><a href="../de/623.htm"> 623</a></td>
+<td width=300><a href="../de/623.htm">Time Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/353.htm"> 353</a></td>
+<td width=300><a href="../de/353.htm">Transaction Set Purpose Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>14</td>
+<td><a href="../de/284.htm"> 284</a></td>
+<td width=300><a href="../de/284.htm">Service Level Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>C1110 - If BAX11 is present, then BAX10 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>C1211 - If BAX12 is present, then BAX11 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>BAX08 is the Reader Identification Number.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>BAX10 is the date the last piece of equipment passed the reader.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>BAX11 is the time the last piece of equipment passed the reader.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

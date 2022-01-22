@@ -1,0 +1,463 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  SLSFCT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : SLSFCT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                        Sales forecast message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Sales
+       forecast message (SLSFCT) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to enable the transmission of forecast data related
+       to products or services, such as corresponding location,
+       period, product identification, pricing, monetary amount,
+       quantity, market sector information, sales parties. It enables
+       the recipient to process the information automatically and use
+       it for production, planning, marketing, statistical purposes,
+       etc.
+
+1.2    Field of application
+
+       The Sales forecast message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       The message intent is to provide sales forecast information for
+       one or more locations for a series of products within a
+       specified time period.
+       
+       The message is transmitted either from a seller to its supplier
+       or from a headquarters, coordination or distribution centre to
+       a manufacturer, supplier or a third party.
+       
+       It allows the recipient to know sales forecast for a specific
+       product by: 
+       
+       - Sales location 
+       
+       - Sales period 
+       
+       - Product identification 
+       
+       - Product selling price, quantity and value of the sales 
+       
+       - Additional Identification of the products such as promotional
+       flags, product group or family identification and internal
+       identification numbers 
+       
+       - Periodical Turnover of a specified location 
+       
+       - Global specified product sales, i.e. total sales of a product
+       in all locations 
+       
+       - Sales channel, market segment end use, if known.
+       
+       - Sales parties identification, if known.
+       
+       - Outlet identification, if known.
+       
+       Though the message is location driven, it is conceivable that
+       the recipient process the data to derive information based on
+       other variables such as a specific product and all its related
+       sales locations and/or addresses or forecasted periodic
+       turnover and the related locations.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message: 
+       
+       All specified dates/times should be in the format
+       'yymmdd'/'hhmm' unless all parties involved in the transaction
+       agree that there is a functional requirement for an alternative
+       format. Periods should be specified as whole numbers
+       representing the required period as indicated in the format
+       qualifier (weeks, months, etc.) 
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+<A NAME = "0010"></A><A HREF = "slsfct_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Sales forecast message is SLSFCT.
+
+       Note: Sales forecast messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 SLSFCT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "slsfct_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the sales
+       forecast by means of its type and number.
+
+<A NAME = "0030"></A><A HREF = "slsfct_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The sales forecast report
+       preparation date and the forecast period covered by the report
+       must be specified using this segment.
+
+
+<A NAME = "0040"></A><A HREF = "slsfct_c.htm#0040_X">0040</A>   Segment group 1:  NAD-SG2
+       A group of segments identifying the parties with associated
+       information.
+
+<A NAME = "0050"></A><A HREF = "slsfct_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying names and addresses of the parties, in
+          coded or clear form, and their functions relevant to the
+          Sales Forecast Message. Identification of the sender of the
+          report and the recipient is mandatory for the Sales Forecast
+          Message. It is recommended that where possible only the
+          coded form of the party ID should be specified e.g. the
+          sender and receiver of the sales forecast are known to each
+          other, thus only the coded ID is required, but when a new
+          address might have to be clearly specified, this should be
+          done preferably in structured format.
+
+
+<A NAME = "0060"></A><A HREF = "slsfct_c.htm#0060_X">0060</A>      Segment group 2:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the NAD
+          segment.
+
+<A NAME = "0070"></A><A HREF = "slsfct_c.htm#0070_X">0070</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department, and their
+             function, to whom communications should be directed.
+
+<A NAME = "0080"></A><A HREF = "slsfct_c.htm#0080_X">0080</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment.
+
+
+<A NAME = "0090"></A><A HREF = "slsfct_c.htm#0090_X">0090</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and, where necessary,
+       their dates, relating to the whole message, e.g. contract
+       number.
+
+<A NAME = "0100"></A><A HREF = "slsfct_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number and, where
+          appropriate, a line number within the document.
+
+<A NAME = "0110"></A><A HREF = "slsfct_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time related to the reference.
+
+
+<A NAME = "0120"></A><A HREF = "slsfct_c.htm#0120_X">0120</A>   Segment group 4:  CUX-DTM
+       A group of segments specifying the currencies and related
+       dates/periods valid for the whole sales forecast message.
+       Segment Group 4 may be omitted in national applications but
+       will be required for international exchanges.
+
+<A NAME = "0130"></A><A HREF = "slsfct_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the currencies specified in the sales
+          forecast message, e.g. the currency in which the forecast
+          amounts or product prices are expressed. A rate of exchange
+          may be given to convert a reference currency into a target
+          currency.
+
+<A NAME = "0140"></A><A HREF = "slsfct_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time/period related to the
+          rate of exchange.
+
+
+<A NAME = "0150"></A><A HREF = "slsfct_c.htm#0150_X">0150</A>   Segment group 5:  LOC-DTM-SG6
+       A group of segments providing details of the location for which
+       forecasted sales are being reported and the period or sub-
+       period during which the sales will take place. There must be at
+       least one occurrence of Segment group 5 within a sales forecast
+       message.
+
+<A NAME = "0160"></A><A HREF = "slsfct_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment indicating in coded form the location to which the
+          forecast data being reported apply, e.g. a retail outlet, a
+          geographic area.
+
+<A NAME = "0170"></A><A HREF = "slsfct_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying the sub-period during which the
+          forecast sales being reported will occur if different from
+          the period specified in the heading section. e.g. within a
+          biweekly sales forecast message as specified in the heading
+          section, sales forecasts are reported in sub-periods of one
+          week.
+
+
+<A NAME = "0180"></A><A HREF = "slsfct_c.htm#0180_X">0180</A>      Segment group 6:  LIN-PIA-IMD-PAC-RFF-DOC-ALI-MOA-PRI-SG7
+          A group of segments providing details per location and
+          period of the individual products to be sold in terms of
+          product family or group, planned promotional flags, total
+          forecast sale monetary amount and planned sale price.
+
+<A NAME = "0190"></A><A HREF = "slsfct_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+             A segment identifying the line item by the line number
+             and configuration level, and additionally identifying the
+             product or service to be sold.
+
+<A NAME = "0200"></A><A HREF = "slsfct_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment providing either additional identification to
+             the product specified in the LIN segment or providing any
+             substitute product identification. In the Sales Forecast
+             Message the PIA segment can be used when a product
+             specified in LIN has to be associated with a group or
+             family of products whose identity could be specified in
+             PIA.
+
+<A NAME = "0210"></A><A HREF = "slsfct_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment for describing the product in the line item.
+
+<A NAME = "0220"></A><A HREF = "slsfct_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment specifying the number and type of packages.
+
+<A NAME = "0230"></A><A HREF = "slsfct_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for referencing documents or other numbers
+             pertinent to the line item.
+
+<A NAME = "0240"></A><A HREF = "slsfct_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment identifying and providing information relating
+             to documents.
+
+<A NAME = "0250"></A><A HREF = "slsfct_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+             A segment indicating that the line item is subject to
+             special conditions owing to origin, customs preference,
+             embargo regulations or commercial factors. In the Sales
+             Forecast Message the ALI segment can be used to specify
+             planned promotions, e.g. to indicate what type of
+             promotion if any will be in effect when the product
+             specified in LIN is to be sold.
+
+<A NAME = "0260"></A><A HREF = "slsfct_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying any monetary amounts relating to the
+             product. For the sales forecast message the MOA segment
+             can be used to express the forecast total monetary amount
+             of the product to be sold, held, distributed, produced in
+             one location for one period.
+
+<A NAME = "0270"></A><A HREF = "slsfct_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+             A segment to specify the price type and amount. The price
+             used in the calculation of the forecast total sales
+             monetary amount will normally be the average forecast
+             selling price.
+
+
+<A NAME = "0280"></A><A HREF = "slsfct_c.htm#0280_X">0280</A>         Segment group 7:  QTY-MKS-NAD
+             A group of segments identifying the quantity to be sold
+             and if relevant through which market sector, sales
+             distribution channel, end-use type, etc.
+
+<A NAME = "0290"></A><A HREF = "slsfct_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment identifying the product quantity, i.e.
+                forecast quantity sold, held, produced, distributed.
+
+<A NAME = "0300"></A><A HREF = "slsfct_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdmks.htm">MKS</A>, Market/sales channel information
+                A segment to specify to which market sector and/or
+                through which distribution channel and/or for which
+                end-use the forecast sales of product/service are to
+                be made.
+
+<A NAME = "0310"></A><A HREF = "slsfct_c.htm#0310_X">0310</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment identifying the name and address of a party
+                being the recipient of a proportion of the forecast
+                quantity.
+
+<A NAME = "0320"></A><A HREF = "slsfct_c.htm#0320_X">0320</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmks.htm">MKS</A> Market/sales channel information
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "slsfct_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "slsfct_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "slsfct_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   5     
+
+<A NAME = "0040_X"></A><A HREF = "slsfct_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ M   5-----------+
+<A NAME = "0050_X"></A><A HREF = "slsfct_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0060_X"></A><A HREF = "slsfct_c.htm#0060">0060</A>       ----- Segment group 2  ------------------ C   5----------+|
+<A NAME = "0070_X"></A><A HREF = "slsfct_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0080_X"></A><A HREF = "slsfct_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0090_X"></A><A HREF = "slsfct_c.htm#0090">0090</A>       ----- Segment group 3  ------------------ C   5-----------+
+<A NAME = "0100_X"></A><A HREF = "slsfct_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0110_X"></A><A HREF = "slsfct_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0120_X"></A><A HREF = "slsfct_c.htm#0120">0120</A>       ----- Segment group 4  ------------------ C   5-----------+
+<A NAME = "0130_X"></A><A HREF = "slsfct_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0140_X"></A><A HREF = "slsfct_c.htm#0140">0140</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0150_X"></A><A HREF = "slsfct_c.htm#0150">0150</A>       ----- Segment group 5  ------------------ M   200000------+
+<A NAME = "0160_X"></A><A HREF = "slsfct_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME = "0170_X"></A><A HREF = "slsfct_c.htm#0170">0170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "slsfct_c.htm#0180">0180</A>       ----- Segment group 6  ------------------ C   200000-----+|
+<A NAME = "0190_X"></A><A HREF = "slsfct_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1          ||
+<A NAME = "0200_X"></A><A HREF = "slsfct_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   5          ||
+<A NAME = "0210_X"></A><A HREF = "slsfct_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   5          ||
+<A NAME = "0220_X"></A><A HREF = "slsfct_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   C   5          ||
+<A NAME = "0230_X"></A><A HREF = "slsfct_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5          ||
+<A NAME = "0240_X"></A><A HREF = "slsfct_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   5          ||
+<A NAME = "0250_X"></A><A HREF = "slsfct_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5          ||
+<A NAME = "0260_X"></A><A HREF = "slsfct_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   5          ||
+<A NAME = "0270_X"></A><A HREF = "slsfct_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             C   5          ||
+                                                                    ||
+<A NAME = "0280_X"></A><A HREF = "slsfct_c.htm#0280">0280</A>       ----- Segment group 7  ------------------ C   999-------+||
+<A NAME = "0290_X"></A><A HREF = "slsfct_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "0300_X"></A><A HREF = "slsfct_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmks.htm">MKS</A> Market/sales channel information          C   1         |||
+<A NAME = "0310_X"></A><A HREF = "slsfct_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   1---------+++
+<A NAME = "0320_X"></A><A HREF = "slsfct_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

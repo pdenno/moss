@@ -1,0 +1,363 @@
+|"x"|"Addition docs and information"||"Most common use is License, Visa, Certificate, etc."
+|3|"Additional Document"|"Additional Document"|"Add. Doc. Ref # (e.g a permit or license #, visa, cert,etc.)"
+|17|"Declaration"|"Declaration"|"Function of Doc (add, change, delete, cancel,  new data, see 99))"
+|100|"Obligation Guarantee
+"|"Obligation Guarantee
+"|"we do not use"
+|101|"ObligationGuarantee"|"ObligationGuarantee"|"Surety Code"
+|95|"AdditionalInformation"|"AdditionalInformation"|"Code for 94 (we do not use)"
+|105|"AdditionalInformation"|"AdditionalInformation"|"Free Text Section"
+|170|"Additional Document"|"Additional Document"|"e.g, License, cert., ITDS single window, etc."
+|180|"Additional Information"|"Additional Information"|
+|185|"Additional Document"|"Additional Document"|"Free Text for Additional documents"
+|219|"Additional Document"|"Additional Document"|"Datew of additional doc. Issue date "
+|261|"Additional Document"|"Additional Document"|
+|220|"Additional Information"|"Additional Information"|
+|225|"Additional Information"|"Additional Information"|"Additional Statement (this could be statement within a 7501, or WE) Free Text"
+|226|"Additional Information"|"Additional Information"|
+|"x"|"Addresses"||
+|34|"DeliveryDestination"|"DeliveryDestination"|"Consignee Address"
+|239|"Address"|"Address"|"address - street and # (239-245 all address related)"
+|241|"Address"|"Address"|"City Name"
+|242|"Address"|"Address"|"Country code"
+|243|"Address"|"Address"|"State or Province name"
+|244|"Address"|"Address"|"Code for 243"
+|245|"Address"|"Address"|"Postal Code (e.f. ZIP Code)"
+|"x"|"Date/Time"||
+|24|"GoodsShipment"|"GoodsShipment"|"Date of Export"
+|25|"StuffingEstablishment"|"StuffingEstablishment"|"Date of Stuffing"
+|29|"BorderTransportMeans"|"BorderTransportMeans"|"Date Unladen from carrier"
+|30|"GoodsShipment"|"GoodsShipment"|"Estimated Date goods leave consignor (e.g. supplier)"
+|31|"LoadingLocation"|"LoadingLocation"|"Date goods laden on conveyance (see 29)"
+|169|"Loading Location"|"Loading Location"|"Date leaves Consignor"
+|172|"Border Transport Means"|"Border Transport Means"|"Estimated Date of Arrival at Frist Port "
+|173|"UnloadingLocation"|"UnloadingLocation"|"Date of Arrival for Actual Unlading "
+|208|"Itinerary"|"Itinerary"|"CUSREP not collected electronically at this time in USA"
+|209|"Itinerary"|"Itinerary"|"CUSREP not collected electronically at this time in USA"
+|221|"Warehouse"|"Warehouse"|
+|"x"|"Parties"||
+|35|"Buyer"|"Buyer"|"Name of Buyer"
+|36|"Buyer"|"Buyer"|"Code of Buyer, DUNS, CISCO"
+|39|"Importer"|"Importer"|"Name of Importer"
+|40|"Importer"|"Importer"|"Code for Importer (39)"
+|41|"Exporter"|"Exporter"|"Export Declaration - Exporter name"
+|42|"Exporter"|"Exporter"|"Code for 41"
+|45|"UNDGContact"|"UNDGContact"|"Contact person Name - HAZMAT"
+|47|"ExitCustomsOffice"|"ExitCustomsOffice"|"Port of Departure, Port of Physical Exit (WCO Port = seaport)"
+|48|"Transit Customs Office"|"Transit Customs Office"|"Transit, initial office for movement (in-bond)"
+|51|"Consignee"|"Consignee"|"Name of consignee   (34 address)"
+|52|"Consignee"|"Consignee"|"Code for 51"
+|53|"Warehouse"|"Warehouse"|"Code for a Warehouse (e.g. for Customs Whse Entry)"
+|54|"Goods Receipt Place"|"Goods Receipt Place"|"Where goods are received, related to 51, 52 (Ultimate Consignee, Ship-To-Party)"
+|55|"Goods Receipt Place"|"Goods Receipt Place"|"Code for 54"
+|56|"ContainerTerminal Operator"|"ContainerTerminal Operator"|"e.g CFS, Romar, Connelly -  Terminal within a seaport"
+|57|"NotifyParty"|"NotifyParty"|"Notify Party  (e.g. FF, Broker)"
+|58|"NotifyParty"|"NotifyParty"|"Code for 57"
+|59|"Loading Proof Party"|"Loading Proof Party"|"Party Who stuffed the container "
+|60|"Agent"|"Agent"|"Agent Name (e.g.FF, Broker, etc.,see 102 agent status code)"
+|61|"Agent"|"Agent"|"code for 61"
+|67|"StuffingEstablishment"|"StuffingEstablishment"|"Location where goods put into container"
+|68|"StuffingEstablishment"|"StuffingEstablishment"|"Code for 67"
+|69|"LoadingLocation"|"LoadingLocation"|"Place of Loading onto conveyance (e.g. Foreign Seaport)"
+|70|"LoadingLocation"|"LoadingLocation"|"Code for 69"
+|71|"Consignor"|"Consignor"|"Consignor (Could be Manufacturer- see 87)"
+|72|"Consignor"|"Consignor"|"Code for 71 (e.g. MID manufacturer id #)(see 87,224)"
+|73|"TransitPrincipal"|"TransitPrincipal"|"Bonding Party for InBond"
+|74|"TransitPrincipal"|"TransitPrincipal"|"Code for 73"
+|75|"Seller"|"Seller"|"Seller"
+|76|"Seller"|"Seller"|"Seller Code"
+|77|"GoodsLocation"|"GoodsLocation"|"FIRMS, etc."
+|78|"GoodsLocation"|"GoodsLocation"|"FIRMS Code, Duns, Unlocode, etc."
+|79|"UnloadingLocation"|"UnloadingLocation"|"Port of Unlading"
+|80|"UnloadingLocation"|"UnloadingLocation"|"Code for 79 (e.g. US Port Code)"
+|83|"TranshipmentLocation"|"TranshipmentLocation"|"Usually used foreign (e.g. transfer to different vsl)"
+|84|"TranshipmentLocation"|"TranshipmentLocation"|"Code for 83"
+|85|"BorderTransportMeans"|"BorderTransportMeans"|"First Port of Arrival (Port Code 0901, or UNLOCODE)"
+|86|"ExaminationPlace"|"ExaminationPlace"|"Request exam location (e.g RR)"
+|87|"Manufacturer"|"Manufacturer"|"MID (also see 72, 224)"
+|102|"Agent"|"Agent"|"Agent Status (see agent 60, 61) "
+|153|"some parties..."|"Party (Super class);
+Agent;
+Buyer;
+Carrier;
+Consignee;
+Consignor;
+Consolidator;
+Consortium Carrier;
+Deconsolidator;
+Exporter;
+Importer;
+LoadingProofParty;
+Manufacturer;
+Master;
+NotifyParty;
+ProcessingEstablishment;
+Seller;
+StuffingPlace;
+TransitPrincipal."|"Concerns these parties:
+Agent;
+Buyer;
+Carrier;
+Consignee;
+Consignor;
+Consolidator;
+Consortium Carrier;
+Deconsolidator;
+Exporter;
+Importer;
+LoadingProofParty;
+Manufacturer;
+Master;
+NotifyParty;
+ProcessingEstablishment;
+Seller;
+StuffingPlace;
+TransitPrincipal."
+|174|"Transit Destination"|"Transit Destination"|"In-Transit destination Location (Port of Destination)"
+|182|"Transit Destination"|"Transit Destination"|"InBond destination customs office (Port Code)"
+|192|"Consolidator"|"Consolidator"|"Consolidator"
+|193|"Consolidator"|"Consolidator"|"code for 192"
+|194|"Deconsolidator"|"Deconsolidator"|"Deconsolidator"
+|195|"Deconsolidator"|"Deconsolidator"|"code for 194"
+|200|"Intermediate Consignee"|"Intermediate Consignee"|"code for 199 (e.g transit carrier SCAC code)"
+|201|"Goods Consigned Place"|"Goods Consigned Place"|
+|202|"Goods Consigned Place"|"Goods Consigned Place"|
+|211|"Arrival Conveyance Facility"|"Arrival Conveyance Facility"|"CA uses this, USA use Port Codes"
+|212|"Departure Conveyance Facility"|"Departure Conveyance Facility"|"Export Only"
+|222|"Processing Establishment"|"Processing Establishment"|"not used"
+|223|"Processing Establishment"|"Processing Establishment"|"not used"
+|238|"Parties"|"Party (Super class);
+Agent;
+Buyer;
+Carrier;
+Consignee;
+Consignor;
+Consolidator;
+ConsortiumCarrier;
+ContainerTerminalOperator;
+Deconsolidator;
+Exporter;
+Importer;
+IntermediateCarrier;
+IntermediateConsignee;
+Manufacturer;
+Master;
+NonVesselOperatingCarrier;
+"|"Concerns these parties:
+Agent;
+Buyer;
+Carrier;
+Consignee;
+Consignor;
+Consolidator;
+ConsortiumCarrier;
+ContainerTerminalOperator;
+Deconsolidator;
+Exporter;
+Importer;
+IntermediateCarrier;
+IntermediateConsignee;
+Manufacturer;
+Master;
+NonVesselOperatingCarrier;
+"
+|240|"Communication"|"Communication"|"phone, fax #"
+|246|"Contact"|"Contact"|"Contact Name information"
+|249|"Agent"|"Agent"|"not used"
+|253|"Communication"|"Communication"|"type of number = e.g. phone, fax (240 for actual #)"
+|"x"|"Carriers & Equipment"||
+|10|"Border Transport Means"|"Border Transport Means"|
+|15|"Transport Contract Document"|"Transport Contract Document"|"Bill of Lading # (see 33 definition)"
+|28|"Master"|"Master"|"Master DOB"
+|43|"Itinerary"|"Itinerary"|"Itinerary of conveyance (can accommodate multiple occurrences)"
+|44|"Itinerary"|"Itinerary"|"Code for 43 (can accommodate multiple occurrences)"
+|49|"Carrier"|"Carrier"|"Name of importing carrier, e.g APL"
+|50|"Carrier"|"Carrier"|"Code for 49, e.g. SCAC Code, Lloyds code, etc."
+|33|"TransportContractDocument"|"TransportContractDocument"|"Date Transport Doc (e.g. date of Bill of Lading issue, see 15)"
+|81|"Master"|"Master"|"Name of conveyance Master (Ship Captain, Truck Driver)"
+|91|"TransportContractDocument"|"TransportContractDocument"|"Contract of Carriage Code"
+|119|"BorderTransportMeans"|"BorderTransportMeans"|"# crew members"
+|132|"Border Transport Means"|"Border Transport Means"|"Gross Tonnage (CUSREP)"
+|133|"Border Transport Means"|"Border Transport Means"|"Net Tonnage (CUSREP)"
+|140|"Border Transport Means"|"Border Transport Means"|"# pax"
+|148|"Border Transport Means"|"Border Transport Means"|"not used (would indicate why ship is in port, lade, unlade, repair - tied to intinerary)"
+|149|"Border Transport means"|"Border Transport means"|"Conveyance ref. # (e.g.Trip#, Voyage #, FLT#)"
+|150|"Border Transport Means"|"Border Transport Means"|"Total # of Containers on Board"
+|151|"Transport Equipment"|"Transport Equipment"|"Who, party who supplies equipment"
+|152|"Transport Equipment"|"Transport Equipment"|"Size / Type of Equipment Code ( e.g.flatbed, reefer)"
+|154|"Transport Equipment"|"Transport Equipment"|"Load / Empty status"
+|155|"Transport Means (Super class)"|"Transport Means (Super class)"|"not used in USA"
+|156|"Border Transport Means"|"Border Transport Means"|"Border - Date of Departure"
+|157|"Transport Equipment"|"Transport Equipment"|"not used in USA"
+|158|"Departure Transport Means"|"Departure Transport Means"|"Border Departure Name of Vessel ( e.g President Lincoln) (see 160)"
+|159|"Equipment Identification"|"Equipment Identification"|"Equipment ID# (e.g. Container ID#)"
+|160|"Border Transport Means
+Arrival Transport Means
+Departure Transport Means"|"Border Transport Means
+Arrival Transport Means
+Departure Transport Means"|"Border Arrival Name of Vessel ( e.g President Lincoln)(see 158)"
+|165|"Transport Equipment"|"Transport Equipment"|"Seal # (230 who seals) (227 = #seals)"
+|167|"Border Transport Means"|"Border Transport Means"|"Lic Plates. Lloyds#, ACE ID#. RFID#"
+|168|"Equipment Identification"|"Equipment Identification"|"Convention used for #'ing containers "
+|175|"Border Transport Means"|"Border Transport Means"|"Conveyance Nationality (e.g US flag, vsl and air) "
+|176|"Departure  "|"Departure  "|"Export Mode of transport "
+|177|"Arrival Transport Means"|"Arrival Transport Means"|"we use 183 here (10,20,30 codes) (185/186 used in EU)"
+|179|"Arrival Transport Means"|"Arrival Transport Means"|"Code for 178"
+|178|"DepartureTransportMeans"|"DepartureTransportMeans"|"Nationality of conveyance (Vsl flag, air carrier)"
+|183|"Border Transport Means"|"Border Transport Means"|"see 177, we use 183"
+|184|"Arrival Transport Means"|"Arrival Transport Means"|"(sea only) name of vessel"
+|189|"Associated Transport Document"|"Associated Transport Document"|"Secondary Cargo Doc # (e.g. could be used with House bill, subhouse bills)"
+|190|"Associated Transport Document"|"Associated Transport Document"|"code for 189"
+|196|"TransportMeansOwner"|"TransportMeansOwner"|"code for Registered Owner of Conveyance "
+|197|"TransportMeansOperator"|"TransportMeansOperator"|"code for Operator of 196"
+|198|"TransportContractDocument"|"TransportContractDocument"|"MMM, party who isssues B/L"
+|199|"Intermediate Carrier"|"Intermediate Carrier"|"Transit Carrier (In-Bond, Drayage Carrier, Inland carrier, etc.)"
+|203|"Transport Contract Document"|"Transport Contract Document"|
+|205|"Border Transport Means"|"Border Transport Means"|
+|206|"Border Transport Means"|"Border Transport Means"|"CUSREP not collected electronically in USA at this time"
+|207|"Border Transport Means"|"Border Transport Means"|"CUSREP not collected electronically in USA at this time"
+|210|"Crew Member
+M.f.D."|"Crew Member
+M.f.D."|"CUSCAR (FAST)  / PAXLIST"
+|213|"Master"|"Master"|"Master of vessel Nationality"
+|214|"Non Vessel Operating Carrier"|"Non Vessel Operating Carrier"|"NVOCC"
+|215|"Consortium Carrier"|"Consortium Carrier"|"NVOCC  related"
+|216|"Consortium Carrier"|"Consortium Carrier"|"NVOCC  related"
+|217|"Master"|"Master"|"Master of Conveyance (e.g. use FAST ID #)"
+|218|"CrewMember"|"CrewMember"|"Crew of Conceyance (e.g. use FAST ID#)"
+|230|"Transport Equipment"|"Transport Equipment"|"CUSCAR - who sealed (165 = seal#) (227 #seals)"
+|250|"Transport Contract Document"|"Transport Contract Document"|"could be different types of Bill of Lading"
+|251|"Itinerary"|"Itinerary"|"Itinerary (CUSCAR)"
+|252|"Arrival Transport Means"|"Arrival Transport Means"|"Arrival License plate (CUSCAR)"
+|254|"Departure Transport Means"|"Departure Transport Means"|"Export  (means of departure)"
+|"x"|"Goods"||
+|4|"Consignment"|"Consignment"|"Reservation # for shipment (e.g., may be booking #)"
+|6|"Consignment
+Consignment Item
+CustomsGoodsItem
+GoodsShipment
+Invoice"|"Consignment
+Consignment Item
+CustomsGoodsItem
+GoodsShipment
+Invoice"|"sequence id #. Position within a sequence, syntac. Vs. content. E.g. Rail Car sequence 1,2,3, Line on Entry sequence.. "
+|8|"Commodity"|"Commodity"|"ECCN"
+|9|"UCR"|"UCR"|"Any number used for Internal Usae e,g,Trader Ref #, broker ref. #, MTI, VTIN (can also be used as a transport requirement)"
+|11|"Consignment"|"Consignment"|"Split Shipment indicator (Y/N)"
+|12|"InvoiceLine"|"InvoiceLine"|"Invoice Line #"
+|14|"Payment"|"Payment"|"Payment ref. # (could also be used for freight charges)"
+|16|"UCR"|"UCR"|"UCR, reference link to all other #'s (e.g. SID, ASN, ASC)"
+|18|"Invoice"|"Invoice"|"Invoice #"
+|37|"TradeTerm"|"TradeTerm"|"Place, e.g. FOB Bremerhaven."
+|38|"TradeTerm"|"TradeTerm"|"Code for 37"
+|62|"GoodsShipment"|"GoodsShipment"|"Country of Exportation"
+|64|"Consignment"|"Consignment"|"Intermediate Countries (where shipment passed through)"
+|88|"GoodsShipment"|"GoodsShipment"|"Region of Export (e.g. CA province code)"
+|89|"TradeTerm"|"TradeTerm"|"INCOTERMS"
+|90|"TradeTerm"|"TradeTerm"|"Code for 89"
+|92|"Handling"|"Handling"|"Handling Instructions"
+|93|"Handling"|"Handling"|"Code for 92 (gov't msg to you)"
+|96|"Consignment"|"Consignment"|"Container ( y/n  indicator) "
+|98|"FreightPayment"|"FreightPayment"|
+|103|"GoodsShipment"|"GoodsShipment"|
+|106|"TradeTerm"|"TradeTerm"|"not used (EU only)"
+|107|"Payment"|"Payment"|"Method of Payment (Check, ACH, periodic)"
+|110|"ConsignmentItem"|"ConsignmentItem"|" Estimated value (e.g. Immediate Delivery CF3461ALT)"
+|120|"Payment"|"Payment"|"Filer must report in Entry Summary"
+|126|"Goods Measure"|"Goods Measure"|"Gross Weight item (also see 131)"
+|128|"Goods Measure"|"Goods Measure"|"Net Weight of goods without packing"
+|130|"GoodsMeasure"|"GoodsMeasure"|"Customs Tariff qty  # ( ref 136 uom)"
+|134|"Consignment"|"Consignment"|"CUBE (dims), Volume"
+|136|"(it is a core component data type/stereotype)"|"(it is a core component data type/stereotype)"|"Unit of Measure (Qty qualifier, lbs, board ft, - see 130)"
+|137|"Commodity"|"Commodity"|"Goods Description HTS (req'd for 7501)"
+|138|"Commodity"|"Commodity"|"Goods Description Manifest (3461, CUSCAR)"
+|139|"Consignment Item Packaging"|"Consignment Item Packaging"|"Per commodit  ( not HTS qty, not used at this time)"
+|141|"Consignment Item Packaging
+Declaration Packaging
+Goods Packaging
+Consignment Packaging"|"Consignment Item Packaging
+Declaration Packaging
+Goods Packaging
+Consignment Packaging"|"Code for pkg type (not req'd for CUSDEC)"
+|142|"Consignment Item Packaging
+Declaration Packaging
+Goods Packaging"|"Consignment Item Packaging
+Declaration Packaging
+Goods Packaging"|"Marks and Numbers"
+|143|"Commodity"|"Commodity"|"Hazmat Code"
+|144|"Goods Packaging
+Transport Equipment"|"Goods Packaging
+Transport Equipment"|"Smallest ext. packaging unit"
+|146|"Consignment Packaging
+Declaration Packaging"|"Consignment Packaging
+Declaration Packaging"|"Total Quantity (e.g.# pkgs per shipment)(see 228  qty)"
+|147|"Commodity"|"Commodity"|"(e.g. UPC code, VIN for a vehicle, part Number, Bar code)"
+|229|"Commodity"|"Commodity"|"(e.g.FDA requirement)"
+|234|"Commodity"|"Commodity"|
+|257|"Commodity"|"Commodity"|"e.g. VIN (see   147) [note: 257-260 all proposed to assist in describing a commodity]"
+|258|"Commodity"|"Commodity"|"not currently used"
+|259|"Commodity"|"Commodity"|"not currently used"
+|260|"Commodity"|"Commodity"|"not currently used"
+|"x"|"Customs"||
+|1|"Declaration"|"Declaration"|"MSG. TYPE OF unh = CUSCAR, CUSDEC, 309"
+|2|"Declaration"|"Declaration"|"Unique ref. # assigned by the sender"
+|5|"Invoice"|"Invoice"|"Invoice Type (e.g. proforma, commercial, note 1001 code list)"
+|7|"PreviousCustoms Document"|"PreviousCustoms Document"|"Previous Customs Doc ( e.g In Bond #)(see # 26 date)"
+|13|"Declaration"|"Declaration"|"# of Load lists, manifests"
+|19|"Declaration"|"Declaration"|
+|20|"Declaration"|"Declaration"|"Customs Ref # (e.g CBP Entry #)"
+|22|"Declaration"|"Declaration"|"Entry Summary , date created or assigned"
+|23|"Declaration"|"Declaration"|"Entry Acceptance Date"
+|26|"PreviousCustomsDocument"|"PreviousCustomsDocument"|"Previous Customs Doc date (e.g. date of 7512, WE)(see #07)"
+|27|"CustomsProcedure"|"CustomsProcedure"|"Date Customs procedure (e.g. for Transit, date of InBond)"
+|32|"Invoice"|"Invoice"|"Date on Invoice"
+|46|"EntryCustomsOffice"|"EntryCustomsOffice"|"Port of arrival, phy. Location where goods enter the customs territory (not POE)"
+|63|"Origin"|"Origin"|"Country of origin (current use is for tariff purposes )"
+|66|"Origin"|"Origin"|"Region of origin of Goods - state or province"
+|82|"Declaration"|"Declaration"|"DEC = Entry, could be issuing location for Entry"
+|94|"Consignment
+ConsignmentItem"|"Consignment
+ConsignmentItem"|"Customs Status"
+|99|"Declaration
+TransportContractDocument"|"Declaration
+TransportContractDocument"|"Amendment Code (if change made need to indicate why , see 17)"
+|104|"Declaration"|"Declaration"|"Electronic Signature (digital signature, PKI, etc.)"
+|108|"CustomsGoodsItem"|"CustomsGoodsItem"|" Customs Value  (e.g. for 7501 Entry Summary)"
+|109|"Declaration"|"Declaration"|"Commercial Value"
+|111|"DutyTaxFee"|"DutyTaxFee"|"not used by USA"
+|112|"InvoiceLine"|"InvoiceLine"|"Could be commercial value at line level"
+|113|"DutyTaxFee"|"DutyTaxFee"|"Code for tax, fee (e.g. Excise, IRT, Duty. MPF, HMF)"
+|114|"CustomsGoodsItem"|"CustomsGoodsItem"|"Not used for import"
+|115|"DutyTaxFee"|"DutyTaxFee"|"Actual rate is not collected, we derive from HTS #"
+|116|"DutyTaxFee"|"DutyTaxFee"|"We use 108 here"
+|117|"CustomsValuation"|"CustomsValuation"|"(we use  121)"
+|118|"CurrencyExchange"|"CurrencyExchange"|"not used"
+|121|"Customs Valuation"|"Customs Valuation"|"Freight charges, Insurance, etc.  (108 value, 121 charges, 114 stat value)"
+|122|"Customs Valuation"|"Customs Valuation"|"Tariff Valuation method (e.g. deductive, computed, transactional)"
+|123|"Valuation Adjustment"|"Valuation Adjustment"|"not used"
+|124|"Customs Valuation"|"Customs Valuation"|"not used"
+|125|"Valuation Adjustment"|"Valuation Adjustment"|"not used"
+|127|"DutyTaxFee"|"DutyTaxFee"|"not used"
+|129|"Duty TaxFee"|"Duty TaxFee"|"HTS qualifier (e.g.specific / ad valorum (this is captured systemically)"
+|131|"Declaration"|"Declaration"|"Gross Weight (also see 126) - item level"
+|135|"Currency Exchange"|"Currency Exchange"|"$$$code (e.g. US currency)"
+|145|"Commodity"|"Commodity"|"HTS#"
+|161|"Customs Procedure"|"Customs Procedure"|"(e.g IT# on 7501)"
+|162|"Consignment"|"Consignment"|"Customs Control Indicator"
+|163|"Customs Valuation"|"Customs Valuation"|"e.g. Related Parties indicator"
+|164|"Duty Tax Fee"|"Duty Tax Fee"|"e.g. GSP,NAFTA, CBI, HTS98/99, etc"
+|166|"Customs Procedure"|"Customs Procedure"|"Entry Type:  E, ES, IT or Manifest Type"
+|171|"Previous Customs Document"|"Previous Customs Document"|"not used USA"
+|181|"Customs Valuation"|"Customs Valuation"|"related to value; CIF duty paid, assist, (we don’t collect elect)"
+|186|"Previous Customs Document"|"Previous Customs Document"|"Previous Customs Doc Type (e.g. 7512, 214, CTC)"
+|187|"Declaration"|"Declaration"|"Location at which CE is filed (Consumption Entry)"
+|188|"Valuation Adjustment"|"Valuation Adjustment"|"(e.g. assist, we don’t collect)"
+|227|"Declaration"|"Declaration"|"Number of Seals affixed (165 =seal#)(227 who sealed)"
+|228|"Declaration"|"Declaration"|"(see 146 total # packages)"
+|233|"Consignment Item
+Declaration"|"Consignment Item
+Declaration"|"Associated Customs Code (e.g. C-4 code, FTZ #) or a previous Customs Process"
+|235|"Declaration"|"Declaration"|
+|248|"Representative Person"|"Representative Person"|"see 246"
+|255|"Commodity"|"Commodity"|"not used"
+|256|"Representative Person"|"Representative Person"|"see 246/248"

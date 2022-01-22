@@ -1,0 +1,94 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>AOR </font><font size=+1>Animal Observation Result</font><blockquote>To report observation results at the specified location</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/249.htm">249</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1615.htm">1615</a></td>
+<td width=300><a href="../de/1615.htm">Observation Distribution</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/16</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1616.htm">1616</a></td>
+<td width=300><a href="../de/1616.htm">Observation Severity</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/17</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1617.htm">1617</a></td>
+<td width=300><a href="../de/1617.htm">Neoplasm Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1618.htm">1618</a></td>
+<td width=300><a href="../de/1618.htm">Linkage Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/4</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1618.htm">1618</a></td>
+<td width=300><a href="../de/1618.htm">Linkage Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/4</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1313.htm">1313</a></td>
+<td width=300><a href="../de/1313.htm">Test Period or Interval Value</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/6</td></tr>
+<tr><td>09</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td width=300><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1313.htm">1313</a></td>
+<td width=300><a href="../de/1313.htm">Test Period or Interval Value</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/6</td></tr>
+<tr><td>11</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td width=300><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1313.htm">1313</a></td>
+<td width=300><a href="../de/1313.htm">Test Period or Interval Value</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/6</td></tr>
+<tr><td>13</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td width=300><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either AOR08 or AOR09 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>P1011 - If either AOR10 or AOR11 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>P1213 - If either AOR12 or AOR13 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>AOR01 identifies the distribution of the observation.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>AOR02 designates a grading for the severity of the observation.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>AOR04 indicates the relationship of the lesion to the cause of death. A "Y" indicates a direct correlation of the lesion to the cause of death; an "N" indicates anything other than fatal.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>AOR05 identifies the in-life mass identification correlated to the observation.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>AOR06 identifies the gross observation correlated to this observation.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>AOR07 indicates if this observation was used in analysis. A "Y" indicates this observation was used in analysis; an "N" indicates it was not used.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>AOR08 indicates the dose day or interval on test of the observation on-set.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>AOR10 indicates the dose day or interval on test that the observation terminated.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>AOR12 indicates the duration of this observation in elapsed time.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

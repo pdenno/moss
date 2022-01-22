@@ -1,0 +1,93 @@
+<html><head><title>X12 Workbook: Transaction Set Tables</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>997 </font><font size=+1>Functional Acknowledgment</font><br>
+<font size=-2>FUNCTIONAL GROUP=</font><font size=+1>FA</font><blockquote>This X12 Transaction Set contains the format and establishes the data contents of the Functional Acknowledgment Transaction Set (997) for use within the context of an Electronic Data Interchange (EDI) environment. The transaction set can be used to define the control structures for a set of acknowledgments to indicate the results of the syntactical analysis of the electronically encoded documents. The encoded documents are the transaction sets, which are grouped in functional groups, used in defining transactions for business data interchange. This standard does not cover the semantic meaning of the information encoded in the transaction sets.</blockquote>
+<table border=0 cellpadding=0 cellspacing=0>
+<tr><th colstart=1 colspan=2 align="left">Table 1</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_ST.htm">ST</a></font></td>
+<td><font size=-2><a href="../se/se_ST.htm">Transaction Set Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0200</font></td>
+<td><font size=-1><a href="../se/se_AK1.htm">AK1</a></font></td>
+<td><font size=-2><a href="../se/se_AK1.htm">Functional Group Response Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - AK2</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>999999</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0300</font></td>
+<td><font size=-1><a href="../se/se_AK2.htm">AK2</a></font></td>
+<td><font size=-2><a href="../se/se_AK2.htm">Transaction Set Response Header</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - AK3</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>999999</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"><img src="ve.gif"></td></tr>
+<tr><td><font size=-1>C</font></td>
+<td align=center><font size=-1>0400</font></td>
+<td><font size=-1><a href="../se/se_AK3.htm">AK3</a></font></td>
+<td><font size=-2><a href="../se/se_AK3.htm">Data Segment Note</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0500</font></td>
+<td><font size=-1><a href="../se/se_AK4.htm">AK4</a></font></td>
+<td><font size=-2><a href="../se/se_AK4.htm">Data Element Note</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>99</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0600</font></td>
+<td><font size=-1><a href="../se/se_AK5.htm">AK5</a></font></td>
+<td><font size=-2><a href="../se/se_AK5.htm">Transaction Set Response Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0700</font></td>
+<td><font size=-1><a href="../se/se_AK9.htm">AK9</a></font></td>
+<td><font size=-2><a href="../se/se_AK9.htm">Functional Group Response Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0800</font></td>
+<td><font size=-1><a href="../se/se_SE.htm">SE</a></font></td>
+<td><font size=-2><a href="../se/se_SE.htm">Transaction Set Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Notes</b></td></tr>
+<tr><td valign=top><font size=-2>1/0100</font></td><td><font size=-2>These acknowledgments shall not be acknowledged, thereby preventing an endless cycle of acknowledgments of acknowledgments.  Nor shall a Functional Acknowledgment be sent to report errors in a previous Functional Acknowledgment.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0100</font></td><td><font size=-2>The Functional Group Header Segment (GS) is used to start the envelope for the Functional Acknowledgment Transaction Sets. In preparing the functional group of acknowledgments, the application sender's code and the application receiver's code, taken from the functional group being acknowledged, are exchanged; therefore, one acknowledgment functional group responds to only those functional groups from one application receiver's code to one application sender's code.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0100</font></td><td><font size=-2>There is only one Functional Acknowledgment Transaction Set per acknowledged functional group.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0200</font></td><td><font size=-2>AK1 is used to respond to the functional group header and to start the acknowledgment for a functional group. There shall be one AK1 segment for the functional group that is being acknowledged.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0200</font></td><td><font size=-2>The Functional Acknowledgement is generated at the point of translation, intended for the originator (not any intermediate parties).</font></td></tr>
+<tr><td valign=top><font size=-2>1/0300</font></td><td><font size=-2>AK2 is used to start the acknowledgment of a transaction set within the received functional group. The AK2 segments shall appear in the same order as the transaction sets in the functional group that has been received and is being acknowledged.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td></tr>
+<tr><td valign=top><font size=-2>1/0400</font></td><td><font size=-2>The data segments of this standard are used to report the results of the syntactical analysis of the functional groups of transaction sets; they report the extent to which the syntax complies with the standards or proper subsets of transaction sets and functional groups. They do not report on the semantic meaning of the transaction sets (for example, on the ability of the receiver to comply with the request of the sender).</font></td></tr>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

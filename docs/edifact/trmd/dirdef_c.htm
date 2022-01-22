@@ -1,0 +1,568 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  DIRDEF Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : DIRDEF
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 6
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG16 Entry Point
+
+
+
+                               CONTENTS
+
+                     Directory definition message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Directory
+       definition message (DIRDEF) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       This Directory definition message (DIRDEF) permits the transfer
+       of the contents of a UN/EDIFACT or American National Standards
+       Institute (ANSI) Accredited Standards Committee (ASC) X12
+       Directory set or parts thereof.
+
+1.2    Field of application
+
+       The Directory definition message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       The Message allows the transmission of a UN/EDIFACT or X12
+       Directory set, or parts thereof. A UN/EDIFACT or ANSI ASC X12
+       Directory Set comprises:
+       
+       -Message type or Transaction Set directory 
+       -Segment directory 
+       -Composite data element directory 
+       -Simple data element directory 
+       -Code list directory
+       
+       One occurrence of the message can contain only one version of a
+       UN/EDIFACT or ANSI ASC X12 Directory set, or parts thereof.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "dirdef_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Directory definition message is
+       DIRDEF.
+
+       Note: Directory definition messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 DIRDEF
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "dirdef_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of the message and to
+       transmit function, type and number of the message.
+
+<A NAME = "0030"></A><A HREF = "dirdef_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddii.htm">DII</A>, Directory identification
+       A segment specifying the identity of the directory set and
+       giving its language and maintenance operation.
+
+<A NAME = "0040"></A><A HREF = "dirdef_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying dates related to the directory set, such
+       as date of approval, date of submission or WP.4 acceptance
+       date.
+
+<A NAME = "0050"></A><A HREF = "dirdef_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment providing free text information related to the
+       directory set.
+
+
+<A NAME = "0060"></A><A HREF = "dirdef_c.htm#0060_X">0060</A>   Segment group 1:  NAD-SG2
+       A group of segments identifying the parties involved in the
+       transaction with associated information.
+
+<A NAME = "0070"></A><A HREF = "dirdef_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the parties involved in the
+          transaction, e.g. originator, requestor or secretariat.
+
+
+<A NAME = "0080"></A><A HREF = "dirdef_c.htm#0080_X">0080</A>      Segment group 2:  CTA-COM
+          A group of segments identifying a person or a department and
+          identifying communication type(s) and number(s).
+
+<A NAME = "0090"></A><A HREF = "dirdef_c.htm#0090_X">0090</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment identifying a person or a department for the
+             party specified in the leading NAD segment to whom the
+             communication should be directed.
+
+<A NAME = "0100"></A><A HREF = "dirdef_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment identifying communication type(s) and number(s)
+             of person(s) or department(s) specified in the associated
+             CTA segment.
+
+
+<A NAME = "0110"></A><A HREF = "dirdef_c.htm#0110_X">0110</A>   Segment group 3:  MSG-ATT-FTX-DTM-SG4-SG6
+       A group of segments providing a message type directory.
+
+<A NAME = "0120"></A><A HREF = "dirdef_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdmsg.htm">MSG</A>, Message type identification
+          A segment identifying a message type to be specified.
+
+<A NAME = "0130"></A><A HREF = "dirdef_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment used to specify an attribute related to a message
+          type. It may indicate whether the message is a batch or an
+          interactive message, or may indicate the specific type of
+          maintenance applied to the message in the current release of
+          the message type directory.
+
+<A NAME = "0140"></A><A HREF = "dirdef_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment providing textual information related to the
+          message type, namely: message type name, Introduction,
+          Scope, Functional definition, Principles, References and
+          Terms and definitions.
+
+<A NAME = "0150"></A><A HREF = "dirdef_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          This segment is used to indicate the release date of a
+          message, as indicated on the cover page of the boilerplate.
+
+
+<A NAME = "0160"></A><A HREF = "dirdef_c.htm#0160_X">0160</A>      Segment group 4:  SGU-ATT-FTX-SG5
+          A group of segments specifying a message type structure and
+          its related functional definition.
+
+<A NAME = "0170"></A><A HREF = "dirdef_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdsgu.htm">SGU</A>, Segment usage details
+             A segment specifying the usage of a segment in a message
+             type structure.
+
+<A NAME = "0180"></A><A HREF = "dirdef_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment used to specify an attribute related to the
+             usage of a segment in a message type structure. It may
+             indicate the specific type of maintenance applied to the
+             segment within the message structure in the current
+             release of the message type directory.
+
+<A NAME = "0190"></A><A HREF = "dirdef_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment providing textual information about segment
+             usage. This information comprises part of the 'Data
+             segment clarification' section.
+
+
+<A NAME = "0200"></A><A HREF = "dirdef_c.htm#0200_X">0200</A>         Segment group 5:  GRU-ATT-FTX
+             A group of segments identifying a segment group and
+             providing details about segment group usage.
+
+<A NAME = "0210"></A><A HREF = "dirdef_c.htm#0210_X">0210</A>            <A HREF = "../trsd/trsdgru.htm">GRU</A>, Segment group usage details
+                A segment specifying the usage of a segment group in a
+                message type structure.
+
+<A NAME = "0220"></A><A HREF = "dirdef_c.htm#0220_X">0220</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment used to specify an attribute related to the
+                usage of a segment group in a message type structure.
+                It may indicate the specific type of maintenance
+                applied to the segment group within the message
+                structure in the current release of the message type
+                directory.
+
+<A NAME = "0230"></A><A HREF = "dirdef_c.htm#0230_X">0230</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment providing the textual information about
+                segment group usage. This information comprises part
+                of the 'Data Segment Clarification' section.
+
+
+<A NAME = "0240"></A><A HREF = "dirdef_c.htm#0240_X">0240</A>      Segment group 6:  FNT-REL-GIR-ATT-FTX
+          A group of segments used to specify dependency notes or
+          other notes about the usage of segments and/or segment
+          groups in a message type structure.
+
+<A NAME = "0250"></A><A HREF = "dirdef_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdfnt.htm">FNT</A>, Footnote
+             A segment to provide the footnote identification for a
+             dependency note or other note that is applicable to one
+             or more segments and/or segment groups in the message
+             type structure.
+
+<A NAME = "0260"></A><A HREF = "dirdef_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment to provide the type of dependency relationship,
+             where one exists.
+
+<A NAME = "0270"></A><A HREF = "dirdef_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment to provide the position number(s) for segments
+             and/or segment groups to which a dependency note or other
+             note applies.
+
+<A NAME = "0280"></A><A HREF = "dirdef_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment to provide the change indicators at the note
+             level.
+
+<A NAME = "0290"></A><A HREF = "dirdef_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide a free text description of the
+             dependency note or other note.
+
+
+<A NAME = "0300"></A><A HREF = "dirdef_c.htm#0300_X">0300</A>   Segment group 7:  SEG-ATT-FTX-ELU-SG8
+       A group of segments providing a segment directory.
+
+<A NAME = "0310"></A><A HREF = "dirdef_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdseg.htm">SEG</A>, Segment identification
+          A segment identifying a segment type and specifying its
+          class and maintenance operation.
+
+<A NAME = "0320"></A><A HREF = "dirdef_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment used to specify an attribute related to a segment
+          type. It may indicate whether the segment is a batch or an
+          interactive segment, or may indicate the specific type of
+          maintenance applied to the segment in the current release of
+          the segment directory.
+
+<A NAME = "0330"></A><A HREF = "dirdef_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment specifying the name and functional definition of a
+          segment type.
+
+<A NAME = "0340"></A><A HREF = "dirdef_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdelu.htm">ELU</A>, Data element usage details
+          A segment specifying the contents of data elements in a
+          segment type.
+
+
+<A NAME = "0350"></A><A HREF = "dirdef_c.htm#0350_X">0350</A>      Segment group 8:  FNT-REL-GIR-ATT-FTX
+          A group of segments used to specify dependency notes or
+          other notes about the usage of data elements in a segment
+          type.
+
+<A NAME = "0360"></A><A HREF = "dirdef_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsdfnt.htm">FNT</A>, Footnote
+             A segment to provide the footnote identification for a
+             dependency note or other note that is applicable to one
+             or more data elements in a segment type.
+
+<A NAME = "0370"></A><A HREF = "dirdef_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment to provide the type of dependency relationship,
+             where one exists.
+
+<A NAME = "0380"></A><A HREF = "dirdef_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment to provide the position number(s) for a data
+             element to which a dependency note or other note applies.
+
+<A NAME = "0390"></A><A HREF = "dirdef_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment to provide the change indicators at the note
+             level.
+
+<A NAME = "0400"></A><A HREF = "dirdef_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide a free text description of the
+             dependency note or other note.
+
+
+<A NAME = "0410"></A><A HREF = "dirdef_c.htm#0410_X">0410</A>   Segment group 9:  CMP-ATT-FTX-ELU-SG10
+       A group of segments providing a composite data element
+       directory.
+
+<A NAME = "0420"></A><A HREF = "dirdef_c.htm#0420_X">0420</A>      <A HREF = "../trsd/trsdcmp.htm">CMP</A>, Composite data element identification
+          A segment identifying a composite data element and
+          specifying its class and maintenance operation.
+
+<A NAME = "0430"></A><A HREF = "dirdef_c.htm#0430_X">0430</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment used to specify an attribute related to a
+          composite data element type. It may indicate whether the
+          composite data element is a batch or an interactive
+          composite data element, or may indicate the specific type of
+          maintenance applied to the composite data element in the
+          current release of the composite data element directory.
+
+<A NAME = "0440"></A><A HREF = "dirdef_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment specifying the name and functional definition of a
+          composite data element type.
+
+<A NAME = "0450"></A><A HREF = "dirdef_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdelu.htm">ELU</A>, Data element usage details
+          A segment specifying component data elements in a composite
+          data element and its related information.
+
+
+<A NAME = "0460"></A><A HREF = "dirdef_c.htm#0460_X">0460</A>      Segment group 10: FNT-REL-GIR-ATT-FTX
+          A group of segments used to specify dependency notes or
+          other notes about the usage of component data elements in a
+          composite data element type.
+
+<A NAME = "0470"></A><A HREF = "dirdef_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsdfnt.htm">FNT</A>, Footnote
+             A segment to provide the footnote identification for a
+             dependency note or other note that is applicable to one
+             or more component data elements in a composite data
+             element type.
+
+<A NAME = "0480"></A><A HREF = "dirdef_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment to provide the type of dependency relationship,
+             where one exists.
+
+<A NAME = "0490"></A><A HREF = "dirdef_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment to provide the position number(s) for a data
+             element to which a dependency note or other note applies.
+
+<A NAME = "0500"></A><A HREF = "dirdef_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment to provide the change indicators at the note
+             level.
+
+<A NAME = "0510"></A><A HREF = "dirdef_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide a free text description of the
+             dependency note or other note.
+
+
+<A NAME = "0520"></A><A HREF = "dirdef_c.htm#0520_X">0520</A>   Segment group 11: ELM-ATT-FTX
+       A group of segments providing a data element directory.
+
+<A NAME = "0530"></A><A HREF = "dirdef_c.htm#0530_X">0530</A>      <A HREF = "../trsd/trsdelm.htm">ELM</A>, Simple data element details
+          A segment identifying a simple data element and giving
+          related information.
+
+<A NAME = "0540"></A><A HREF = "dirdef_c.htm#0540_X">0540</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment used to specify an attribute related to a simple
+          data element type. It may indicate whether the data element
+          is a batch, or an interactive, or both a batch and an
+          interactive simple data element. It may indicate the
+          specific type of maintenance applied to the data element in
+          the current release of the simple data element directory.
+
+<A NAME = "0550"></A><A HREF = "dirdef_c.htm#0550_X">0550</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment specifying the name and functional definition of a
+          simple data element.
+
+
+<A NAME = "0560"></A><A HREF = "dirdef_c.htm#0560_X">0560</A>   Segment group 12: CDS-FTX-SG13
+       A group of segments providing a code list directory.
+
+<A NAME = "0570"></A><A HREF = "dirdef_c.htm#0570_X">0570</A>      <A HREF = "../trsd/trsdcds.htm">CDS</A>, Code set identification
+          A segment specifying a code set. In DIRDEF data element 9434
+          shall not be used.
+
+<A NAME = "0580"></A><A HREF = "dirdef_c.htm#0580_X">0580</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment providing textual information related to the code
+          list.
+
+
+<A NAME = "0590"></A><A HREF = "dirdef_c.htm#0590_X">0590</A>      Segment group 13: CDV-ATT-FTX
+          A group of segments specifying a code value and its
+          functional definition.
+
+<A NAME = "0600"></A><A HREF = "dirdef_c.htm#0600_X">0600</A>         <A HREF = "../trsd/trsdcdv.htm">CDV</A>, Code value definition
+             A segment specifying a code value.
+
+<A NAME = "0610"></A><A HREF = "dirdef_c.htm#0610_X">0610</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment used to specify an attribute related to a code
+             value. It may indicate the specific type of maintenance
+             applied to the code value in the current release of the
+             code list directory.
+
+<A NAME = "0620"></A><A HREF = "dirdef_c.htm#0620_X">0620</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment specifying the name and functional definition
+             of a code value.
+
+<A NAME = "0630"></A><A HREF = "dirdef_c.htm#0630_X">0630</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcds.htm">CDS</A> Code set identification
+          <A HREF = "../trsd/trsdcdv.htm">CDV</A> Code value definition
+          <A HREF = "../trsd/trsdcmp.htm">CMP</A> Composite data element identification
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddii.htm">DII</A> Directory identification
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdelm.htm">ELM</A> Simple data element details
+          <A HREF = "../trsd/trsdelu.htm">ELU</A> Data element usage details
+          <A HREF = "../trsd/trsdfnt.htm">FNT</A> Footnote
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF = "../trsd/trsdgru.htm">GRU</A> Segment group usage details
+          <A HREF = "../trsd/trsdmsg.htm">MSG</A> Message type identification
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdseg.htm">SEG</A> Segment identification
+          <A HREF = "../trsd/trsdsgu.htm">SGU</A> Segment usage details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "dirdef_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "dirdef_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "dirdef_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddii.htm">DII</A> Directory identification                  M   1     
+<A NAME = "0040_X"></A><A HREF = "dirdef_c.htm#0040">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0050_X"></A><A HREF = "dirdef_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+
+<A NAME = "0060_X"></A><A HREF = "dirdef_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0070_X"></A><A HREF = "dirdef_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0080_X"></A><A HREF = "dirdef_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0090_X"></A><A HREF = "dirdef_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0100_X"></A><A HREF = "dirdef_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0110_X"></A><A HREF = "dirdef_c.htm#0110">0110</A>       ----- Segment group 3  ------------------ C   9999--------+
+<A NAME = "0120_X"></A><A HREF = "dirdef_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdmsg.htm">MSG</A> Message type identification               M   1           |
+<A NAME = "0130_X"></A><A HREF = "dirdef_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99          |
+<A NAME = "0140_X"></A><A HREF = "dirdef_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   999         |
+<A NAME = "0150_X"></A><A HREF = "dirdef_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1           |
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "dirdef_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   999--------+|
+<A NAME = "0170_X"></A><A HREF = "dirdef_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdsgu.htm">SGU</A> Segment usage details                     M   1          ||
+<A NAME = "0180_X"></A><A HREF = "dirdef_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9          ||
+<A NAME = "0190_X"></A><A HREF = "dirdef_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "0200_X"></A><A HREF = "dirdef_c.htm#0200">0200</A>       ----- Segment group 5  ------------------ C   1---------+||
+<A NAME = "0210_X"></A><A HREF = "dirdef_c.htm#0210">0210</A>   GRU Segment group usage details               M   1         |||
+<A NAME = "0220_X"></A><A HREF = "dirdef_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9         |||
+<A NAME = "0230_X"></A><A HREF = "dirdef_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------++|
+                                                                     |
+<A NAME = "0240_X"></A><A HREF = "dirdef_c.htm#0240">0240</A>       ----- Segment group 6  ------------------ C   99---------+|
+<A NAME = "0250_X"></A><A HREF = "dirdef_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdfnt.htm">FNT</A> Footnote                                  M   1          ||
+<A NAME = "0260_X"></A><A HREF = "dirdef_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   1          ||
+<A NAME = "0270_X"></A><A HREF = "dirdef_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   9          ||
+<A NAME = "0280_X"></A><A HREF = "dirdef_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9          ||
+<A NAME = "0290_X"></A><A HREF = "dirdef_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+
+<A NAME = "0300_X"></A><A HREF = "dirdef_c.htm#0300">0300</A>       ----- Segment group 7  ------------------ C   9999--------+
+<A NAME = "0310_X"></A><A HREF = "dirdef_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdseg.htm">SEG</A> Segment identification                    M   1           |
+<A NAME = "0320_X"></A><A HREF = "dirdef_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+<A NAME = "0330_X"></A><A HREF = "dirdef_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0340_X"></A><A HREF = "dirdef_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdelu.htm">ELU</A> Data element usage details                C   99          |
+                                                                     |
+<A NAME = "0350_X"></A><A HREF = "dirdef_c.htm#0350">0350</A>       ----- Segment group 8  ------------------ C   99---------+|
+<A NAME = "0360_X"></A><A HREF = "dirdef_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdfnt.htm">FNT</A> Footnote                                  M   1          ||
+<A NAME = "0370_X"></A><A HREF = "dirdef_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   1          ||
+<A NAME = "0380_X"></A><A HREF = "dirdef_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   9          ||
+<A NAME = "0390_X"></A><A HREF = "dirdef_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9          ||
+<A NAME = "0400_X"></A><A HREF = "dirdef_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+
+<A NAME = "0410_X"></A><A HREF = "dirdef_c.htm#0410">0410</A>       ----- Segment group 9  ------------------ C   9999--------+
+<A NAME = "0420_X"></A><A HREF = "dirdef_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcmp.htm">CMP</A> Composite data element identification     M   1           |
+<A NAME = "0430_X"></A><A HREF = "dirdef_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+<A NAME = "0440_X"></A><A HREF = "dirdef_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0450_X"></A><A HREF = "dirdef_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdelu.htm">ELU</A> Data element usage details                C   99          |
+                                                                     |
+<A NAME = "0460_X"></A><A HREF = "dirdef_c.htm#0460">0460</A>       ----- Segment group 10 ------------------ C   99---------+|
+<A NAME = "0470_X"></A><A HREF = "dirdef_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdfnt.htm">FNT</A> Footnote                                  M   1          ||
+<A NAME = "0480_X"></A><A HREF = "dirdef_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   1          ||
+<A NAME = "0490_X"></A><A HREF = "dirdef_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   9          ||
+<A NAME = "0500_X"></A><A HREF = "dirdef_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9          ||
+<A NAME = "0510_X"></A><A HREF = "dirdef_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+
+<A NAME = "0520_X"></A><A HREF = "dirdef_c.htm#0520">0520</A>       ----- Segment group 11 ------------------ C   9999--------+
+<A NAME = "0530_X"></A><A HREF = "dirdef_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdelm.htm">ELM</A> Simple data element details               M   1           |
+<A NAME = "0540_X"></A><A HREF = "dirdef_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+<A NAME = "0550_X"></A><A HREF = "dirdef_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9-----------+
+
+<A NAME = "0560_X"></A><A HREF = "dirdef_c.htm#0560">0560</A>       ----- Segment group 12 ------------------ C   9999--------+
+<A NAME = "0570_X"></A><A HREF = "dirdef_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdcds.htm">CDS</A> Code set identification                   M   1           |
+<A NAME = "0580_X"></A><A HREF = "dirdef_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+                                                                     |
+<A NAME = "0590_X"></A><A HREF = "dirdef_c.htm#0590">0590</A>       ----- Segment group 13 ------------------ C   9999-------+|
+<A NAME = "0600_X"></A><A HREF = "dirdef_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdcdv.htm">CDV</A> Code value definition                     M   1          ||
+<A NAME = "0610_X"></A><A HREF = "dirdef_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9          ||
+<A NAME = "0620_X"></A><A HREF = "dirdef_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+<A NAME = "0630_X"></A><A HREF = "dirdef_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

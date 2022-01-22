@@ -1,0 +1,41 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>ADX </font><font size=+1>Adjustment</font><blockquote>To convey accounts-payable adjustment information for the purpose of cash application, including payer-generated debit/credit memos</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/256.htm">256</a></font></td><td width=30><font size=-1><a href="../ts/820.htm">820</a></font></td><td width=30><font size=-1><a href="../ts/823.htm">823</a></font></td><td width=30><font size=-1><a href="../ts/891.htm">891</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>M/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>02</td>
+<td><a href="../de/426.htm"> 426</a></td>
+<td width=300><a href="../de/426.htm">Adjustment Reason Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either ADX03 or ADX04 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>ADX01 specifies the amount of the adjustment and must be signed if negative. If negative, it reduces the payment amount; if positive, it increases the payment amount.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>ADX02 specifies the reason for claiming the adjustment.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>ADX03 and ADX04 specify the identification of the adjustment.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

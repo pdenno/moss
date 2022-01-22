@@ -1,0 +1,83 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CTP </font><font size=+1>Pricing Information</font><blockquote>To specify pricing information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/124.htm">124</a></font></td><td width=30><font size=-1><a href="../ts/206.htm">206</a></font></td><td width=30><font size=-1><a href="../ts/304.htm">304</a></font></td><td width=30><font size=-1><a href="../ts/536.htm">536</a></font></td><td width=30><font size=-1><a href="../ts/810.htm">810</a></font></td><td width=30><font size=-1><a href="../ts/821.htm">821</a></font></td><td width=30><font size=-1><a href="../ts/822.htm">822</a></font></td><td width=30><font size=-1><a href="../ts/830.htm">830</a></font></td><td width=30><font size=-1><a href="../ts/832.htm">832</a></font></td><td width=30><font size=-1><a href="../ts/836.htm">836</a></font></td><td width=30><font size=-1><a href="../ts/837.htm">837</a></font></td><td width=30><font size=-1><a href="../ts/840.htm">840</a></font></td><td width=30><font size=-1><a href="../ts/843.htm">843</a></font></td><td width=30><font size=-1><a href="../ts/845.htm">845</a></font></td><td width=30><font size=-1><a href="../ts/846.htm">846</a></font></td><td width=30><font size=-1><a href="../ts/847.htm">847</a></font></td><td width=30><font size=-1><a href="../ts/850.htm">850</a></font></td><td width=30><font size=-1><a href="../ts/851.htm">851</a></font></td><td width=30><font size=-1><a href="../ts/852.htm">852</a></font></td><td width=30><font size=-1><a href="../ts/855.htm">855</a></font></td></tr>
+<tr><td width=30><font size=-1><a href="../ts/857.htm">857</a></font></td><td width=30><font size=-1><a href="../ts/860.htm">860</a></font></td><td width=30><font size=-1><a href="../ts/865.htm">865</a></font></td><td width=30><font size=-1><a href="../ts/878.htm">878</a></font></td><td width=30><font size=-1><a href="../ts/886.htm">886</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/687.htm"> 687</a></td>
+<td width=300><a href="../de/687.htm">Class of Trade Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/236.htm"> 236</a></td>
+<td width=300><a href="../de/236.htm">Price Identifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/212.htm"> 212</a></td>
+<td width=300><a href="../de/212.htm">Unit Price</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/17</td></tr>
+<tr><td>04</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>05</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>X</td><td>
+<tr><td>06</td>
+<td><a href="../de/648.htm"> 648</a></td>
+<td width=300><a href="../de/648.htm">Price Multiplier Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>07</td>
+<td><a href="../de/649.htm"> 649</a></td>
+<td width=300><a href="../de/649.htm">Multiplier</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>08</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>09</td>
+<td><a href="../de/639.htm"> 639</a></td>
+<td width=300><a href="../de/639.htm">Basis of Unit Price Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/499.htm"> 499</a></td>
+<td width=300><a href="../de/499.htm">Condition Value</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/10</td></tr>
+<tr><td>11</td>
+<td><a href="../de/289.htm"> 289</a></td>
+<td width=300><a href="../de/289.htm">Multiple Price Quantity</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either CTP04 or CTP05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0607 - If CTP06 is present, then CTP07 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C0902 - If CTP09 is present, then CTP02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1002 - If CTP10 is present, then CTP02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>C1103 - If CTP11 is present, then CTP03 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>CTP07 is a multiplier factor to arrive at a final discounted price. A multiplier of .90 would be the factor if a 10% discount is given.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>CTP08 is the rebate amount.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>See Figures Appendix for an example detailing the use of CTP03 and CTP04.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>See Figures Appendix for an example detailing the use of CTP03, CTP04 and CTP07.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

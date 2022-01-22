@@ -1,0 +1,79 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Segment: TAX Release: D.05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+<B>      Change indicators</B>
+
+        a plus sign (+)    for an addition
+        an asterisk (*)    for an amendment to structure
+        a hash sign (#)    for changes to names
+        a vertical bar (|) for changes to text for descriptions,
+                           notes and functions
+        a minus sign (-)   for a deletion
+        an X sign (X)      for marked for deletion
+
+
+<H3>       TAX  DUTY/TAX/FEE DETAILS</H3>
+
+       Function: To specify relevant duty/tax/fee information.
+
+010    <A HREF = "../tred/tred5283.htm">5283</A> DUTY OR TAX OR FEE FUNCTION CODE QUALIFIER M    1 an..3
+
+020    <A HREF = "../trcd/trcdc241.htm">C241</A> DUTY/TAX/FEE TYPE                          C    1
+       <A HREF = "../tred/tred5153.htm">5153</A>  Duty or tax or fee type name code         C      an..3
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+       <A HREF = "../tred/tred5152.htm">5152</A>  Duty or tax or fee type name              C      an..35
+
+030    <A HREF = "../trcd/trcdc533.htm">C533</A> DUTY/TAX/FEE ACCOUNT DETAIL                C    1
+       <A HREF = "../tred/tred5289.htm">5289</A>  Duty or tax or fee account code           M      an..6
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+
+040    <A HREF = "../tred/tred5286.htm">5286</A> DUTY OR TAX OR FEE ASSESSMENT BASIS
+            QUANTITY                                   C    1 an..15
+
+050    <A HREF = "../trcd/trcdc243.htm">C243</A> DUTY/TAX/FEE DETAIL                        C    1
+       <A HREF = "../tred/tred5279.htm">5279</A>  Duty or tax or fee rate code              C      an..7
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+       <A HREF = "../tred/tred5278.htm">5278</A>  Duty or tax or fee rate                   C      an..17
+       <A HREF = "../tred/tred5273.htm">5273</A>  Duty or tax or fee rate basis code        C      an..12
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred3055.htm">3055</A>  Code list responsible agency code         C      an..3
+
+060    <A HREF = "../tred/tred5305.htm">5305</A> DUTY OR TAX OR FEE CATEGORY CODE           C    1 an..3
+
+070    <A HREF = "../tred/tred3446.htm">3446</A> PARTY TAX IDENTIFIER                       C    1 an..20
+
+080    <A HREF = "../tred/tred1227.htm">1227</A> CALCULATION SEQUENCE CODE                  C    1 an..3
+
+<P>
+<P>
+<P>Segment TAX is used in the following Messages: <P>
+<P>       <A HREF = "../trmd/chacco_c.htm">CHACCO</A>    <A HREF = "../trmd/cntcnd_c.htm">CNTCND</A>    <A HREF = "../trmd/coacsu_c.htm">COACSU</A>    <A HREF = "../trmd/condpv_c.htm">CONDPV</A>    <A HREF = "../trmd/conest_c.htm">CONEST</A>    <A HREF = "../trmd/conitt_c.htm">CONITT</A>    <A HREF = "../trmd/conpva_c.htm">CONPVA</A>
+<P>       <A HREF = "../trmd/conqva_c.htm">CONQVA</A>    <A HREF = "../trmd/conten_c.htm">CONTEN</A>    <A HREF = "../trmd/creadv_c.htm">CREADV</A>    <A HREF = "../trmd/creext_c.htm">CREEXT</A>    <A HREF = "../trmd/cremul_c.htm">CREMUL</A>    <A HREF = "../trmd/cusdec_c.htm">CUSDEC</A>    <A HREF = "../trmd/cusexp_c.htm">CUSEXP</A>
+<P>       <A HREF = "../trmd/cusped_c.htm">CUSPED</A>    <A HREF = "../trmd/cusrep_c.htm">CUSREP</A>    <A HREF = "../trmd/cusres_c.htm">CUSRES</A>    <A HREF = "../trmd/debadv_c.htm">DEBADV</A>    <A HREF = "../trmd/debmul_c.htm">DEBMUL</A>    <A HREF = "../trmd/debrec_c.htm">DEBREC</A>    <A HREF = "../trmd/destim_c.htm">DESTIM</A>
+<P>       <A HREF = "../trmd/entrec_c.htm">ENTREC</A>    <A HREF = "../trmd/finpay_c.htm">FINPAY</A>    <A HREF = "../trmd/icasrp_c.htm">ICASRP</A>    <A HREF = "../trmd/iftfcc_c.htm">IFTFCC</A>    <A HREF = "../trmd/inspre_c.htm">INSPRE</A>    <A HREF = "../trmd/invoic_c.htm">INVOIC</A>    <A HREF = "../trmd/ippomo_c.htm">IPPOMO</A>
+<P>       <A HREF = "../trmd/jupreq_c.htm">JUPREQ</A>    <A HREF = "../trmd/ledger_c.htm">LEDGER</A>    <A HREF = "../trmd/medruc_c.htm">MEDRUC</A>    <A HREF = "../trmd/ordchg_c.htm">ORDCHG</A>    <A HREF = "../trmd/orders_c.htm">ORDERS</A>    <A HREF = "../trmd/ordrsp_c.htm">ORDRSP</A>    <A HREF = "../trmd/partin_c.htm">PARTIN</A>
+<P>       <A HREF = "../trmd/pricat_c.htm">PRICAT</A>    <A HREF = "../trmd/prihis_c.htm">PRIHIS</A>    <A HREF = "../trmd/prosrv_c.htm">PROSRV</A>    <A HREF = "../trmd/quotes_c.htm">QUOTES</A>    <A HREF = "../trmd/regent_c.htm">REGENT</A>    <A HREF = "../trmd/remadv_c.htm">REMADV</A>    <A HREF = "../trmd/reqote_c.htm">REQOTE</A>
+<P>       <A HREF = "../trmd/retann_c.htm">RETANN</A>    <A HREF = "../trmd/stlrpt_c.htm">STLRPT</A>    <A HREF = "../trmd/taxcon_c.htm">TAXCON</A>    <A HREF = "../trmd/utilmd_c.htm">UTILMD</A>
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

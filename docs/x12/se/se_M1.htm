@@ -1,0 +1,85 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>M1 </font><font size=+1>Insurance</font><blockquote>To specify details related to insurance</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/104.htm">104</a></font></td><td width=30><font size=-1><a href="../ts/197.htm">197</a></font></td><td width=30><font size=-1><a href="../ts/273.htm">273</a></font></td><td width=30><font size=-1><a href="../ts/304.htm">304</a></font></td><td width=30><font size=-1><a href="../ts/310.htm">310</a></font></td><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/858.htm">858</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/14.htm">  14</a></td>
+<td width=300><a href="../de/14.htm">Carriage Value</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>2/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/74.htm">  74</a></td>
+<td width=300><a href="../de/74.htm">Declared Value</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>2/12</td></tr>
+<tr><td>04</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/98.htm">  98</a></td>
+<td width=300><a href="../de/98.htm">Entity Identifier Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/61.htm">  61</a></td>
+<td width=300><a href="../de/61.htm">Free-form Information</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1004.htm">1004</a></td>
+<td width=300><a href="../de/1004.htm">Percent Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1004.htm">1004</a></td>
+<td width=300><a href="../de/1004.htm">Percent Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either M107 or M108 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either M109 or M110 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either M111 or M112 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>M101 is the code identifying the country in whose currency the insurance is specified.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>M105 (organization identifier) is the code for the beneficiary of the insurance policy.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>M106 is free-form information used to describe the type of insurance coverage.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>M107 through M112 may be used to specify the values to be used in insurance formulas. For example: M107 and M108 may specify the basis of application and the premium rate ($0.25 per hundred), M109 and M110 may specify the value at which insurance is to be obtained (insure at 110% of bill of lading value), and M111 and M112 may specify the premium rate (rate of .015 per dollar).</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

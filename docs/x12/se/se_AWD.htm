@@ -1,0 +1,40 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>AWD </font><font size=+1>Amount with Description</font><blockquote>To specify a code and/or description with an associated amount</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/113.htm">113</a></font></td><td width=30><font size=-1><a href="../ts/155.htm">155</a></font></td><td width=30><font size=-1><a href="../ts/259.htm">259</a></font></td><td width=30><font size=-1><a href="../ts/814.htm">814</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../cm/C007.htm">C007</a></td>
+<td width=300><a href="../cm/C007.htm">Amount Qualifying Description</a></td>
+<td></td>
+<td>M</td><td>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/61.htm">  61</a></td>
+<td width=300><a href="../de/61.htm">Free-form Information</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>04</td>
+<td><a href="../de/100.htm"> 100</a></td>
+<td width=300><a href="../de/100.htm">Currency Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>E0203 - Only one of AWD02 or AWD03 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R0203 - At least one of AWD02 or AWD03 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>AWD03 is used when information source provides non-numeric values.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

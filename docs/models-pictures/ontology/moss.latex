@@ -1,0 +1,452 @@
+\documentclass[12pt]{article}
+
+
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+%% with this we ensure that the chapter and section
+%% headings are in lowercase.
+%\renewcommand{\sectionmark}[1]{%
+%\markright{\thesection\ #1}}
+%\fancyhf{} % delete current header and footer
+%\fancyhead[LE,RO]{\bfseries\thepage}
+%\fancyhead[LO]{\bfseries\rightmark}
+%\fancyhead[RE]{\bfseries\leftmark}
+%\renewcommand{\headrulewidth}{0.5pt}
+%\renewcommand{\footrulewidth}{0pt}
+%\addtolength{\headheight}{0.5pt} % space for the rule
+%\fancypagestyle{plain}{%
+%\fancyhead{} % get rid of headers on plain pages
+%\renewcommand{\headrulewidth}{0pt} % and the line
+%}
+
+\oddsidemargin  0.0in
+\evensidemargin 0.0in
+\textwidth      6.5in
+\headheight     0.0in
+\topmargin      0.0in
+\textheight=9.0in
+\begin{document}
+\title{The MOSS Conceptual Model \newline \large{(Draft for review -- do not distribute)}}
+\author{Peter Denno}
+%\pagestyle{headings}
+\maketitle
+\setcounter{secnumdepth}{0}
+
+\section{Package \texttt{Goods}}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{CustomsItem}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Item} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{CustomsItemID}: (1,1) of \texttt{TariffItemID}\item \texttt{classifiedBy}: (1,1) of \texttt{HarmonizedTariffSchedule}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Item}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{ConsignmentItem}, \texttt{CustomsItem}, \texttt{SupplierItem}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{LineItem}}} \newline
+\textbf{Definition:} This is regretable, and I'll investigate whether lineItemTotalPrice is always deriavable as unit-price*quantity. In the meantime... \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{lineItemTotalPrice}: (1,1) of \texttt{?}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Packaging}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{quantityPerPackage}: (1,1) of \texttt{NaturalNumber}\item \texttt{typeCode}: (1,1) of \texttt{UNRec21AnnexVTerm}\item \texttt{cubeMeasure}: (1,1) of \texttt{PackingQuantity}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{SupplierItem}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Item} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{SupplierItemID}: (1,1) of \texttt{PartNumber}\item \texttt{}: (1,1) of \texttt{Supplier}\end{itemize}
+
+\section{Package \texttt{Transport}}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Action}}}  \newline
+\textbf{Definition:} POD The dateCode and eventPlace code don't really belong here. dateCode covers dates of events -- events more encompassing that Action. eventPlaceCode (e.g. Port of Discharge) is used. \newline
+\textbf{Direct Subclasses:} \texttt{Split}, \texttt{Move}, \texttt{Dwell}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{actsOn}: (1,1) of \texttt{ObjectOfAction}\item \texttt{postEvent}: (0,1) of \texttt{MOSSRec24SubsetTerm}\item \texttt{preEvent}: (0,1) of \texttt{MOSSRec24SubsetTerm}\item \texttt{endTime}: (0,1) of \texttt{Timepoint}\item \texttt{startTime}: (1,1) of \texttt{Timepoint}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Consignment}}} \newline
+\textbf{Definition:} A Consignment represents 'the items specified in the commercial contract between the supplier and the customer and transported in a single or in multiple shipments' WCO Universal Consignment Reference (UCR), June, 2004. The Consignment is the point of interrelation between the Customer, the Supplier, the Invoice, the and the Shipment.   The MOSS recommendation is to identify the Consignment by UCR (Unique Consignment Reference). See the WCO Recommendation for more information about the UCR.   The UCR is the identifier to be used where UNTDED 1202 Consignment.identifier is required. \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{ofPO}: (1,1) of \texttt{PurchaseOrder}\item \texttt{hasShipment}: (1,*) of \texttt{Shipment}\item \texttt{consignee}: (1,1) of \texttt{Customer}\item \texttt{shipToParty}: (1,*) of \texttt{ShipToParty}\item \texttt{consignor}: (1,1) of \texttt{Supplier}\item \texttt{}: (1,1) of \texttt{ConsignmentItem}\item \texttt{consignmentID}: (1,1) of \texttt{UCR}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ConsignmentItem}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Item} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{packagedIn}: (1,1) of \texttt{Packaging}\item \texttt{isCustomsItem}: (1,1) of \texttt{CustomsItem}\item \texttt{detailedDescription}: (1,1) of \texttt{?}\item \texttt{description}: (1,1) of \texttt{?}\item \texttt{serialNumber}: (0,1) of \texttt{Name}\item \texttt{revision}: (0,1) of \texttt{Name}\item \texttt{consignmentItemID}: (1,1) of \texttt{PartNumber}\item \texttt{referenced in}: (1,1) of \texttt{CommercialInvoice}\item \texttt{}: (1,1) of \texttt{Consignment}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Container}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{hasSeal}: (0,*) of \texttt{Seal}\item \texttt{length}: (1,1) of \texttt{?}\item \texttt{containerID}: (1,1) of \texttt{ContainerID}\item \texttt{}: (0,*) of \texttt{Load}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{ContractualTransportInstructions}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{TransportInstructions} \newline
+\textbf{Direct Subclasses:} \texttt{RailBillOfLading}, \texttt{OceanBillOfLading}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ConveyanceEquipment}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{ObjectOfAction} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Dwell}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Action} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{atLocation}: (1,1) of \texttt{Location}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{FCLLoad}}} \newline
+\textbf{Definition:} Full Container Load (FCL) Load - a Load in which the Party responsible for this leg of the transport does NOT have the right to consolidate the Load with Loads from other Consignors, or to other Consignees. FCL transport implies a process that differs from LCL transport in this respect. \newline
+\textbf{Direct Superclasses:} \texttt{Load} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{LCLLoad}}} \newline
+\textbf{Definition:} Less than Container Load (LCL) Load - a Load in which the Party responsible for this leg of the transport has the right to consolidate the Load with Loads from other Consignors, or to other Consignees. LCL transport implies a process that differs from FCL transport in this respect. \newline
+\textbf{Direct Superclasses:} \texttt{Load} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Load}}}  \newline
+\textbf{Definition:} A collection of some goods that are, at some point in their transport, moved as a unit. \newline
+\textbf{Direct Superclasses:} \texttt{ObjectOfAction} \newline
+\textbf{Direct Subclasses:} \texttt{LCLLoad}, \texttt{FCLLoad}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{contains}: (1,*) of \texttt{Shipment}\item \texttt{loadID}: (1,1) of \texttt{GoodsMovementID}\item \texttt{authorizedBy}: (1,1) of \texttt{ProofOfVanningParty}\item \texttt{loadedAtPlace}: (1,1) of \texttt{PlaceOfVanning}\item \texttt{createdBy}: (1,1) of \texttt{VanningParty}\item \texttt{transportedIn}: (0,1) of \texttt{Container}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Move}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Action} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{fromLocation}: (1,1) of \texttt{Location}\item \texttt{toLocation}: (1,1) of \texttt{Location}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{ObjectOfAction}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{ConveyanceEquipment}, \texttt{Load}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{subjectedTo}: (0,*) of \texttt{Action}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{PlaceOfVanning}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{}: (0,*) of \texttt{Load}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Seal}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{ofLoad}: (0,1) of \texttt{Container}\item \texttt{sealCondition}: (1,1) of \texttt{SealConditionEDIFACT4517Term}\item \texttt{sealID}: (1,1) of \texttt{SealID}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Shipment}}}  \newline
+\textbf{Definition:} A Shipment is the unit of goods corresponding to an OrderOrSchedule and is a response to that request for the goods.POD The problem remains between the role of Shipment and Consignment...Or does it? A Consignment can be associated with multiple Shipments. \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{}: (0,*) of \texttt{SupplyChainEvent}\item \texttt{transportedAs}: (1,*) of \texttt{Load}\item \texttt{shipmentID}: (1,1) of \texttt{ShipmentID}\item \texttt{}: (1,1) of \texttt{Consignment}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Split}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Action} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{newLoads}: (2,*) of \texttt{Load}\item \texttt{oldLoad}: (1,1) of \texttt{Load}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{SupplyChainEvent}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{dateCode}: (1,1) of \texttt{UNTDED2005}\item \texttt{eventPlaceCode}: (1,1) of \texttt{UNTDED3227}\item \texttt{eventOfShipment}: (1,*) of \texttt{Shipment}\item \texttt{eventOfLoad}: (1,*) of \texttt{Load}\item \texttt{milestoneTerm}: (1,1) of \texttt{TransportMilestoneTerm}\end{itemize}
+
+\section{Package \texttt{Documents}}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{AuthorizationToShip}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{ShipAuthorization}, \texttt{PurchaseOrder}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{CommercialInvoice}}} \newline
+\textbf{Definition:} A Commercial Invoice represents a contract between a buyer and a seller.   An invoice contains an itemized list of goods shipped to a buyer, stating quantities, prices, shipping charges, etc. \newline
+\textbf{Direct Superclasses:} \texttt{Invoice} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{ofOrder}: (1,1) of \texttt{PurchaseOrder}\item \texttt{references}: (1,*) of \texttt{ConsignmentItem}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ExportInvoice}}} \newline
+\textbf{Definition:} An Invoice required by some exporting countries (especially in Europe and China?) to gain authorization to export. \newline
+\textbf{Direct Superclasses:} \texttt{Invoice} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{HarmonizedTariffSchedule}}} \newline
+\textbf{Definition:}  \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Invoice}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{ExportInvoice}, \texttt{ProFormaInvoice}, \texttt{CommercialInvoice}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{consignmentRef}: (1,1) of \texttt{Consignment}\item \texttt{salesTerms}: (1,1) of \texttt{INCOTERM2000}\item \texttt{preparationDate}: (1,1) of \texttt{Timepoint}\item \texttt{invoiceID}: (1,1) of \texttt{Identifier}\item \texttt{references}: (1,*) of \texttt{ConsignmentItem}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{OceanBillOfLading}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{ContractualTransportInstructions}, \texttt{BillOfLading} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ProFormaInvoice}}} \newline
+\textbf{Definition:} 'A detailed quotation prepared so as to resemble the actual commercial invoice likely to result if the quotation is successful....it gives buyers who open letters of credit a model document against which teh letter of credit can be structured' -- Reynolds 'INCOTERMS for Americans' \newline
+\textbf{Direct Superclasses:} \texttt{Invoice} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{PurchaseOrder}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{AuthorizationToShip} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{}: (1,*) of \texttt{CommercialInvoice}\item \texttt{purchaseOrderID}: (1,1) of \texttt{PurchaseOrderID}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{RailBillOfLading}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{ContractualTransportInstructions} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ShipAuthorization}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{AuthorizationToShip} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{TransportInstructions}}}  \newline
+\textbf{Definition:} A Document issued by a carrier giving details and instructions relating to the shipment of a consignment of goods. \newline
+\textbf{Direct Subclasses:} \texttt{ContractualTransportInstructions}, \texttt{WayBill}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{waybillID}: (1,1) of \texttt{WayBillID}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{TruckerProBill}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{WayBill} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{WayBill}}} \newline
+\textbf{Definition:} A WayBill is a TransportationInstructions that has no legal significance. \newline
+\textbf{Direct Superclasses:} \texttt{TransportInstructions}, \texttt{Document} \newline
+\textbf{Direct Subclasses:} \texttt{TruckerProBill}
+ \newline
+\section{Package \texttt{Roles}}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{3PL}}} \newline
+\textbf{Definition:} AKA Materials Manager \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{BusinessProcess}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{involves}: (1,*) of \texttt{Role}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Consolidator}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{WarehouseRep} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Contact}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{forPartyInRole}: (1,1) of \texttt{Role}\item \texttt{contactedBy}: (1,*) of \texttt{Communication}\item \texttt{forParty}: (1,1) of \texttt{Party}\item \texttt{name}: (1,1) of \texttt{Name}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Customer}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{CustomsAuthority}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Direct Subclasses:} \texttt{ExportCustoms}, \texttt{ImportCustoms}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{CustomsBroker}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Deconsolidator}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{WarehouseRep} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{DrayageCarrier}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SecondaryCarrier} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{EntryCustoms}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{ImportCustoms} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ExportCustoms}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{CustomsAuthority} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Facility }}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{locatedAt}: (1,1) of \texttt{Location}\item \texttt{facilityName}: (1,1) of \texttt{Name}\item \texttt{forParty}: (1,1) of \texttt{Party}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{FreightForwarder}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ImportCustoms}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{CustomsAuthority} \newline
+\textbf{Direct Subclasses:} \texttt{EntryCustoms}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{InlandDomesticCarrier}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SecondaryCarrier} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{InlandForeignCarrier}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SecondaryCarrier} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{OceanCarrier }}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Party}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{facility}: (1,*) of \texttt{Facility }\item \texttt{contact}: (1,*) of \texttt{Contact}\item \texttt{partyID}: (1,1) of \texttt{PartyID}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{PortAuthority}}}  \newline
+\textbf{Definition:} PortAuthority role is played by either port authority personnel or terminal operators. \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Direct Subclasses:} \texttt{PortOfArrivalParty}, \texttt{PortOfDepartureParty}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{PortOfArrivalParty}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{PortAuthority} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{PortOfDepartureParty}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{PortAuthority} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ProofOfVanningParty}}} \newline
+\textbf{Definition:} This corresponds to the CBP 10+2 Consolidator name and address (for LCL). \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{authorizes}: (0,*) of \texttt{Load}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Role}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{SupplyChainRole}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{participant}: (1,1) of \texttt{Party}\item \texttt{contact}: (1,*) of \texttt{Contact}\item \texttt{facility}: (0,1) of \texttt{Facility }\item \texttt{inProcess}: (1,1) of \texttt{BusinessProcess}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{SecondaryCarrier}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Direct Subclasses:} \texttt{InlandDomesticCarrier}, \texttt{DrayageCarrier}, \texttt{InlandForeignCarrier}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{ShipToParty}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Supplier}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{supplierID}: (1,1) of \texttt{PartyID}\item \texttt{provides}: (0,*) of \texttt{SupplierItem}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{SupplyChainRole}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Role} \newline
+\textbf{Direct Subclasses:} \texttt{SecondaryCarrier}, \texttt{CustomsAuthority}, \texttt{WarehouseRep}, \texttt{OceanCarrier }, \texttt{PortAuthority}, \texttt{CustomsBroker}, \texttt{FreightForwarder}, \texttt{3PL}, \texttt{ProofOfVanningParty}, \texttt{VanningParty}, \texttt{Customer}, \texttt{Supplier}, \texttt{ShipToParty}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{VanningParty}}} \newline
+\textbf{Definition:} The party that stuffs the Container, or otherwise assigns the Load to conveyance equipment. \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{creates}: (0,*) of \texttt{Load}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{WarehouseRep}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{SupplyChainRole} \newline
+\textbf{Direct Subclasses:} \texttt{Deconsolidator}, \texttt{Consolidator}
+ \newline
+\section{Package \texttt{Supply Chain Data Types}}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Abstract Class \texttt{Charge}}}  \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Subclasses:} \texttt{Tax}, \texttt{Fee}, \texttt{Duty}
+ \newline\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Duty}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Charge} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Fee}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Charge} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{PackingQuantity}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Quantity} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Quantity}}} \newline
+\textbf{Definition:} A quantity, which may be contextualized as one of its subtypes following the UN/CEFACT Rec 20 notion of 'Field of Application' See UN/CEFACT Rec 20 Rev4, 2006, or a TariffQuantity (not from Rec 20). \newline
+\textbf{Direct Subclasses:} \texttt{SalesQuantity}, \texttt{PackingQuantity}, \texttt{TransportQuantity}, \texttt{TariffQuantity}
+ \newline\textbf{Properties:} 
+
+\begin{itemize}
+\item \texttt{units}: (1,1) of \texttt{UnitsOfMeasure}\item \texttt{magnitude}: (1,1) of \texttt{Real Number}\end{itemize}
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{SalesQuantity}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Quantity} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{TariffQuantity}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Quantity} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{Tax}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Charge} \newline
+\rule{165mm}{1pt} \newline
+\textbf{\large{Class \texttt{TransportQuantity}}} \newline
+\textbf{Definition:}  \newline
+\textbf{Direct Superclasses:} \texttt{Quantity} \newline
+\end{document}

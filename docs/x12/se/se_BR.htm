@@ -1,0 +1,77 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BR </font><font size=+1>Beginning Segment for Material Management</font><blockquote>To indicate the beginning of a material management transaction and transmit identifying numbers and dates</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/511.htm">511</a></font></td><td width=30><font size=-1><a href="../ts/517.htm">517</a></font></td><td width=30><font size=-1><a href="../ts/527.htm">527</a></font></td><td width=30><font size=-1><a href="../ts/536.htm">536</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/353.htm"> 353</a></td>
+<td width=300><a href="../de/353.htm">Transaction Set Purpose Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/640.htm"> 640</a></td>
+<td width=300><a href="../de/640.htm">Transaction Type Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+<tr><td>05</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+<tr><td>09</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O/Z</td><td>TM</td><td>4/8</td></tr>
+<tr><td>10</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>11</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0504 - If BR05 is present, then BR04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either BR07 or BR08 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>P1011 - If either BR10 or BR11 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>BR03 is the date of the transaction set preparation.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>BR09 is the time of the transaction set preparation</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,403 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  CALINF Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : CALINF
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 4
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+                    Vessel call information message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Vessel call
+       information message (CALINF) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       Notice from a liner agent to a stevedore providing information
+       concerning the expected arrival of a vessel and the expected
+       cargo operations.
+       
+       This message is part of a total set of container-related
+       messages. These messages serve to facilitate the intermodal
+       handling of containers by streamlining the information
+       exchange.
+       The business scenario for the container messages is clarified
+       in a separate document, called: 'Guide to the scenario of
+       EDIFACT container messages'.
+
+1.2    Field of application
+
+       The Vessel call information message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       In the context of the 'Guide to the scenario of EDIFACT
+       container messages' (as referred to at the start of section 1)
+       the following guidelines, rules and functionality apply to this
+       Vessel call information message:
+       
+       *   A message will contain information on only one means of
+       transport/conveyance.
+       
+       *   Separate messages (Vessel call information message and
+       Vessel departure message) will be used for the means of
+       transport in order to cater for opening and closing of the
+       information exchange related to that means of transport.
+       Updates for these messages may be sent.
+       
+       *  The message contents can be uniquely identified by a
+       combination of the following message level data elements for
+       the Container Logistics scenario:
+       -  Voyage number or indication of sea transport (TDT and/or
+       RFF)
+       -  Vessel radio call sign (TDT)
+       -  Shipping line (TDT)
+       
+       *  Both the expected date and/or time of arrival and the
+       expected date and/or time of departure of the vessel can be
+       given.
+       
+       *  For planning purposes, information on the expected handling
+       of containers as well as on certain goods item descriptions can
+       be completed.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "calinf_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Vessel call information message
+       is CALINF.
+
+       Note: Vessel call information messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 CALINF
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "calinf_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit identifying number.
+
+<A NAME = "0030"></A><A HREF = "calinf_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate a date and/or time applying to the whole
+       message, such as date and time of document or message issue.
+
+
+<A NAME = "0040"></A><A HREF = "calinf_c.htm#0040_X">0040</A>   Segment group 1:  FTX-MEA-EQN
+       A group of segments to specify free format supplementary
+       information and to describe totals to be loaded and/or
+       discharged for certain general goods descriptions.
+
+<A NAME = "0050"></A><A HREF = "calinf_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify free format supplementary information
+          and to specify the type of cargo by a general goods
+          description, such as:
+          -   Change information
+          -   Additional instructions
+          -   Description of goods - general description.
+
+<A NAME = "0060"></A><A HREF = "calinf_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify total measurements, other than
+          dimensions, applicable to the specified general description
+          of goods, such as:
+          -   Gross measurement or cube
+          -   Gross weight.
+
+<A NAME = "0070"></A><A HREF = "calinf_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of units relating to the
+          specified general description of goods.
+
+
+<A NAME = "0080"></A><A HREF = "calinf_c.htm#0080_X">0080</A>   Segment group 2:  RFF-DTM
+       A group of segments to specify a reference relating to the
+       whole message, and its date and/or time.
+
+<A NAME = "0090"></A><A HREF = "calinf_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to provide a reference relating to the whole
+          message, such as:
+          -   reference to previous message.
+
+<A NAME = "0100"></A><A HREF = "calinf_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and/or time related to the
+          reference.
+
+
+<A NAME = "0110"></A><A HREF = "calinf_c.htm#0110_X">0110</A>   Segment group 3:  NAD-SG4
+       A group of segments to identify a party and related contacts.
+
+<A NAME = "0120"></A><A HREF = "calinf_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a name and address of a party, such
+          as: 
+          -   message sender 
+          -   message recipient 
+          -   ordering customer/principal 
+          -   ordering customer agent
+
+
+<A NAME = "0130"></A><A HREF = "calinf_c.htm#0130_X">0130</A>      Segment group 4:  CTA-COM
+          A group of segments to identify a contact and its
+          communications related to the party.
+
+<A NAME = "0140"></A><A HREF = "calinf_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department for the
+             party, such as: 
+             -   information contact
+
+<A NAME = "0150"></A><A HREF = "calinf_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom information should be directed.
+
+
+<A NAME = "0160"></A><A HREF = "calinf_c.htm#0160_X">0160</A>   Segment group 5:  TDT-DTM-RFF-SG6-DIM-FTX
+       A group of segments to specify details for the arriving means
+       of transport.
+
+<A NAME = "0170"></A><A HREF = "calinf_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to identify the transport details of the arriving
+          vessel, such as voyage number or indication of sea transport
+          for the arriving means of transport at arrival (so, the
+          discharge voyage number).
+
+<A NAME = "0180"></A><A HREF = "calinf_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to identify a date and time related to the arrival
+          and departure of the means of transport, such as estimated
+          date and time of arrival and departure.
+
+<A NAME = "0190"></A><A HREF = "calinf_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to identify a relevant reference number, such as: 
+          -   Customs declaration number 
+          -   shipping line reference
+          -   Voyage number or indication of sea transport for
+          arriving means of transport at departure (so, the loading
+          voyage number).
+
+
+<A NAME = "0200"></A><A HREF = "calinf_c.htm#0200_X">0200</A>      Segment group 6:  LOC-DTM
+          A group of segments to identify locations related to the
+          transport details.
+
+<A NAME = "0210"></A><A HREF = "calinf_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify locations related to the transport
+             details, such as: 
+             -   previous port of call 
+             -   next port of call 
+             -   place/port of discharge
+             -   place of berth
+             -   destination sailing area
+
+<A NAME = "0220"></A><A HREF = "calinf_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify date(s) and time(s) related to a
+             location.
+
+<A NAME = "0230"></A><A HREF = "calinf_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify dimensions related to the arriving
+          means of transport:
+             -  Water displacement dimensions (width and/or length
+          and/or draught of vessel).
+
+<A NAME = "0240"></A><A HREF = "calinf_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide supplementary information related to
+          the means of transport, such as: 
+          -   additional remarks related to the transport 
+          -   remarks
+
+
+<A NAME = "0250"></A><A HREF = "calinf_c.htm#0250_X">0250</A>   Segment group 7:  QTY-FTX
+       A group of segments to specify total numbers.
+
+<A NAME = "0260"></A><A HREF = "calinf_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to specify the planned number of operations on
+          equipment for the arriving vessel.
+
+<A NAME = "0270"></A><A HREF = "calinf_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide supplementary information related to
+          the planned number of operations on equipment.
+
+<A NAME = "0280"></A><A HREF = "calinf_c.htm#0280_X">0280</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "calinf_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "calinf_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "calinf_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+
+<A NAME = "0040_X"></A><A HREF = "calinf_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0050_X"></A><A HREF = "calinf_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 M   1           |
+<A NAME = "0060_X"></A><A HREF = "calinf_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0070_X"></A><A HREF = "calinf_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1-----------+
+
+<A NAME = "0080_X"></A><A HREF = "calinf_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   9-----------+
+<A NAME = "0090_X"></A><A HREF = "calinf_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0100_X"></A><A HREF = "calinf_c.htm#0100">0100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0110_X"></A><A HREF = "calinf_c.htm#0110">0110</A>       ----- Segment group 3  ------------------ M   9-----------+
+<A NAME = "0120_X"></A><A HREF = "calinf_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0130_X"></A><A HREF = "calinf_c.htm#0130">0130</A>       ----- Segment group 4  ------------------ C   9----------+|
+<A NAME = "0140_X"></A><A HREF = "calinf_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0150_X"></A><A HREF = "calinf_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0160_X"></A><A HREF = "calinf_c.htm#0160">0160</A>       ----- Segment group 5  ------------------ M   1-----------+
+<A NAME = "0170_X"></A><A HREF = "calinf_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0180_X"></A><A HREF = "calinf_c.htm#0180">0180</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0190_X"></A><A HREF = "calinf_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0200_X"></A><A HREF = "calinf_c.htm#0200">0200</A>       ----- Segment group 6  ------------------ M   9----------+|
+<A NAME = "0210_X"></A><A HREF = "calinf_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0220_X"></A><A HREF = "calinf_c.htm#0220">0220</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+<A NAME = "0230_X"></A><A HREF = "calinf_c.htm#0230">0230</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   1           |
+<A NAME = "0240_X"></A><A HREF = "calinf_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9-----------+
+
+<A NAME = "0250_X"></A><A HREF = "calinf_c.htm#0250">0250</A>       ----- Segment group 7  ------------------ C   9-----------+
+<A NAME = "0260_X"></A><A HREF = "calinf_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1           |
+<A NAME = "0270_X"></A><A HREF = "calinf_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+<A NAME = "0280_X"></A><A HREF = "calinf_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

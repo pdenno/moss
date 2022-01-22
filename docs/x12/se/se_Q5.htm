@@ -1,0 +1,120 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>Q5 </font><font size=+1>Status Details</font><blockquote>To specify the status of the shipment in terms of dates, time, reference numbers, and location</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/322.htm">322</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/157.htm"> 157</a></td>
+<td width=300><a href="../de/157.htm">Shipment Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>X/Z</td><td>TM</td><td>4/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/623.htm"> 623</a></td>
+<td width=300><a href="../de/623.htm">Time Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/641.htm"> 641</a></td>
+<td width=300><a href="../de/641.htm">Status Reason Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/3</td></tr>
+<tr><td>09</td>
+<td><a href="../de/206.htm"> 206</a></td>
+<td width=300><a href="../de/206.htm">Equipment Initial</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/4</td></tr>
+<tr><td>10</td>
+<td><a href="../de/207.htm"> 207</a></td>
+<td width=300><a href="../de/207.htm">Equipment Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/15</td></tr>
+<tr><td>11</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>12</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1280.htm">1280</a></td>
+<td width=300><a href="../de/1280.htm">Direction Identifier Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>15</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+<tr><td>16</td>
+<td><a href="../de/1280.htm">1280</a></td>
+<td width=300><a href="../de/1280.htm">Direction Identifier Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>17</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>18</td>
+<td><a href="../de/108.htm"> 108</a></td>
+<td width=300><a href="../de/108.htm">Pickup or Delivery Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either Q503 or Q504 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0706 - If Q507 is present, then Q506 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either Q511 or Q512 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>C1312 - If Q513 is present, then Q512 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>P1415 - If either Q514 or Q515 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>C1615 - If Q516 is present, then Q515 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>Q502 is the date of the status reported in Q501.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>Q503 is the time of the status reported in Q501.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>Q513 is the direction (north or south) of the equator for the latitude given in Q512.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>If Q513 is not used, north is assumed.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>If Q516 is not used, west is assumed.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>Q516 is the direction (east or west) of the Greenwich Meridian for the longitude given in Q515.</font></td></tr>
+<tr><td valign=top><font size=-2>17</font></td><td><font size=-2>Q517 is the percent of the capacity of the trailer utilized as identified in Q510.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

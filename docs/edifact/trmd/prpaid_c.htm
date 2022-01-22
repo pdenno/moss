@@ -1,0 +1,438 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  PRPAID Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : PRPAID
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG8 Insurance
+
+
+
+                               CONTENTS
+
+                  Insurance premium payment message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Insurance
+       premium payment message (PRPAID) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Insurance Premium Payment message is used by communicating
+       parties to notify the recipient about premium or claim amounts
+       to be collected, evaluated, paid, not paid or partly paid,
+       either individually or in series via bordereau or statements.
+       
+       The message may be exchanged between insurers or between
+       insurers and insurance intermediaries.
+
+1.2    Field of application
+
+       The Insurance premium payment message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+       
+       The Insurance Premium Payment message is applicable for both
+       national and international insurance.
+
+1.3    Principles
+
+       - The Insurance Premium Payment Message refers to insurance
+       premium or claim amounts.
+       
+       - The Insurance Premium Payment Message covers all types of
+       premium collection or claim settlement.
+       
+       - The Insurance Premium Payment Message can be used for:
+       
+       a. premium bordereau
+       
+       b. claims bordereau
+       
+       c. statement
+        
+       d. response to statement
+       
+       e. response to Insurance Premium message.
+       
+       - The Insurance Premium Payment message is not a fund transfer
+       message.
+       
+       - The Insurance Premium Payment message structure is as
+       follows: 
+       
+       a. general information valid for the whole message
+        
+       b. information about the involved parties
+        
+       c. information about paid, partly paid or not paid insurance
+       premiums or claim amounts
+        
+       d. total amounts valid for the whole message.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "prpaid_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Insurance premium payment message
+       is PRPAID.
+
+       Note: Insurance premium payment messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 PRPAID
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "prpaid_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for specifying message name and function.
+
+<A NAME = "0030"></A><A HREF = "prpaid_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment containing the indication of the type of the
+       Insurance Premium Payment message.
+
+<A NAME = "0040"></A><A HREF = "prpaid_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment containing identifying numbers of the Insurance
+       Premium Payment message or of the statement or the bordereau.
+
+<A NAME = "0050"></A><A HREF = "prpaid_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying dates related to the Insurance Premium
+       Payment message or to the statement or the bordereau.
+
+<A NAME = "0060"></A><A HREF = "prpaid_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+       The main class of business for premiums or claims within the
+       message.
+
+
+<A NAME = "0070"></A><A HREF = "prpaid_c.htm#0070_X">0070</A>   Segment group 1:  NAD-CTA-COM-RFF
+       A group of segments providing identification, names and
+       addresses, contacts and references of the parties involved in
+       the exchange of the message.
+
+<A NAME = "0080"></A><A HREF = "prpaid_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment for identifying either by names and addresses, or
+          by codes, the parties and their function in the exchange of
+          the Insurance Premium Payment message.
+
+<A NAME = "0090"></A><A HREF = "prpaid_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment giving additional contact information of the party
+          specified in the NAD segment.
+
+<A NAME = "0100"></A><A HREF = "prpaid_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment specifying the communication channel and number
+          for the contact specified in the CTA.
+
+<A NAME = "0110"></A><A HREF = "prpaid_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for additional identifying references of the party
+          specified in the NAD.
+
+
+<A NAME = "0120"></A><A HREF = "prpaid_c.htm#0120_X">0120</A>   Segment group 2:  DOC-SG3-DTM-NAD-SG4-RFF-SG5-SG6-CUX
+       A group of segments providing detailed information concerning
+       individual insurance premiums.
+
+<A NAME = "0130"></A><A HREF = "prpaid_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment providing a unique identification of an Insurance
+          Premium message or a statement line.
+
+
+<A NAME = "0140"></A><A HREF = "prpaid_c.htm#0140_X">0140</A>      Segment group 3:  GEI-FTX
+          A group of segments providing the paid/partly paid/not paid
+          indicator and the reason for partly or non payment.
+
+<A NAME = "0150"></A><A HREF = "prpaid_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment providing the paid/partly paid/not paid
+             indicator.
+
+<A NAME = "0160"></A><A HREF = "prpaid_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment providing the reason for partly or non payment.
+
+<A NAME = "0170"></A><A HREF = "prpaid_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying dates related to the insurance premium.
+
+<A NAME = "0180"></A><A HREF = "prpaid_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment specifying the policy holder or the insured.
+
+
+<A NAME = "0190"></A><A HREF = "prpaid_c.htm#0190_X">0190</A>      Segment group 4:  MOA-DTM-PCD
+          A group of segments providing total amounts of an Insurance
+          Premium message or of a statement line. These amounts are
+          detailed amounts for the bordereau or for the statement.
+
+<A NAME = "0200"></A><A HREF = "prpaid_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying premiums, taxes, fees, commissions
+             and other amounts coming from the Insurance Premium
+             message or from the statement line.
+
+<A NAME = "0210"></A><A HREF = "prpaid_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying dates related to the insurance
+             premium.
+
+<A NAME = "0220"></A><A HREF = "prpaid_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment specifying the commission rate for commission
+             amounts.
+
+<A NAME = "0230"></A><A HREF = "prpaid_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment specifying references to documents to which the
+          insurance premium relates.
+
+
+<A NAME = "0240"></A><A HREF = "prpaid_c.htm#0240_X">0240</A>      Segment group 5:  ICD-MOA-RFF-PCD
+          To specify the covers that apply to the bordereau line.
+
+<A NAME = "0250"></A><A HREF = "prpaid_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+             A segment specifying the main class of business of the
+             insurance premium.
+
+<A NAME = "0260"></A><A HREF = "prpaid_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             To specify the monetary amount associated with the cover
+             such as claim amounts.
+
+<A NAME = "0270"></A><A HREF = "prpaid_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to specify references for the cover.
+
+<A NAME = "0280"></A><A HREF = "prpaid_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             To specify the percentage of co-insurance for the cover.
+
+
+<A NAME = "0290"></A><A HREF = "prpaid_c.htm#0290_X">0290</A>      Segment group 6:  ATT-PCD
+          A group of segments providing details about the collection
+          of the insurance premium.
+
+<A NAME = "0300"></A><A HREF = "prpaid_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment providing the type of insurance premium, the
+             collection details and the co-insurance information.
+
+<A NAME = "0310"></A><A HREF = "prpaid_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment specifying the percentage of the total premium
+             of a co-insurance contract, covered by this insurance
+             premium.
+
+<A NAME = "0320"></A><A HREF = "prpaid_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment specifying currencies and relevant details for the
+          rate of exchange.
+
+<A NAME = "0330"></A><A HREF = "prpaid_c.htm#0330_X">0330</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A mandatory service segment to be placed before the first user
+       segment in the summary section to avoid segment collision.
+
+
+<A NAME = "0340"></A><A HREF = "prpaid_c.htm#0340_X">0340</A>   Segment group 7:  MOA-GEI-DTM-RFF-ATT-ICD-CUX
+       A group of segments providing total amounts of the bordereau or
+       of the statement.
+
+<A NAME = "0350"></A><A HREF = "prpaid_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying total amounts.
+
+<A NAME = "0360"></A><A HREF = "prpaid_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment specifying the totalization criterion paid/partly
+          paid/not paid.
+
+<A NAME = "0370"></A><A HREF = "prpaid_c.htm#0370_X">0370</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the totalization criterion expressed by
+          a date.
+
+<A NAME = "0380"></A><A HREF = "prpaid_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment specifying a policy number as totalisation
+          criterion.
+
+<A NAME = "0390"></A><A HREF = "prpaid_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment specifying the type of premium and/or collection
+          specifications as totalization criterion.
+
+<A NAME = "0400"></A><A HREF = "prpaid_c.htm#0400_X">0400</A>      <A HREF = "../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+          A segment specifying the type of insurance as totalization
+          criterion.
+
+<A NAME = "0410"></A><A HREF = "prpaid_c.htm#0410_X">0410</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment specifying the currency as a totalization
+          criterion.
+
+<A NAME = "0420"></A><A HREF = "prpaid_c.htm#0420_X">0420</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "prpaid_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "prpaid_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      C   1     
+<A NAME = "0030_X"></A><A HREF = "prpaid_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1     
+<A NAME = "0040_X"></A><A HREF = "prpaid_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   9     
+<A NAME = "0050_X"></A><A HREF = "prpaid_c.htm#0050">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0060_X"></A><A HREF = "prpaid_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description               C   1     
+
+<A NAME = "0070_X"></A><A HREF = "prpaid_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0080_X"></A><A HREF = "prpaid_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0090_X"></A><A HREF = "prpaid_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0100_X"></A><A HREF = "prpaid_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   3           |
+<A NAME = "0110_X"></A><A HREF = "prpaid_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-----------+
+
+<A NAME = "0120_X"></A><A HREF = "prpaid_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ C   9999--------+
+<A NAME = "0130_X"></A><A HREF = "prpaid_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+                                                                     |
+<A NAME = "0140_X"></A><A HREF = "prpaid_c.htm#0140">0140</A>       ----- Segment group 3  ------------------ C   1----------+|
+<A NAME = "0150_X"></A><A HREF = "prpaid_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0160_X"></A><A HREF = "prpaid_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1----------+|
+<A NAME = "0170_X"></A><A HREF = "prpaid_c.htm#0170">0170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0180_X"></A><A HREF = "prpaid_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9           |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "prpaid_c.htm#0190">0190</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0200_X"></A><A HREF = "prpaid_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1          ||
+<A NAME = "0210_X"></A><A HREF = "prpaid_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0220_X"></A><A HREF = "prpaid_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1----------+|
+<A NAME = "0230_X"></A><A HREF = "prpaid_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   9           |
+                                                                     |
+<A NAME = "0240_X"></A><A HREF = "prpaid_c.htm#0240">0240</A>       ----- Segment group 5  ------------------ C   99---------+|
+<A NAME = "0250_X"></A><A HREF = "prpaid_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1          ||
+<A NAME = "0260_X"></A><A HREF = "prpaid_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   99         ||
+<A NAME = "0270_X"></A><A HREF = "prpaid_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0280_X"></A><A HREF = "prpaid_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1----------+|
+                                                                     |
+<A NAME = "0290_X"></A><A HREF = "prpaid_c.htm#0290">0290</A>       ----- Segment group 6  ------------------ C   9----------+|
+<A NAME = "0300_X"></A><A HREF = "prpaid_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1          ||
+<A NAME = "0310_X"></A><A HREF = "prpaid_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1----------+|
+<A NAME = "0320_X"></A><A HREF = "prpaid_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1-----------+
+<A NAME = "0330_X"></A><A HREF = "prpaid_c.htm#0330">0330</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0340_X"></A><A HREF = "prpaid_c.htm#0340">0340</A>       ----- Segment group 7  ------------------ C   99----------+
+<A NAME = "0350_X"></A><A HREF = "prpaid_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1           |
+<A NAME = "0360_X"></A><A HREF = "prpaid_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1           |
+<A NAME = "0370_X"></A><A HREF = "prpaid_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME = "0380_X"></A><A HREF = "prpaid_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1           |
+<A NAME = "0390_X"></A><A HREF = "prpaid_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   1           |
+<A NAME = "0400_X"></A><A HREF = "prpaid_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description               C   1           |
+<A NAME = "0410_X"></A><A HREF = "prpaid_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1-----------+
+<A NAME = "0420_X"></A><A HREF = "prpaid_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

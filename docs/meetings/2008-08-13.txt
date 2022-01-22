@@ -1,0 +1,111 @@
+
+We review with Tarek, Mike, Me. 
+
+
+[Annotation on my note to Ali]
+
+FORGET THIS ... We are talking TAREK's message, not ALI's .
+
+GM is all FCA and DDP. ... 10,000 suppliers, but it doesn't sound
+like they really stick with FCA....In certain lanes the ocean carrier
+might be contracted to do the movement to the port. 
+
+FCL provisional booking would provide a booking confirmation number ???
+
+Mike talks about a "supplier profile" that is used by GM's material manager
+in the exporting country to know how to deal with the supplier (what options
+exist, who does what). 
+
+In DELJIT: identify Seller, manufacturer, supplier, ship-from party. 
+
+We decide to remove supplier because it is used (in UBL for example) as
+a general term including seller, manufacturer and ship-from party.
+
+Similar:  Buyer, UC, Consignee = Ship-to, Customer ...can go ????
+
+(UC might be someone who has a financial )
+
+;;;==================================
+;;; PM --- after, with Ali,
+;;;==================================
+
+ToDo: Ask Mike where Material Manager fits in. 
+
+> Hey Mike, Peter:
+>
+> Some outstanding technical notes on the data matrix:
+>
+>    - The use of Country of Destination and Country of Origin under
+> the Item Handling segment and outside of it. Any difference between
+> the two?
+
+I'm not sure I follow. One is origin on is destination. The mapping 
+appears uniform, with only the code differing. 
+
+[Mike notes two "country of origin" - item level = manufacturer, 
+ shipment level is shipper location.]
+
+
+> - The use of TransportChargesMethodOfPaymentCode both in 
+> TDT and CPI segment. It's the same value in both.
+
+Did you mean TOD, not TDT? I don't see charges info in TDT (though 
+there is a lot of fields, I might have missed it).
+
+I see that we used the TOD in the PoC Exercise 1 messages. The TOD is 
+in all of the ocean messages. I'd say we should be using that. Mike, 
+do you concur? 
+
+[ We are going to leave it here. We can't change the ocean messages in this regard
+  since we have examples and solid. The other is in the 
+
+>    - The use of ABR and EX for export reference
+
+I see we used EX everywhere but the DESADV. 
+
+ABR = Reference number of the clearance instructions given by the 
+consignor through different means.
+
+EX = Reference number assigned by issuing authority to an Export 
+License.
+
+Mike, do these mean the same thing to you? What do you suppose is 
+intended by "different means" ?  
+
+[Yes they are different. They are differentiated in the Pilot. 
+VERIFY THIS]
+
+
+>    - The use of SRN and CU for transport reference
+
+Mike this (Transport Reference Function Code) is a RFF.1153.  We used 
+SRN in the DESADV, and CU everywhere else. 
+
+CU = "Reference number assigned by the consignor to a particular 
+consignment for his own purposes or for those of the consignee.
+
+SRN = Reference number assigned to a shipment"
+
+It seems to me that the definition of SRN is too broad. It could cover 
+the SID too, But I vaguely recall discussing this before. Mike, can 
+we switch the DESADV to CU?
+
+>    - Using UC for UltimateConsigneeReference; any reason why you
+> called it consignee? Because the code UC stands for ultimate
+> customer
+
+Mike has said that CBP has been wrestling with the definition of 
+ultimate consignee for 30 years. Though I suppose that "ultimate 
+customer" might mean the same thing, or be equally ambiguous. Mike 
+any thoughts?
+
+
+> This from my side in addition to Tarek's conceptual notes are the
+> main issues.
+
+OK. 
+
+> Attached is the sample 204 document I created to test 
+> my maps.
+
+

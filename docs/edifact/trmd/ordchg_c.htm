@@ -1,0 +1,1786 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  ORDCHG Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : ORDCHG
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 14
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                Purchase order change request message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Purchase
+       order change request message (ORDCHG) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message from the buyer to the seller, specifying details of
+       the buyer's request to change a purchase order.
+
+1.2    Field of application
+
+       The Purchase order change request message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       A buyer may request to change, or eventually cancel one or more
+       goods items or services.
+       
+       A purchase order change request may refer to goods items or
+       services related to one or more delivery schedules, call-offs,
+       etc.
+       
+       A purchase order change request for cross-border transactions
+       may contain additional information for customs and/or
+       statistical purposes.
+       
+       A purchase order change request may contain details for
+       transport and destination as well as delivery patterns.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       For guidance, the following principles serve to remove
+       ambiguity in the application of an EDI Purchase Order Change.
+       
+       All specified dates/times should be in the format
+       'ccyymmdd'/'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format. Periods should be specified as whole
+       numbers representing the required period as indicated in the
+       format qualifier (weeks, months, etc.).
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "ordchg_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Purchase order change request
+       message is ORDCHG.
+
+       Note: Purchase order change request messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 ORDCHG
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "ordchg_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the order
+       change by means of its number and when necessary its function.
+       
+       If an Order is to be cancelled, use of Message Function Code
+       (D/E: 1225) '1' indicates that the transmitted message requests
+       a complete cancellation of a referenced Purchase Order. All
+       data is to be cancelled.
+       
+       If an Order is to be changed, use of Message function code '4'
+       indicates that the transmitted message requests specified
+       changes of the referred Purchase Order.
+       
+       If an Order is to be replaced, use of Message Function Code '5'
+       indicates that the transmitted message effects a complete
+       replacement of the referenced Purchase Order. All data are to
+       be replaced in their entirety by that in the current message.
+       
+       If an Order response with changes is to be confirmed, use of
+       Message Function Code '6' indicates the confirmation by the
+       buyer of amendments proposed by the seller.
+       
+       If an Order is to be duplicated, use of Message Function Code
+       '7' indicates that the transmitted message is an exact
+       duplication of a previous Purchase Order Change Request.
+       
+       If an order is to be cancelled and to be re-issued, use of
+       Message Function Code '17' indicates that the transmitted
+       message effects a complete cancellation of the referenced
+       Purchase Order, and that a Purchase Order will be issued.
+       
+       If only the heading section of an order is to be replaced, use
+       of Message Function Code '20' indicates that the transmitted
+       message effects changes in Heading Section data only. The
+       complete Heading Section data is transmitted to replace all
+       data previously sent. Detail and Summary Section data remain
+       unchanged.
+       
+       If only item detail and summary is to be replaced, use of
+       Message Function Code '21' indicates that the transmitted
+       message effects changes in Detail Section data, and may affect
+       Summary data. Heading Section data remains unchanged.
+       
+       To indicate the last and final release of an order, use Message
+       Function Code '22'.
+       
+       If an order is to be placed on hold, use of Message Function
+       Code '23' indicates that the processing against the referenced
+       purchase order has been suspended until further release
+       information. An order placed on hold is subsequently released
+       by Message Function Code 'XX'.
+       
+       If an Order is to be accepted without amendment, use of Message
+       Function Code '29' indicates that the buyer accepts the
+       reference message without amendments.
+       
+       If an order is to be Changed in detail section, use of Message
+       Function Code '36' indicates that the transmitted message
+       requests specified changes in data in the Detail section.
+       Changes are indicated at the line item level.
+
+<A NAME = "0030"></A><A HREF = "ordchg_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole order or order change message. The segment
+       must be specified at least once to identify the order change
+       date.
+       
+       Examples of the use of this DTM segment are: Lead times that
+       apply to the whole of the order and, if no schedule is to be
+       specified, the delivery date.
+       
+       The Date/time/period segment within other Segment group should
+       be used whenever the date/time/period requires to be logically
+       related to another specified data item. e.g. schedule dates are
+       specified within Segment group 50.
+
+<A NAME = "0040"></A><A HREF = "ordchg_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+       A segment changing conditions of payment, guarantee and method
+       of payment for the whole order. An example of the use of this
+       segment is to specify that a documentary credit will be used.
+
+<A NAME = "0050"></A><A HREF = "ordchg_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+       A segment indicating special conditions related to the total
+       order change owing to origin, customs preference, or other
+       commercial factors.
+
+<A NAME = "0060"></A><A HREF = "ordchg_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+       A segment providing a description common to all line items of
+       the order change.
+
+<A NAME = "0070"></A><A HREF = "ordchg_c.htm#0070_X">0070</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used when additional information is needed but cannot be
+       accommodated within other segments. In computer to computer
+       exchanges such text will normally require the receiver to
+       process this segment manually.
+
+<A NAME = "0080"></A><A HREF = "ordchg_c.htm#0080_X">0080</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+       A segment providing related identification numbers common to
+       all line items.
+
+
+<A NAME = "0090"></A><A HREF = "ordchg_c.htm#0090_X">0090</A>   Segment group 1:  RFF-DTM
+       A group of segments for giving references and where necessary,
+       their dates, relating to the whole message, e.g. contract
+       number, import/export license number, reservation number.
+
+<A NAME = "0100"></A><A HREF = "ordchg_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number and where
+          appropriate a line number within that document.
+
+<A NAME = "0110"></A><A HREF = "ordchg_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time related to the reference.
+
+
+<A NAME = "0120"></A><A HREF = "ordchg_c.htm#0120_X">0120</A>   Segment group 2:  AJT-FTX
+       A segment group to give information about adjustments.
+
+<A NAME = "0130"></A><A HREF = "ordchg_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+          A segment giving adjustment details.
+
+<A NAME = "0140"></A><A HREF = "ordchg_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment giving additional information on the adjustment.
+
+
+<A NAME = "0150"></A><A HREF = "ordchg_c.htm#0150_X">0150</A>   Segment group 3:  NAD-LOC-FII-SG4-SG5-SG6
+       A group of segments identifying the parties with associated
+       information.
+
+<A NAME = "0160"></A><A HREF = "ordchg_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying names and addresses of the parties, in
+          coded or clear form, and their functions relevant to the
+          order change. Identification of the seller and buyer parties
+          is mandatory for the order change message.
+          
+          It is recommended that where possible only the coded form of
+          the party ID should be specified. i.e. The Buyer and Seller
+          are known to each other, and only the coded format is
+          required. Consignee or Delivery addresses may vary and would
+          have to be completely specified, preferably in structured
+          format.
+
+<A NAME = "0170"></A><A HREF = "ordchg_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific locations of the party
+          specified in the NAD segment e.g. internal site/building
+          number.
+
+<A NAME = "0180"></A><A HREF = "ordchg_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment identifying the financial institution (e.g. bank)
+          and relevant account numbers for the seller, buyer and where
+          necessary other parties. e.g. the buyer may provide a choice
+          of financial institutions for direct debit purposes.
+
+
+<A NAME = "0190"></A><A HREF = "ordchg_c.htm#0190_X">0190</A>      Segment group 4:  RFF-DTM
+          A group of segments giving references only relevant to the
+          specified party rather than the whole order change.
+
+<A NAME = "0200"></A><A HREF = "ordchg_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the reference by its number and
+             where appropriate a line number within a document.
+
+<A NAME = "0210"></A><A HREF = "ordchg_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and/or time related to the
+             reference.
+
+
+<A NAME = "0220"></A><A HREF = "ordchg_c.htm#0220_X">0220</A>      Segment group 5:  DOC-DTM
+          A group of segments identifying documentary requirements.
+
+<A NAME = "0230"></A><A HREF = "ordchg_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment identifying and providing information relating
+             to the documents required by the party specified in the
+             NAD segment. For example, the party may require a
+             Certificate of Analysis.
+
+<A NAME = "0240"></A><A HREF = "ordchg_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and/or time of the
+             document.
+
+
+<A NAME = "0250"></A><A HREF = "ordchg_c.htm#0250_X">0250</A>      Segment group 6:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the NAD
+          segment.
+
+<A NAME = "0260"></A><A HREF = "ordchg_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department, and their
+             function, to whom communications should be directed.
+
+<A NAME = "0270"></A><A HREF = "ordchg_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment.
+
+
+<A NAME = "0280"></A><A HREF = "ordchg_c.htm#0280_X">0280</A>   Segment group 7:  TAX-MOA-LOC
+       A group of segments specifying tax related information, and
+       when necessary, the location(s) to which that tax information
+       relates.
+
+<A NAME = "0290"></A><A HREF = "ordchg_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+          A segment specifying a tax type, category and rate, or
+          exemption, relating to the whole order change e.g. Value
+          Added Tax at the standard rate is applicable for all items.
+
+<A NAME = "0300"></A><A HREF = "ordchg_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying the amount for the identified
+          duty/tax/fee.
+
+<A NAME = "0310"></A><A HREF = "ordchg_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment indicating the location to which the tax or
+          exemption specified in the TAX segment applies, e.g. city or
+          state or country.
+
+
+<A NAME = "0320"></A><A HREF = "ordchg_c.htm#0320_X">0320</A>   Segment group 8:  CUX-PCD-DTM
+       A group of segments specifying the currencies and related
+       dates/periods valid for the whole order change. Currency data
+       may be omitted in national applications but will be required
+       for international transactions.
+
+<A NAME = "0330"></A><A HREF = "ordchg_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the currencies required in the order
+          change, e.g. the order currency. A rate of exchange may be
+          given to convert a reference currency into a target
+          currency.
+
+<A NAME = "0340"></A><A HREF = "ordchg_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment specifying the fluctuation beyond those limits
+          will allow one or either party to re-negotiate prices.
+
+<A NAME = "0350"></A><A HREF = "ordchg_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time/period related to the
+          rate of exchange.
+
+
+<A NAME = "0360"></A><A HREF = "ordchg_c.htm#0360_X">0360</A>   Segment group 9:  PYT-DTM-PCD-SG10
+       A group of segments specifying the terms of payment applicable
+       for the whole order change.
+
+<A NAME = "0370"></A><A HREF = "ordchg_c.htm#0370_X">0370</A>      <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+          A segment identifying the payment terms and date/time basis.
+
+<A NAME = "0380"></A><A HREF = "ordchg_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment giving the specific date/time/period, if needed,
+          of any payments, discounts, instalments etc.
+
+<A NAME = "0390"></A><A HREF = "ordchg_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment specifying the discount, interest, penalty as well
+          as instalment percentage.
+
+
+<A NAME = "0400"></A><A HREF = "ordchg_c.htm#0400_X">0400</A>      Segment group 10: MOA-GIR-RJL
+          A group of segments identifying accounting classification
+          reference number data and related monetary amounts at the
+          header level.
+
+<A NAME = "0410"></A><A HREF = "ordchg_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying the amount associated with the
+             specified accounting classification reference number data
+             and payment information.
+
+<A NAME = "0420"></A><A HREF = "ordchg_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+             A segment providing related accounting classification
+             reference number data.
+
+<A NAME = "0430"></A><A HREF = "ordchg_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdrjl.htm">RJL</A>, Accounting journal identification
+             A segment identifying the components of an account.
+
+
+<A NAME = "0440"></A><A HREF = "ordchg_c.htm#0440_X">0440</A>   Segment group 11: TDT-SG12
+       A group of segments identifying the mode and means of
+       transport, location and relevant dates and times for
+       transportation, relating to the whole order change.
+
+<A NAME = "0450"></A><A HREF = "ordchg_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment specifying the mode, means and identification of
+          the transport for the goods being ordered.
+
+
+<A NAME = "0460"></A><A HREF = "ordchg_c.htm#0460_X">0460</A>      Segment group 12: LOC-DTM
+          A group of segments giving the location and date/time/period
+          information relative to the transportation.
+
+<A NAME = "0470"></A><A HREF = "ordchg_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying locations relevant to the transport
+             specified in the TDT segment. e.g. place of departure or
+             border crossing point.
+
+<A NAME = "0480"></A><A HREF = "ordchg_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying the date/time/period details of
+             departure and/or arrival of the transported goods for the
+             specified location.
+
+
+<A NAME = "0490"></A><A HREF = "ordchg_c.htm#0490_X">0490</A>   Segment group 13: TOD-LOC
+       A group of segments indicating the terms of delivery for the
+       whole order change.
+
+<A NAME = "0500"></A><A HREF = "ordchg_c.htm#0500_X">0500</A>      <A HREF = "../trsd/trsdtod.htm">TOD</A>, Terms of delivery or transport
+          A segment identifying the delivery terms to be used. e.g.
+          UN/ECE INCOTERMS codes can be used to specify the delivery
+          terms.
+
+<A NAME = "0510"></A><A HREF = "ordchg_c.htm#0510_X">0510</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying locations relevant to the delivery
+          terms specified in the TOD segment.
+
+
+<A NAME = "0520"></A><A HREF = "ordchg_c.htm#0520_X">0520</A>   Segment group 14: PAC-MEA-SG15
+       A group of segments identifying the packaging, physical
+       dimensions and marks and numbers for goods referenced by the
+       whole order change.
+
+<A NAME = "0530"></A><A HREF = "ordchg_c.htm#0530_X">0530</A>      <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+          A segment specifying the number and type of packages for the
+          whole order change, e.g. number and type of pallets.
+
+<A NAME = "0540"></A><A HREF = "ordchg_c.htm#0540_X">0540</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment specifying physical measurements of packages
+          described in the PAC segment, e.g. package length or weight.
+
+
+<A NAME = "0550"></A><A HREF = "ordchg_c.htm#0550_X">0550</A>      Segment group 15: PCI-RFF-DTM-GIN
+          A group of segments specifying the markings and labels on
+          individual physical units.
+
+<A NAME = "0560"></A><A HREF = "ordchg_c.htm#0560_X">0560</A>         <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+             A segment specifying markings and labels used on
+             individual physical units (packages) described in the PAC
+             segment.
+
+<A NAME = "0570"></A><A HREF = "ordchg_c.htm#0570_X">0570</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the master label number.
+
+<A NAME = "0580"></A><A HREF = "ordchg_c.htm#0580_X">0580</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the dates relevant to the package
+             markings.
+
+<A NAME = "0590"></A><A HREF = "ordchg_c.htm#0590_X">0590</A>         <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+             A segment identifying the number or ranges of numbers for
+             use with the package markings.
+
+
+<A NAME = "0600"></A><A HREF = "ordchg_c.htm#0600_X">0600</A>   Segment group 16: EQD-HAN-MEA-FTX
+       A group of segments providing information relating to equipment
+       identification and ownership, handling and identification of
+       hazardous materials, relating to the whole order change.
+
+<A NAME = "0610"></A><A HREF = "ordchg_c.htm#0610_X">0610</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to define information regarding equipment to be
+          used in conjunction with the whole order change, and if
+          required, to indicate responsibility for supplying of the
+          equipment.
+
+<A NAME = "0620"></A><A HREF = "ordchg_c.htm#0620_X">0620</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment providing information on required handling of
+          materials and additionally, if required, identifying
+          hazardous materials in the whole order change.
+
+<A NAME = "0630"></A><A HREF = "ordchg_c.htm#0630_X">0630</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment providing measurement information for the
+          equipment.
+
+<A NAME = "0640"></A><A HREF = "ordchg_c.htm#0640_X">0640</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+
+<A NAME = "0650"></A><A HREF = "ordchg_c.htm#0650_X">0650</A>   Segment group 17: SCC-FTX-RFF-SG18
+       A group of segments specifying requested delivery schedules
+       relating to quantities, frequencies, dates and references,
+       required for the whole order change.
+
+<A NAME = "0660"></A><A HREF = "ordchg_c.htm#0660_X">0660</A>      <A HREF = "../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+          A segment specifying the type and status of the schedule
+          being given, and optionally defining a pattern to be
+          established, e.g. firm or proposed delivery schedule for a
+          weekly pattern.
+
+<A NAME = "0670"></A><A HREF = "ordchg_c.htm#0670_X">0670</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, to give further clarification to scheduling
+          instructions. In computer to computer exchanges such text
+          will normally require the receiver to process this segment
+          manually.
+
+<A NAME = "0680"></A><A HREF = "ordchg_c.htm#0680_X">0680</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for specifying the reference for a schedule.
+
+
+<A NAME = "0690"></A><A HREF = "ordchg_c.htm#0690_X">0690</A>      Segment group 18: QTY-DTM
+          A group of segments to specify the scheduled quantities,
+          date/time/period of the schedule.
+
+<A NAME = "0700"></A><A HREF = "ordchg_c.htm#0700_X">0700</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to specify pertinent quantities relating to the
+             schedule and pattern established in the SCC segment, i.e.
+             delivery quantity.
+
+<A NAME = "0710"></A><A HREF = "ordchg_c.htm#0710_X">0710</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment indicating the date/time/period details
+             relating to the quantity, e.g. start and end dates for a
+             delivery pattern, or delivery window.
+
+
+<A NAME = "0720"></A><A HREF = "ordchg_c.htm#0720_X">0720</A>   Segment group 19: APR-DTM-RNG
+       A group of segments providing information concerning pricing
+       related to the type of trade, and, where appropriate,
+       indication of quantities, dates/periods or amounts.
+
+<A NAME = "0730"></A><A HREF = "ordchg_c.htm#0730_X">0730</A>      <A HREF = "../trsd/trsdapr.htm">APR</A>, Additional price information
+          A segment to identify additional pricing information such as
+          a price multiplier, the class or type of trade and
+          additionally identifying the reason for any changes.
+
+<A NAME = "0740"></A><A HREF = "ordchg_c.htm#0740_X">0740</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to identify the date/time/period information
+          related to the price change. e.g. period of validity.
+
+<A NAME = "0750"></A><A HREF = "ordchg_c.htm#0750_X">0750</A>      <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+          A segment to identify the quantity or amount ranges to which
+          the additional price information applies.
+
+
+<A NAME = "0760"></A><A HREF = "ordchg_c.htm#0760_X">0760</A>   Segment group 20: ALC-ALI-DTM-SG21-SG22-SG23-SG24-SG25
+       A group of segments specifying allowances and charges for the
+       whole order change. The allowance or charge specified within
+       this Segment group may either relate to the total order change
+       in which case it cannot be overridden at detail level, or it
+       can relate to the line items as a default allowance/charge and
+       can be overridden by the ALC Segment group within the Detail
+       section. Where relevant, additional information, tax and
+       alternate currency details are to be indicated in the TAX and
+       MOA segments. The allowance/charge may be a quantity, a
+       percentage, an amount or a rate and one of the Segment group
+       19-22 should be used accordingly.
+
+<A NAME = "0770"></A><A HREF = "ordchg_c.htm#0770_X">0770</A>      <A HREF = "../trsd/trsdalc.htm">ALC</A>, Allowance or charge
+          A segment identifying the charge or allowance and, where
+          necessary its calculation sequence.
+
+<A NAME = "0780"></A><A HREF = "ordchg_c.htm#0780_X">0780</A>      <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+          A segment indicating that the allowance or charge specified
+          is subject to special conditions owing to origin, customs
+          preference or commercial factors.
+
+<A NAME = "0790"></A><A HREF = "ordchg_c.htm#0790_X">0790</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to identify the date/time/period information
+          related to the allowance or charge, e.g. period of validity.
+
+
+<A NAME = "0800"></A><A HREF = "ordchg_c.htm#0800_X">0800</A>      Segment group 21: QTY-RNG
+          A group of segments specifying the quantity of the allowance
+          or charge with its measure unit specifier. A range to which
+          the allowance or charge applies may be specified, e.g. an
+          allowance of a free quantity of 20 pieces may be specified
+          if the goods quantity ordered is greater than 1000 pieces.
+
+<A NAME = "0810"></A><A HREF = "ordchg_c.htm#0810_X">0810</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment identifying the type of quantity and the
+             quantity related to the allowance or charge.
+
+<A NAME = "0820"></A><A HREF = "ordchg_c.htm#0820_X">0820</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment specifying, if required, the range to which the
+             allowance or charge applies.
+
+
+<A NAME = "0830"></A><A HREF = "ordchg_c.htm#0830_X">0830</A>      Segment group 22: PCD-RNG
+          A group of segments specifying the percentage for the
+          allowance or charge, e.g. The allowance/charge amount is
+          calculated as 5% of the goods value or a price reduction of
+          5% may be specified if the goods quantity ordered is within
+          the range of 5 tons to 10 tons.
+
+<A NAME = "0840"></A><A HREF = "ordchg_c.htm#0840_X">0840</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment identifying the percentage and the percentage
+             basis for the calculation of the allowance or charge.
+
+<A NAME = "0850"></A><A HREF = "ordchg_c.htm#0850_X">0850</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment specifying, if required, a range for the
+             application of the percentage.
+
+
+<A NAME = "0860"></A><A HREF = "ordchg_c.htm#0860_X">0860</A>      Segment group 23: MOA-RNG
+          A group of segments specifying a monetary amount for an
+          allowance or charge. A range to which the allowance or
+          charge applies can be specified, e.g. an allowance of 5000
+          BEF may be specified if goods value ordered is greater than
+          100000 BEF.
+
+<A NAME = "0870"></A><A HREF = "ordchg_c.htm#0870_X">0870</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment identifying monetary amounts for the allowance
+             or charge.
+
+<A NAME = "0880"></A><A HREF = "ordchg_c.htm#0880_X">0880</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment specifying, if required, a range for the
+             application of the allowance/charge amount.
+
+
+<A NAME = "0890"></A><A HREF = "ordchg_c.htm#0890_X">0890</A>      Segment group 24: RTE-RNG
+          A group of segments specifying the rate per unit and basis
+          to which the allowance or charge applies, e.g. The
+          allowance/charge amount is 3 DEM per 10 tons.
+
+<A NAME = "0900"></A><A HREF = "ordchg_c.htm#0900_X">0900</A>         <A HREF = "../trsd/trsdrte.htm">RTE</A>, Rate details
+             A segment specifying the rate per unit and the basis for
+             calculation.
+
+<A NAME = "0910"></A><A HREF = "ordchg_c.htm#0910_X">0910</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment specifying, if required, the range for the
+             application of the allowance/charge rate.
+
+
+<A NAME = "0920"></A><A HREF = "ordchg_c.htm#0920_X">0920</A>      Segment group 25: TAX-MOA
+          A group of segments specifying tax related information for
+          the allowance or charge.
+
+<A NAME = "0930"></A><A HREF = "ordchg_c.htm#0930_X">0930</A>         <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+             A segment specifying the duty/tax/fee type, category and
+             rate, or exemption, related to the allowance or charge.
+
+<A NAME = "0940"></A><A HREF = "ordchg_c.htm#0940_X">0940</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying the tax amount for the allowance or
+             charge.
+
+
+<A NAME = "0950"></A><A HREF = "ordchg_c.htm#0950_X">0950</A>   Segment group 26: RCS-RFF-DTM-FTX
+       A group of segments identifying any rules, laws or regulations
+       with which the supplier must comply, e.g. building regulations
+       and safety requirements.
+
+<A NAME = "0960"></A><A HREF = "ordchg_c.htm#0960_X">0960</A>      <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+          A segment to specify rules, laws and regulations.
+
+<A NAME = "0970"></A><A HREF = "ordchg_c.htm#0970_X">0970</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment giving additional document reference by its number
+          and, where appropriate, a line number.
+
+<A NAME = "0980"></A><A HREF = "ordchg_c.htm#0980_X">0980</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment indicating the date/time details relating to the
+          references.
+
+<A NAME = "0990"></A><A HREF = "ordchg_c.htm#0990_X">0990</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "1000"></A><A HREF = "ordchg_c.htm#1000_X">1000</A>   Segment group 27: LIN-PIA-IMD-MEA-QTY-PCD-ALI-DTM-MOA-GEI-GIN-
+                         GIR-QVR-DOC-PAI-MTD-FTX-SG28-SG29-SG31-SG32-
+                         SG33-SG34-SG37-SG38-SG39-SG43-SG49-SG51-SG52-
+                         SG53-SG55-SG56
+       A group of segments providing details of the individual line
+       items. This Segment group may be repeated to give sub-line
+       details.
+
+<A NAME = "1010"></A><A HREF = "ordchg_c.htm#1010_X">1010</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying the line item with the line number and
+          configuration level, and additionally, identifying the
+          product or service ordered. Other product identification
+          numbers, e.g. Buyer product number, etc., can be specified
+          within the following PIA segment. The D.E. 1229 has to be
+          used.
+          
+          The following Semantic Notes concern the use of the LIN
+          segment and D/E 1229 Action request/notification description
+          code for segment group 27.
+          
+          If a line item is requested to be added, use of Action
+          Request Code '1' indicates that the line item is to be added
+          to the Purchase Order as a new or additional item. All
+          required data must be transmitted.
+          
+          If a line item is requested to be deleted, use of Action
+          Request Code '2' indicates that the line item is to be
+          deleted from the Purchase Order. The item is cancelled
+          completely. No other data for the line item need be
+          transmitted.
+          
+          If a line item is requested to be changed, use of Action
+          Request Code '3' indicates that the line item is to be
+          changed. The data transmitted in the LIN segment, and
+          segments attached to the LIN, replaces that previously held
+          for the order item.
+          
+          If a line item is not requested to be amended, use of Action
+          Request Code '11' indicates that the line item has not
+          changed and no action has been taken, and the item is
+          transmitted for information purposes and/or positioning.
+
+<A NAME = "1020"></A><A HREF = "ordchg_c.htm#1020_X">1020</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment providing either additional identification of the
+          product specified in the LIN segment (e.g. Harmonized System
+          number), or provides any substitute product identification.
+
+<A NAME = "1030"></A><A HREF = "ordchg_c.htm#1030_X">1030</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment for describing the product or service being
+          ordered as well as product characteristic. This segment
+          should be used for products or services that cannot be fully
+          identified by a product code or item number.
+
+<A NAME = "1040"></A><A HREF = "ordchg_c.htm#1040_X">1040</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment enabling the physical measurements of the ordered
+          item to be specified where this is required for full
+          identification of the product. Any measurements must refer
+          to the product in its unpacked form. e.g. thickness of
+          plastic film, length, weight, etc.
+
+<A NAME = "1050"></A><A HREF = "ordchg_c.htm#1050_X">1050</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment identifying a quantity as specified by the Action
+          Code Request.
+
+<A NAME = "1060"></A><A HREF = "ordchg_c.htm#1060_X">1060</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment specifying the strength or yield of a product as a
+          percentage, e.g. 80% to indicate the strength of an acid.
+
+<A NAME = "1070"></A><A HREF = "ordchg_c.htm#1070_X">1070</A>      <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+          A segment indicating that the line item is subject to
+          special conditions owing to origin, customs preference,
+          embargo regulations or others commercial factors.
+
+<A NAME = "1080"></A><A HREF = "ordchg_c.htm#1080_X">1080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date/time/period details relating to
+          the line item.
+
+<A NAME = "1090"></A><A HREF = "ordchg_c.htm#1090_X">1090</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying any monetary amounts relating to the
+          line item, e.g. item amount, insurance value, customs value.
+
+<A NAME = "1100"></A><A HREF = "ordchg_c.htm#1100_X">1100</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment used to specify general processing information
+          about the line item.
+
+<A NAME = "1110"></A><A HREF = "ordchg_c.htm#1110_X">1110</A>      <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+          A segment providing identity numbers to be applied to the
+          goods being ordered, e.g. serial numbers for assembled
+          equipment.
+
+<A NAME = "1120"></A><A HREF = "ordchg_c.htm#1120_X">1120</A>      <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+          A segment providing sets of related identification numbers
+          for a line item, e.g. engine numbers, chassis number and
+          transmission number for a vehicle.
+
+<A NAME = "1130"></A><A HREF = "ordchg_c.htm#1130_X">1130</A>      <A HREF = "../trsd/trsdqvr.htm">QVR</A>, Quantity variances
+          A segment identifying order quantity variances.
+
+<A NAME = "1140"></A><A HREF = "ordchg_c.htm#1140_X">1140</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment to indicate that certificate/declaration of origin
+          is required for the ordered article.
+
+<A NAME = "1150"></A><A HREF = "ordchg_c.htm#1150_X">1150</A>      <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+          A segment to indicate that where a central buyer is
+          purchasing on behalf of different consignees, the means of
+          payment may differ for each item/consignee combination as
+          specified in segment group 25.
+
+<A NAME = "1160"></A><A HREF = "ordchg_c.htm#1160_X">1160</A>      <A HREF = "../trsd/trsdmtd.htm">MTD</A>, Maintenance operation details
+          A segment giving details of the maintenance on object
+          relating to the item, such as tools and packages. The party
+          that is responsible as well as who is paying, can also be
+          given.
+
+<A NAME = "1170"></A><A HREF = "ordchg_c.htm#1170_X">1170</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+
+<A NAME = "1180"></A><A HREF = "ordchg_c.htm#1180_X">1180</A>      Segment group 28: CCI-CAV-MEA
+          A group of segments providing product characteristic and
+          product characteristic details.
+
+<A NAME = "1190"></A><A HREF = "ordchg_c.htm#1190_X">1190</A>         <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+             A segment to identify product characteristic and, or the
+             characteristic name and characteristic relevance for the
+             business process.
+
+<A NAME = "1200"></A><A HREF = "ordchg_c.htm#1200_X">1200</A>         <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+             A segment to specify common product characteristic by
+             value in either coded form or in free format.
+
+<A NAME = "1210"></A><A HREF = "ordchg_c.htm#1210_X">1210</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment indicating characteristic value being physical
+             measurement (including measurable quantities and
+             percentages) related to specified product characteristics
+             (for example voltage, percentage of material contained)
+             and where relevant measurement ranges.
+
+
+<A NAME = "1220"></A><A HREF = "ordchg_c.htm#1220_X">1220</A>      Segment group 29: PYT-DTM-PCD-SG30
+          A group of segments specifying the terms of payment
+          applicable for the line item. This may be used by a central
+          buyer purchasing on behalf of different item consignee
+          combinations.
+
+<A NAME = "1230"></A><A HREF = "ordchg_c.htm#1230_X">1230</A>         <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+             A segment identifying the payment terms and date/time
+             basis.
+
+<A NAME = "1240"></A><A HREF = "ordchg_c.htm#1240_X">1240</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment giving the specific date/time/period, if
+             needed, of any payments, discounts, instalments etc.
+
+<A NAME = "1250"></A><A HREF = "ordchg_c.htm#1250_X">1250</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment specifying the discount, interest, penalty as
+             well as instalment percentage.
+
+
+<A NAME = "1260"></A><A HREF = "ordchg_c.htm#1260_X">1260</A>         Segment group 30: MOA-GIR
+             A group of segments identifying accounting classification
+             reference number data and related monetary amounts at the
+             line item level.
+
+<A NAME = "1270"></A><A HREF = "ordchg_c.htm#1270_X">1270</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment specifying the amount associated with the
+                specified accounting classification reference number
+                data and payment information.
+
+<A NAME = "1280"></A><A HREF = "ordchg_c.htm#1280_X">1280</A>            <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+                A segment providing related accounting classification
+                reference number data.
+
+
+<A NAME = "1290"></A><A HREF = "ordchg_c.htm#1290_X">1290</A>      Segment group 31: AJT-FTX
+          A segment group to give information about adjustment.
+
+<A NAME = "1300"></A><A HREF = "ordchg_c.htm#1300_X">1300</A>         <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+             A segment giving adjustment details.
+
+<A NAME = "1310"></A><A HREF = "ordchg_c.htm#1310_X">1310</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment giving additional information on the
+             adjustment.
+
+
+<A NAME = "1320"></A><A HREF = "ordchg_c.htm#1320_X">1320</A>      Segment group 32: PRI-CUX-APR-RNG-DTM
+          A group of segments identifying the relevant pricing
+          information for the goods or services ordered.
+
+<A NAME = "1330"></A><A HREF = "ordchg_c.htm#1330_X">1330</A>         <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+             A segment to specify the price type and amount. The price
+             used in the calculation of the line amount will be
+             identified as 'Unit Price'.
+
+<A NAME = "1340"></A><A HREF = "ordchg_c.htm#1340_X">1340</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to allow to specify the price in a different
+             currency that the segment group 7.
+
+<A NAME = "1350"></A><A HREF = "ordchg_c.htm#1350_X">1350</A>         <A HREF = "../trsd/trsdapr.htm">APR</A>, Additional price information
+             A segment to identify pricing information such as a price
+             multiplier, the class or type of trade and additionally
+             identifying the reason for any changes.
+
+<A NAME = "1360"></A><A HREF = "ordchg_c.htm#1360_X">1360</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to identify the range (quantity, amount, etc.)
+             to which the additional price information applies.
+
+<A NAME = "1370"></A><A HREF = "ordchg_c.htm#1370_X">1370</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to identify the date/time/period information
+             related to the price change. e.g. period of validity.
+
+
+<A NAME = "1380"></A><A HREF = "ordchg_c.htm#1380_X">1380</A>      Segment group 33: RFF-DTM
+          A group of segments giving references and where necessary,
+          their dates, relating to the line item.
+
+<A NAME = "1390"></A><A HREF = "ordchg_c.htm#1390_X">1390</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the reference by its number and
+             where appropriate a line number within that document.
+
+<A NAME = "1400"></A><A HREF = "ordchg_c.htm#1400_X">1400</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date/time related to the
+             reference.
+
+
+<A NAME = "1410"></A><A HREF = "ordchg_c.htm#1410_X">1410</A>      Segment group 34: PAC-MEA-QTY-DTM-SG35-SG36
+          A group of segments identifying the packaging, physical
+          dimensions, and marks and numbers for goods referenced in
+          the line item.
+
+<A NAME = "1420"></A><A HREF = "ordchg_c.htm#1420_X">1420</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment specifying the number of packages and the
+             physical type of packaging for the line item, e.g. pallet
+             type.
+
+<A NAME = "1430"></A><A HREF = "ordchg_c.htm#1430_X">1430</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment specifying physical measurements of packages
+             described in the PAC segment. e.g. cube or gross weight.
+
+<A NAME = "1440"></A><A HREF = "ordchg_c.htm#1440_X">1440</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment specifying the maximum quantity number of
+             packages which can be stacked safely one on top of
+             another and/or the number of items normally contained
+             within the package.
+
+<A NAME = "1450"></A><A HREF = "ordchg_c.htm#1450_X">1450</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate the validity period in relation to
+             the specified article.
+
+
+<A NAME = "1460"></A><A HREF = "ordchg_c.htm#1460_X">1460</A>         Segment group 35: RFF-DTM
+             A segment group to give reference to e.g. a packing
+             instruction document relevant to a particular package
+             type and its date/time/period of issue.
+
+<A NAME = "1470"></A><A HREF = "ordchg_c.htm#1470_X">1470</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the packing instruction
+                document.
+
+<A NAME = "1480"></A><A HREF = "ordchg_c.htm#1480_X">1480</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the dates relevant to the
+                referenced document.
+
+
+<A NAME = "1490"></A><A HREF = "ordchg_c.htm#1490_X">1490</A>         Segment group 36: PCI-RFF-DTM-GIN
+             A group of segments specifying the markings and labels on
+             individual physical units.
+
+<A NAME = "1500"></A><A HREF = "ordchg_c.htm#1500_X">1500</A>            <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+                A segment specifying markings and labels used on
+                individual physical units (packages) described in the
+                PAC segment.
+
+<A NAME = "1510"></A><A HREF = "ordchg_c.htm#1510_X">1510</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the master label number.
+
+<A NAME = "1520"></A><A HREF = "ordchg_c.htm#1520_X">1520</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the dates relevant to the package
+                markings.
+
+<A NAME = "1530"></A><A HREF = "ordchg_c.htm#1530_X">1530</A>            <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                A segment identifying the number or ranges of numbers
+                for use with the package markings.
+
+
+<A NAME = "1540"></A><A HREF = "ordchg_c.htm#1540_X">1540</A>      Segment group 37: LOC-QTY-DTM
+          A group of segments specifying destination and quantity
+          details for consignments involving multi-destination
+          deliveries.
+
+<A NAME = "1550"></A><A HREF = "ordchg_c.htm#1550_X">1550</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating the location to which part of the
+             consignment is to be delivered.
+
+<A NAME = "1560"></A><A HREF = "ordchg_c.htm#1560_X">1560</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment specifying the quantity to be delivered to the
+             identified location.
+
+<A NAME = "1570"></A><A HREF = "ordchg_c.htm#1570_X">1570</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the dates and/or times that the
+             delivery should be made.
+
+
+<A NAME = "1580"></A><A HREF = "ordchg_c.htm#1580_X">1580</A>      Segment group 38: TAX-MOA-LOC
+          A group of segments specifying duty/tax/fee related
+          information, and when necessary, the location(s) to which
+          that information relates.
+
+<A NAME = "1590"></A><A HREF = "ordchg_c.htm#1590_X">1590</A>         <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+             A segment specifying a duty/tax/fee type, category and
+             rate, or exemption, relating to the line item.
+
+<A NAME = "1600"></A><A HREF = "ordchg_c.htm#1600_X">1600</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying the amount for the identified
+             duty/tax/fee.
+
+<A NAME = "1610"></A><A HREF = "ordchg_c.htm#1610_X">1610</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating the location to which the tax or
+             exemption specified in the TAX segment applies, e.g. city
+             or state tax.
+
+
+<A NAME = "1620"></A><A HREF = "ordchg_c.htm#1620_X">1620</A>      Segment group 39: NAD-LOC-FII-SG40-SG41-SG42
+          A group of segments identifying the parties with associated
+          information, relevant to the line item only.
+
+<A NAME = "1630"></A><A HREF = "ordchg_c.htm#1630_X">1630</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying names and addresses of the parties,
+             in coded or clear form, and their functions relevant to
+             the order.
+
+<A NAME = "1640"></A><A HREF = "ordchg_c.htm#1640_X">1640</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment giving more specific location information of
+             the party specified in the NAD segment e.g. internal
+             site/building number.
+
+<A NAME = "1650"></A><A HREF = "ordchg_c.htm#1650_X">1650</A>         <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+             A segment identifying the financial institution (e.g.
+             bank) and relevant account numbers for the seller, buyer
+             and where necessary other parties e.g. the buyer may
+             provide a choice of financial institutions for direct
+             debit purposes.
+
+
+<A NAME = "1660"></A><A HREF = "ordchg_c.htm#1660_X">1660</A>         Segment group 40: RFF-DTM
+             A group of segments giving references only relevant to
+             the specified party.
+
+<A NAME = "1670"></A><A HREF = "ordchg_c.htm#1670_X">1670</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the reference by its number and
+                where appropriate a line number within a document.
+
+<A NAME = "1680"></A><A HREF = "ordchg_c.htm#1680_X">1680</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and/or time related to
+                the reference.
+
+
+<A NAME = "1690"></A><A HREF = "ordchg_c.htm#1690_X">1690</A>         Segment group 41: DOC-DTM
+             A group of segments identifying the documentary
+             requirements of the specified party.
+
+<A NAME = "1700"></A><A HREF = "ordchg_c.htm#1700_X">1700</A>            <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                A segment identifying and providing information
+                relating to the documents required by the party
+                specified by the NAD segment. For example, the party
+                may require a Certificate of Analysis.
+
+<A NAME = "1710"></A><A HREF = "ordchg_c.htm#1710_X">1710</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and/or time of the
+                document.
+
+
+<A NAME = "1720"></A><A HREF = "ordchg_c.htm#1720_X">1720</A>         Segment group 42: CTA-COM
+             A group of segments giving contact details of the
+             specific person or department within the party identified
+             in the NAD segment.
+
+<A NAME = "1730"></A><A HREF = "ordchg_c.htm#1730_X">1730</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department to whom
+                communications should be directed.
+
+<A NAME = "1740"></A><A HREF = "ordchg_c.htm#1740_X">1740</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communications type and number
+                for the contact specified in the CTA segment.
+
+
+<A NAME = "1750"></A><A HREF = "ordchg_c.htm#1750_X">1750</A>      Segment group 43: ALC-ALI-DTM-SG44-SG45-SG46-SG47-SG48
+          A group of segments specifying allowances and charges for
+          the line item.
+
+<A NAME = "1760"></A><A HREF = "ordchg_c.htm#1760_X">1760</A>         <A HREF = "../trsd/trsdalc.htm">ALC</A>, Allowance or charge
+             A segment identifying the charge or allowance and, where
+             necessary its calculation sequence.
+
+<A NAME = "1770"></A><A HREF = "ordchg_c.htm#1770_X">1770</A>         <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+             A segment indicating that the allowance or charge
+             specified is subject to special conditions owing to
+             origin, customs preference or commercial factors.
+
+<A NAME = "1780"></A><A HREF = "ordchg_c.htm#1780_X">1780</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to identify the date/time/period information
+             related to the allowance or charge, e.g. period of
+             validity.
+
+
+<A NAME = "1790"></A><A HREF = "ordchg_c.htm#1790_X">1790</A>         Segment group 44: QTY-RNG
+             A group of segments specifying the quantity of the
+             allowance or charge with its measure unit specifier. A
+             range to which the allowance or charge applies may be
+             specified, e.g. an allowance of a free quantity of 20
+             pieces may be specified if the goods quantity ordered is
+             greater than 1000 pieces.
+
+<A NAME = "1800"></A><A HREF = "ordchg_c.htm#1800_X">1800</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment identifying the type of quantity and the
+                quantity related to the allowance or charge.
+
+<A NAME = "1810"></A><A HREF = "ordchg_c.htm#1810_X">1810</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment specifying, if required, the range to which
+                the allowance or charge applies.
+
+
+<A NAME = "1820"></A><A HREF = "ordchg_c.htm#1820_X">1820</A>         Segment group 45: PCD-RNG
+             A group of segments specifying the percentage for the
+             allowance or charge, e.g. The allowance/charge amount is
+             calculated as 5% of the goods value or a price reduction
+             of 5% may be specified if the goods quantity ordered is
+             within the range 5 tons to 10 tons.
+
+<A NAME = "1830"></A><A HREF = "ordchg_c.htm#1830_X">1830</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment identifying the percentage and the
+                percentage basis for the calculation of the allowance
+                or charge.
+
+<A NAME = "1840"></A><A HREF = "ordchg_c.htm#1840_X">1840</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment specifying, if required, a range for the
+                application of the percentage.
+
+
+<A NAME = "1850"></A><A HREF = "ordchg_c.htm#1850_X">1850</A>         Segment group 46: MOA-RNG
+             A group of segments specifying a monetary amount for an
+             allowance or charge and a range to which the allowance or
+             charge applies, e.g. an allowance of 5000 BEF may be
+             specified if goods value ordered is greater than 100000
+             BEF.
+
+<A NAME = "1860"></A><A HREF = "ordchg_c.htm#1860_X">1860</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment identifying the monetary amount for the
+                allowance or charge.
+
+<A NAME = "1870"></A><A HREF = "ordchg_c.htm#1870_X">1870</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment specifying, if required, a range for the
+                application of the allowance/charge amount.
+
+
+<A NAME = "1880"></A><A HREF = "ordchg_c.htm#1880_X">1880</A>         Segment group 47: RTE-RNG
+             A group of segments specifying the rate per unit and
+             basis to which the allowance or charge applies, e.g. The
+             allowance/charge amount is 3 DEM per 10 tons.
+
+<A NAME = "1890"></A><A HREF = "ordchg_c.htm#1890_X">1890</A>            <A HREF = "../trsd/trsdrte.htm">RTE</A>, Rate details
+                A segment specifying the rate per unit and the basis
+                for calculation.
+
+<A NAME = "1900"></A><A HREF = "ordchg_c.htm#1900_X">1900</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment specifying, if required, the range for the
+                application of the allowance/charge rate.
+
+
+<A NAME = "1910"></A><A HREF = "ordchg_c.htm#1910_X">1910</A>         Segment group 48: TAX-MOA
+             A group of segments specifying duty/tax/fee related
+             information for the allowance or charge.
+
+<A NAME = "1920"></A><A HREF = "ordchg_c.htm#1920_X">1920</A>            <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+                A segment specifying the duty/tax/fee type, category
+                and rate, or exemption, related to the allowance or
+                charge.
+
+<A NAME = "1930"></A><A HREF = "ordchg_c.htm#1930_X">1930</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment specifying the duty/tax/fee amount for the
+                allowance or charge.
+
+
+<A NAME = "1940"></A><A HREF = "ordchg_c.htm#1940_X">1940</A>      Segment group 49: TDT-SG50
+          A group of segments identifying the mode and means of
+          transport, location and relevant dates and times for
+          transportation.
+
+<A NAME = "1950"></A><A HREF = "ordchg_c.htm#1950_X">1950</A>         <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment specifying the mode, means and identification
+             of the transport for the goods item being ordered, where
+             this is different from or not specified within the
+             heading section.
+
+
+<A NAME = "1960"></A><A HREF = "ordchg_c.htm#1960_X">1960</A>         Segment group 50: LOC-DTM
+             A group of segments giving the location and date/time
+             information relative to the transportation.
+
+<A NAME = "1970"></A><A HREF = "ordchg_c.htm#1970_X">1970</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment identifying locations relevant to the
+                transport specified in the TDT segment.
+
+<A NAME = "1980"></A><A HREF = "ordchg_c.htm#1980_X">1980</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment identifying the date/time details of
+                departure and/or arrival of the transported goods for
+                the specified location.
+
+
+<A NAME = "1990"></A><A HREF = "ordchg_c.htm#1990_X">1990</A>      Segment group 51: TOD-LOC
+          A group of segments indicating the terms of delivery for the
+          line item.
+
+<A NAME = "2000"></A><A HREF = "ordchg_c.htm#2000_X">2000</A>         <A HREF = "../trsd/trsdtod.htm">TOD</A>, Terms of delivery or transport
+             A segment identifying the delivery terms requested.
+
+<A NAME = "2010"></A><A HREF = "ordchg_c.htm#2010_X">2010</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying locations relevant to the delivery
+             terms specified in the TOD segment.
+
+
+<A NAME = "2020"></A><A HREF = "ordchg_c.htm#2020_X">2020</A>      Segment group 52: EQD-HAN-MEA-FTX
+          A group of segments providing information relating to
+          equipment identification and ownership, handling and
+          notification of hazardous materials, relating to the line
+          item.
+
+<A NAME = "2030"></A><A HREF = "ordchg_c.htm#2030_X">2030</A>         <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+             A segment to define fixed information regarding equipment
+             to be used in conjunction with the ordered item, and if
+             required, to indicate responsibility for supply of the
+             equipment.
+
+<A NAME = "2040"></A><A HREF = "ordchg_c.htm#2040_X">2040</A>         <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment providing information on required handling of
+             materials and additionally, if required, identifying
+             hazardous materials in the ordered item.
+
+<A NAME = "2050"></A><A HREF = "ordchg_c.htm#2050_X">2050</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment providing measurement information for the
+             equipment.
+
+<A NAME = "2060"></A><A HREF = "ordchg_c.htm#2060_X">2060</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, to give further clarification, when required, to
+             the equipment and handling details. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "2070"></A><A HREF = "ordchg_c.htm#2070_X">2070</A>      Segment group 53: SCC-FTX-RFF-SG54
+          A group of segments specifying requested delivery schedules
+          relating to quantities, frequencies, and dates, required for
+          the line item.
+
+<A NAME = "2080"></A><A HREF = "ordchg_c.htm#2080_X">2080</A>         <A HREF = "../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+             A segment specifying the type and status of the schedule
+             being given, and optionally defining a pattern to be
+             established, e.g. firm or proposed delivery schedule for
+             a weekly pattern.
+
+<A NAME = "2090"></A><A HREF = "ordchg_c.htm#2090_X">2090</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+<A NAME = "2100"></A><A HREF = "ordchg_c.htm#2100_X">2100</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for specifying references relevant to a
+             schedule.
+
+
+<A NAME = "2110"></A><A HREF = "ordchg_c.htm#2110_X">2110</A>         Segment group 54: QTY-DTM
+             A group of segments to specify the scheduled quantities,
+             date/time/period of the schedule and where required the
+             reference of the schedule.
+
+<A NAME = "2120"></A><A HREF = "ordchg_c.htm#2120_X">2120</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to specify pertinent quantities relating to
+                the schedule and pattern established in the SCC
+                segment, i.e. delivery quantity.
+
+<A NAME = "2130"></A><A HREF = "ordchg_c.htm#2130_X">2130</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment indicating the date/time details relating to
+                the quantity and schedule details in the SCC/QTY
+                segments. This segment may be repeated to indicate
+                date/time ranges, e.g. start and end dates for a
+                delivery pattern, or delivery window.
+
+
+<A NAME = "2140"></A><A HREF = "ordchg_c.htm#2140_X">2140</A>      Segment group 55: RCS-RFF-DTM-FTX
+          A group of segments identifying any rules, laws or
+          regulations with which the supplier must comply, e.g.
+          building regulations, safety requirements, etc.
+
+<A NAME = "2150"></A><A HREF = "ordchg_c.htm#2150_X">2150</A>         <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+             A segment to specify industry or national rules, laws and
+             regulation.
+
+<A NAME = "2160"></A><A HREF = "ordchg_c.htm#2160_X">2160</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment giving additional document reference by its
+             number and, where appropriate, a line number.
+
+<A NAME = "2170"></A><A HREF = "ordchg_c.htm#2170_X">2170</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment indicating the date/time/period relating to the
+             references.
+
+<A NAME = "2180"></A><A HREF = "ordchg_c.htm#2180_X">2180</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "2190"></A><A HREF = "ordchg_c.htm#2190_X">2190</A>      Segment group 56: STG-SG57
+          A group of segments indicating information (Quantity and
+          amount) for the calculation of amortization.
+
+<A NAME = "2200"></A><A HREF = "ordchg_c.htm#2200_X">2200</A>         <A HREF = "../trsd/trsdstg.htm">STG</A>, Stages
+             A segment providing information related to the kind of
+             stage in a process, the total number of stages and the
+             current stage.
+
+
+<A NAME = "2210"></A><A HREF = "ordchg_c.htm#2210_X">2210</A>         Segment group 57: QTY-MOA
+             A group of segment indicating quantity and monetary
+             amount related to STG.
+
+<A NAME = "2220"></A><A HREF = "ordchg_c.htm#2220_X">2220</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment giving information on quantity related to
+                STG.
+
+<A NAME = "2230"></A><A HREF = "ordchg_c.htm#2230_X">2230</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving information on monetary amount
+                relating to STG.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "2240"></A><A HREF = "ordchg_c.htm#2240_X">2240</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment placed at the start of the summary section to
+       avoid segment collision.
+
+<A NAME = "2250"></A><A HREF = "ordchg_c.htm#2250_X">2250</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+       A segment giving the total amounts for the whole order change
+       message.
+
+<A NAME = "2260"></A><A HREF = "ordchg_c.htm#2260_X">2260</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment by which control totals may be provided.
+
+
+<A NAME = "2270"></A><A HREF = "ordchg_c.htm#2270_X">2270</A>   Segment group 58: ALC-ALI-MOA
+       A group of segments specifying allowances and charges totals
+       for the order change.
+
+<A NAME = "2280"></A><A HREF = "ordchg_c.htm#2280_X">2280</A>      <A HREF = "../trsd/trsdalc.htm">ALC</A>, Allowance or charge
+          A segment identifying the charge or allowance type being
+          summarised.
+
+<A NAME = "2290"></A><A HREF = "ordchg_c.htm#2290_X">2290</A>      <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+          A segment indicating that allowance or charge specified is
+          subject to special conditions owing to origin, customs
+          preference or commercial factors.
+
+<A NAME = "2300"></A><A HREF = "ordchg_c.htm#2300_X">2300</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying the summary amount for the allowance or
+          charge.
+
+<A NAME = "2310"></A><A HREF = "ordchg_c.htm#2310_X">2310</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details
+          <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge
+          <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF = "../trsd/trsdapr.htm">APR</A> Additional price information
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdmtd.htm">MTD</A> Maintenance operation details
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrjl.htm">RJL</A> Accounting journal identification
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdrte.htm">RTE</A> Rate details
+          <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions
+          <A HREF = "../trsd/trsdstg.htm">STG</A> Stages
+          <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "ordchg_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "ordchg_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "ordchg_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   35    
+<A NAME = "0040_X"></A><A HREF = "ordchg_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   1     
+<A NAME = "0050_X"></A><A HREF = "ordchg_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5     
+<A NAME = "0060_X"></A><A HREF = "ordchg_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   999   
+<A NAME = "0070_X"></A><A HREF = "ordchg_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME = "0080_X"></A><A HREF = "ordchg_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   10    
+
+<A NAME = "0090_X"></A><A HREF = "ordchg_c.htm#0090">0090</A>       ----- Segment group 1  ------------------ C   9999--------+
+<A NAME = "0100_X"></A><A HREF = "ordchg_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0110_X"></A><A HREF = "ordchg_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0120_X"></A><A HREF = "ordchg_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ C   1-----------+
+<A NAME = "0130_X"></A><A HREF = "ordchg_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1           |
+<A NAME = "0140_X"></A><A HREF = "ordchg_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5-----------+
+
+<A NAME = "0150_X"></A><A HREF = "ordchg_c.htm#0150">0150</A>       ----- Segment group 3  ------------------ C   99----------+
+<A NAME = "0160_X"></A><A HREF = "ordchg_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0170_X"></A><A HREF = "ordchg_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99          |
+<A NAME = "0180_X"></A><A HREF = "ordchg_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   5           |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "ordchg_c.htm#0190">0190</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0200_X"></A><A HREF = "ordchg_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0210_X"></A><A HREF = "ordchg_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "0220_X"></A><A HREF = "ordchg_c.htm#0220">0220</A>       ----- Segment group 5  ------------------ C   5----------+|
+<A NAME = "0230_X"></A><A HREF = "ordchg_c.htm#0230">0230</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME = "0240_X"></A><A HREF = "ordchg_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "0250_X"></A><A HREF = "ordchg_c.htm#0250">0250</A>       ----- Segment group 6  ------------------ C   5----------+|
+<A NAME = "0260_X"></A><A HREF = "ordchg_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0270_X"></A><A HREF = "ordchg_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0280_X"></A><A HREF = "ordchg_c.htm#0280">0280</A>       ----- Segment group 7  ------------------ C   5-----------+
+<A NAME = "0290_X"></A><A HREF = "ordchg_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      M   1           |
+<A NAME = "0300_X"></A><A HREF = "ordchg_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1           |
+<A NAME = "0310_X"></A><A HREF = "ordchg_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5-----------+
+
+<A NAME = "0320_X"></A><A HREF = "ordchg_c.htm#0320">0320</A>       ----- Segment group 8  ------------------ C   5-----------+
+<A NAME = "0330_X"></A><A HREF = "ordchg_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0340_X"></A><A HREF = "ordchg_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   5           |
+<A NAME = "0350_X"></A><A HREF = "ordchg_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0360_X"></A><A HREF = "ordchg_c.htm#0360">0360</A>       ----- Segment group 9  ------------------ C   10----------+
+<A NAME = "0370_X"></A><A HREF = "ordchg_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             M   1           |
+<A NAME = "0380_X"></A><A HREF = "ordchg_c.htm#0380">0380</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+<A NAME = "0390_X"></A><A HREF = "ordchg_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1           |
+                                                                     |
+<A NAME = "0400_X"></A><A HREF = "ordchg_c.htm#0400">0400</A>       ----- Segment group 10 ------------------ C   9999-------+|
+<A NAME = "0410_X"></A><A HREF = "ordchg_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1          ||
+<A NAME = "0420_X"></A><A HREF = "ordchg_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   9          ||
+<A NAME = "0430_X"></A><A HREF = "ordchg_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdrjl.htm">RJL</A> Accounting journal identification         C   99---------++
+
+<A NAME = "0440_X"></A><A HREF = "ordchg_c.htm#0440">0440</A>       ----- Segment group 11 ------------------ C   10----------+
+<A NAME = "0450_X"></A><A HREF = "ordchg_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+                                                                     |
+<A NAME = "0460_X"></A><A HREF = "ordchg_c.htm#0460">0460</A>       ----- Segment group 12 ------------------ C   10---------+|
+<A NAME = "0470_X"></A><A HREF = "ordchg_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0480_X"></A><A HREF = "ordchg_c.htm#0480">0480</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------++
+
+<A NAME = "0490_X"></A><A HREF = "ordchg_c.htm#0490">0490</A>       ----- Segment group 13 ------------------ C   5-----------+
+<A NAME = "0500_X"></A><A HREF = "ordchg_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport            M   1           |
+<A NAME = "0510_X"></A><A HREF = "ordchg_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2-----------+
+
+<A NAME = "0520_X"></A><A HREF = "ordchg_c.htm#0520">0520</A>       ----- Segment group 14 ------------------ C   99----------+
+<A NAME = "0530_X"></A><A HREF = "ordchg_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1           |
+<A NAME = "0540_X"></A><A HREF = "ordchg_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   5           |
+                                                                     |
+<A NAME = "0550_X"></A><A HREF = "ordchg_c.htm#0550">0550</A>       ----- Segment group 15 ------------------ C   5----------+|
+<A NAME = "0560_X"></A><A HREF = "ordchg_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    M   1          ||
+<A NAME = "0570_X"></A><A HREF = "ordchg_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1          ||
+<A NAME = "0580_X"></A><A HREF = "ordchg_c.htm#0580">0580</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0590_X"></A><A HREF = "ordchg_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   10---------++
+
+<A NAME = "0600_X"></A><A HREF = "ordchg_c.htm#0600">0600</A>       ----- Segment group 16 ------------------ C   10----------+
+<A NAME = "0610_X"></A><A HREF = "ordchg_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0620_X"></A><A HREF = "ordchg_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   5           |
+<A NAME = "0630_X"></A><A HREF = "ordchg_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   5           |
+<A NAME = "0640_X"></A><A HREF = "ordchg_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5-----------+
+
+<A NAME = "0650_X"></A><A HREF = "ordchg_c.htm#0650">0650</A>       ----- Segment group 17 ------------------ C   10----------+
+<A NAME = "0660_X"></A><A HREF = "ordchg_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1           |
+<A NAME = "0670_X"></A><A HREF = "ordchg_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5           |
+<A NAME = "0680_X"></A><A HREF = "ordchg_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5           |
+                                                                     |
+<A NAME = "0690_X"></A><A HREF = "ordchg_c.htm#0690">0690</A>       ----- Segment group 18 ------------------ C   10---------+|
+<A NAME = "0700_X"></A><A HREF = "ordchg_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1          ||
+<A NAME = "0710_X"></A><A HREF = "ordchg_c.htm#0710">0710</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------++
+
+<A NAME = "0720_X"></A><A HREF = "ordchg_c.htm#0720">0720</A>       ----- Segment group 19 ------------------ C   25----------+
+<A NAME = "0730_X"></A><A HREF = "ordchg_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdapr.htm">APR</A> Additional price information              M   1           |
+<A NAME = "0740_X"></A><A HREF = "ordchg_c.htm#0740">0740</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+<A NAME = "0750_X"></A><A HREF = "ordchg_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1-----------+
+
+<A NAME = "0760_X"></A><A HREF = "ordchg_c.htm#0760">0760</A>       ----- Segment group 20 ------------------ C   99----------+
+<A NAME = "0770_X"></A><A HREF = "ordchg_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge                       M   1           |
+<A NAME = "0780_X"></A><A HREF = "ordchg_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5           |
+<A NAME = "0790_X"></A><A HREF = "ordchg_c.htm#0790">0790</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+                                                                     |
+<A NAME = "0800_X"></A><A HREF = "ordchg_c.htm#0800">0800</A>       ----- Segment group 21 ------------------ C   1----------+|
+<A NAME = "0810_X"></A><A HREF = "ordchg_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1          ||
+<A NAME = "0820_X"></A><A HREF = "ordchg_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+                                                                     |
+<A NAME = "0830_X"></A><A HREF = "ordchg_c.htm#0830">0830</A>       ----- Segment group 22 ------------------ C   1----------+|
+<A NAME = "0840_X"></A><A HREF = "ordchg_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        M   1          ||
+<A NAME = "0850_X"></A><A HREF = "ordchg_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+                                                                     |
+<A NAME = "0860_X"></A><A HREF = "ordchg_c.htm#0860">0860</A>       ----- Segment group 23 ------------------ C   2----------+|
+<A NAME = "0870_X"></A><A HREF = "ordchg_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1          ||
+<A NAME = "0880_X"></A><A HREF = "ordchg_c.htm#0880">0880</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+                                                                     |
+<A NAME = "0890_X"></A><A HREF = "ordchg_c.htm#0890">0890</A>       ----- Segment group 24 ------------------ C   1----------+|
+<A NAME = "0900_X"></A><A HREF = "ordchg_c.htm#0900">0900</A>   <A HREF = "../trsd/trsdrte.htm">RTE</A> Rate details                              M   1          ||
+<A NAME = "0910_X"></A><A HREF = "ordchg_c.htm#0910">0910</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+                                                                     |
+<A NAME = "0920_X"></A><A HREF = "ordchg_c.htm#0920">0920</A>       ----- Segment group 25 ------------------ C   5----------+|
+<A NAME = "0930_X"></A><A HREF = "ordchg_c.htm#0930">0930</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      M   1          ||
+<A NAME = "0940_X"></A><A HREF = "ordchg_c.htm#0940">0940</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1----------++
+
+<A NAME = "0950_X"></A><A HREF = "ordchg_c.htm#0950">0950</A>       ----- Segment group 26 ------------------ C   999---------+
+<A NAME = "0960_X"></A><A HREF = "ordchg_c.htm#0960">0960</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1           |
+<A NAME = "0970_X"></A><A HREF = "ordchg_c.htm#0970">0970</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5           |
+<A NAME = "0980_X"></A><A HREF = "ordchg_c.htm#0980">0980</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+<A NAME = "0990_X"></A><A HREF = "ordchg_c.htm#0990">0990</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99999-------+
+
+           DETAIL SECTION
+
+<A NAME = "1000_X"></A><A HREF = "ordchg_c.htm#1000">1000</A>       ----- Segment group 27 ------------------ C   200000------+
+<A NAME = "1010_X"></A><A HREF = "ordchg_c.htm#1010">1010</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "1020_X"></A><A HREF = "ordchg_c.htm#1020">1020</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   25          |
+<A NAME = "1030_X"></A><A HREF = "ordchg_c.htm#1030">1030</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   99          |
+<A NAME = "1040_X"></A><A HREF = "ordchg_c.htm#1040">1040</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   99          |
+<A NAME = "1050_X"></A><A HREF = "ordchg_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   99          |
+<A NAME = "1060_X"></A><A HREF = "ordchg_c.htm#1060">1060</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   5           |
+<A NAME = "1070_X"></A><A HREF = "ordchg_c.htm#1070">1070</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5           |
+<A NAME = "1080_X"></A><A HREF = "ordchg_c.htm#1080">1080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   35          |
+<A NAME = "1090_X"></A><A HREF = "ordchg_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   10          |
+<A NAME = "1100_X"></A><A HREF = "ordchg_c.htm#1100">1100</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   99          |
+<A NAME = "1110_X"></A><A HREF = "ordchg_c.htm#1110">1110</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   1000        |
+<A NAME = "1120_X"></A><A HREF = "ordchg_c.htm#1120">1120</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   1000        |
+<A NAME = "1130_X"></A><A HREF = "ordchg_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances                        C   1           |
+<A NAME = "1140_X"></A><A HREF = "ordchg_c.htm#1140">1140</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   99          |
+<A NAME = "1150_X"></A><A HREF = "ordchg_c.htm#1150">1150</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   1           |
+<A NAME = "1160_X"></A><A HREF = "ordchg_c.htm#1160">1160</A>   <A HREF = "../trsd/trsdmtd.htm">MTD</A> Maintenance operation details             C   99          |
+<A NAME = "1170_X"></A><A HREF = "ordchg_c.htm#1170">1170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "1180_X"></A><A HREF = "ordchg_c.htm#1180">1180</A>       ----- Segment group 28 ------------------ C   999--------+|
+<A NAME = "1190_X"></A><A HREF = "ordchg_c.htm#1190">1190</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1          ||
+<A NAME = "1200_X"></A><A HREF = "ordchg_c.htm#1200">1200</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10         ||
+<A NAME = "1210_X"></A><A HREF = "ordchg_c.htm#1210">1210</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10---------+|
+                                                                     |
+<A NAME = "1220_X"></A><A HREF = "ordchg_c.htm#1220">1220</A>       ----- Segment group 29 ------------------ C   10---------+|
+<A NAME = "1230_X"></A><A HREF = "ordchg_c.htm#1230">1230</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             M   1          ||
+<A NAME = "1240_X"></A><A HREF = "ordchg_c.htm#1240">1240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "1250_X"></A><A HREF = "ordchg_c.htm#1250">1250</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1          ||
+                                                                    ||
+<A NAME = "1260_X"></A><A HREF = "ordchg_c.htm#1260">1260</A>       ----- Segment group 30 ------------------ C   9999------+||
+<A NAME = "1270_X"></A><A HREF = "ordchg_c.htm#1270">1270</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "1280_X"></A><A HREF = "ordchg_c.htm#1280">1280</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            C   9---------++|
+                                                                     |
+<A NAME = "1290_X"></A><A HREF = "ordchg_c.htm#1290">1290</A>       ----- Segment group 31 ------------------ C   1----------+|
+<A NAME = "1300_X"></A><A HREF = "ordchg_c.htm#1300">1300</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1          ||
+<A NAME = "1310_X"></A><A HREF = "ordchg_c.htm#1310">1310</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5----------+|
+                                                                     |
+<A NAME = "1320_X"></A><A HREF = "ordchg_c.htm#1320">1320</A>       ----- Segment group 32 ------------------ C   25---------+|
+<A NAME = "1330_X"></A><A HREF = "ordchg_c.htm#1330">1330</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             M   1          ||
+<A NAME = "1340_X"></A><A HREF = "ordchg_c.htm#1340">1340</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME = "1350_X"></A><A HREF = "ordchg_c.htm#1350">1350</A>   <A HREF = "../trsd/trsdapr.htm">APR</A> Additional price information              C   1          ||
+<A NAME = "1360_X"></A><A HREF = "ordchg_c.htm#1360">1360</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1          ||
+<A NAME = "1370_X"></A><A HREF = "ordchg_c.htm#1370">1370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "1380_X"></A><A HREF = "ordchg_c.htm#1380">1380</A>       ----- Segment group 33 ------------------ C   9999-------+|
+<A NAME = "1390_X"></A><A HREF = "ordchg_c.htm#1390">1390</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "1400_X"></A><A HREF = "ordchg_c.htm#1400">1400</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "1410_X"></A><A HREF = "ordchg_c.htm#1410">1410</A>       ----- Segment group 34 ------------------ C   99---------+|
+<A NAME = "1420_X"></A><A HREF = "ordchg_c.htm#1420">1420</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+<A NAME = "1430_X"></A><A HREF = "ordchg_c.htm#1430">1430</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   5          ||
+<A NAME = "1440_X"></A><A HREF = "ordchg_c.htm#1440">1440</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5          ||
+<A NAME = "1450_X"></A><A HREF = "ordchg_c.htm#1450">1450</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+                                                                    ||
+<A NAME = "1460_X"></A><A HREF = "ordchg_c.htm#1460">1460</A>       ----- Segment group 35 ------------------ C   1---------+||
+<A NAME = "1470_X"></A><A HREF = "ordchg_c.htm#1470">1470</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "1480_X"></A><A HREF = "ordchg_c.htm#1480">1480</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+||
+                                                                    ||
+<A NAME = "1490_X"></A><A HREF = "ordchg_c.htm#1490">1490</A>       ----- Segment group 36 ------------------ C   5---------+||
+<A NAME = "1500_X"></A><A HREF = "ordchg_c.htm#1500">1500</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    M   1         |||
+<A NAME = "1510_X"></A><A HREF = "ordchg_c.htm#1510">1510</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1         |||
+<A NAME = "1520_X"></A><A HREF = "ordchg_c.htm#1520">1520</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5         |||
+<A NAME = "1530_X"></A><A HREF = "ordchg_c.htm#1530">1530</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   10--------++|
+                                                                     |
+<A NAME = "1540_X"></A><A HREF = "ordchg_c.htm#1540">1540</A>       ----- Segment group 37 ------------------ C   9999-------+|
+<A NAME = "1550_X"></A><A HREF = "ordchg_c.htm#1550">1550</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "1560_X"></A><A HREF = "ordchg_c.htm#1560">1560</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1          ||
+<A NAME = "1570_X"></A><A HREF = "ordchg_c.htm#1570">1570</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "1580_X"></A><A HREF = "ordchg_c.htm#1580">1580</A>       ----- Segment group 38 ------------------ C   10---------+|
+<A NAME = "1590_X"></A><A HREF = "ordchg_c.htm#1590">1590</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      M   1          ||
+<A NAME = "1600_X"></A><A HREF = "ordchg_c.htm#1600">1600</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1          ||
+<A NAME = "1610_X"></A><A HREF = "ordchg_c.htm#1610">1610</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5----------+|
+                                                                     |
+<A NAME = "1620_X"></A><A HREF = "ordchg_c.htm#1620">1620</A>       ----- Segment group 39 ------------------ C   999--------+|
+<A NAME = "1630_X"></A><A HREF = "ordchg_c.htm#1630">1630</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "1640_X"></A><A HREF = "ordchg_c.htm#1640">1640</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5          ||
+<A NAME = "1650_X"></A><A HREF = "ordchg_c.htm#1650">1650</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   5          ||
+                                                                    ||
+<A NAME = "1660_X"></A><A HREF = "ordchg_c.htm#1660">1660</A>       ----- Segment group 40 ------------------ C   99--------+||
+<A NAME = "1670_X"></A><A HREF = "ordchg_c.htm#1670">1670</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "1680_X"></A><A HREF = "ordchg_c.htm#1680">1680</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+||
+                                                                    ||
+<A NAME = "1690_X"></A><A HREF = "ordchg_c.htm#1690">1690</A>       ----- Segment group 41 ------------------ C   5---------+||
+<A NAME = "1700_X"></A><A HREF = "ordchg_c.htm#1700">1700</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME = "1710_X"></A><A HREF = "ordchg_c.htm#1710">1710</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+||
+                                                                    ||
+<A NAME = "1720_X"></A><A HREF = "ordchg_c.htm#1720">1720</A>       ----- Segment group 42 ------------------ C   5---------+||
+<A NAME = "1730_X"></A><A HREF = "ordchg_c.htm#1730">1730</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "1740_X"></A><A HREF = "ordchg_c.htm#1740">1740</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------++|
+                                                                     |
+<A NAME = "1750_X"></A><A HREF = "ordchg_c.htm#1750">1750</A>       ----- Segment group 43 ------------------ C   99---------+|
+<A NAME = "1760_X"></A><A HREF = "ordchg_c.htm#1760">1760</A>   <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge                       M   1          ||
+<A NAME = "1770_X"></A><A HREF = "ordchg_c.htm#1770">1770</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5          ||
+<A NAME = "1780_X"></A><A HREF = "ordchg_c.htm#1780">1780</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+                                                                    ||
+<A NAME = "1790_X"></A><A HREF = "ordchg_c.htm#1790">1790</A>       ----- Segment group 44 ------------------ C   1---------+||
+<A NAME = "1800_X"></A><A HREF = "ordchg_c.htm#1800">1800</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "1810_X"></A><A HREF = "ordchg_c.htm#1810">1810</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1---------+||
+                                                                    ||
+<A NAME = "1820_X"></A><A HREF = "ordchg_c.htm#1820">1820</A>       ----- Segment group 45 ------------------ C   1---------+||
+<A NAME = "1830_X"></A><A HREF = "ordchg_c.htm#1830">1830</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        M   1         |||
+<A NAME = "1840_X"></A><A HREF = "ordchg_c.htm#1840">1840</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1---------+||
+                                                                    ||
+<A NAME = "1850_X"></A><A HREF = "ordchg_c.htm#1850">1850</A>       ----- Segment group 46 ------------------ C   2---------+||
+<A NAME = "1860_X"></A><A HREF = "ordchg_c.htm#1860">1860</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "1870_X"></A><A HREF = "ordchg_c.htm#1870">1870</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1---------+||
+                                                                    ||
+<A NAME = "1880_X"></A><A HREF = "ordchg_c.htm#1880">1880</A>       ----- Segment group 47 ------------------ C   1---------+||
+<A NAME = "1890_X"></A><A HREF = "ordchg_c.htm#1890">1890</A>   <A HREF = "../trsd/trsdrte.htm">RTE</A> Rate details                              M   1         |||
+<A NAME = "1900_X"></A><A HREF = "ordchg_c.htm#1900">1900</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1---------+||
+                                                                    ||
+<A NAME = "1910_X"></A><A HREF = "ordchg_c.htm#1910">1910</A>       ----- Segment group 48 ------------------ C   5---------+||
+<A NAME = "1920_X"></A><A HREF = "ordchg_c.htm#1920">1920</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      M   1         |||
+<A NAME = "1930_X"></A><A HREF = "ordchg_c.htm#1930">1930</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1---------++|
+                                                                     |
+<A NAME = "1940_X"></A><A HREF = "ordchg_c.htm#1940">1940</A>       ----- Segment group 49 ------------------ C   10---------+|
+<A NAME = "1950_X"></A><A HREF = "ordchg_c.htm#1950">1950</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+                                                                    ||
+<A NAME = "1960_X"></A><A HREF = "ordchg_c.htm#1960">1960</A>       ----- Segment group 50 ------------------ C   10--------+||
+<A NAME = "1970_X"></A><A HREF = "ordchg_c.htm#1970">1970</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME = "1980_X"></A><A HREF = "ordchg_c.htm#1980">1980</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------++|
+                                                                     |
+<A NAME = "1990_X"></A><A HREF = "ordchg_c.htm#1990">1990</A>       ----- Segment group 51 ------------------ C   5----------+|
+<A NAME = "2000_X"></A><A HREF = "ordchg_c.htm#2000">2000</A>   <A HREF = "../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport            M   1          ||
+<A NAME = "2010_X"></A><A HREF = "ordchg_c.htm#2010">2010</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2----------+|
+                                                                     |
+<A NAME = "2020_X"></A><A HREF = "ordchg_c.htm#2020">2020</A>       ----- Segment group 52 ------------------ C   10---------+|
+<A NAME = "2030_X"></A><A HREF = "ordchg_c.htm#2030">2030</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1          ||
+<A NAME = "2040_X"></A><A HREF = "ordchg_c.htm#2040">2040</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   5          ||
+<A NAME = "2050_X"></A><A HREF = "ordchg_c.htm#2050">2050</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   5          ||
+<A NAME = "2060_X"></A><A HREF = "ordchg_c.htm#2060">2060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5----------+|
+                                                                     |
+<A NAME = "2070_X"></A><A HREF = "ordchg_c.htm#2070">2070</A>       ----- Segment group 53 ------------------ C   100--------+|
+<A NAME = "2080_X"></A><A HREF = "ordchg_c.htm#2080">2080</A>   <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1          ||
+<A NAME = "2090_X"></A><A HREF = "ordchg_c.htm#2090">2090</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5          ||
+<A NAME = "2100_X"></A><A HREF = "ordchg_c.htm#2100">2100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5          ||
+                                                                    ||
+<A NAME = "2110_X"></A><A HREF = "ordchg_c.htm#2110">2110</A>       ----- Segment group 54 ------------------ C   10--------+||
+<A NAME = "2120_X"></A><A HREF = "ordchg_c.htm#2120">2120</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "2130_X"></A><A HREF = "ordchg_c.htm#2130">2130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------++|
+                                                                     |
+<A NAME = "2140_X"></A><A HREF = "ordchg_c.htm#2140">2140</A>       ----- Segment group 55 ------------------ C   999--------+|
+<A NAME = "2150_X"></A><A HREF = "ordchg_c.htm#2150">2150</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1          ||
+<A NAME = "2160_X"></A><A HREF = "ordchg_c.htm#2160">2160</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5          ||
+<A NAME = "2170_X"></A><A HREF = "ordchg_c.htm#2170">2170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "2180_X"></A><A HREF = "ordchg_c.htm#2180">2180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99999------+|
+                                                                     |
+<A NAME = "2190_X"></A><A HREF = "ordchg_c.htm#2190">2190</A>       ----- Segment group 56 ------------------ C   10---------+|
+<A NAME = "2200_X"></A><A HREF = "ordchg_c.htm#2200">2200</A>   <A HREF = "../trsd/trsdstg.htm">STG</A> Stages                                    M   1          ||
+                                                                    ||
+<A NAME = "2210_X"></A><A HREF = "ordchg_c.htm#2210">2210</A>       ----- Segment group 57 ------------------ C   3---------+||
+<A NAME = "2220_X"></A><A HREF = "ordchg_c.htm#2220">2220</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "2230_X"></A><A HREF = "ordchg_c.htm#2230">2230</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1---------+++
+
+           SUMMARY SECTION
+
+<A NAME = "2240_X"></A><A HREF = "ordchg_c.htm#2240">2240</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+<A NAME = "2250_X"></A><A HREF = "ordchg_c.htm#2250">2250</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   12    
+<A NAME = "2260_X"></A><A HREF = "ordchg_c.htm#2260">2260</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   10    
+
+<A NAME = "2270_X"></A><A HREF = "ordchg_c.htm#2270">2270</A>       ----- Segment group 58 ------------------ C   10----------+
+<A NAME = "2280_X"></A><A HREF = "ordchg_c.htm#2280">2280</A>   <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge                       M   1           |
+<A NAME = "2290_X"></A><A HREF = "ordchg_c.htm#2290">2290</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   1           |
+<A NAME = "2300_X"></A><A HREF = "ordchg_c.htm#2300">2300</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   2-----------+
+<A NAME = "2310_X"></A><A HREF = "ordchg_c.htm#2310">2310</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

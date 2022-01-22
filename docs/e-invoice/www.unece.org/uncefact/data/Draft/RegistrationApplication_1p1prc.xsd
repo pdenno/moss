@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!-- =====      Registration Application Root Schema Module           ===== -->
+<!-- ====================================================================== -->
+<!--
+    Schema agency:  UN/CEFACT 
+    Schema version: 1.1
+    Schema date:      29 March 2007
+    
+    Copyright (C) UN/CEFACT (2007). All Rights Reserved.
+
+    This document and translations of it may be copied and furnished to others, 
+    and derivative works that comment on or otherwise explain it or assist 
+    in its implementation may be prepared, copied, published and distributed, 
+    in whole or in part, without restriction of any kind, provided that the 
+    above copyright notice and this paragraph are included on all such copies 
+    and derivative works. However, this document itself may not be modified in 
+    any way, such as by removing the copyright notice or references to 
+    UN/CEFACT, except as needed for the purpose of developing UN/CEFACT 
+    specifications, in which case the procedures for copyrights defined in the 
+    UN/CEFACT Intellectual Property Rights document must be followed, or as 
+    required to translate it into languages other than English.
+
+    The limited permissions granted above are perpetual and will not be revoked 
+    by UN/CEFACT or its successors or assigns.
+
+    This document and the information contained herein is provided on an "AS IS"
+    basis and UN/CEFACT DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING 
+    BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL 
+    NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR 
+    FITNESS FOR A PARTICULAR PURPOSE.
+
+	NOTE: This Release Candidate (rc) is still work in progress, subject to audit, and as such may 
+	change substantially in the official release.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:rsm="urn:un:unece:uncefact:data:draft:RegistrationApplication:1" xmlns:ram="urn:un:unece:uncefact:data:draft:ReusableAggregateBusinessInformationEntity:2" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" xmlns:qdt="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" xmlns:ccts="urn:un:unece:uncefact:documentation:standard:CoreComponentsTechnicalSpecification:2" targetNamespace="urn:un:unece:uncefact:data:draft:RegistrationApplication:1" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0.rc">
+	<!-- ================================================================== -->
+	<!-- =====  Imports                                               ===== -->
+	<!-- ================================================================== -->
+	<!-- =====  Import of Unqualified Data Type                       ===== -->
+	<!-- ================================================================== -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" schemaLocation="http://www.unece.org/uncefact/data/standard/UnqualifiedDataType_3p0.xsd"/>
+	<!-- ================================================================== -->
+	<!-- =====  Import of Qualified Data Type                       ===== -->
+	<!-- ================================================================== -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" schemaLocation="http://www.unece.org/uncefact/data/draft/QualifiedDataType_1p0.xsd"/>
+	<!-- ================================================================== -->
+	<!-- =====  Import of Reusable Aggregate Business                 ===== -->
+	<!-- =====            Information Entity                          ===== -->
+	<!-- ================================================================== -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:draft:ReusableAggregateBusinessInformationEntity:2" schemaLocation="http://www.unece.org/uncefact/data/draft/ReusableAggregateBusinessInformationEntity_2p0prc.xsd"/>
+	<!-- ================================================================== -->
+	<!-- =====  Element Declarations                                  ===== -->
+	<!-- ================================================================== -->
+	<!-- =====  Root Element                                          ===== -->
+	<!-- ================================================================== -->
+	<xsd:element name="RegistrationApplication" type="rsm:RegistrationApplicationType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>ETR100100</ccts:UniqueID>
+				<ccts:Acronym>RSM</ccts:Acronym>
+				<ccts:Name>Registration Application</ccts:Name>
+				<ccts:Version>RSM document version 2.6</ccts:Version>
+				<ccts:Definition>A message by which an applicant applies for registration to the registrar to be on their official registry list.</ccts:Definition>
+				<ccts:BusinessProcessContextValue>Tendering</ccts:BusinessProcessContextValue>
+				<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+				<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+				<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+				<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+				<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+				<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+				<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+			</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- ================================================================== -->
+	<!-- =====  Type Definitions                                      ===== -->
+	<!-- ================================================================== -->
+	<!-- ================================================================== -->
+	<!-- =====  Type Definition: Registration Application Type        ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="RegistrationApplicationType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>ETR100100</ccts:UniqueID>
+				<ccts:Acronym>RSM</ccts:Acronym>
+				<ccts:Name>Registration Application</ccts:Name>
+				<ccts:Version>0.1</ccts:Version>
+				<ccts:Definition>A message by which an applicant applies for registration to the registrar to be on their official registry list.</ccts:Definition>
+				<ccts:BusinessProcessContextValue>Tendering</ccts:BusinessProcessContextValue>
+				<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+				<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+				<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+				<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+				<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+				<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+				<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="RegistrationApplicationDocument" type="ram:RegistrationApplicationDocumentType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">
+						<ccts:UniqueID>ETR100110</ccts:UniqueID>
+						<ccts:Acronym>ASBIE</ccts:Acronym>
+						<ccts:DictionaryEntryName>Registration Application. Registration Application_ Document</ccts:DictionaryEntryName>
+						<ccts:Version>0.1</ccts:Version>
+						<ccts:Definition>Registration Application Document for this Registration Application message.</ccts:Definition>
+						<ccts:Cardinality>1..1</ccts:Cardinality>
+						<ccts:ObjectClassTerm>Registration Application</ccts:ObjectClassTerm>
+						<ccts:PropertyTerm>Not Applicable to Message Assembly</ccts:PropertyTerm>
+						<ccts:AssociatedObjectClassTerm>Document</ccts:AssociatedObjectClassTerm>
+						<ccts:AssociatedObjectClassQualifierTerm>Registration Application</ccts:AssociatedObjectClassQualifierTerm>
+						<ccts:AssociationType>aggregation</ccts:AssociationType>
+						<ccts:BusinessProcessContexValuet>Tendering</ccts:BusinessProcessContexValuet>
+						<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+						<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+						<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+						<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+						<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+						<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+						<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+						<ccts:BusinessTerm>Prequalification Application</ccts:BusinessTerm>
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ApplicationOrganization" type="ram:ApplicationOrganizationType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">
+						<ccts:UniqueID>ETR100120</ccts:UniqueID>
+						<ccts:Acronym>ASBIE</ccts:Acronym>
+						<ccts:DictionaryEntryName>Registration Application. Application_ Organization</ccts:DictionaryEntryName>
+						<ccts:Version>0.1</ccts:Version>
+						<ccts:Definition>Application Organization for this Registration Application message.</ccts:Definition>
+						<ccts:Cardinality>1..1</ccts:Cardinality>
+						<ccts:ObjectClassTerm>Registration Application</ccts:ObjectClassTerm>
+						<ccts:PropertyTerm>Not Applicable to Message Assembly</ccts:PropertyTerm>
+						<ccts:AssociatedObjectClassTerm>Organization</ccts:AssociatedObjectClassTerm>
+						<ccts:AssociatedObjectClassQualifierTerm>Application</ccts:AssociatedObjectClassQualifierTerm>
+						<ccts:AssociationType>aggregation</ccts:AssociationType>
+						<ccts:BusinessProcessContexValuet>Tendering</ccts:BusinessProcessContexValuet>
+						<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+						<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+						<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+						<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+						<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+						<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+						<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="TenderingAssignment" type="ram:TenderingAssignmentType" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">
+						<ccts:UniqueID>ETR100130</ccts:UniqueID>
+						<ccts:Acronym>ASBIE</ccts:Acronym>
+						<ccts:DictionaryEntryName>Registration Application. Tendering_ Assignment</ccts:DictionaryEntryName>
+						<ccts:Version>0.1</ccts:Version>
+						<ccts:Definition>Tendering Assignment for this Registration Application message.</ccts:Definition>
+						<ccts:Cardinality>0..1</ccts:Cardinality>
+						<ccts:ObjectClassTerm>Registration Application</ccts:ObjectClassTerm>
+						<ccts:PropertyTerm>Not Applicable to Message Assembly</ccts:PropertyTerm>
+						<ccts:AssociatedObjectClassTerm>Assignment</ccts:AssociatedObjectClassTerm>
+						<ccts:AssociatedObjectClassQualifierTerm>Tendering</ccts:AssociatedObjectClassQualifierTerm>
+						<ccts:AssociationType>aggregation</ccts:AssociationType>
+						<ccts:BusinessProcessContexValuet>Tendering</ccts:BusinessProcessContexValuet>
+						<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+						<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+						<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+						<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+						<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+						<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+						<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+						<ccts:BusinessTerm>Delegation. Details</ccts:BusinessTerm>
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="TenderingBusinessProfile" type="ram:TenderingBusinessProfileType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="en">
+						<ccts:UniqueID>ETR100140</ccts:UniqueID>
+						<ccts:Acronym>ASBIE</ccts:Acronym>
+						<ccts:DictionaryEntryName>Registration Application. Tendering_ Business Profile</ccts:DictionaryEntryName>
+						<ccts:Version>0.1</ccts:Version>
+						<ccts:Definition>Tendering Business Profile for this Registration Application message.</ccts:Definition>
+						<ccts:Cardinality>1..1</ccts:Cardinality>
+						<ccts:ObjectClassTerm>Registration Application</ccts:ObjectClassTerm>
+						<ccts:PropertyTerm>Not Applicable to Message Assembly</ccts:PropertyTerm>
+						<ccts:AssociatedObjectClassTerm>Business Profile</ccts:AssociatedObjectClassTerm>
+						<ccts:AssociatedObjectClassQualifierTerm>Tendering</ccts:AssociatedObjectClassQualifierTerm>
+						<ccts:AssociationType>aggregation</ccts:AssociationType>
+						<ccts:BusinessProcessContexValuet>Tendering</ccts:BusinessProcessContexValuet>
+						<ccts:GeopoliticalOrRegionContextValue>In All Contexts</ccts:GeopoliticalOrRegionContextValue>
+						<ccts:OfficialConstraintContextValue>None</ccts:OfficialConstraintContextValue>
+						<ccts:ProductContextValue>In All Contexts</ccts:ProductContextValue>
+						<ccts:IndustryContextValue>In All Contexts</ccts:IndustryContextValue>
+						<ccts:BusinessProcessRoleContextValue>In All Contexts</ccts:BusinessProcessRoleContextValue>
+						<ccts:SupportingRoleContextValue>In All Contexts</ccts:SupportingRoleContextValue>
+						<ccts:SystemCapabilitiesContextValue>None</ccts:SystemCapabilitiesContextValue>
+						<ccts:BusinessTerm>Organisation Profile</ccts:BusinessTerm>
+					</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

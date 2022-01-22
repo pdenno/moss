@@ -1,0 +1,607 @@
+
+
+Outline
+
+  - Requirements --> SOA
+  - EDI --> ??? [note that the MIG technology has not served industry's best interests.]
+  - Validation and Verification ???
+  - Interoperability testing and semantics
+  - MOSS Architecture
+
+
+;;;;;;;;;;;;;
+
+<li><strong>SYSTEMS INTEGRATION</strong> -  Enabling the communications that allow 
+systems to work jointly toward a goal. 
+
+<li><strong>SEMANTIC INTEGRATION</strong> - That part of systems integration 
+that concerns whether or not messages, correctly received and [disassembled,]
+in fact serve to direct the recipient to perform the desired behavior.
+
+<li><strong>SYSTEMS ENGINEERING</strong> - 
+any methodical approach to the synthesis of an entire system that 
+(1) defines views of that system that help elicit and elaborate requirements, and; 
+(2) manages the relationship of requirements to performance measures, constraints, 
+risk, components, and discipline-specific system views</li>
+
+requirements = are statements of the social need that the system must fulfill. 
+
+;;;========================
+
+[Definitions of interoperability and semantic interoperability]
+
+This chapter reports on experience investigating issues of semantic interoperability 
+through three related research projects. The common thread throughout our work has been the central
+role that system engineering process and its formalization and automation, play in providing 
+semantic interoperability. *Systems engineering* is any methodical approach to the synthesis of 
+an entire system that (1) defines views of that system that help elicit and elaborate requirements, 
+and; (2) manages the relationship of requirements to performance measures, constraints, 
+risk, components, and discipline-specific system views.
+
+System components act jointly for the purpose of achieving a shared goal. 
+Their joint work is coordinated through their communication with each other. This is 
+as true for wholly mechanical systems as it is for information systems and agencies
+with human components. With respect to information systems particularly, the content of the 
+communication is a 'message,' and consists of whatever information is necessary for the 
+component to fulfill its role in the system. 
+
+The requirements of a component are not necessarily a subset of the system requirements. 
+The component may have been designed for use with another system, or without knowledge
+of what systems it would interact. What is necessary is only that when provided with an 
+appropriate message, the component's behavior must suffice to serve the intended system 
+requirement.  Whereas system interoperability is the ability to do the joint work generally, 
+*semantic* interoperability concerns what is meant by "intended" and "appropriate" here. 
+Semantic interoperability concerns the relationship between the intended immediate goal of 
+the sender and the understanding of the relationship, encoded in the sender, between 
+message structures that may be sent to the recipient and the behaivors those messages elicit.
+The message is tailored by the sender based on its immediate goal, and its understanding 
+of this relationship. See figure xyz. 
+
+This view of semantic interoperability, with structures "on one end" and behaviors on the other,  
+admits a broader set of concerns than a view based purely on mathematical logic -- the
+latter would have "structures on both ends." A view that admits behavior into its concerns is more 
+compatible with the goals of systems engineering as it enables recognition of quality of service 
+issues i.e., that the response is timely and accurate to a degree defined by a requirement. Indeed, 
+quality of service requirements may be included in what is communicated to the message recipient. 
+Secondly, behaviors, not just their structural payloads, are the building blocks of every 
+engineering endeavor, where aspects of behaviors are recognized as sufficing certain requirements 
+and may be harnessed to serve system goals. It is the recognition of the sufficiency, 
+inconsequentialiality, or antagonistism of behaviors that motivates the engineer's choice of design. 
+
+As important as is understanding what must be included in the message is understanding what need not. 
+To someone unfamiliar with the workings of the system, the content of communications may appear 
+starkly insufficient for the purpose of coordinating joint work. For example, an information system 
+supporting a manufacturing supply chain may issue an order fulfillment request message containing little 
+more than an order reference number, industrial code terms identifying the parties involved, and a list 
+of part numbers and their quantities. The message might omit, for example, details describing the transport 
+of the goods. This is possible because messages are not the sole source of information enabling 
+the components to function. Messages serve to trigger a system function and to identify the
+individuals that are to participate in this occurrence of a process. But the pattern of activity
+that is the process, and the properties associated with the types of the individuals, can be encoded into
+system components and elsewhere. 
+
+To the reader familiar with Service Oriented Architecture, (SOA) a casual reading of the above,
+its mention of stark message content and static process flows, may appear antagonistic to SOA's goals --
+that it entails opaque and idiosyncratic interfaces that are costly to establish and to evolve
+as requirements change. This is not the case.  SOA and methods that seek to mechanize
+semantic interoperability operate by exposing knowledge critical to systems integration to
+an infrastructure that can use it to dynamically build system solutions. For a class of problems,
+service descriptions and protocol capability information, the system integration knowledge 
+of SOA, is sufficient. For other classes of problems, other systems integration may be
+more pertinent. For example, there may be a need to estimate a "risk profile" for the composition 
+of services (a plan) performing some high-level task. Knowledge of the risk of the plan, 
+assessed in its social context, would determine its viability. In other classes of
+problems, ontology matching and meditation, or traceability to high-level goals might be critical. 
+What SOA and these other examples share is that they select among the totality of systems intergration 
+concerns those that are to be mechanized in their infrastructure. Characteristics such as stark message 
+content and static processes flows are entailments of some selection, and might be completely appropriate
+for the problem at hand. In those cases, concerns not mechanized in the run-time infrastructure
+can be formalized outside it to perform systems integration using semi-automated tools. 
+
+A common thread through the three projects described below is a search for effective
+systems integration knowledge for the problem at hand. To automate tasks of systems integration, 
+it is helpful to know what these tasks are. Unfortunately, what we might call the "systems 
+integration body of knowledge" (SIBOK) is relatively unexplored terrain. 
+It encompasses some of the software engineering body of knowledge (SWEBOK) [ref]
+and some of the systems engineering body of knowledge (SEBOK) [ref] and some elements not
+part of either of these. [An expressive formal encoding of the SIBOK would make ... this NEEDS WORK!]
+
+
+;;;================================
+;;; MOSS
+;;;================================
+
+- Motivation for the work was to help the automotive industry. (So?)
+- Describe the size of the problem.
+   - dozen roles, 25 messages, 
+   - AMIS-like mediation is not an option. Why?
+- Legacy applications, 3% using XML, loosely federated, no money.
+- Describe the MOSS process (business process analysis, bottom-up data...)
+   - Message Meta Model
+   - Role of validation
+- Describe the idea of a MIG.
+  - Describe the role of codes.
+  - Mention the woefully inadequate codes.
+  - MIGs don't serve industry's best interest.
+- What we *can* do is define terms and validate implementations. 
+- Describe the conceptual model / ontology relationship.
+- The architecture picture???
+
+
+- In engineering, validation concerns requirements, it's not about discovering properties of nature,
+it is not the validation of experimental results.
+
+3 forms of validation reasoning:
+ 1) consistent with business rules
+ 2) consistency among agents
+ 3) consistent with knowledge of world 
+
+
+Typical tasks toward performing this work include (1) selecting from an EDI code list 
+the role types (e.g. supplier, manufacturer) to be associated with the parties identified 
+in the message (2) selecting from EDI code lists the the names of event timepoints that 
+will be identified in the message, (3) [This list might not end.]
+
+
+;;;================================
+;;; Discussion with Fabian
+;;;================================
+
+-- "Shared goal" --> a particular correspondence between stimulus and response,
+also considered "allocation of requirements." Fabian objects to "act" His problem
+with it may be that he sees it as intertwined with the recipients intention.
+
+-- We discussed the problem of "expected results" and two circumstances that need to 
+be addressed, one is where the sender gets what he wants by tricking the receiver into
+the behavior. This offends the notion of "shared goal." The other is where the sender
+doesn't get what he wants, but thereby a higher level goal is achieved. 
+
+-- There needs to be some discussion about the response as it relates to the space of 
+what is acceptable according to the requirements. Semantic interoperability failures
+are when the response doesn't meet a requirements for the interaction. Getting the
+*desired* result -- must mean that. I did not intend to say that the sender has
+a desire, but, again, that the sender's was designed to requirements. "Desired" is
+
+-- We suggested that "semantic interoperability" is a term whose value is
+primarily to bring attention to a failure mode of interoperability. The mode in which
+intended consequences of the sender are not brought about because of a misunderstanding
+of the relationships (among what -- I think I'll stick to 'real semantics' = mapping of 
+structures in this case). 
+
+-- Fabian suggested (I think) a diagram which talks about the scope of systems
+and interoperability -- that systems are components in larger systems and 
+interoperability of one may contribute to interoperability of the larger, but
+concern also information flows outside of the embedded systems. (Think IT system
+embedded in a larger business process and protocols for interaction that include
+phone calls.)
+
+-- May need to say something about the senders mechanism -- knowledge of shared
+environment/system state space, leads to a way to choose next state. ... index 
+into a mapping of 
+
+-- Need to point out that the "understanding" might be of a documented 
+
+;;;==================================================================
+;;; Response to Ed's assumption that we are all doing mediation
+;;;==================================================================
+
+
+- We want to emphasize in this "new approach to standards" the enabling
+relationship from elements of the information conveyed to the business processes to 
+which it is supplied. 
+The presence of certain information is required for the performance of certain processes
+and to perform certain queries that provide essential information to the stakeholders.
+
+
+Starting with the identification of the query capabilities that are business requirements for
+a stakeholder, it is possible to trace through the ontology and then the mappings to determine
+what information must be conveyed (by whom) to satisfy the query. The query must be stated
+in terms of the entities and relationships of the ontology. 
+
+Without this there may not be a traceable rationale for a best practice requirement.
+
+(on entities in the domain ontology) 
+
+
+- What is missing in the supplier's system and processes simply must be provided!
+
+Even if it were possible to disseminate the AMIS methodology to such a large population
+of systems owners, that would not address the key practical problem facing the stakeholders.
+
+In automotive supply chains, it is sometimes difficult to discern the relationships (a trace) from a business requirement to the source of information that can be used to satisfy the requirement. For example, there may be a business requirement to know what items of a shipment will be delayed when it is known that certain containers of that shipment did not reach the pier by the ship's sail date. To answer this query there must be knowledge of what items are in each of the containers of the shipment. The party that would be able to provide this information is the party that stuffed the containers, and that may be the supplier, a trucking company, a consolidator, or another party. The information would typically be provided in the "advance shipping notice" but it is possible that it would be provided instead in another message, such as a packing list. 
+
+NIST's work on MOSS is addressing the need to provide traceablity of the form just described. From an architectural viewpoint similar to AMIS, a trace from a business need for an element of information is provided by relationships between a business conceptual model and an engineering model, which in the case of MOSS is provided by a message type definition. The envisaged usage of the trace differs, however. Instead of using the knowledge to build endpoint transformations, the same knowledge can be used to help the user interpret the MOSS standard, and doing so will address two weaknesses in the standards-making process of supply chain standards: Like most exchange standards addressing a business process, MOSS will specify a set of message type definitions reflecting its assessment of best-practice processes. However, there is significant, justifable variation in actual business processes deployed. Difference in processes typically entail differences in necessary message content, decreasing the value of the exchange standard. The methodology of MIGs is an attempt to cope with the variation, but MIGs typically provide no rationale for the content they mandate, (no trace to requirements). And further, due to the ambiguity inherent in EDIFACT code lists, MIGs do a poor job of describing the precise type of content required. NIST's development of a trade logistics conceptual model, and message mappings is an attempt to address these shortcomings of the MIG-based methodology. 
+
+NIST's trade logistics conceptual model, currently in developement, is a reference model. Like the AMIS Joint Action Model, it contains a conceptualization of entities and relationships relevant from a business process viewpoint. Unlike the JAM, the trade lane conceptual model is not restricted to the entities of one specific interaction -- it will describes all entities and relationship relevant to the scope of MOSS. The trade lane conceptual model is described in UML class diagrams, and is linked by means of Queries Views and Transformations (QVT) to models of the MOSS standard messages (which are described like MIGs as the selection of some information elements from a standard message template). QVT is a declarative language for describing the the relationship among structures in two or more models defined in Meta-Object Framework (MOF) technology. UML, QVT and MOF are all standards of the Object Management Group (OMG). The links defined in QVT language from the message models to the conceptual model are similar in to the AMIS links-across-views from the Engineering Model to the Joint Action Model. (ref IEEE). (Figure xyz). 
+
+Rather than providing facility for mediation, as AMIS provides with endpoint transformations, NIST's MOSS work hopes to provide a viewpoint on the MOSS standard messages that will lower the cost of the analysis that leads to fulfillment of business requirements and interoperable supply chains. Whereas the AMIS mediation approach is appropriate for small numbers of interacting pairs, the MOSS approach is appropriate for the many collections of stakeholder systems whose diverse ownership make a standards-based approach more feasible. The trade logistics conceptual model, as a reference view of the domain, may also reduce the development costs of new functionality required of a component. Systems integrators can use it to communicate about the requirements of an interface with greater precision
+than is possible with MIGs. 
+
+
+
+
+
+
+
+;;;==========================================
+;;; Fabian's contribution (1) 
+;;;==========================================
+
+Compliance with the MOSS standard requires that information systems are able to send and receive MOSS message structures but also that the data elements within the messages are interpreted as defined and that the interchange between the systems follows the business process as specified in the MOSS standard. In order to evaluate the interoperability between a number of systems we map the messages that are exchanged into message assertion base (see picture1). This mapping is not just a purely syntactical translation but the mapping process the information within the messages is enriched with additional information from a MOSS formal business process model and a reference ontology. The joint model of the reference ontology and the formal business process  model  can be conceived as a representation of the MOSS standard in a formal language. The reference ontology contains a classification of all the entities that are relevant within a manufacturing supply chain, the relations between these entities, and an axiomatization of these relations. The  formal business process model specifies the intended process flow for supply chain processes including the information flow, i.e. how milestones within a supply chain process are linked to MOSS messages. The data elements of the MOSS messages are mapped into the reference ontology and associated with the appropriate process information. The semantic mapping is necessary because EDI messages only contain data elements and it requires additional information (and  sometimes information contained in additional data elements) to achieve an appropriate interpretation.  For example,  without additional information it is not possible to know whether the line "RFF+SRN:2178883:20'" in the example (see Picture 2) determines the transportation reference number or the part number. The semantic mapping tool takes the incoming messages and uses the semantic mapping into joint model and produces a logical representation of the messages within the message assertion base. An important aspect of this mapping process is that the semantic mapping tool is responsible to detect cross references between the different messages, thus entities that are the subject of different messages need to be identified and represented consistently in the message assertion base.
+
+The logical representation of the messages in the message assertion base allows an inference engine to test for semantic interoperability. We distinguish five different kinds of test: 
+
+(i) Content validation contains tests that evaluates individual messages given the axioms of the reference ontology. 
+(ii) Information flow validation consists of test that determine whether the messages are send and received in the appropriate order, and whether messages are missing.
+(iii) Process flow validation consists of test that determine whether the events within the shipment process meet the requirements of the business process model. Since many of the messages are linked to milestones of the shipment process the information flow validation and the process flow validation are closely linked.
+(iv) Consistency validation utilizes the power of the reasoning engine to determine whether the available information is consistent within and across the messages. Inconsistencies might be explicit -- for example, in the case where a value was copied wrongly from one message to another -- but the inconsistencies might also be implicit and only discovered by the reasoner with by reasoning with the axioms within the reference ontology.
+(v) Assertion validation utilizes additional knowledge to evaluate the 
+information. E.g., one can use external knowledge bases to check DUNS 
+numbers or postal codes.
+
+
+;;;==========================================
+;;; A save of the Conclusion, before I destroy it! 
+;;;==========================================
+
+This chapter reports on experience investigating issues of semantic interoperability through three related research projects. The common thread throughout our work has been the central role that system engineering process and its formalization and automation play in providing semantic interoperability. Systems engineering is any methodical approach to the synthesis of an entire system that (1) defines views of that system that help elicit and elaborate requirements, and; (2) manages the relationship of requirements to performance measures, constraints, risk, components, and discipline-specific system views.
+
+System components act jointly for the purpose of achieving a shared goal. Their joint work is   coordinated through their communication with each other. This is as true for wholly mechanical  systems as it is for information systems and agencies with human components. With respect to  information systems particularly, the content of the communication is a -Y´message,¡ and consists of  whatever information is necessary for the component to fulfill its role in the system. 
+
+The requirements of a component are not necessarily a subset of the system requirements. The component may have been designed for use with another system, or without knowledge of what systems it would interact. What is necessary is only that when provided with an appropriate message, the component's behavior must suffice to serve the intended system requirement.  Whereas system interoperability is the ability to do the joint work generally, semantic interoperability concerns what is meant by ´intended¡ and ´appropriate¡ here. Semantic interoperability is not a form of interoperability but rather a term that brings attention to failure mode of interoperability, one in which a required system state is not brought about by the ...
+Semantic interoperability concerns the relationship between the intended immediate goal of the sender and the understanding of the relationship, encoded in the sender, between message structures that may be sent to the recipient and the behaviors those messages elicit. The message is tailored by the sender based on its immediate goal, and its understanding of this relationship. See figure xyz. 
+
+Semantic interoperability then, is not a form of interoperability, rather the term's primary value is that it  brings attention to a failure mode of interoperability %Gâ%@ one in which intended consequences are not achieved due to a 
+
+
+
+
+
+
+The  view of semantic interoperability depicted in fig xyz, with structures (messages) ´on one end¡ and behaviors on the other,  admits a broader set of concerns than a view based purely on mathematical logic %Gâ%@ the latter would have ´structures on both ends.¡ A view that admits behavior into its concerns is more compatible with the goals of systems engineering as it enables recognition of quality of service issues e.g, that the response is timely and accurate to a degree defined by a requirement. Indeed, quality of service requirements may be included in what is communicated to the message recipient. Secondly, behaviors, not just their structural payloads, are the building blocks of every engineering endeavor, where aspects of behaviors are recognized as sufficing certain requirements and may be harnessed to serve system goals. It is the recognition of the sufficiency, inconsequentiality, or antagonism of behaviors that motivates the engineer's choice of design. 
+
+As important as is understanding what must be included in the message is understanding what need not. 
+To someone unfamiliar with the workings of the system, the content of communications may appear starkly insufficient for the purpose of coordinating joint work. For example, an information system supporting a manufacturing supply chain may issue an order fulfillment request message containing little more than an order reference number, industrial code terms identifying the parties involved, and a list of part numbers and their quantities. The message might omit, for example, details describing the transport of the goods. This is possible because messages are not the sole source of information enabling the components to function. Messages serve to trigger a system function and to identify the
+individuals that are to participate in this occurrence of a process. But the pattern of activity that is the process, and the properties associated with the types of the individuals, can be encoded into system components and elsewhere. 
+
+To the reader familiar with Service Oriented Architecture, (SOA) a casual reading of the above, its mention of stark message content and static process flows, may appear antagonistic to SOA's goals -- that it entails opaque and idiosyncratic interfaces that are costly to establish and to evolve as requirements change. This is not the case.  SOA and methods that seek to mechanize semantic interoperability operate by exposing knowledge critical to systems integration to an infrastructure that can use it to dynamically build system solutions. For some problems, service descriptions and protocol capability information, the system integration knowledge of SOA, is sufficient. For other classes of problems, other systems integration knowledge may be more pertinent. For example, there may be a need to estimate a ´risk profile¡ for the composition of services (a plan) performing some high-level task. Knowledge of the risk of the plan, assessed in its social context, would determine its viability. In other classes of problems, ontology matching and meditation, or traceability to high-level goals might be critical. What SOA and these other examples share is that they select among the totality of systems integration concerns those that are to be mechanized in their infrastructure. Characteristics such as stark message content and static process flows are entailments of some selection, and might be completely appropriate for the problem at hand. In those cases, concerns not mechanized in the run-time infrastructure can be formalized outside it to perform systems integration using semi-automated tools. Business process modeling, when used by a human system integrator, is an example of this.
+
+A common thread through the three projects described below is the search to identify what systems integration tasks may be automated for the problem at hand. To automate tasks of systems integration, it is helpful to know what these tasks are. Unfortunately, what we might call the ´systems integration body of knowledge¡ (SIBOK) is relatively unexplored terrain. It encompasses some of the software engineering body of knowledge (SWEBOK) [ref] and some of the systems engineering body of knowledge (SEBOK) [ref] and some elements not part of either of these. 
+
+
+
+;;;==========================================
+;;; BPSS
+;;;==========================================
+
+
+  - HTN planner determines plans to achieve a JAM goal using methods in interface models
+       - Automatic generation of planning problem for BPSS models
+       - Not yet used in other problem types
+       - Our experiments underscore the need for message semantics: 
+            intended function of message, (not just message structure) is necessary
+            in order to produce valid plans.
+
+
+-- Specify Joint Action as a plan of operations based on LIM definitions
+  - Compute a plan to achieve state representing the goald of the business process.
+-- Pan operators are invocation of methods in LIM
+  - stage change = acquired certain data
+-- Abstract Plan -- as though data rep didn't matter
+
+-- SHOP2 (Simple Hierarchical Ordered Planner)
+  - UMd domain-independent planner
+  - Based on Ordered Task Decomposition
+        -- Line HTN planning, but plans in the order that the plan would be executed
+        -- state-of-the-workd changes incrementally (rule-based too)
+-- Produced SHOP2 plan for JAM in ebXML scenario
+   -- OASIS ebXML BPSS and DTDs of two partners with conflicting business processes examined
+      (by software) to generate a SHOP2 planning problem. 
+
+
+;;; The problem here is that, from the POV of the seller's script, a single request for a given make, model, and year
+;;; provides multiple cars identified by VIN and some of the cars' attributes (but not dealer location nor maintenance
+;;; records). In our integration challenge problem, the client wants to collect into a single 'transaction' (xml file) 
+;;; the information from such a request and additionally the dealer location and maintenance records for each VIN. 
+;;; The seller's interface (script) is not permitted to change.
+;;; From the perspective of the seller's script, dealer location and maintenance records require additional requests 
+;;; (one each for a collection of VINs).
+;;; We want the planner to identify the best plan to collect the information the buyer seeks; one in which the buyer 
+;;; asks for cars of a given make, model, and year, and then makes a single request each (concerning all VINs returned) 
+;;; for (1) dealer locations and (2) maintenance records. Note also that the original request can contain 
+;;; multiple sets of make, model, and year (not addressed yet).
+
+
+An investigation was performed to determine whether information about operations provided by the interfaces of components can be used to automatically compose a plan of joint action to satisfy a new business requirement. The exercise problem was one in which a server of bulk used car buying information can be queried (1) for a list of cars of a given make, model and year -- this operation returns vehicle identification numbers (VINs) of all such cars; and, (2) for the dealer location of a car given its VIN. The challenge problem is that the client component needed a differing viewpoint on the information; it needed the VINs joined with the corresponding dealer locations for every car provided in the response to its query.  (The client may be interested in minimizing transportation costs, for example). 
+
+In the exercise, relationships were defined between objects in the local conceptual models of the server and client. OASIS Business Process Specification Schemas (BPSS) of the client and server capabilities and object definitions were analyzed by software that could translate the operation specifications into operators of a planning domain to be used by a domain-independent planning system, SHOP2 (ref). The BPSS referenced XML Data Type Definitions (DTDs) to describe the form of the request and response structures. The plan generation software was able to generate a planning domain that the planner then used to produce a successful plan, but the exercise revealed difficulties arising from the lack of useful information toward this task provided by the BPSS. First, though BPSS provided definitions of the interface operators by way of the request and response object types, it does not contain provisions to qualify those types in ways that may be important to the user of the interface. For example, an interface operation that responds with junked cars is indistinguishable from one that responds with ordinary cars. Secondly, the BPSS does not indicate what properties may be used as identity conditions on the objects it returns in response. It was necessary to manually specify this in the planning domain. 
+
+
+, though they identified the type of objects returned, did not indicate 
+
+
+
+
+
+
+information  local conceptual models
+and engineering models can be automatically composed operations to satisify a requirement
+for joint 
+
+
+An investigation was performed to determine whether a planning domain could be automatically
+generated, and a successful plan produced to perform a task 
+
+knowledge of local conceptual models and
+engineering models from two systems with differing viewpoints
+
+
+;;;==========================================
+;;; Junk
+;;;==========================================
+
+
+The methodology is as applicable to XML-based messages as it is to 
+
+
+
+A weakness of this approach is that in the face of the
+significant, justifable variation in actual business processes, the standard 
+provides no justification for the content of the message types. The standard is
+not traceable back to its justification. 
+
+The MOSS project is intended to provide a practical solution to interoperability
+problems relevant to a large population of stakeholder organizations. For this
+reason it is a standards-making project. 
+
+
+
+
+A problem with the specification of 
+a best-practice solution in the context of MOSS is that the standard is traditionally
+described as a 
+
+
+NIST activity 
+
+
+Though, in principle, it is possible to apply the AMIS methodology and produce
+Joint Action Models and 
+Further, in doing that would miss the opportunity to embed some of the lessons of 
+AMIS in a standards-making project. The MOSS view is that 
+
+realize the 
+Joint Action Model is
+
+specify Joint Action Models for each 
+required interaction, in practice this may require many 
+
+By addressing
+the limitations of the current MIG 
+
+
+The MOSS 
+
+
+
+
+and to lead the analyst through the process of learning that he needs to supply
+certain information (even if it requires a new business process on his part to 
+establish the information in his system)... 
+
+The more practical solution, particularly
+considering that MOSS is defining a standard, is to establish the 
+
+
+
+
+
+. If the shipment consists of multiple containers, it is therefore
+necessary to know what items are in 
+
+know which goods among a shipment containing many different
+
+when some containers of a shipment missed the sail date of the ship,
+what goods 
+
+business processes that the elements enable. Variations in the business processes of the
+many stakeholders requiring many joint action models and connector transformations would
+be possible but would not efficiently 
+
+The MOSS approach establishes a formal mapping 
+from the 
+
+Although the dissemination of the AMIS methodology to such a large population of
+system owners presents a challenge, the 
+
+
+- Too many connector transformations, we need to define a spec again -- that will reduce
+the number of interfaces...again. We can't practically disseminate the AMIS methodology 
+
+
+
+
+
+
+
+
+
+;;;================================
+;;; Junk
+;;;================================
+
+
+More general than the need to mechanize a selection of system engineering capabiliteis into an SOA
+is the need to identify the SIBOK's scope and the circumstances where elements of it are relevant. 
+Ultimately, the selection of 
+
+
+
+SOA, in its current incarnation
+
+
+where the risks of leaving out certain SIBOK is acceptable for the risk profile 
+[Footnote, the "risk profile" is yet another aspect of the SIBOK that might be included 
+in a SOA. An intelligent SOA would know the parameters and contour of its feasible usage. ]
+
+Elements of the SIBOK, business object and process modeling, descriptions of interfaces
+and exchange structures are just emerging, and have not been organized into a coherent
+whole for the purpose of 
+
+... and the wider SEBOK....
+
+
+
+we explore where else the SIBOK can be inserted in the systems integration process, and
+what need be expressed (about interface requirements, about business entities and processes)
+in order to 
+
+
+
+
+
+[Opaqueness to traceability  -- it is only a matter of where you put the traceability --
+In SOA you choose to put it in the message (identifying the protocol) and in the service descriptions, 
+but it does as well in a ontology of ....AMIS, and it is only a matter of how much of the
+systems engineering job that you can reliably (risk assessment) leave as system function.
+...an ontology of systems engineering. Where do you place the systems engineering? Is systems
+engineering a role in the 
+
+We should expect a differing risk profile for, say, a flight control system than a 
+system that finds driving direction to a restaurant serving a particular dish. And the difference
+is in how much [systems engineering thought] we are able to express and exploit. 
+The entailment of the SE BoK is the [ephemeral / static] system structure that emerges and endures
+only for the 
+
+
+
+
+TRACEABILITY [do this after SOA, it leads into discussion of NIST work directly, whereas
+the SOA discussion is just more background. ]
+
+
+A premise of the NIST work is that the body of systems engineering knowledge that would enable 
+automated systems integration over a 
+Whether or not portions of this body are incorporated in the next increment of SOA is of lesser concern. 
+
+
+;;;================================
+;;;
+;;;================================
+
+
+[SOA idea that you expose broad expanse of the ontology, and particularly SE concerns, 
+is wrong-headed ]
+
+
+
+
+=====> To a reader familiar with SOA .....
+
+[It is too easy for] some readers, particularly some practioners of service-oriented architecture (SOA) 
+and semantic web, may [[mis]interpret ... work on this] the perspective we have presented 
+above as .... ,that ["starkness"] entails the design of opaque, idiosyncratic system 
+interfaces that are an impediment to SOA or cost-effective system integration by whatever means.
+
+
+The ["starkness"] of the content is not necessarily a weakness of the component's design, 
+indeed, it is often a characteristic of an effective solution. The question of whether
+a [stark interface] ... cannot be answered without consideration of additional factors
+such as the existence of formal characterization of it, which [resolves the starkness]
+and [makes the unfamiliar familiar].
+
+[The systems engineering contours of resource discovery versus system reliability 
+ and risk are questions that must be analyzed in the context of the problem --
+ there will be no categorical acceptance until the intricacies of the systems 
+ engineers rationale can be automated. ]
+
+[starkness brings us back to requirements, and to the formalization of requirements....]
+
+
+
+
+[this is because much of the knowledge of the system isn't embedded in it 
+communications.]
+
+
+The interaction of components is coordinated through their inter-communication -- 
+they communicate for the purpose of 
+
+[The [actions of a SOA in action] establishes a pathway and protocol to a set of
+ [discovered] component for what is then  nothing more than a conventional system 
+ (albeit an emergent one). ]
+
+
+
+
+[Discussion of 'minimal interface' and general nature of interface -- 
+systems integration whether the components are business activities or hardware. ]
+
+[Definition of systems engineering]
+
+Indeed the role requirements play in engineering distinguish the discipline from science --
+whereas science "measures nature" engineering "measures to requirements." 
+
+[perspective: Requirements --> restrictions on usage and interpretation.]
+
+SOA and semantic web is systems engineering automated. It is not the evolution
+of the current practice but a revolution based on the idea that we can 
+automate the systems enginnering that has in the past occurred only in a
+social context [social realm -- needs work] into 
+
+Whereas in the traditional model the information content is intended to
+drive the process, in SOA the information content first drives
+a systems integration process intended to [chart a pathway] that enables
+[raw] components to then act jointly toward a goal for which none of them
+was specifically designed. 
+
+
+;;;==========================
+;;; True Junk
+;;;==========================
+
+
+
+Whereas semantics is sometimes described
+as the relationship between structures, the problem from a systems engineer is the
+relationship between the structure and the behavior, which concerns not just the 
+the structure [returned] but also the quality of service and the fitness of the behavior
+to the purpose 
+
+Just as nature did not design materials.... 
+
+
+
+In those architectures where stark message content and static process
+flows are entailed, tasks that the run-time infrastructure might have performed, such 
+as service composition 
+
+these properties are entailed in the
+run time architecture, information describing interfaces and process flow may be 
+
+was 
+
+ is an approach to system integration that publishes
+some knowledge of services and protocol capabilities 
+
+in system components. By including this
+information, integration tasks ordinarily performed by a human system integrator can occur 
+dynamically. But 
+
+But in some integration scenarios it may be more effective for knowledge of services 
+and protocol capabilities to reside elsewhere, and not 
+
+The selection of what
+systems integration knowledge an SOA makes available defines the scope of its applicability. 
+A future SOA might include, for example, the capability to estimate a "risk profile" for 
+the composition of services (a plan) toward some high-level task. Knowledge of the risk of the plan, 
+assessed in its social context, would determine its viability. Other capabilities 
+a future SOA might possess include ontology matching, [x y, z]. A characteristic shared by all of these 
+examples is that they are tasks traditionally required of systems engineering and systems integration. 
+
+
+Today's SOA exposes certain information for the purpose of performing dynamically and automatically some
+tasks that have traditionally been performed, at a much higher cost, by human systems integrators. 
+Today's SOA is appropriate for a portion of all systems, and with capabilities toward more
+
+

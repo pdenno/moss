@@ -1,0 +1,123 @@
+
+
+;;;===================================
+;;; Pre-meeting with CEVA/Singapore
+;;;===================================
+
+Met with so far:
+ - GM Logistics (oversight)
+ - APL          (ocean carrier)
+ - CEVA/Eagle   (customs broker)
+
+To Do:
+ - CEVA/Singapore - Material Manager
+ - DHL/EXEL - 
+ - AtlasBX - 
+ - SPO Warehouse - 
+
+Tarek has 4 questions:
+ 1) 
+ 2) 
+ 3) How do they arrange for containers?
+ 4) Who is doing the DELJIT?
+
+;;;===================================
+;;; Meeting with CEVA/Singapore
+;;;===================================
+
+CEVA for this OD pair, push order DELJIT  -- for creation of order get booking
+ -- SPO ... 
+
+Containers:
+  AtlasBX does manual booking form (tells what destination, how many containers they are going to use) 
+  CEVA/Singapore doesn't know about things until they see the booking request from AtlasBX.
+  CEVA/Singapore creates order in OMS system.
+  CEVA/Singapore uses Matrix sends 204 to DHL. 
+  CEVA/Singapore does 204 out of matrix, creates MTI. 
+  Sends email to DHL for 204. 
+  AtlasBX arranging for truck, FOB, really. [POD notes: this seems correct, since seller clears goods for export]
+  DHL arranges with GM list of carriers, to make the booking, supplied to 
+  AtlasBX in manual booking will define the 
+  AtlasBX knows shipping schedule, but vessel detail sent to them. 
+  They (AtlasBX) just say when they need the container. 
+
+AtlasBX
+They do booking form, but CEVA uses Matrix to create ASN. They use a copy of the
+invoice from AtlasBX to create the ASN. 
+
+Once AtlasBX loads the container, do they need to obtain export clearance before they move it? 
+AtlasBX creating packing list and invoice, goes to CEVA.
+Creating dangerous goods and certificate of origin (will get back to use whether CEVA gets a copy). 
+CEVA will send us the booking reference from AtlasBX. 
+
+For FCL AtlasBX sends copy of all docs to CEVA and FF. 
+
+DHL sends final DTD (315), they have their own...they send all the 315s, APL isn't sending them directly. 
+[Mike says that DHL is manually going into carriers system and creating 315s from it.]
+[CEVA gets all the 204 stuff from US truckers, GM nominated carriers, CEVA picks em?]
+
+Who do we work with at DHL for the OD pair? Scott? Scott is in control tower guy. 
+Sandy ..... in Shanghai would also be useful. 
+Please send us Sandy's email address. 
+
+Showing the TM system...
+ Showing the plan: CEVA has something like this, but also includes the sailing schedule. 
+ - Rules can create tasks, raise alerts, send email. 
+ 
+Isa: Can we define a rule on a specific order? No. 
+Isa: But this would be overkill. Within a OD pair, would only want to monitor one shipment.
+Answer: We need to add a MOSS property for this. And this starts with the DELJIT. 
+
+Isa: If we get this DELJIT from GM...go with it. Can get it as EDI. 
+
+They do have ASN, except for Kansas City. 
+
+-- They have booking containers pre-advise
+-- ASN portion going to Kansas ... cannot do it. 
+-- But AtlasBX has many other OD pairs for which they do the ASN. 
+
+The system now has a GM user called CEVA  "Welcome CEVA - GM"
+
+Shows Booking Confirmation (Provisional)
+GM > Purchasing > Good Order > Deljit xzy > ...Confirmation
+
+"Shipper #" under shipments should be SID!!!
+
+We could fix field names now now using the "Company" settings. 
+
+SOMEDAY we ought to talk to CEVA about connectivity...but not here or now.
+
+What to coordinate with AtlasBX ... yeah, what if for example there was as order out there and no booking. 
+
+They are getting order from GM's OMS system ??? What about the spreadsheet???
+
+He says INCOTERM ought to be FOB. 
+But from my notes:
+"Where the goods are handed over to the carrier for entry onto the ship FCA should be used, not FOB."
+
+     <em>Free on Board</em> means that the seller delivers when the goods pass the ship's rail at the named
+     port of shipment. This means that the buyer has to bear all costs and risks of loss of or damage
+     to the goods from that point. The &%FOB term requires the seller to clear the goods for export. 
+     This term can be used only for sea or inland waterway transport. If the parties do not intend to
+     deliver the goods across the ship's rail, the &%FCA term should be used.)
+
+
+  <li>FCA (from the Incoterms 2000 spec preamble)<p/>
+      Free Carrier (...named place)<p/>
+      FCA - Free Carrier</em> means that the seller delivers the goods, cleared for export, to the carrier
+      nominated by the buyer at the named place. It should be noted that the chosen place of delivery
+      has an impact on the obligations of loading and unloading the goods at that place. If delivery
+      occurs at the seller's premises, the seller is responsible for loading. If delivery occurs at any
+      other place, the seller is not responsible for unloading. 
+      <p/>
+      This term may be used irrespective of the mode of transport, including multimodal transport.
+      'Carrier' means any person who, in a contract of carriage, undertakes to perform or to procure
+      the performance of transport by rail, road, sea, inland waterway or by a combination of such modes.
+      If the buyer nominates a person other than a carrier to receive the goods, the seller is deemed
+      to have fulfilled his obligation to deliver the goods when they are delivered to that person.)
+
+
+ 
+
+   
+  

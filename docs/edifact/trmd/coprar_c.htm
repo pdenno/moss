@@ -1,0 +1,611 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  COPRAR Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : COPRAR
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 7
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+              Container discharge/loading order message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Container
+       discharge/loading order message (COPRAR) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to order to the container terminal that the
+       containers specified have to be discharged from a seagoing
+       vessel or have to be loaded into a seagoing vessel.
+       
+       This message is part of a total set of container-related
+       messages. These messages serve to facilitate the intermodal
+       handling of containers by streamlining the information
+       exchange. 
+       The business scenario for the container messages is clarified
+       in a separate document, called: 'Guide to the scenario of
+       EDIFACT container messages'.
+
+1.2    Field of application
+
+       The Container discharge/loading order message may be used for
+       both national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       Business area:
+       Loading and discharging of containers/equipment
+       
+       Sending functions include:
+       Ship's agent, Liner agent
+       
+       Receiving functions include:
+       Container terminal, Stevedore
+       
+       In the context of the 'Guide to the scenario of EDIFACT
+       container messages' (as referred to at the start of section 1)
+       the following guidelines, rules and functionality apply to this
+       Container discharge/loading order message:
+       
+       *   The message contents can be uniquely identified by a
+       combination of the following data elements:
+       - ordering customer, coded (NAD)
+       - ordering customer agent, coded (NAD)
+       - container discharge/loading order reference (RFF)
+       
+       The ordering customer agent, coded is needed to supplement the
+       unique identification only in the following situation: the
+       agent acts on behalf of several ordering customers issuing the
+       same range of reference numbers for each customer.
+       E.g., the ship's agent acts on behalf of several shipping lines
+       issuing for each shipping line the same range of numbers.
+       
+       *   A message contains information on only one visit/conveyance
+       of a seagoing container vessel either arriving or departing.
+       
+       *   A message contains an order for either discharging or
+       loading containers from or into the seagoing container vessel.
+       One order message does not necessarily cover all containers to
+       be loaded/discharged.
+       
+       *   An indicator for the equipment status may be completed on
+       container level (EQD-segment), e.g., import, export,
+       transhipment, shifter.
+       
+       *   One shipping line can be specified on message level.
+       
+       *   The sea-going container vessel and sea voyage number can be
+       specified on message level.
+       
+       *   For each container its cell position on board the container
+       vessel and its port of discharge can be given.
+       
+       *   For each container dangerous goods information can be
+       specified.
+       
+       *   If the container prefix and number is not known (in the
+       loading order message), a supplementary container reference
+       number (Container sequence number) is used to identify a
+       container group in the message to be able to refer to this
+       information of the container(s) in the loading report message.
+       
+       *   In case of a loading order an equipment guideline can be
+       specified in the message in order to load (empty) containers
+       that cannot be identified by their full prefix and serial
+       numbers.
+       In case of a guideline a combination of size and type and/or a
+       certain range of equipment serial numbers (container prefix and
+       numbers) can be given for a group of one or several containers.
+       
+       *   Goods item details cannot be completed.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "coprar_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Container discharge/loading order
+       message is COPRAR.
+
+       Note: Container discharge/loading order messages conforming to
+       this document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 COPRAR
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "coprar_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit identifying number and the further specification of
+       the message type (in data element 1001: Document name code),
+       such as Loading order, Discharge order.
+
+<A NAME = "0030"></A><A HREF = "coprar_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate a date and/or time applying to the whole
+       message, such as date and time of document or message issue.
+
+<A NAME = "0040"></A><A HREF = "coprar_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to specify free form or processable supplementary
+       information, such as:
+       -   change information
+
+
+<A NAME = "0050"></A><A HREF = "coprar_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify a reference relating to the
+       whole message, and its date and/or time.
+
+<A NAME = "0060"></A><A HREF = "coprar_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the entire
+          message, such as:
+          -   container discharge/loading order reference
+          -   reference to previous message
+
+<A NAME = "0070"></A><A HREF = "coprar_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and/or time related to the
+          reference.
+
+
+<A NAME = "0080"></A><A HREF = "coprar_c.htm#0080_X">0080</A>   Segment group 2:  TDT-DTM-RFF-SG3-FTX
+       A group of segments to indicate the main carriage means of
+       transport.
+
+<A NAME = "0090"></A><A HREF = "coprar_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment identifying the voyage of the vessel relevant to
+          the message (main transport).
+
+<A NAME = "0100"></A><A HREF = "coprar_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to identify date(s) and time(s) related to the
+          arrival or departure of the vessel such as estimated date
+          and time of arrival or departure.
+
+<A NAME = "0110"></A><A HREF = "coprar_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying a relevant reference number, such as:
+          -   shipping
+          -   syndicate
+          -   marketing organization
+          -   conference code
+
+
+<A NAME = "0120"></A><A HREF = "coprar_c.htm#0120_X">0120</A>      Segment group 3:  LOC-DTM
+          A group of segments to identify locations related to the
+          means of transport.
+
+<A NAME = "0130"></A><A HREF = "coprar_c.htm#0130_X">0130</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify a location related to the means of
+             transport, such as:
+             -   place of departure/arrival (terminal within the port)
+
+<A NAME = "0140"></A><A HREF = "coprar_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify date(s) and time(s) related to a
+             location.
+
+<A NAME = "0150"></A><A HREF = "coprar_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment giving supplementary information related to the
+          vessel, such as:
+          -   transport details remarks
+
+
+<A NAME = "0160"></A><A HREF = "coprar_c.htm#0160_X">0160</A>   Segment group 4:  NAD-SG5
+       A group of segments to identify a party and related contacts.
+
+<A NAME = "0170"></A><A HREF = "coprar_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party's name, address, and
+          function, and other addresses, such as:
+          -   message recipient
+          -   message sender
+          -   ordering customer
+          -   ordering customer agent
+
+
+<A NAME = "0180"></A><A HREF = "coprar_c.htm#0180_X">0180</A>      Segment group 5:  CTA-COM
+          A group of segments to identify a contact and its
+          communications related to the party.
+
+<A NAME = "0190"></A><A HREF = "coprar_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department of a message
+             sender and/or message recipient, such as:
+             -   information contact
+
+<A NAME = "0200"></A><A HREF = "coprar_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom communication should be directed.
+
+
+<A NAME = "0210"></A><A HREF = "coprar_c.htm#0210_X">0210</A>   Segment group 6:  EQD-RFF-EQN-TMD-DTM-LOC-MEA-DIM-SG7-SEL-FTX-
+                         PCD-SG8-EQA-HAN-SG10-NAD
+       A group of segments to specify containers or groups of
+       containers (in case of guidelines) that are either to be loaded
+       or to be discharged.
+
+<A NAME = "0220"></A><A HREF = "coprar_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment identifying a container, container size/type.
+          The equipment status may be e.g. import, export,
+          transhipment, shifter.
+
+<A NAME = "0230"></A><A HREF = "coprar_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying a relevant reference number, such as:
+          -   container sequence number
+          -   upper equipment serial number of range
+          -   lower equipment serial number of range
+          -   carrier agent's reference numbers
+          -   shipping syndicate
+          -   marketing organization
+          -   container prefix
+          -   first part of container number
+
+<A NAME = "0240"></A><A HREF = "coprar_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of containers in one
+          guideline that meets the same equipment details information.
+
+<A NAME = "0250"></A><A HREF = "coprar_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+          A segment to indicate a Full Container Load (FCL) or a Less
+          than Full Container Load (LCL).
+
+<A NAME = "0260"></A><A HREF = "coprar_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to identify a date/time related to the equipment,
+          such as:
+          -  actual arrival/departure date/time
+          -  CSC expiration date (International Convention for Safe
+          Containers)
+
+<A NAME = "0270"></A><A HREF = "coprar_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to identify a location or country related to the
+          equipment, such as:
+          -   stowage cell
+          -   (final) place/port of discharge
+          -   transhipment place
+          -   place of delivery
+          -   country of origin/destination
+
+<A NAME = "0280"></A><A HREF = "coprar_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment specifying a physical measurement related to the
+          equipment, such as:
+          -   gross weight
+
+<A NAME = "0290"></A><A HREF = "coprar_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment specifying physical dimensions related to the
+          equipment, such as:
+          -   gross dimensions
+          -   off standard dimension general
+          -   off standard dimension left
+          -   off standard dimension right
+          -   off standard dimension back
+          -   off standard dimension front
+
+
+<A NAME = "0300"></A><A HREF = "coprar_c.htm#0300_X">0300</A>      Segment group 7:  TMP-RNG
+          A segment group to identify transport related temperature
+          settings.
+
+<A NAME = "0310"></A><A HREF = "coprar_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment which identifies the transport temperature
+             setting of the container.
+
+<A NAME = "0320"></A><A HREF = "coprar_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to specify the transport temperature range
+             setting of the container.
+
+<A NAME = "0330"></A><A HREF = "coprar_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment identifying a seal number related to the
+          equipment.
+
+<A NAME = "0340"></A><A HREF = "coprar_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify supplementary information related to
+          the equipment, such as:
+          -   blockade reason
+          -   government inspection service
+          -   container loading remarks
+          -   container remarks
+          -   container order information
+          -   additional remarks concerning the container
+          -   container safety convention plate
+          -   continuous examination program (ACEP)
+
+<A NAME = "0350"></A><A HREF = "coprar_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to specify percentages related to the equipment
+          such as percentage humidity.
+
+
+<A NAME = "0360"></A><A HREF = "coprar_c.htm#0360_X">0360</A>      Segment group 8:  DGS-FTX-MEA-SG9
+          A group of segment to specify dangerous goods details.
+
+<A NAME = "0370"></A><A HREF = "coprar_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to identify the UN-number and the class of the
+             dangerous goods loaded in the container.
+
+<A NAME = "0380"></A><A HREF = "coprar_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to give additional information regarding
+             dangerous goods.
+
+<A NAME = "0390"></A><A HREF = "coprar_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements of the dangerous goods,
+             such as: - net net weight
+
+
+<A NAME = "0400"></A><A HREF = "coprar_c.htm#0400_X">0400</A>         Segment group 9:  CTA-COM
+             A group of segments to specify contact information.
+
+<A NAME = "0410"></A><A HREF = "coprar_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department to be
+                contacted regarding dangerous goods.
+
+<A NAME = "0420"></A><A HREF = "coprar_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to specify communication details of the
+                dangerous goods contact.
+
+<A NAME = "0430"></A><A HREF = "coprar_c.htm#0430_X">0430</A>      <A HREF = "../trsd/trsdeqa.htm">EQA</A>, Attached equipment
+          A segment to identify clip-on units, such as:
+          -   generator sets
+
+<A NAME = "0440"></A><A HREF = "coprar_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions related to the
+          container equipment.
+
+
+<A NAME = "0450"></A><A HREF = "coprar_c.htm#0450_X">0450</A>      Segment group 10: TDT-DTM-RFF-SG11
+          A group of segments to specify the planned on-carriage
+          details in case this message is a discharge order message.
+
+<A NAME = "0460"></A><A HREF = "coprar_c.htm#0460_X">0460</A>         <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment identifying the on-carriage transport details
+             of the mode, means of transport by which the container
+             will depart after being discharged.
+
+<A NAME = "0470"></A><A HREF = "coprar_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify date(s) and time(s) related to the
+             on-carriage transport, such as arrival and departure date
+             and time.
+
+<A NAME = "0480"></A><A HREF = "coprar_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying a relevant reference number, such
+             as:
+             -   shipping line
+             -   syndicate
+             -   marketing organization
+             -   conference code
+
+
+<A NAME = "0490"></A><A HREF = "coprar_c.htm#0490_X">0490</A>         Segment group 11: LOC-DTM
+             A group of segments to specify locations related to the
+             on-carriage transport.
+
+<A NAME = "0500"></A><A HREF = "coprar_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment identifying locations related to the
+                transport details, such as:
+                -   place of departure
+
+<A NAME = "0510"></A><A HREF = "coprar_c.htm#0510_X">0510</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify a date and time related to an on-
+                carriage location.
+
+<A NAME = "0520"></A><A HREF = "coprar_c.htm#0520_X">0520</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to specify a related address or party, such as:
+          -   container operator
+
+<A NAME = "0530"></A><A HREF = "coprar_c.htm#0530_X">0530</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to specify the number of containers in the message,
+       explicitly given by the sender.
+
+<A NAME = "0540"></A><A HREF = "coprar_c.htm#0540_X">0540</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqa.htm">EQA</A> Attached equipment
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "coprar_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "coprar_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "coprar_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "coprar_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+
+<A NAME = "0050_X"></A><A HREF = "coprar_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0060_X"></A><A HREF = "coprar_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "coprar_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0080_X"></A><A HREF = "coprar_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ M   1-----------+
+<A NAME = "0090_X"></A><A HREF = "coprar_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0100_X"></A><A HREF = "coprar_c.htm#0100">0100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0110_X"></A><A HREF = "coprar_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0120_X"></A><A HREF = "coprar_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0130_X"></A><A HREF = "coprar_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0140_X"></A><A HREF = "coprar_c.htm#0140">0140</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+<A NAME = "0150_X"></A><A HREF = "coprar_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9-----------+
+
+<A NAME = "0160_X"></A><A HREF = "coprar_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ M   9-----------+
+<A NAME = "0170_X"></A><A HREF = "coprar_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "coprar_c.htm#0180">0180</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0190_X"></A><A HREF = "coprar_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0200_X"></A><A HREF = "coprar_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0210_X"></A><A HREF = "coprar_c.htm#0210">0210</A>       ----- Segment group 6  ------------------ M   9999--------+
+<A NAME = "0220_X"></A><A HREF = "coprar_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0230_X"></A><A HREF = "coprar_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0240_X"></A><A HREF = "coprar_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1           |
+<A NAME = "0250_X"></A><A HREF = "coprar_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   9           |
+<A NAME = "0260_X"></A><A HREF = "coprar_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0270_X"></A><A HREF = "coprar_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0280_X"></A><A HREF = "coprar_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0290_X"></A><A HREF = "coprar_c.htm#0290">0290</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+                                                                     |
+<A NAME = "0300_X"></A><A HREF = "coprar_c.htm#0300">0300</A>       ----- Segment group 7  ------------------ C   9----------+|
+<A NAME = "0310_X"></A><A HREF = "coprar_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               M   1          ||
+<A NAME = "0320_X"></A><A HREF = "coprar_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+<A NAME = "0330_X"></A><A HREF = "coprar_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number                               C   9           |
+<A NAME = "0340_X"></A><A HREF = "coprar_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0350_X"></A><A HREF = "coprar_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+                                                                     |
+<A NAME = "0360_X"></A><A HREF = "coprar_c.htm#0360">0360</A>       ----- Segment group 8  ------------------ C   99---------+|
+<A NAME = "0370_X"></A><A HREF = "coprar_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME = "0380_X"></A><A HREF = "coprar_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME = "0390_X"></A><A HREF = "coprar_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+                                                                    ||
+<A NAME = "0400_X"></A><A HREF = "coprar_c.htm#0400">0400</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0410_X"></A><A HREF = "coprar_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0420_X"></A><A HREF = "coprar_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------++|
+<A NAME = "0430_X"></A><A HREF = "coprar_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdeqa.htm">EQA</A> Attached equipment                        C   9           |
+<A NAME = "0440_X"></A><A HREF = "coprar_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9           |
+                                                                     |
+<A NAME = "0450_X"></A><A HREF = "coprar_c.htm#0450">0450</A>       ----- Segment group 10 ------------------ C   1----------+|
+<A NAME = "0460_X"></A><A HREF = "coprar_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+<A NAME = "0470_X"></A><A HREF = "coprar_c.htm#0470">0470</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0480_X"></A><A HREF = "coprar_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+                                                                    ||
+<A NAME = "0490_X"></A><A HREF = "coprar_c.htm#0490">0490</A>       ----- Segment group 11 ------------------ C   9---------+||
+<A NAME = "0500_X"></A><A HREF = "coprar_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME = "0510_X"></A><A HREF = "coprar_c.htm#0510">0510</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+<A NAME = "0520_X"></A><A HREF = "coprar_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9-----------+
+<A NAME = "0530_X"></A><A HREF = "coprar_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   1     
+<A NAME = "0540_X"></A><A HREF = "coprar_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

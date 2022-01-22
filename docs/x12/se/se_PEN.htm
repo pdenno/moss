@@ -1,0 +1,68 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PEN </font><font size=+1>Pension Information</font><blockquote>To specify financial activity for a pension plan</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/820.htm">820</a></font></td><td width=30><font size=-1><a href="../ts/823.htm">823</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/640.htm"> 640</a></td>
+<td width=300><a href="../de/640.htm">Transaction Type Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1224.htm">1224</a></td>
+<td width=300><a href="../de/1224.htm">Contribution Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1296.htm">1296</a></td>
+<td width=300><a href="../de/1296.htm">Special Processing Type</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/6</td></tr>
+<tr><td>06</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1470.htm">1470</a></td>
+<td width=300><a href="../de/1470.htm">Number</a></td>
+<td></td>
+<td>O/Z</td><td>N0</td><td>1/9</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1262.htm">1262</a></td>
+<td width=300><a href="../de/1262.htm">Loan Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/875.htm"> 875</a></td>
+<td width=300><a href="../de/875.htm">Maintenance Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R0204 - At least one of PEN02 or PEN04 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PEN02 is the total dollar amount for the transaction identified by the transaction type code.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PEN04 is the percent of salary an employee elected to contribute to a benefit plan.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PEN05 is a code, defined by trading partners, indicating special application processing.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PEN06 is the loan identification number.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>PEN07 is the number of loan repayments represented.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

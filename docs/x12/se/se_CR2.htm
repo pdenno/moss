@@ -1,0 +1,90 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CR2 </font><font size=+1>Chiropractic Certification</font><blockquote>To supply information related to the chiropractic service rendered to a patient</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/278.htm">278</a></font></td><td width=30><font size=-1><a href="../ts/837.htm">837</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/609.htm"> 609</a></td>
+<td width=300><a href="../de/609.htm">Count</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/9</td></tr>
+<tr><td>02</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1367.htm">1367</a></td>
+<td width=300><a href="../de/1367.htm">Subluxation Level Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1367.htm">1367</a></td>
+<td width=300><a href="../de/1367.htm">Subluxation Level Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>07</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1342.htm">1342</a></td>
+<td width=300><a href="../de/1342.htm">Nature of Condition Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>10</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>11</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P0102 - If either CR201 or CR202 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0403 - If CR204 is present, then CR203 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either CR205 or CR206 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>CR201 is the number this treatment is in the series.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>CR202 is the total number of treatments in the series.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>CR206 is the time period involved in the treatment series.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>CR207 is the number of treatments rendered in the month of service.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>CR209 is complication indicator. A "Y" value indicates a complicated condition; an "N" value indicates an uncomplicated condition.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>CR210 is a description of the patient's condition.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>CR211 is an additional description of the patient's condition.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>CR212 is X-rays availability indicator. A "Y" value indicates X-rays are maintained and available for carrier review; an "N" value indicates X-rays are not maintained and available for carrier review.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>When both CR203 and CR204 are present, CR203 is the beginning level of subluxation and CR204 is the ending level of subluxation.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

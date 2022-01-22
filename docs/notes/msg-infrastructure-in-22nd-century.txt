@@ -1,0 +1,142 @@
+
+[Intro -- what I'm going to talk about]
+
+Formalism in specification serves several important purposes, but of particular
+interest here is its role in (1) enabling the automated transformation of
+information into downstream computational forms; and, (2) enabling the
+automation of validation. These two closely related qualities ought to be
+foremost in the requirements of a technical architecture for messaging. The
+architecture ought to engender a work process where there is clear traceability
+from requirements in the domain to the resulting message type definitions and
+choreography. This traceability is a direct outcome when automated
+transformation and validation are built in to the architecture.
+
+- XML Schema
+- Registry, need for indexing, 3-part name
+- CCTS, semantics and message assembly
+- NDR - mixed bag of practices to fill the holes
+
+IDEA: Focus on the fact that what is communicated is that which
+enables the joint activity BUT to be clear, the content of that 
+communication is exactly what allows you to DO YOUR PART OF 
+THE JOINT ACTIVITY IN ISOLATION -- what enables it to happen? 
+It's so much different than what people can do when they are in the 
+room together ("Help me move this table."). The 'metaphor' of 
+joint activity breaks down when talking about automation. 
+
+IDEA: We need to clarify what it is that the receiving system
+ought to be capable of doing. As Ed described in the hallway, and
+email from David Webber exemplifies, there is this tendency to believe
+that if you can just create a new child node in the XML the problem
+of conveying new information is solved. Ain't true.
+
+IDEA: We need to recognize that there is a lot of resistance in 
+using OWL in the registry community. There ought to be a way that
+people with the need that registries claim to address get done what
+they need without getting hung up on technology (the traditional 
+technology of naming and the new technology of ontologies). 
+
+[POD Jorg makes a good point here. The question, as I'd formulate it, is
+how to concisely describe (and encode) the criteria that must be met to process 
+the message. These criteria have relationships back to domain requirements (how things
+are identified and described in the domain). But  what this community has gotten itself 
+into is a byzantine naming scheme. It is constrained by XML, registries, CCTS,
+message assembly....and in (3) by this notion of 'verb'. But in fact, all
+the processing machinery wants is to (a) verify that it capable of processing a given
+message, and (b) efficiently and accurately map the elements of the message content 
+to its internal structures. I'm not suggesting that this is easy. It isn't. But it
+isn't going to be solved with the mindset that this community demonstrates.]
+
+IDEA: Some level of elements must conform to a taxonomy (hierarchical decompositions
+with disjoint subcategories) -- that's a guess. Maybe the message supplies, as metadata, 
+reference into this taxonomy that identifies what elements of this type it contains.
+The processor needs self-description which indicates what elements of this type
+it knows how to map from (but that isn't sufficient, is it, it might depend on
+how they are embedded also) -- ok it won't be simple but it seems possible. 
+We might describe an algorithm by which the processor can determine whether or
+not it can handle that message. 
+
+Perhaps we can further hypothesize machinery that can process composition above 
+the elements at granularity identified by the taxonomy. 
+We need a reference model for such a processor. We need a method that allows 
+people to characterize their processors relative to this reference model.
+
+;;;=================
+;;; UNSENT NOTE
+;;;=================
+
+Good point.
+
+I've been watching this conversation with interest. I can't say I have real-world experience, 
+but I think I can at least help to formulate the problem. Whatever the characteristics of the solution, 
+the processing machinery that is a recipient of a message needs to (1) verify that the message content 
+has relevance to the backend system and thus to the process that system supports; and (2) 
+efficiently and accurately map the the elements of the content to its internal structures.
+
+Sounds simple, right? But the age of XML has engendered the unhelpful belief that we need only 
+add a child element here or there with the right name ("qualifier" "verb" or "context") and things will 
+fall into place. (Its been said on this list, today!) It's not so. You and Jorg know this.
+I'm wondering whether there is any solution that concerns "only assembly."  Some of the comments
+today center around how the processor is assumed to work (to filter the 
+
+;;;=================
+
+Fred@flowcanto.com writes:
+"We can discuss this issue at length, but the format of a 
+postal address can never be controlled by means of 
+context. The format is dependent on the service (not 
+always a governmental one: DHL, TNT) that delivers the 
+mail to the adressee."
+
+[Of course if we defined "context" we might be able to continue this discussion...]
+
+Good point. Don't expect that there is only one way to identify the content.
+In some cases it is a matter of enumerating them, (but still there is the 
+matter of how they are identified). Who does the identifying ....
+
+"qualifiers" "verbs" "context" and
+
+ED'S GROUP:
+(1) Find what industry is really trying to do
+      - what problems have standards failed to solve
+      - what are the real exchange issues
+
+(2) 
+  ...Al: doesn't sound like a technical area we can work in???
+
+(3)
+Semantic Opportunity is:
+ - getting good models using semantic power
+ - identify expressiveness of languages vs. model/knowledge capture requirements
+ - terminology analysis
+ - solving the problem of collisions of communities
+
+
+None of the above is news to those of us who participated in AMIS and ATHENA. 
+
+The work process 
+It is arguably the case that current practices do an adequate job of the
+
+
+
+In essence, formalism for validation comes down to having a proof theory 
+to support the model theory. ???
+
+'one off' or 'bespoke' validation tools built on a process whereby 
+we read an English language spec and realize the assertions therein 
+in a general purpose programming language or other tools (e.g. Schematron,
+production rule engines) that do not 
+
+;;;================================================
+;;; Al's proposal meeting with Mary Brady.
+;;;================================================
+
+Mary suggests that Bill likes a chart that shows yearly themes, tasks and money spent. 
+
+Information discovery, use and sharing: What Mary does. New initiative. 
+
+Rob Snelic - infrastructural technology that turned out to be healthcare specific.
+Mary Lamanin - registry work, CCTS, 
+
+Mary suggests cybersecurity is a selling point. 
+Information Science - Ron something

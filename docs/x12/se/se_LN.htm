@@ -1,0 +1,81 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>LN </font><font size=+1>Loan Information</font><blockquote>To specify information about the loan</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/148.htm">148</a></font></td><td width=30><font size=-1><a href="../ts/206.htm">206</a></font></td><td width=30><font size=-1><a href="../ts/245.htm">245</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>M/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>05</td>
+<td><a href="../de/594.htm"> 594</a></td>
+<td width=300><a href="../de/594.htm">Frequency Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>07</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1081.htm">1081</a></td>
+<td width=300><a href="../de/1081.htm">Loan Purpose Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1085.htm">1085</a></td>
+<td width=300><a href="../de/1085.htm">Loan Payment Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1086.htm">1086</a></td>
+<td width=300><a href="../de/1086.htm">Loan Rate Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either LN03 or LN04 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either LN05 or LN06 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>LN01 is the loan number.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>LN02 is the account balance.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>LN04 is the date of the loan.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>LN05 is the payment frequency.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>LN06 is the payment amount.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>LN07 is the interest rate of the loan.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>LN08 designates whether this is an open or closed end loan. A "Y" designates an open end loan; an "N" designates a closed end loan.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

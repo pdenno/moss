@@ -1,0 +1,68 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>E30 </font><font size=+1>Data Element Attributes</font><blockquote>To provide the data element attributes for the electronic form of the X12 standards</blockquote>
+<blockquote><b>MANAGEMENT SEGMENT</b></blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/868.htm">868</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/487.htm"> 487</a></td>
+<td width=300><a href="../de/487.htm">Maintenance Operation Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/725.htm"> 725</a></td>
+<td width=300><a href="../de/725.htm">Data Element Reference Number</a></td>
+<td></td>
+<td>M</td><td>N0</td><td>1/4</td></tr>
+<tr><td>03</td>
+<td><a href="../de/913.htm"> 913</a></td>
+<td width=300><a href="../de/913.htm">Data Element Data Type</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/914.htm"> 914</a></td>
+<td width=300><a href="../de/914.htm">Minimum Length</a></td>
+<td></td>
+<td>M</td><td>N0</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/915.htm"> 915</a></td>
+<td width=300><a href="../de/915.htm">Maximum Length</a></td>
+<td></td>
+<td>M</td><td>N0</td><td>1/7</td></tr>
+<tr><td>06</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>07</td>
+<td><a href="../de/490.htm"> 490</a></td>
+<td width=300><a href="../de/490.htm">Note Identification Number</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/6</td></tr>
+<tr><td>08</td>
+<td><a href="../de/725.htm"> 725</a></td>
+<td width=300><a href="../de/725.htm">Data Element Reference Number</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/4</td></tr>
+<tr><td>09</td>
+<td><a href="../de/916.htm"> 916</a></td>
+<td width=300><a href="../de/916.htm">Code List Reference</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/6</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either E3008 or E3009 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>E3006 is the data element title.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>If E3008 is used, then E3002 indicates the data element number in which the industry code value is carried, and E3008 carries the data element number of the industry code list qualifier.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>E3007 is the note ID number of the E40 segment which contains the data element definition.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

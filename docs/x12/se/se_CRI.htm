@@ -1,0 +1,75 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CRI </font><font size=+1>Claim Report Information</font><blockquote>To specify information about the claim being reported</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/148.htm">148</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/875.htm"> 875</a></td>
+<td width=300><a href="../de/875.htm">Maintenance Type Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1029.htm">1029</a></td>
+<td width=300><a href="../de/1029.htm">Claim Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1203.htm">1203</a></td>
+<td width=300><a href="../de/1203.htm">Maintenance Reason Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/594.htm"> 594</a></td>
+<td width=300><a href="../de/594.htm">Frequency Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1032.htm">1032</a></td>
+<td width=300><a href="../de/1032.htm">Claim Filing Indicator Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1129.htm">1129</a></td>
+<td width=300><a href="../de/1129.htm">Adjustment Reason Code Characteristic</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/9.htm">   9</a></td>
+<td width=300><a href="../de/9.htm">Late Reason Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P010708 - If either CRI01, CRI07 or CRI08 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C0901 - If CRI09 is present, then CRI01 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1001 - If CRI10 is present, then CRI01 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>CRI04 specifies whether there is an agreement to compensate. A "Y" indicates an agreement to compensate with liability; an "N" indicates there is no agreement to compensate.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>CRI05 specifies the frequency of the scheduled report.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>CRI08 specifies the effective date of Maintenance Type Code CRI01.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>CRI09 is the payment adjustment associated with the Maintenance Type Code.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>CRI10 is the reason the transaction is late.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

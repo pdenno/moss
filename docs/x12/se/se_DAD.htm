@@ -1,0 +1,107 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>DAD </font><font size=+1>Debit Authorization Detail</font><blockquote>To provide detail information about the debit authorization</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/154.htm">154</a></font></td><td width=30><font size=-1><a href="../ts/828.htm">828</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/305.htm"> 305</a></td>
+<td width=300><a href="../de/305.htm">Transaction Handling Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>05</td>
+<td><a href="../de/509.htm"> 509</a></td>
+<td width=300><a href="../de/509.htm">Originating Company Identifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>10/10</td></tr>
+<tr><td>06</td>
+<td><a href="../de/510.htm"> 510</a></td>
+<td width=300><a href="../de/510.htm">Originating Company Supplemental Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>9/9</td></tr>
+<tr><td>07</td>
+<td><a href="../de/522.htm"> 522</a></td>
+<td width=300><a href="../de/522.htm">Amount Qualifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>09</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>10</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/50</td></tr>
+<tr><td>11</td>
+<td><a href="../de/506.htm"> 506</a></td>
+<td width=300><a href="../de/506.htm">(DFI) ID Number Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/507.htm"> 507</a></td>
+<td width=300><a href="../de/507.htm">(DFI) Identification Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>3/12</td></tr>
+<tr><td>13</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/35</td></tr>
+<tr><td>14</td>
+<td><a href="../de/1470.htm">1470</a></td>
+<td width=300><a href="../de/1470.htm">Number</a></td>
+<td></td>
+<td>O/Z</td><td>N0</td><td>1/9</td></tr>
+<tr><td>15</td>
+<td><a href="../de/594.htm"> 594</a></td>
+<td width=300><a href="../de/594.htm">Frequency Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either DAD07 or DAD08 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1009 - If DAD10 is present, then DAD09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either DAD11 or DAD12 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>DAD03 identifies the date on or after which a debit can be posted to the account identified in the BAU segment.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>DAD04 identifies the last date that the debit can be applied, if used.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>If DAD09 and DAD10 are present, they represent the beginning and end of a range of numbers. If only DAD09 is used, it represents a single reference (i.e., not the beginning of a range). DAD09 and DAD10, if used must contain values that are known to the originator of the debit authorization. For check issuance, DAD09 and DAD10 contain the range of check numbers. In the case of ACH debits, the value shall coincide with the content of the Individual ID of the NACHA Detail (Type 6) record.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>DAD14 is the count of days.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>Every DAD shall be unique.</font></td></tr>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>When DAD01 contains a "3" (for deletion), this DAD must have the same information as the DAD being deleted.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>DAD04 must contain a value that is later than or equal to the value of DAD03, if used.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>This element is only applicable in an ACH environment. If used, DAD05 shall contain a value that is known to the originator of the debit authorization and will be carried in the ACH debit transaction. This value should coincide with the content of the company ID of the NACHA Batch Header (Type 5) record.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>DAD11 through DAD13 provide information regarding the party initiating the debit, if used. (This is unlike the BAU03 through BAU05 which applies to the party affected by the debit.)</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>DAD14 should be used only if this is a recurring debit (DAD07 equals "R").</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>DAD15 should be used only if this is a recurring debit (DAD07 equals "R").</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

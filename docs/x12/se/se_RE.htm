@@ -1,0 +1,62 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RE </font><font size=+1>Rebill At Interchange</font><blockquote>To allow the identification of multiple billing origins and methods of payment on shipments requiring multiple billings</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td><font size=-1>None</font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/747.htm"> 747</a></td>
+<td width=300><a href="../de/747.htm">Rebill Reason Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>2/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/4</td></tr>
+<tr><td>05</td>
+<td><a href="../de/146.htm"> 146</a></td>
+<td width=300><a href="../de/146.htm">Shipment Method of Payment</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>2/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/573.htm"> 573</a></td>
+<td width=300><a href="../de/573.htm">Freight Station Accounting Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/5</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>RE06 and RE07 will indicate the ultimate destination of this traffic if known at origin billing time on straight rebill traffic.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>RE01 must indicate the proper billing procedures to be followed beyond this interchange location.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>The interchange city at which either rebilling procedures shall take the effect or junction settlement should begin will be provided in RE02 in proper Junction 260 spelling. If the proper Junction 260 is not available then the full city spelling will be provided in the RE02 and the appropriate state/province code will be provided in RE03.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>RE04 should indicate the carrier's Standard Carrier Alpha Code (SCAC) that receives the equipment at the interchange point identified in the RE02 and RE03.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>RE05 should indicate prepaid or collect if known by the origin billing carrier/shipper.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

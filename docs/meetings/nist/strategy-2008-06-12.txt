@@ -1,0 +1,215 @@
+
+Nenad presents:
+ - Ontology-based test
+ - Business Rules-based test
+ - Data Rules-based test
+ - Test Case Rules-based test
+
+Problems:
+
+1) We need to separate viewpoints and concerns, communities that are being served by the testing.
+
+2) Mechanism used (specific directed, focused test case versus broader notion of consistency -- needs work).
+
+A test case rule is traceable to a business rule through (the design of) a scenario.
+whereas in a Data Rules-based test that traceability is lost. 
+
+Ed suspects that Data Rules testing and Test Case testing use the same technology. 
+
+QUANTUM TESTING:
+Every quantum of testing we do is traceable to a manufacturing business concern
+that can be stated as business rules. Business rules refers to the resources 
+and a business process that achieves a manufacturing business objective 
+(production, including supply chain management or engineering design).
+
+[Rest of discussion should describe what this means WRT technology relationships, 
+ and how you tell whether what you are doing it. Take an ODF spreadsheet...]
+
+This requirement removes certain testing activity from our attention.
+
+Salifou & KC's project: Rule editor that allows an analyst to mark areas
+where constraints are necessary. Ed identifies this with GEFEG, and MIG creation. 
+
+I still don't know what this group intends by "content testing."
+
+
+
+
+
+
+
+
+Hi,
+
+...since my use of "quantum" was such a hit... ;^)
+
+Here is the criteria I offered for what sort of testing fit within our mission: 
+
+Every quantum of testing we do is traceable to a manufacturing business concern that can be 
+stated as business rules. Business rules refers to the resources and a business process that 
+achieves an objective relevant to production or engineering design.
+
+The criteria above is a statement about the audience of our testing. The
+way I see it, if our work meets this criteria, it should be easy to make
+the case that it serves manufacturing. The criteria doesn't say anything about the
+technology or processes that might be used in testing, and that, as we've seen, 
+hasn't been easy to describe. So here's my perspective:
+
+The following are some background definitions (probably MSID 101 for most of us) and discussion. 
+
+VALIDATION (also VALIDATION TESTING) is the systems engineering task of ensuring that 
+a system meets stakeholder requirements. 
+
+INTEROPERABILITY TESTING is validation testing that assesses the ability of system
+components to work jointly toward a shared goal. Working jointly toward a shared goal 
+typically requires communication, so interoperability testing typically tests whether
+the information exchanged among the components serves to enable their joint work.
+
+CONFORMANCE TESTING is the task of assessing whether a system meets the normative
+statements of the specification to which it claims compliance. 
+
+I suppose every kind of "testing" that we might define ought to serve
+the purpose of fostering interoperation (it is all, at least indirectly, interoperability testing). 
+In the case of conformance testing, the view typically held is that if system components 
+meet the normative statements of an "exchange standard," the components are more apt to be 
+able to interoperate, by grace of doing so.
+
+A VIEW is a representation of a whole system from the perspective of a related set of concerns. 
+(IEEE 1471). 
+
+The AUDIENCE of a view is the set of stakeholders for which the view expresses
+a concern.
+
+A VIEWPOINT is a set of constraints that establish the purposes and audience for a view 
+and the techniques or methods employed in constructing a view. (sic IEEE 1471). 
+
+Every test addresses a concern. The concern appears in some set of views -- there are
+partitions of the concerns that communities of stakeholders form around, and these communities
+are supported by their own methods and tools (perhaps the tools come first).  The 
+first paragraph criteria is a statement about which views (whose concerns, which communities) 
+ought to get our attention -- only those that are traceable to a business concern (as described). 
+
+But where I think we have been getting stuck (in defining "data rules" "ontology rules" 
+"test case rules") is:
+(1) What do we mean by "traceable to a business concern"? 
+(2) Can we characterize the various viewpoints we've kicked around ("data rules" 
+    "business rules" etc.) and speak to how strongly each "traces to a business concern"
+
+If we can make progress on that, I think we could chart a course forward.
+
+Ed's diagram describes some of the relationships involved in (1) and (2). I'll try to describe my 
+understanding of it, or maybe something different... let's see. 
+
+First, to achieve any business objective, there needs to be resources and a business process by which 
+the resources are used to achieve the objective. The resources work jointly toward
+achieving the objective (they interoperate). Coordination of the resources is achieved through
+IT messaging, among other means. 
+
+ONTOLOGY VIEWPOINT: The ontology is a set of statements about the resources, their properties and
+interrelation, and about the business processes that involve the resources. Content of the messages
+is distilled to statements about an execution of the business process on a particular set
+of resources. In the purest form of this viewpoint, the encoded message content is not visible. 
+You can trace it upstream through whatever mapping process delivered it into the ontology,
+but it isn't "lexically" there. Instead its intent is represented in a "ground statement" 
+in the language of the ontology.
+
+In its purest form, there are likewise no explicit tests described in the ontology. Rather,
+there are axioms about how the world operates ("There are no seaports in Kansas.") that
+no statement that the mapping process delivers to the ontology should contradict. There is
+an obvious advantage to not having to state the tests explicitly, especially where the 
+domain is complex (such as supply chain) since the number of conceivable tests grows high. 
+
+A testing system constructed on the ontology viewpoint has the characteristic of being able
+to interrelate content from multiple messages. In its purest form, it has provisions for 
+assessing the consistency of the domain it describes. So in theory it ought to scale
+toward very difficult problems. It is however, perhaps the most indirect method
+of validation imaginable, but it might serve well in a future where business resources
+and processes are formally specified. The ontology might also serve to guide software
+developers working in the domain. But this is all speculation. The viewpoint has the 
+characteristics of high-risk research. 
+
+BUSINESS SCHEMA CONSISTENCY VIEWPOINT: In this viewpoint each message 
+(MIG here too). 
+
+SCHEMA WELL-FORMEDNESS VIEWPOINT : (get in idea of MIG)
+
+
+
+TEST CASES: This isn't a viewpoint. Instead, it is the idea that in some technologies
+you can define explicit, focused tests addressing specific testing goals. These
+goals can concern business scenario, and how content should be interpreted. The 
+technology implementing the test might deliver purely syntactic structures, and
+the "checking" might be performed purely on syntax, but the test result is
+interpreted in terms of the testing goal, which could concern a business rule
+exercised in the business scenario that the test case sets up. [The difference
+here is the interpretation...] 
+
+
+
+
+
+
+
+
+
+
+
+
+constraint propagation.
+
+
+
+
+A test can be performed by means of various viewpoints, each differing with respect to the 
+"techniques and methods" employed. But there is the problem of what is intended in it 
+by "traceable" 
+
+The problem I think we need to untangle is that, though the
+first paragraph criteria reflects a goal, and emphasizes the business concerns over the
+t
+
+ruleit doesn't provide much guidance on how to 
+
+The various viewpoints and their accompanying methods 
+("testing technology," in our case) relate to 
+
+
+The techniques and methods, to a large degree, determine the audience of
+
+
+I think it is important for us to gain an understanding of how strongly the
+
+
+What is important for us to untangle, I think, is how strongly the techniques
+and methods 
+
+
+There are viewpoints that can test
+
+
+What we have been trying to untangle, I think, is 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

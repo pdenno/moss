@@ -1,0 +1,575 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  COACSU Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : COACSU
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                  Commercial account summary message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Commercial
+       account summary message (COACSU) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A commercial account summary message enables the transmission
+       of commercial data concerning payments made and outstanding
+       items on an account over a period of time. The message may be
+       sent at specific agreed fixed intervals or on demand, and may
+       be sent to and, or, from trading parties and, or, their
+       authorised agents.
+
+1.2    Field of application
+
+       The Commercial account summary message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       A commercial account summary may:
+       - refer to invoices, credit notes, debit notes, or payments
+       over a period of time.
+       - refer to only one account, in one currency.
+       - be initiated at any time by a party, depending upon agreement
+       between the parties involved.
+       - provide information on an account over a period of time. When
+       the message is used in this way both payments made and amounts
+       outstanding may be detailed.
+       - may contain additional information for customs and/or
+       statistical purposes/services.
+       - be used as a reminder of payment due for the current
+       accounting period.
+       - be used as a request for payment of outstanding invoices and
+       detail penalties for amounts outstanding from previous
+       accounting periods.
+       - be used in the reconciliation of accounts when detailing
+       payments made.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding an
+       implementation of the message:
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing. It is only used when
+       additional information that cannot be accommodated within the
+       other segments is required.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "coacsu_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Commercial account summary
+       message is COACSU.
+
+       Note: Commercial account summary messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 COACSU
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "coacsu_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the
+       commercial account summary.
+
+<A NAME = "0030"></A><A HREF = "coacsu_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the dates, and when relevant, the times
+       related to the whole message. The segment must be specified at
+       least once to specify the message date as allocated by the
+       sender.
+
+<A NAME = "0040"></A><A HREF = "coacsu_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+       A segment to provide additional information related to the
+       complete commercial account summary.
+
+<A NAME = "0050"></A><A HREF = "coacsu_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used when additional information is needed but cannot be
+       accommodated within other segments. In computer to computer
+       exchanges such text will normally require the receiver to
+       process this segment manually.
+
+
+<A NAME = "0060"></A><A HREF = "coacsu_c.htm#0060_X">0060</A>   Segment group 1:  RFF-DTM
+       A group of segments specifying references applicable to the
+       complete commercial account summary message.
+
+<A NAME = "0070"></A><A HREF = "coacsu_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for the inclusion of any references which are
+          valid for the complete commercial account summary message.
+
+<A NAME = "0080"></A><A HREF = "coacsu_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and where necessary the time
+          of the reference.
+
+
+<A NAME = "0090"></A><A HREF = "coacsu_c.htm#0090_X">0090</A>   Segment group 2:  NAD-FII-FTX-SG3-SG4
+       A group of segments identifying the parties involved in the
+       transaction, financial information for the parties, and the
+       contact points and numbers.
+
+<A NAME = "0100"></A><A HREF = "coacsu_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party name and address, either by
+          coded identification or in clear form. It is recommended
+          that where possible only the coded form of the party ID
+          should be specified e.g. the Buyer and Seller are known to
+          each other, thus only the coded ID is required.
+
+<A NAME = "0110"></A><A HREF = "coacsu_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment to specify the financial institution details of
+          the identified party.
+
+<A NAME = "0120"></A><A HREF = "coacsu_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+
+<A NAME = "0130"></A><A HREF = "coacsu_c.htm#0130_X">0130</A>      Segment group 3:  RFF-DTM
+          A group of segments for specifying any references relating
+          to the identified party.
+
+<A NAME = "0140"></A><A HREF = "coacsu_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for the inclusion of any references related to
+             the current party.
+
+<A NAME = "0150"></A><A HREF = "coacsu_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time of the reference.
+
+
+<A NAME = "0160"></A><A HREF = "coacsu_c.htm#0160_X">0160</A>      Segment group 4:  CTA-COM
+          A group of segments identifying the contact person or
+          department for a trading party and specifying the
+          communication channel and number.
+
+<A NAME = "0170"></A><A HREF = "coacsu_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0180"></A><A HREF = "coacsu_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying the communication channel and number
+             for the specified contact.
+
+
+<A NAME = "0190"></A><A HREF = "coacsu_c.htm#0190_X">0190</A>   Segment group 5:  CUX-DTM
+       A group of segments specifying the currencies and related
+       dates/periods valid for the whole commercial account summary.
+       Currency data may be omitted in national applications but will
+       be required for international transactions.
+
+<A NAME = "0200"></A><A HREF = "coacsu_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the currencies required in the
+          commercial account summary. A rate of exchange may be given
+          to convert a reference currency into a target currency.
+
+<A NAME = "0210"></A><A HREF = "coacsu_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time/period related to the
+          rate of exchange.
+
+
+<A NAME = "0220"></A><A HREF = "coacsu_c.htm#0220_X">0220</A>   Segment group 6:  PYT-MOA-PCD-DTM-FII-PAI
+       A group of segments specifying the payment and penalty terms
+       for the commercial account summary message.
+
+<A NAME = "0230"></A><A HREF = "coacsu_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+          A segment identifying the payment terms and date/time basis.
+
+<A NAME = "0240"></A><A HREF = "coacsu_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying amounts related to payment discount
+          penalties or instalments.
+
+<A NAME = "0250"></A><A HREF = "coacsu_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment specifying the discount, interest, penalty as well
+          as instalment percentages.
+
+<A NAME = "0260"></A><A HREF = "coacsu_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          This segment giving the specific date and/or time, or
+          period, if needed, of any payments, discounts or
+          instalments.
+
+<A NAME = "0270"></A><A HREF = "coacsu_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment for identifying financial institution information
+          relevant to the current payment terms.
+
+<A NAME = "0280"></A><A HREF = "coacsu_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+          A segment detailing the instructions for payment for amounts
+          specified in the message.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0290"></A><A HREF = "coacsu_c.htm#0290_X">0290</A>   Segment group 7:  DOC-DTM-SG8-SG10
+       A group of segments identifying documents and their numbers,
+       e.g. invoices or credit notes to which the commercial account
+       summary refers. The group may contain details of the monetary
+       values associated with the documents and any relevant dates.
+       There must be at least one occurrence of this group within the
+       commercial account summary message.
+
+<A NAME = "0300"></A><A HREF = "coacsu_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment identifying a specific document and its number,
+          e.g. invoice, credit note or remittance advice for which
+          commercial account summary information is being provided.
+
+<A NAME = "0310"></A><A HREF = "coacsu_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify dates related to the document and to
+          indicate any other relevant dates applicable, e.g. due date
+          or tax point date.
+
+
+<A NAME = "0320"></A><A HREF = "coacsu_c.htm#0320_X">0320</A>      Segment group 8:  NAD-SG9
+          A group of segments to identify parties and any associated
+          references related to the current document.
+
+<A NAME = "0330"></A><A HREF = "coacsu_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to identify a party related to the current
+             document.
+
+
+<A NAME = "0340"></A><A HREF = "coacsu_c.htm#0340_X">0340</A>         Segment group 9:  RFF-DTM
+             A group of segments for specifying any references
+             relating to the party.
+
+<A NAME = "0350"></A><A HREF = "coacsu_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for the inclusion of any references related
+                to the current party.
+
+<A NAME = "0360"></A><A HREF = "coacsu_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and where necessary the
+                time of the reference.
+
+
+<A NAME = "0370"></A><A HREF = "coacsu_c.htm#0370_X">0370</A>      Segment group 10: MOA-TAX-DTM-PAI-PYT-STS-SG11
+          A group of segments providing total monetary values, tax
+          information, date and or time, and or period information,
+          and adjustment details for the currently referenced
+          document.
+
+<A NAME = "0380"></A><A HREF = "coacsu_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to specify amounts related to the currently
+             referenced document, e.g. amount due, discount amount,
+             payment amount.
+
+<A NAME = "0390"></A><A HREF = "coacsu_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+             A segment specifying a tax type, category and rate or
+             exemption, relating to the monetary amount detailed for
+             the currently identified document.
+
+<A NAME = "0400"></A><A HREF = "coacsu_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment for specifying dates and where necessary the
+             time or periods related to the current monetary value.
+
+<A NAME = "0410"></A><A HREF = "coacsu_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+             A segment requesting or confirming conditions of payment,
+             guarantee and method of payment.
+
+<A NAME = "0420"></A><A HREF = "coacsu_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+             A segment identifying the payment terms and date/time
+             basis.
+
+<A NAME = "0430"></A><A HREF = "coacsu_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+             A segment indicating the status of a payment.
+
+
+<A NAME = "0440"></A><A HREF = "coacsu_c.htm#0440_X">0440</A>         Segment group 11: AJT-MOA-RFF-FTX
+             A group of segments providing adjustment details related
+             to the monetary value for the currently referenced
+             document.
+
+<A NAME = "0450"></A><A HREF = "coacsu_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+                A segment for identifying the reason for an
+                adjustment.
+
+<A NAME = "0460"></A><A HREF = "coacsu_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify adjustment amounts.
+
+<A NAME = "0470"></A><A HREF = "coacsu_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for the inclusion of any references related
+                to the adjustment details.
+
+<A NAME = "0480"></A><A HREF = "coacsu_c.htm#0480_X">0480</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, used when additional information is needed
+                about the adjustments.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0490"></A><A HREF = "coacsu_c.htm#0490_X">0490</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment separating the detail section of the message
+       from the summary section.
+
+
+<A NAME = "0500"></A><A HREF = "coacsu_c.htm#0500_X">0500</A>   Segment group 12: MOA-QTY-TAX-DTM
+       A group of segments specifying the total amounts, tax
+       information, and any pertinent dates for the complete
+       commercial account summary.
+
+<A NAME = "0510"></A><A HREF = "coacsu_c.htm#0510_X">0510</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment to specify the total amounts related to the entire
+          message. Values contained in here could be total amounts
+          paid, total amount due or total amount overdue.
+
+<A NAME = "0520"></A><A HREF = "coacsu_c.htm#0520_X">0520</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to indicate the number of invoices related to the
+          total amount.
+
+<A NAME = "0530"></A><A HREF = "coacsu_c.htm#0530_X">0530</A>      <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+          This segment is used to indicate the rate of tax or duty
+          applicable to the amount specified.
+
+<A NAME = "0540"></A><A HREF = "coacsu_c.htm#0540_X">0540</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          This segment is used to indicate any dates related to the
+          total amount specified.
+
+<A NAME = "0550"></A><A HREF = "coacsu_c.htm#0550_X">0550</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to provide message control totals.
+
+<A NAME = "0560"></A><A HREF = "coacsu_c.htm#0560_X">0560</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details
+          <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "coacsu_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "coacsu_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "coacsu_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0040_X"></A><A HREF = "coacsu_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   9     
+<A NAME = "0050_X"></A><A HREF = "coacsu_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+
+<A NAME = "0060_X"></A><A HREF = "coacsu_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0070_X"></A><A HREF = "coacsu_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0080_X"></A><A HREF = "coacsu_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0090_X"></A><A HREF = "coacsu_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0100_X"></A><A HREF = "coacsu_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0110_X"></A><A HREF = "coacsu_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   9           |
+<A NAME = "0120_X"></A><A HREF = "coacsu_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "0130_X"></A><A HREF = "coacsu_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0140_X"></A><A HREF = "coacsu_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0150_X"></A><A HREF = "coacsu_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "coacsu_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   9----------+|
+<A NAME = "0170_X"></A><A HREF = "coacsu_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0180_X"></A><A HREF = "coacsu_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0190_X"></A><A HREF = "coacsu_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ C   9-----------+
+<A NAME = "0200_X"></A><A HREF = "coacsu_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0210_X"></A><A HREF = "coacsu_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0220_X"></A><A HREF = "coacsu_c.htm#0220">0220</A>       ----- Segment group 6  ------------------ C   9-----------+
+<A NAME = "0230_X"></A><A HREF = "coacsu_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             M   1           |
+<A NAME = "0240_X"></A><A HREF = "coacsu_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+<A NAME = "0250_X"></A><A HREF = "coacsu_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+<A NAME = "0260_X"></A><A HREF = "coacsu_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0270_X"></A><A HREF = "coacsu_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   1           |
+<A NAME = "0280_X"></A><A HREF = "coacsu_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0290_X"></A><A HREF = "coacsu_c.htm#0290">0290</A>       ----- Segment group 7  ------------------ C   99999-------+
+<A NAME = "0300_X"></A><A HREF = "coacsu_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0310_X"></A><A HREF = "coacsu_c.htm#0310">0310</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+                                                                     |
+<A NAME = "0320_X"></A><A HREF = "coacsu_c.htm#0320">0320</A>       ----- Segment group 8  ------------------ C   9----------+|
+<A NAME = "0330_X"></A><A HREF = "coacsu_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+                                                                    ||
+<A NAME = "0340_X"></A><A HREF = "coacsu_c.htm#0340">0340</A>       ----- Segment group 9  ------------------ C   99--------+||
+<A NAME = "0350_X"></A><A HREF = "coacsu_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0360_X"></A><A HREF = "coacsu_c.htm#0360">0360</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+                                                                     |
+<A NAME = "0370_X"></A><A HREF = "coacsu_c.htm#0370">0370</A>       ----- Segment group 10 ------------------ C   99---------+|
+<A NAME = "0380_X"></A><A HREF = "coacsu_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1          ||
+<A NAME = "0390_X"></A><A HREF = "coacsu_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      C   9          ||
+<A NAME = "0400_X"></A><A HREF = "coacsu_c.htm#0400">0400</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0410_X"></A><A HREF = "coacsu_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   1          ||
+<A NAME = "0420_X"></A><A HREF = "coacsu_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1          ||
+<A NAME = "0430_X"></A><A HREF = "coacsu_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   9          ||
+                                                                    ||
+<A NAME = "0440_X"></A><A HREF = "coacsu_c.htm#0440">0440</A>       ----- Segment group 11 ------------------ C   9---------+||
+<A NAME = "0450_X"></A><A HREF = "coacsu_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1         |||
+<A NAME = "0460_X"></A><A HREF = "coacsu_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0470_X"></A><A HREF = "coacsu_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1         |||
+<A NAME = "0480_X"></A><A HREF = "coacsu_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------+++
+
+           SUMMARY SECTION
+
+<A NAME = "0490_X"></A><A HREF = "coacsu_c.htm#0490">0490</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0500_X"></A><A HREF = "coacsu_c.htm#0500">0500</A>       ----- Segment group 12 ------------------ C   99----------+
+<A NAME = "0510_X"></A><A HREF = "coacsu_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1           |
+<A NAME = "0520_X"></A><A HREF = "coacsu_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1           |
+<A NAME = "0530_X"></A><A HREF = "coacsu_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      C   9           |
+<A NAME = "0540_X"></A><A HREF = "coacsu_c.htm#0540">0540</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+<A NAME = "0550_X"></A><A HREF = "coacsu_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   1     
+<A NAME = "0560_X"></A><A HREF = "coacsu_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

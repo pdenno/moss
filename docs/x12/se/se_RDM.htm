@@ -1,0 +1,44 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RDM </font><font size=+1>Remittance Delivery Method</font><blockquote>To identify remittance delivery when remittance is separate from payment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/820.htm">820</a></font></td><td width=30><font size=-1><a href="../ts/835.htm">835</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/756.htm"> 756</a></td>
+<td width=300><a href="../de/756.htm">Report Transmission Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/93.htm">  93</a></td>
+<td width=300><a href="../de/93.htm">Name</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/60</td></tr>
+<tr><td>03</td>
+<td><a href="../de/364.htm"> 364</a></td>
+<td width=300><a href="../de/364.htm">Communication Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/256</td></tr>
+<tr><td>04</td>
+<td><a href="../cm/C040.htm">C040</a></td>
+<td width=300><a href="../cm/C040.htm">Reference Identifier</a></td>
+<td></td>
+<td>O</td><td>
+<tr><td>05</td>
+<td><a href="../cm/C040.htm">C040</a></td>
+<td width=300><a href="../cm/C040.htm">Reference Identifier</a></td>
+<td></td>
+<td>O</td><td>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>RDM02 is used to contain the name of a third party processor if needed, who would be the first recipient of the remittance.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>RDM03 contains the operative communication number for the delivery method specified in RDM01 (i.e. fax phone number and mail address).</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>RDM04 and RDM05 allow for additional room to convey further routing information beyond what is given in RDM03.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,70 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>TD3 </font><font size=+1>Carrier Details (Equipment)</font><blockquote>To specify transportation details relating to the equipment used by the carrier</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/830.htm">830</a></font></td><td width=30><font size=-1><a href="../ts/832.htm">832</a></font></td><td width=30><font size=-1><a href="../ts/840.htm">840</a></font></td><td width=30><font size=-1><a href="../ts/843.htm">843</a></font></td><td width=30><font size=-1><a href="../ts/850.htm">850</a></font></td><td width=30><font size=-1><a href="../ts/853.htm">853</a></font></td><td width=30><font size=-1><a href="../ts/855.htm">855</a></font></td><td width=30><font size=-1><a href="../ts/856.htm">856</a></font></td><td width=30><font size=-1><a href="../ts/857.htm">857</a></font></td><td width=30><font size=-1><a href="../ts/860.htm">860</a></font></td><td width=30><font size=-1><a href="../ts/861.htm">861</a></font></td><td width=30><font size=-1><a href="../ts/862.htm">862</a></font></td><td width=30><font size=-1><a href="../ts/865.htm">865</a></font></td><td width=30><font size=-1><a href="../ts/870.htm">870</a></font></td><td width=30><font size=-1><a href="../ts/940.htm">940</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/40.htm">  40</a></td>
+<td width=300><a href="../de/40.htm">Equipment Description Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/206.htm"> 206</a></td>
+<td width=300><a href="../de/206.htm">Equipment Initial</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/4</td></tr>
+<tr><td>03</td>
+<td><a href="../de/207.htm"> 207</a></td>
+<td width=300><a href="../de/207.htm">Equipment Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/187.htm"> 187</a></td>
+<td width=300><a href="../de/187.htm">Weight Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>06</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/102.htm"> 102</a></td>
+<td width=300><a href="../de/102.htm">Ownership Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/407.htm"> 407</a></td>
+<td width=300><a href="../de/407.htm">Seal Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/225.htm"> 225</a></td>
+<td width=300><a href="../de/225.htm">Seal Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/15</td></tr>
+<tr><td>10</td>
+<td><a href="../de/24.htm">  24</a></td>
+<td width=300><a href="../de/24.htm">Equipment Type</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>4/4</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>E0110 - Only one of TD301 or TD310 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>C0203 - If TD302 is present, then TD303 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0405 - If TD304 is present, then TD305 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either TD305 or TD306 is present, then the other is required.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,543 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  IFTSAI Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : IFTSAI
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 9
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+Forwarding and transport schedule and availability information message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Forwarding
+       and transport schedule and availability information message
+       (IFTSAI) to be used in Electronic Data Interchange (EDI)
+       between trading partners involved in administration, commerce
+       and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The function of this message is to request transport schedule
+       or availability information and to answer to such a request.
+
+1.2    Field of application
+
+       The Forwarding and transport schedule and availability
+       information message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       This message may be used:
+       
+       a) to request operating means of transportation for a specific
+       routing. Certain specific research criteria such as date/time
+       of operation and type of transport desired may be precised to
+       limit the volume of information requested.
+       
+       b) to answer to such a request furnishing a list of operating
+       means of transport in accordance with the selection criteria.
+       Such answer may comprise direct and/or combinations of means of
+       transport.
+       
+       c) to request means of transport on which space is available
+       for a specific routing. Certain specific research criteria like
+       date/time of operation, type of transport and space desired may
+       be precised to limit the volume of information requested.
+       
+       d) to answer to such request furnishing a list of available
+       means of transport in accordance with the selection criteria.
+       Such an answer may comprise direct and/or combinations of means
+       of transport.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "iftsai_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Forwarding and transport schedule
+       and availability information message is IFTSAI.
+
+       Note: Forwarding and transport schedule and availability
+       information messages conforming to this document must contain
+       the following data in segment UNH, composite S009:
+
+       Data element  0065 IFTSAI
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "iftsai_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the type and function of the message and
+       to transmit the identifying number.
+
+<A NAME = "0030"></A><A HREF = "iftsai_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate date(s) and time(s) applying to the whole
+       message.
+
+<A NAME = "0040"></A><A HREF = "iftsai_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to specify free form or processable supplementary
+       information. In computer-to-computer exchanges free form text
+       will normally require the receiver to process this segment
+       manually.
+
+<A NAME = "0050"></A><A HREF = "iftsai_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment to provide a general indicator relating to the whole
+       message, such as urgency.
+
+
+<A NAME = "0060"></A><A HREF = "iftsai_c.htm#0060_X">0060</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify the document or message to which
+       the current message relates, and related date and time.
+
+<A NAME = "0070"></A><A HREF = "iftsai_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to identify a reference which applies to the
+          entire message, e.g. reference to previous message.
+
+<A NAME = "0080"></A><A HREF = "iftsai_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and time relating to the
+          reference.
+
+
+<A NAME = "0090"></A><A HREF = "iftsai_c.htm#0090_X">0090</A>   Segment group 2:  LOC-DTM
+       A group of segments to identify the routing and date of the
+       schedule or availability information.
+
+<A NAME = "0100"></A><A HREF = "iftsai_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to identify a location, e.g. place of
+          departure/arrival.
+
+<A NAME = "0110"></A><A HREF = "iftsai_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s) related to the
+          location.
+
+
+<A NAME = "0120"></A><A HREF = "iftsai_c.htm#0120_X">0120</A>   Segment group 3:  EQD-EQN-MEA-DIM-FTX-RFF-TPL-DTM
+       A group of segments to define requested or available equipment.
+
+<A NAME = "0130"></A><A HREF = "iftsai_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify requested or available equipment and
+          equipment size and type.
+
+<A NAME = "0140"></A><A HREF = "iftsai_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of requested or available
+          pieces of equipment.
+
+<A NAME = "0150"></A><A HREF = "iftsai_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify measurements, other than dimensions,
+          associated with equipment, in terms of capacity.
+
+<A NAME = "0160"></A><A HREF = "iftsai_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify dimensions applicable to equipment.
+
+<A NAME = "0170"></A><A HREF = "iftsai_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify free form or processable supplementary
+          information associated with the equipment.
+
+<A NAME = "0180"></A><A HREF = "iftsai_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference number to equipment.
+
+<A NAME = "0190"></A><A HREF = "iftsai_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdtpl.htm">TPL</A>, Transport placement
+          Segment to specify the link between the means of transport
+          and the equipment.
+
+<A NAME = "0200"></A><A HREF = "iftsai_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s), e.g. earliest
+          departure date/time, latest arrival date/time.
+
+
+<A NAME = "0210"></A><A HREF = "iftsai_c.htm#0210_X">0210</A>   Segment group 4:  TDT-DTM-TSR-RFF-FTX-EQD-QTY-MEA-SG5
+       A group of segments to specify the schedule or availability
+       selection criteria and to detail the schedule or availability
+       information being provided.
+
+<A NAME = "0220"></A><A HREF = "iftsai_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to indicate information related to the mode and
+          means of transport, eg. specific conveyance/carrier.
+
+<A NAME = "0230"></A><A HREF = "iftsai_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date(s) and time(s), e.g. earliest
+          departure date/time, latest arrival date/time.
+
+<A NAME = "0240"></A><A HREF = "iftsai_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+          A segment to identify contract, conditions of carriage,
+          services and priority requirements.
+
+<A NAME = "0250"></A><A HREF = "iftsai_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to provide a reference related to the transport
+          details, such as the published line or route number.
+
+<A NAME = "0260"></A><A HREF = "iftsai_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify free form or processable supplementary
+          information related to the means of transport.
+
+<A NAME = "0270"></A><A HREF = "iftsai_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to identify the equipment requested/available.
+
+<A NAME = "0280"></A><A HREF = "iftsai_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to indicate a quantity, e.g. number of
+          intermediate stops.
+
+<A NAME = "0290"></A><A HREF = "iftsai_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to indicate weight and/or volume selection
+          criteria, e.g. minimum weight.
+
+
+<A NAME = "0300"></A><A HREF = "iftsai_c.htm#0300_X">0300</A>      Segment group 5:  LOC-RFF-FTX-SG6
+          A group of segments to identify the routing(s) and indicate
+          corresponding date(s) and time(s).
+
+<A NAME = "0310"></A><A HREF = "iftsai_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify a location, e.g. place of
+             departure/arrival.
+
+<A NAME = "0320"></A><A HREF = "iftsai_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to provide a reference related to the location,
+             such as the platform number at the place of departure.
+
+<A NAME = "0330"></A><A HREF = "iftsai_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify free form or processable information
+             related to the location including consignments to be
+             accepted from a port of loading.
+
+
+<A NAME = "0340"></A><A HREF = "iftsai_c.htm#0340_X">0340</A>         Segment group 6:  DTM-FTX
+             A segment group to indicate date(s) and time(s) related
+             to the location, e.g. date/time of schedule or expected
+             departure/arrival and additional information e.g. reason
+             for delay
+
+<A NAME = "0350"></A><A HREF = "iftsai_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to indicate date(s) and time(s) related to
+                the location, e.g. date/time of schedule or expected
+                departure/arrival
+
+<A NAME = "0360"></A><A HREF = "iftsai_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify free form or processable
+                information related to the date including reason for
+                delay.
+
+
+<A NAME = "0370"></A><A HREF = "iftsai_c.htm#0370_X">0370</A>   Segment group 7:  NAD-LOC-SG8
+       A group of segments to indicate all parties involved in the
+       transaction and relevant locations, contacts and communication
+       channels.
+
+<A NAME = "0380"></A><A HREF = "iftsai_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party's name, address and
+          function.
+
+<A NAME = "0390"></A><A HREF = "iftsai_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to identify a place/location/sub-location and
+          where relevant the function. The present location must be
+          associated with the relevant party.
+
+
+<A NAME = "0400"></A><A HREF = "iftsai_c.htm#0400_X">0400</A>      Segment group 8:  CTA-COM
+          A group of segments to identify a contact and its
+          communication channels, related to the party.
+
+<A NAME = "0410"></A><A HREF = "iftsai_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within a
+             party.
+
+<A NAME = "0420"></A><A HREF = "iftsai_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify the communication numbers of person
+             or department to whom communication should be directed.
+
+
+<A NAME = "0430"></A><A HREF = "iftsai_c.htm#0430_X">0430</A>   Segment group 9:  GID-HAN-FTX-SG10-SG11-SG12-SG13
+       A group of segments to describe the goods items for which
+       schedule or availability is requested/provided.
+
+<A NAME = "0440"></A><A HREF = "iftsai_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdgid.htm">GID</A>, Goods item details
+          A segment to identify the goods item. A goods item can be
+          identified by up to three levels of packaging within this
+          segment.
+
+<A NAME = "0450"></A><A HREF = "iftsai_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions relating to the
+          goods item.
+
+<A NAME = "0460"></A><A HREF = "iftsai_c.htm#0460_X">0460</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify free form or processable information
+          relating to the goods item.
+
+
+<A NAME = "0470"></A><A HREF = "iftsai_c.htm#0470_X">0470</A>      Segment group 10: GDS-FTX
+          A group of segments to identify and describe the goods.
+
+<A NAME = "0480"></A><A HREF = "iftsai_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsdgds.htm">GDS</A>, Nature of cargo
+             A segment to describe the nature of cargo.
+
+<A NAME = "0490"></A><A HREF = "iftsai_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to describe the goods in free form.
+
+
+<A NAME = "0500"></A><A HREF = "iftsai_c.htm#0500_X">0500</A>      Segment group 11: MEA-EQN
+          A group of segments to specify measurements applicable to
+          the goods item.
+
+<A NAME = "0510"></A><A HREF = "iftsai_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements, other than dimensions,
+             applicable to the goods item.
+
+<A NAME = "0520"></A><A HREF = "iftsai_c.htm#0520_X">0520</A>         <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of equipment units to
+             which the measurement applies.
+
+
+<A NAME = "0530"></A><A HREF = "iftsai_c.htm#0530_X">0530</A>      Segment group 12: DIM-EQN
+          A group of segments to specify dimensions applicable to the
+          goods item.
+
+<A NAME = "0540"></A><A HREF = "iftsai_c.htm#0540_X">0540</A>         <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+             A segment to specify dimensions applicable to the goods
+             item.
+
+<A NAME = "0550"></A><A HREF = "iftsai_c.htm#0550_X">0550</A>         <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of equipment units to
+             which the given dimensions apply.
+
+
+<A NAME = "0560"></A><A HREF = "iftsai_c.htm#0560_X">0560</A>      Segment group 13: DGS-FTX-DTM
+          A group of segments to specify dangerous goods details
+          related to the goods item.
+
+<A NAME = "0570"></A><A HREF = "iftsai_c.htm#0570_X">0570</A>         <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to specify the class of dangerous goods,
+             packing group, etc.
+
+<A NAME = "0580"></A><A HREF = "iftsai_c.htm#0580_X">0580</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify the dangerous goods technical name
+             and any other additional dangerous goods information.
+
+<A NAME = "0590"></A><A HREF = "iftsai_c.htm#0590_X">0590</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate date(s) and time(s), e.g. Earliest
+             departure date/time, latest arrival date/time.
+
+<A NAME = "0600"></A><A HREF = "iftsai_c.htm#0600_X">0600</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgds.htm">GDS</A> Nature of cargo
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtpl.htm">TPL</A> Transport placement
+          <A HREF = "../trsd/trsdtsr.htm">TSR</A> Transport service requirements
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "iftsai_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "iftsai_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "iftsai_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "iftsai_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME = "0050_X"></A><A HREF = "iftsai_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1     
+
+<A NAME = "0060_X"></A><A HREF = "iftsai_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0070_X"></A><A HREF = "iftsai_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0080_X"></A><A HREF = "iftsai_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0090_X"></A><A HREF = "iftsai_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   9-----------+
+<A NAME = "0100_X"></A><A HREF = "iftsai_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME = "0110_X"></A><A HREF = "iftsai_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0120_X"></A><A HREF = "iftsai_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   999---------+
+<A NAME = "0130_X"></A><A HREF = "iftsai_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0140_X"></A><A HREF = "iftsai_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   9           |
+<A NAME = "0150_X"></A><A HREF = "iftsai_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0160_X"></A><A HREF = "iftsai_c.htm#0160">0160</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME = "0170_X"></A><A HREF = "iftsai_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0180_X"></A><A HREF = "iftsai_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0190_X"></A><A HREF = "iftsai_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdtpl.htm">TPL</A> Transport placement                       C   1           |
+<A NAME = "0200_X"></A><A HREF = "iftsai_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0210_X"></A><A HREF = "iftsai_c.htm#0210">0210</A>       ----- Segment group 4  ------------------ C   999---------+
+<A NAME = "0220_X"></A><A HREF = "iftsai_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0230_X"></A><A HREF = "iftsai_c.htm#0230">0230</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0240_X"></A><A HREF = "iftsai_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9           |
+<A NAME = "0250_X"></A><A HREF = "iftsai_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0260_X"></A><A HREF = "iftsai_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0270_X"></A><A HREF = "iftsai_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         C   99          |
+<A NAME = "0280_X"></A><A HREF = "iftsai_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9           |
+<A NAME = "0290_X"></A><A HREF = "iftsai_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+                                                                     |
+<A NAME = "0300_X"></A><A HREF = "iftsai_c.htm#0300">0300</A>       ----- Segment group 5  ------------------ C   999--------+|
+<A NAME = "0310_X"></A><A HREF = "iftsai_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0320_X"></A><A HREF = "iftsai_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0330_X"></A><A HREF = "iftsai_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME = "0340_X"></A><A HREF = "iftsai_c.htm#0340">0340</A>       ----- Segment group 6  ------------------ C   9---------+||
+<A NAME = "0350_X"></A><A HREF = "iftsai_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1         |||
+<A NAME = "0360_X"></A><A HREF = "iftsai_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------+++
+
+<A NAME = "0370_X"></A><A HREF = "iftsai_c.htm#0370">0370</A>       ----- Segment group 7  ------------------ C   9-----------+
+<A NAME = "0380_X"></A><A HREF = "iftsai_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0390_X"></A><A HREF = "iftsai_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+                                                                     |
+<A NAME = "0400_X"></A><A HREF = "iftsai_c.htm#0400">0400</A>       ----- Segment group 8  ------------------ C   9----------+|
+<A NAME = "0410_X"></A><A HREF = "iftsai_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0420_X"></A><A HREF = "iftsai_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0430_X"></A><A HREF = "iftsai_c.htm#0430">0430</A>       ----- Segment group 9  ------------------ C   9-----------+
+<A NAME = "0440_X"></A><A HREF = "iftsai_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details                        M   1           |
+<A NAME = "0450_X"></A><A HREF = "iftsai_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9           |
+<A NAME = "0460_X"></A><A HREF = "iftsai_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+                                                                     |
+<A NAME = "0470_X"></A><A HREF = "iftsai_c.htm#0470">0470</A>       ----- Segment group 10 ------------------ C   9----------+|
+<A NAME = "0480_X"></A><A HREF = "iftsai_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdgds.htm">GDS</A> Nature of cargo                           M   1          ||
+<A NAME = "0490_X"></A><A HREF = "iftsai_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME = "0500_X"></A><A HREF = "iftsai_c.htm#0500">0500</A>       ----- Segment group 11 ------------------ C   9----------+|
+<A NAME = "0510_X"></A><A HREF = "iftsai_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   1          ||
+<A NAME = "0520_X"></A><A HREF = "iftsai_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   9----------+|
+                                                                     |
+<A NAME = "0530_X"></A><A HREF = "iftsai_c.htm#0530">0530</A>       ----- Segment group 12 ------------------ C   9----------+|
+<A NAME = "0540_X"></A><A HREF = "iftsai_c.htm#0540">0540</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                M   1          ||
+<A NAME = "0550_X"></A><A HREF = "iftsai_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   9----------+|
+                                                                     |
+<A NAME = "0560_X"></A><A HREF = "iftsai_c.htm#0560">0560</A>       ----- Segment group 13 ------------------ C   9----------+|
+<A NAME = "0570_X"></A><A HREF = "iftsai_c.htm#0570">0570</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME = "0580_X"></A><A HREF = "iftsai_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME = "0590_X"></A><A HREF = "iftsai_c.htm#0590">0590</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------++
+<A NAME = "0600_X"></A><A HREF = "iftsai_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

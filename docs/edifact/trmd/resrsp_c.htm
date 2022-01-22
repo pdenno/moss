@@ -1,0 +1,880 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  RESRSP Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : RESRSP
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 6
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG9 Travel, Tourism and Leisure
+
+
+
+                               CONTENTS
+
+              Reservation response - interactive message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Reservation
+       response - interactive message (RESRSP) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       An interactive Travel, Tourism and Leisure Reservations
+       Response is sent by a customer or his agent, to convey the
+       results of a reservations request for a Travel, Tourism and
+       Leisure service. The Travel, Tourism and Leisure Reservation
+       Request - Interactive message (RESREQ) is utilised to provide
+       the interactive request to which the RESRSP is used to respond.
+
+1.2    Field of application
+
+       The Reservation response - interactive message may be used for
+       both national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       RESRSP may be used for the following functions within the
+       Interactive Reservations Scenario for Travel, Tourism and
+       Leisure:
+       
+       (1) To respond to an initial reservation request for a hotel,
+       rental car, train trip, airline flight, or tour.
+       
+       (2) To respond to a request to cancel, ignore, or modify a
+       reservation.
+       
+       (3) To display a current or previously made reservation.
+       
+       See Travel, Tourism and Leisure Interactive Reservations
+       Scenario.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "resrsp_c.htm#0010_X">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A>, Interactive message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Reservation response -
+       interactive message is RESRSP.
+
+       Note: Reservation response - interactive messages conforming to
+       this document must contain the following data in segment UIH,
+       composite S306:
+
+       Data element  0065 RESRSP
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "resrsp_c.htm#0020_X">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A>, Message action details
+       A segment identifying the industry type (i.e. air, car, train,
+       accommodations, etc.) and business function of the message.
+
+<A NAME = "0030"></A><A HREF = "resrsp_c.htm#0030_X">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A>, Originator of request details
+       A segment providing data pertaining to the originator of the
+       interactive processing request (i.e. Travel Agent Identity or
+       Location and the commercial Computer Reservations System
+       delivering the message).
+
+<A NAME = "0040"></A><A HREF = "resrsp_c.htm#0040_X">0040</A>   <A HREF = "../tisd/tisdrci.htm">RCI</A>, Reservation control information
+       Information providing a specific reference to a Travel, Tourism
+       and Leisure (TT&L) reservation for products or services.
+
+<A NAME = "0050"></A><A HREF = "resrsp_c.htm#0050_X">0050</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A>, Number of units
+       Number and identifying qualifier pertaining to the entire
+       reservation response (i.e. number and type of passengers, [4
+       adults]).
+
+<A NAME = "0060"></A><A HREF = "resrsp_c.htm#0060_X">0060</A>   <A HREF = "../tisd/tisdcri.htm">CRI</A>, Consumer reference information
+       Consumer reference information relating to the entire TT&L
+       reservation response (corporate discount number, personal
+       profile number).
+
+<A NAME = "0070"></A><A HREF = "resrsp_c.htm#0070_X">0070</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+       Tariff information relating to the entire TT&L reservation
+       response.
+
+<A NAME = "0080"></A><A HREF = "resrsp_c.htm#0080_X">0080</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A>, Product information
+       Availability information related to the entire TT&L reservation
+       response.
+
+<A NAME = "0090"></A><A HREF = "resrsp_c.htm#0090_X">0090</A>   <A HREF = "../tisd/tisdati.htm">ATI</A>, Tour information
+       Additional information relating to a tour (tour code or name,
+       length of tour, number of stops, etc.).
+
+<A NAME = "0100"></A><A HREF = "resrsp_c.htm#0100_X">0100</A>   <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+       Information providing contact numbers relevant to the entire
+       TT&L reservation.
+
+<A NAME = "0110"></A><A HREF = "resrsp_c.htm#0110_X">0110</A>   <A HREF = "../tisd/tisdcmn.htm">CMN</A>, Commission information
+       Information concerning the amount of commission that will be
+       paid for the booking of a service or product.
+
+<A NAME = "0120"></A><A HREF = "resrsp_c.htm#0120_X">0120</A>   <A HREF = "../tisd/tisditm.htm">ITM</A>, Item number
+       A group or line number associated with this booking to be used
+       as a reference in additional booking requests.
+
+<A NAME = "0130"></A><A HREF = "resrsp_c.htm#0130_X">0130</A>   <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+       Free form text data pertaining to the entire reservation
+       response.
+
+<A NAME = "0140"></A><A HREF = "resrsp_c.htm#0140_X">0140</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+       Payment instructions for the entire reservation response.
+
+<A NAME = "0150"></A><A HREF = "resrsp_c.htm#0150_X">0150</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A>, Traveller document information
+       Information relating to documents associated with the entire
+       reservation response.
+
+<A NAME = "0160"></A><A HREF = "resrsp_c.htm#0160_X">0160</A>   <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+       Addresses related to the entire TT&L reservation.
+
+<A NAME = "0170"></A><A HREF = "resrsp_c.htm#0170_X">0170</A>   <A HREF = "../tisd/tisdhdi.htm">HDI</A>, Hardware device information
+       Information specifying terminal equipment addresses and device
+       types. This information may be used for tracing purposes.
+
+
+<A NAME = "0180"></A><A HREF = "resrsp_c.htm#0180_X">0180</A>   Segment group 1:  NME-ADS
+       This segment group provides names and addresses pertaining to
+       the entire reservation.
+
+<A NAME = "0190"></A><A HREF = "resrsp_c.htm#0190_X">0190</A>      <A HREF = "../tisd/tisdnme.htm">NME</A>, Name
+          Name(s) related to the entire TT&L reservation.
+
+<A NAME = "0200"></A><A HREF = "resrsp_c.htm#0200_X">0200</A>      <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+          An address pertaining to the preceding name.
+
+
+<A NAME = "0210"></A><A HREF = "resrsp_c.htm#0210_X">0210</A>   Segment group 2:  SSR-IFT
+       This segment group provides details pertaining to special
+       services information and the associated free text information.
+
+<A NAME = "0220"></A><A HREF = "resrsp_c.htm#0220_X">0220</A>      <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+          Details pertaining to special services or requirements
+          relating to the entire reservation response.
+
+<A NAME = "0230"></A><A HREF = "resrsp_c.htm#0230_X">0230</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          Free form text data pertaining to the special services.
+
+
+<A NAME = "0240"></A><A HREF = "resrsp_c.htm#0240_X">0240</A>   Segment group 3:  ERI-IFT
+       This segment group provides error information that relates to
+       the entire reservation.
+
+<A NAME = "0250"></A><A HREF = "resrsp_c.htm#0250_X">0250</A>      <A HREF = "../tisd/tisderi.htm">ERI</A>, Application error information
+          Error condition data pertaining to the entire reservation
+          response.
+
+<A NAME = "0260"></A><A HREF = "resrsp_c.htm#0260_X">0260</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          Free form text data pertaining to the preceding error
+          condition.
+
+
+<A NAME = "0270"></A><A HREF = "resrsp_c.htm#0270_X">0270</A>   Segment group 4:  RUL-PMT-ADS
+       This segment group provides information pertaining to the rules
+       and any associated penalty payments for the entire booking.
+
+<A NAME = "0280"></A><A HREF = "resrsp_c.htm#0280_X">0280</A>      <A HREF = "../tisd/tisdrul.htm">RUL</A>, Rule information
+          Rule and policy information that pertain to the booking.
+
+<A NAME = "0290"></A><A HREF = "resrsp_c.htm#0290_X">0290</A>      <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+          Payment information that are associated with the preceding
+          rules.
+
+<A NAME = "0300"></A><A HREF = "resrsp_c.htm#0300_X">0300</A>      <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+          An address associated with the payment information.
+
+
+<A NAME = "0310"></A><A HREF = "resrsp_c.htm#0310_X">0310</A>   Segment group 5:  TIF-FTI-CRI-CON-IFT-DIS-ASD-TFF-ADS-PMT-TDI-
+                         SG6
+       This segment group provides information pertaining to an
+       individual traveller or traveller group associated with the
+       TT&L reservation response.
+
+<A NAME = "0320"></A><A HREF = "resrsp_c.htm#0320_X">0320</A>      <A HREF = "../tisd/tisdtif.htm">TIF</A>, Traveller information
+          Personal details pertaining to a unique traveller (surname,
+          given name, indication that traveller or group is
+          accompanied by non ticketed infant, etc.).
+
+<A NAME = "0330"></A><A HREF = "resrsp_c.htm#0330_X">0330</A>      <A HREF = "../tisd/tisdfti.htm">FTI</A>, Frequent traveller information
+          Frequent traveller program information relating to a
+          specific traveller or group.
+
+<A NAME = "0340"></A><A HREF = "resrsp_c.htm#0340_X">0340</A>      <A HREF = "../tisd/tisdcri.htm">CRI</A>, Consumer reference information
+          Consumer reference information relating to a specific
+          traveller or group.
+
+<A NAME = "0350"></A><A HREF = "resrsp_c.htm#0350_X">0350</A>      <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+          Contact information associated with a traveller or group.
+
+<A NAME = "0360"></A><A HREF = "resrsp_c.htm#0360_X">0360</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          Free form text data pertaining to a traveller or group.
+
+<A NAME = "0370"></A><A HREF = "resrsp_c.htm#0370_X">0370</A>      <A HREF = "../tisd/tisddis.htm">DIS</A>, Discount information
+          Discount information for a traveller or group.
+
+<A NAME = "0380"></A><A HREF = "resrsp_c.htm#0380_X">0380</A>      <A HREF = "../tisd/tisdasd.htm">ASD</A>, Service details
+          Date, time and location information related to a service for
+          a specific traveller or group.
+
+<A NAME = "0390"></A><A HREF = "resrsp_c.htm#0390_X">0390</A>      <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+          Tariff information related to a specific traveller or group.
+
+<A NAME = "0400"></A><A HREF = "resrsp_c.htm#0400_X">0400</A>      <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+          Address information for a traveller or group.
+
+<A NAME = "0410"></A><A HREF = "resrsp_c.htm#0410_X">0410</A>      <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+          Payment instructions for a traveller or group.
+
+<A NAME = "0420"></A><A HREF = "resrsp_c.htm#0420_X">0420</A>      <A HREF = "../tisd/tisdtdi.htm">TDI</A>, Traveller document information
+          Information relating to documents associated with a
+          traveller or group.
+
+
+<A NAME = "0430"></A><A HREF = "resrsp_c.htm#0430_X">0430</A>      Segment group 6:  SSR-IFT
+          A group of segments to provide details concerning special
+          services for a traveller or group.
+
+<A NAME = "0440"></A><A HREF = "resrsp_c.htm#0440_X">0440</A>         <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+             Details pertaining to special services for a traveller or
+             group.
+
+<A NAME = "0450"></A><A HREF = "resrsp_c.htm#0450_X">0450</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free text information associated with the special
+             service.
+
+
+<A NAME = "0460"></A><A HREF = "resrsp_c.htm#0460_X">0460</A>   Segment group 7:  TVL-MSD-RCI-RPI-MOV-PDT-ATI-DIS-AAI-CON-ADS-
+                         NME-ASD-NUN-CMN-CNX-PMT-IFT-TDI-TFF-SG8-SG9-
+                         SG10-SG11-SG12
+       This segment group provides information pertaining to a Travel,
+       Tourism and Leisure (TT&L) product or service.
+
+<A NAME = "0470"></A><A HREF = "resrsp_c.htm#0470_X">0470</A>      <A HREF = "../tisd/tisdtvl.htm">TVL</A>, Travel product information
+          Information identifying the TT&L product or service (service
+          provider, service location, date of service, service
+          description, etc.).
+
+<A NAME = "0480"></A><A HREF = "resrsp_c.htm#0480_X">0480</A>      <A HREF = "../tisd/tisdmsd.htm">MSD</A>, Message action details
+          A segment identifying the industry type (i.e. air, car,
+          train, accommodations, etc.) and a business function
+          relating to the product or service.
+
+<A NAME = "0490"></A><A HREF = "resrsp_c.htm#0490_X">0490</A>      <A HREF = "../tisd/tisdrci.htm">RCI</A>, Reservation control information
+          Information providing a specific reference to a product or
+          service.
+
+<A NAME = "0500"></A><A HREF = "resrsp_c.htm#0500_X">0500</A>      <A HREF = "../tisd/tisdrpi.htm">RPI</A>, Quantity and action details
+          Details relating to quantity and action required associated
+          with the product or service.
+
+<A NAME = "0510"></A><A HREF = "resrsp_c.htm#0510_X">0510</A>      <A HREF = "../tisd/tisdmov.htm">MOV</A>, Car delivery instruction
+          Information pertaining to the delivery of an automobile or
+          chauffeur instructions.
+
+<A NAME = "0520"></A><A HREF = "resrsp_c.htm#0520_X">0520</A>      <A HREF = "../tisd/tisdpdt.htm">PDT</A>, Product information
+          Availability information for a particular product or
+          service.
+
+<A NAME = "0530"></A><A HREF = "resrsp_c.htm#0530_X">0530</A>      <A HREF = "../tisd/tisdati.htm">ATI</A>, Tour information
+          Additional information relating to a specific tour.
+
+<A NAME = "0540"></A><A HREF = "resrsp_c.htm#0540_X">0540</A>      <A HREF = "../tisd/tisddis.htm">DIS</A>, Discount information
+          Discount information for a product or service.
+
+<A NAME = "0550"></A><A HREF = "resrsp_c.htm#0550_X">0550</A>      <A HREF = "../tisd/tisdaai.htm">AAI</A>, Accommodation allocation information
+          Information relating to what accommodations have been
+          allocated for a product or service.
+
+<A NAME = "0560"></A><A HREF = "resrsp_c.htm#0560_X">0560</A>      <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+          Contact numbers for a product or service.
+
+<A NAME = "0570"></A><A HREF = "resrsp_c.htm#0570_X">0570</A>      <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+          Address information for a product or service.
+
+<A NAME = "0580"></A><A HREF = "resrsp_c.htm#0580_X">0580</A>      <A HREF = "../tisd/tisdnme.htm">NME</A>, Name
+          Name(s) information for a product or service.
+
+<A NAME = "0590"></A><A HREF = "resrsp_c.htm#0590_X">0590</A>      <A HREF = "../tisd/tisdasd.htm">ASD</A>, Service details
+          Additional date, time and location information for a product
+          or service.
+
+<A NAME = "0600"></A><A HREF = "resrsp_c.htm#0600_X">0600</A>      <A HREF = "../tisd/tisdnun.htm">NUN</A>, Number of units
+          Number and identifying qualifier pertaining to this product
+          or service.
+
+<A NAME = "0610"></A><A HREF = "resrsp_c.htm#0610_X">0610</A>      <A HREF = "../tisd/tisdcmn.htm">CMN</A>, Commission information
+          Information concerning commissions to be paid for this
+          product or service.
+
+<A NAME = "0620"></A><A HREF = "resrsp_c.htm#0620_X">0620</A>      <A HREF = "../tisd/tisdcnx.htm">CNX</A>, Connection details
+          A segment to indicate the via locations between the origin
+          and destination of a journey.
+
+<A NAME = "0630"></A><A HREF = "resrsp_c.htm#0630_X">0630</A>      <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+          Payment instructions for a product or service.
+
+<A NAME = "0640"></A><A HREF = "resrsp_c.htm#0640_X">0640</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          Free form text data pertaining to the product or service.
+
+<A NAME = "0650"></A><A HREF = "resrsp_c.htm#0650_X">0650</A>      <A HREF = "../tisd/tisdtdi.htm">TDI</A>, Traveller document information
+          Information relating to documents associated with a product
+          or service (voucher number, ticket number, etc.).
+
+<A NAME = "0660"></A><A HREF = "resrsp_c.htm#0660_X">0660</A>      <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+          Tariff information relating to the product or service (car
+          rental rate, coach fare, hotel rate, etc.).
+
+
+<A NAME = "0670"></A><A HREF = "resrsp_c.htm#0670_X">0670</A>      Segment group 8:  VEH-PDT
+          A group of segments to specify details and related
+          information concerning a vehicle to be transported on a
+          product or service.
+
+<A NAME = "0680"></A><A HREF = "resrsp_c.htm#0680_X">0680</A>         <A HREF = "../tisd/tisdveh.htm">VEH</A>, Vehicle
+             Details concerning a vehicle to be transported on a
+             product or service.
+
+<A NAME = "0690"></A><A HREF = "resrsp_c.htm#0690_X">0690</A>         <A HREF = "../tisd/tisdpdt.htm">PDT</A>, Product information
+             Product information related to the vehicle to be
+             transported.
+
+
+<A NAME = "0700"></A><A HREF = "resrsp_c.htm#0700_X">0700</A>      Segment group 9:  SSR-IFT
+          Special service information and associated free text related
+          to a product or service.
+
+<A NAME = "0710"></A><A HREF = "resrsp_c.htm#0710_X">0710</A>         <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+             Details pertaining to special services or requirements
+             related to a product or service.
+
+<A NAME = "0720"></A><A HREF = "resrsp_c.htm#0720_X">0720</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free text information related to the special service.
+
+
+<A NAME = "0730"></A><A HREF = "resrsp_c.htm#0730_X">0730</A>      Segment group 10: ERI-IFT
+          This segment group provides error information pertaining to
+          the associated product or service.
+
+<A NAME = "0740"></A><A HREF = "resrsp_c.htm#0740_X">0740</A>         <A HREF = "../tisd/tisderi.htm">ERI</A>, Application error information
+             Error data pertaining to the associated product or
+             service.
+
+<A NAME = "0750"></A><A HREF = "resrsp_c.htm#0750_X">0750</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free form or coded text data pertaining to the preceding
+             ERI segment.
+
+
+<A NAME = "0760"></A><A HREF = "resrsp_c.htm#0760_X">0760</A>      Segment group 11: RUL-PMT
+          This segment provides rule and associated payment
+          information for a particular service or product.
+
+<A NAME = "0770"></A><A HREF = "resrsp_c.htm#0770_X">0770</A>         <A HREF = "../tisd/tisdrul.htm">RUL</A>, Rule information
+             Rule and policy information for a particular service or
+             product.
+
+<A NAME = "0780"></A><A HREF = "resrsp_c.htm#0780_X">0780</A>         <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+             Payment information that is associated to the preceding
+             rule or policy.
+
+
+<A NAME = "0790"></A><A HREF = "resrsp_c.htm#0790_X">0790</A>      Segment group 12: TIF-FTI-CRI-CON-IFT-ASD-ADS-PMT-TFF-SG13
+          This segment group provides information pertaining to an
+          individual traveller or traveller group associated with the
+          preceding product or service information.
+
+<A NAME = "0800"></A><A HREF = "resrsp_c.htm#0800_X">0800</A>         <A HREF = "../tisd/tisdtif.htm">TIF</A>, Traveller information
+             Personal details pertaining to a unique traveller and
+             associated to the preceding product or service
+             information (i.e. surname, given name, indication that
+             traveller or group is accompanied by non ticketed infant,
+             etc.).
+
+<A NAME = "0810"></A><A HREF = "resrsp_c.htm#0810_X">0810</A>         <A HREF = "../tisd/tisdfti.htm">FTI</A>, Frequent traveller information
+             Frequent traveller program information relating to a
+             specific traveller or group and associated to the
+             preceding product or service information.
+
+<A NAME = "0820"></A><A HREF = "resrsp_c.htm#0820_X">0820</A>         <A HREF = "../tisd/tisdcri.htm">CRI</A>, Consumer reference information
+             Consumer reference information for a specific traveller
+             or group and associated to the preceding product or
+             service information.
+
+<A NAME = "0830"></A><A HREF = "resrsp_c.htm#0830_X">0830</A>         <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+             Contact numbers associated with a traveller or group and
+             associated to the preceding product or service
+             information.
+
+<A NAME = "0840"></A><A HREF = "resrsp_c.htm#0840_X">0840</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free form text data pertaining to a traveller or group
+             and associated to the preceding product or service
+             information.
+
+<A NAME = "0850"></A><A HREF = "resrsp_c.htm#0850_X">0850</A>         <A HREF = "../tisd/tisdasd.htm">ASD</A>, Service details
+             Date, time and location information for a specific
+             traveller or group for a product or service.
+
+<A NAME = "0860"></A><A HREF = "resrsp_c.htm#0860_X">0860</A>         <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+             Address information associated with a traveller or group
+             and associated to the preceding product or service
+             information.
+
+<A NAME = "0870"></A><A HREF = "resrsp_c.htm#0870_X">0870</A>         <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+             Payment instructions for a traveller or group and
+             associated to the preceding product or service
+             information.
+
+<A NAME = "0880"></A><A HREF = "resrsp_c.htm#0880_X">0880</A>         <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+             Tariff information for a traveller or group and
+             associated to a specific product or service.
+
+
+<A NAME = "0890"></A><A HREF = "resrsp_c.htm#0890_X">0890</A>         Segment group 13: SSR-IFT
+             Special service information and related free text
+             pertaining to a traveller or group and associated to the
+             preceding product or service.
+
+<A NAME = "0900"></A><A HREF = "resrsp_c.htm#0900_X">0900</A>            <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+                Details pertaining to special services related to a
+                traveller or group and associated to the preceding
+                product or service.
+
+<A NAME = "0910"></A><A HREF = "resrsp_c.htm#0910_X">0910</A>            <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+                Free text information related to the special service.
+
+
+<A NAME = "0920"></A><A HREF = "resrsp_c.htm#0920_X">0920</A>   Segment group 14: ODI-MSD-IFT-SG15-SG16
+       Like Segment Group 7, this segment group provides information
+       pertaining to a Travel, Tourism and Leisure (TT&L) product or
+       service. However, in certain situations product or service data
+       must be grouped as part of an overall journey. Segment group 14
+       provides that grouping capability.
+
+<A NAME = "0930"></A><A HREF = "resrsp_c.htm#0930_X">0930</A>      <A HREF = "../tisd/tisdodi.htm">ODI</A>, Origin and destination details
+          A segment providing the origin and destination of a journey.
+
+<A NAME = "0940"></A><A HREF = "resrsp_c.htm#0940_X">0940</A>      <A HREF = "../tisd/tisdmsd.htm">MSD</A>, Message action details
+          A segment identifying the industry type (i.e. air, car,
+          train, accommodations, etc.) and business function relating
+          to the associated journey.
+
+<A NAME = "0950"></A><A HREF = "resrsp_c.htm#0950_X">0950</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          Free form text data relating to the associated journey.
+
+
+<A NAME = "0960"></A><A HREF = "resrsp_c.htm#0960_X">0960</A>      Segment group 15: ERI-IFT
+          This segment group provides error information pertaining to
+          the associated journey.
+
+<A NAME = "0970"></A><A HREF = "resrsp_c.htm#0970_X">0970</A>         <A HREF = "../tisd/tisderi.htm">ERI</A>, Application error information
+             Error condition data pertaining to the associated
+             journey.
+
+<A NAME = "0980"></A><A HREF = "resrsp_c.htm#0980_X">0980</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free form text data pertaining to the preceding error
+             data.
+
+
+<A NAME = "0990"></A><A HREF = "resrsp_c.htm#0990_X">0990</A>      Segment group 16: TVL-APD-RPI-NUN-PDT-ATI-AAI-DIS-TFF-RCI-
+                            ASD-IFT-PMT-SG17-SG18-SG19
+          This segment group provides information pertaining to a
+          Travel, Tourism and Leisure (TT&L) product or service which
+          is related to the preceding journey information.
+
+<A NAME = "1000"></A><A HREF = "resrsp_c.htm#1000_X">1000</A>         <A HREF = "../tisd/tisdtvl.htm">TVL</A>, Travel product information
+             Information identifying the TT&L product or service
+             pertaining to a journey. (service provider, service
+             location, date of service, service description, etc.).
+
+<A NAME = "1010"></A><A HREF = "resrsp_c.htm#1010_X">1010</A>         <A HREF = "../tisd/tisdapd.htm">APD</A>, Additional transport details
+             A segment providing additional data relating to the
+             preceding TVL segment (i.e. aircraft type, number of
+             stops, on time performance, gate description, etc.).
+
+<A NAME = "1020"></A><A HREF = "resrsp_c.htm#1020_X">1020</A>         <A HREF = "../tisd/tisdrpi.htm">RPI</A>, Quantity and action details
+             Details relating to quantity and action required
+             associated with the product or service.
+
+<A NAME = "1030"></A><A HREF = "resrsp_c.htm#1030_X">1030</A>         <A HREF = "../tisd/tisdnun.htm">NUN</A>, Number of units
+             Number and identifying qualifier relating to the product
+             or service.
+
+<A NAME = "1040"></A><A HREF = "resrsp_c.htm#1040_X">1040</A>         <A HREF = "../tisd/tisdpdt.htm">PDT</A>, Product information
+             Availability information relating to the product or
+             service.
+
+<A NAME = "1050"></A><A HREF = "resrsp_c.htm#1050_X">1050</A>         <A HREF = "../tisd/tisdati.htm">ATI</A>, Tour information
+             Additional information relating to the product or
+             service.
+
+<A NAME = "1060"></A><A HREF = "resrsp_c.htm#1060_X">1060</A>         <A HREF = "../tisd/tisdaai.htm">AAI</A>, Accommodation allocation information
+             Information relating to the accommodations that have been
+             allocated for a product or service.
+
+<A NAME = "1070"></A><A HREF = "resrsp_c.htm#1070_X">1070</A>         <A HREF = "../tisd/tisddis.htm">DIS</A>, Discount information
+             Discount information relating to the product or service.
+
+<A NAME = "1080"></A><A HREF = "resrsp_c.htm#1080_X">1080</A>         <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+             Tariff information relating to a product or service.
+
+<A NAME = "1090"></A><A HREF = "resrsp_c.htm#1090_X">1090</A>         <A HREF = "../tisd/tisdrci.htm">RCI</A>, Reservation control information
+             Information providing a specific reference to the product
+             or service.
+
+<A NAME = "1100"></A><A HREF = "resrsp_c.htm#1100_X">1100</A>         <A HREF = "../tisd/tisdasd.htm">ASD</A>, Service details
+             Additional date, time and location information for a
+             product or service.
+
+<A NAME = "1110"></A><A HREF = "resrsp_c.htm#1110_X">1110</A>         <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+             Free text information related to a product or service.
+
+<A NAME = "1120"></A><A HREF = "resrsp_c.htm#1120_X">1120</A>         <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+             Payment instructions and amounts for a product or
+             service.
+
+
+<A NAME = "1130"></A><A HREF = "resrsp_c.htm#1130_X">1130</A>         Segment group 17: VEH-PDT
+             A group of segments to specify details and related
+             information about a vehicle to be transported on a
+             product or service.
+
+<A NAME = "1140"></A><A HREF = "resrsp_c.htm#1140_X">1140</A>            <A HREF = "../tisd/tisdveh.htm">VEH</A>, Vehicle
+                Details concerning a vehicle to be transported on a
+                product or service.
+
+<A NAME = "1150"></A><A HREF = "resrsp_c.htm#1150_X">1150</A>            <A HREF = "../tisd/tisdpdt.htm">PDT</A>, Product information
+                Product information related to the vehicle to be
+                transported.
+
+
+<A NAME = "1160"></A><A HREF = "resrsp_c.htm#1160_X">1160</A>         Segment group 18: SSR-PMT-CON-ADS-IFT
+             A group of segments for special services and requirements
+             and the payment associated with those services and the
+             information on those responsible for the payment.
+
+<A NAME = "1170"></A><A HREF = "resrsp_c.htm#1170_X">1170</A>            <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+                Information about special services and requirements
+                relating to the product or service pertaining to a
+                journey.
+
+<A NAME = "1180"></A><A HREF = "resrsp_c.htm#1180_X">1180</A>            <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+                Payment instructions for a special service or
+                requirement.
+
+<A NAME = "1190"></A><A HREF = "resrsp_c.htm#1190_X">1190</A>            <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+                Contact numbers related to payment information.
+
+<A NAME = "1200"></A><A HREF = "resrsp_c.htm#1200_X">1200</A>            <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+                Address information related to payment information.
+
+<A NAME = "1210"></A><A HREF = "resrsp_c.htm#1210_X">1210</A>            <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+                Free text information related to the special service.
+
+
+<A NAME = "1220"></A><A HREF = "resrsp_c.htm#1220_X">1220</A>         Segment group 19: ERI-IFT
+             This segment group provides error information pertaining
+             to the associated product or service data.
+
+<A NAME = "1230"></A><A HREF = "resrsp_c.htm#1230_X">1230</A>            <A HREF = "../tisd/tisderi.htm">ERI</A>, Application error information
+                Error condition data pertaining to the associated
+                product or service data.
+
+<A NAME = "1240"></A><A HREF = "resrsp_c.htm#1240_X">1240</A>            <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+                Free form text data pertaining to the preceding error
+                condition.
+
+<A NAME = "1250"></A><A HREF = "resrsp_c.htm#1250_X">1250</A>   <A HREF = "../tisd/tisduit.htm">UIT</A>, Interactive message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UIH & UIT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../tisd/tisdaai.htm">AAI</A> Accommodation allocation information
+          <A HREF = "../tisd/tisdads.htm">ADS</A> Address
+          <A HREF = "../tisd/tisdapd.htm">APD</A> Additional transport details
+          <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details
+          <A HREF = "../tisd/tisdati.htm">ATI</A> Tour information
+          <A HREF = "../tisd/tisdcmn.htm">CMN</A> Commission information
+          <A HREF = "../tisd/tisdcnx.htm">CNX</A> Connection details
+          <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information
+          <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information
+          <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information
+          <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information
+          <A HREF = "../tisd/tisdfti.htm">FTI</A> Frequent traveller information
+          <A HREF = "../tisd/tisdhdi.htm">HDI</A> Hardware device information
+          <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text
+          <A HREF = "../tisd/tisditm.htm">ITM</A> Item number
+          <A HREF = "../tisd/tisdmov.htm">MOV</A> Car delivery instruction
+          <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details
+          <A HREF = "../tisd/tisdnme.htm">NME</A> Name
+          <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units
+          <A HREF = "../tisd/tisdodi.htm">ODI</A> Origin and destination details
+          <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details
+          <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information
+          <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information
+          <A HREF = "../tisd/tisdrci.htm">RCI</A> Reservation control information
+          <A HREF = "../tisd/tisdrpi.htm">RPI</A> Quantity and action details
+          <A HREF = "../tisd/tisdrul.htm">RUL</A> Rule information
+          <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details
+          <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information
+          <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information
+          <A HREF = "../tisd/tisdtif.htm">TIF</A> Traveller information
+          <A HREF = "../tisd/tisdtvl.htm">TVL</A> Travel product information
+          <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header
+          <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer
+          <A HREF = "../tisd/tisdveh.htm">VEH</A> Vehicle
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "resrsp_c.htm#0010">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header                M   1     
+<A NAME = "0020_X"></A><A HREF = "resrsp_c.htm#0020">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details                    C   1     
+<A NAME = "0030_X"></A><A HREF = "resrsp_c.htm#0030">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details             C   1     
+<A NAME = "0040_X"></A><A HREF = "resrsp_c.htm#0040">0040</A>   <A HREF = "../tisd/tisdrci.htm">RCI</A> Reservation control information           C   1     
+<A NAME = "0050_X"></A><A HREF = "resrsp_c.htm#0050">0050</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units                           C   1     
+<A NAME = "0060_X"></A><A HREF = "resrsp_c.htm#0060">0060</A>   <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information            C   1     
+<A NAME = "0070_X"></A><A HREF = "resrsp_c.htm#0070">0070</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   9     
+<A NAME = "0080_X"></A><A HREF = "resrsp_c.htm#0080">0080</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information                       C   1     
+<A NAME = "0090_X"></A><A HREF = "resrsp_c.htm#0090">0090</A>   <A HREF = "../tisd/tisdati.htm">ATI</A> Tour information                          C   1     
+<A NAME = "0100_X"></A><A HREF = "resrsp_c.htm#0100">0100</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1     
+<A NAME = "0110_X"></A><A HREF = "resrsp_c.htm#0110">0110</A>   <A HREF = "../tisd/tisdcmn.htm">CMN</A> Commission information                    C   1     
+<A NAME = "0120_X"></A><A HREF = "resrsp_c.htm#0120">0120</A>   <A HREF = "../tisd/tisditm.htm">ITM</A> Item number                               C   1     
+<A NAME = "0130_X"></A><A HREF = "resrsp_c.htm#0130">0130</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   9     
+<A NAME = "0140_X"></A><A HREF = "resrsp_c.htm#0140">0140</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   9     
+<A NAME = "0150_X"></A><A HREF = "resrsp_c.htm#0150">0150</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information            C   9     
+<A NAME = "0160_X"></A><A HREF = "resrsp_c.htm#0160">0160</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   9     
+<A NAME = "0170_X"></A><A HREF = "resrsp_c.htm#0170">0170</A>   <A HREF = "../tisd/tisdhdi.htm">HDI</A> Hardware device information               C   1     
+
+<A NAME = "0180_X"></A><A HREF = "resrsp_c.htm#0180">0180</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0190_X"></A><A HREF = "resrsp_c.htm#0190">0190</A>   <A HREF = "../tisd/tisdnme.htm">NME</A> Name                                      M   1           |
+<A NAME = "0200_X"></A><A HREF = "resrsp_c.htm#0200">0200</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   1-----------+
+
+<A NAME = "0210_X"></A><A HREF = "resrsp_c.htm#0210">0210</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0220_X"></A><A HREF = "resrsp_c.htm#0220">0220</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               M   1           |
+<A NAME = "0230_X"></A><A HREF = "resrsp_c.htm#0230">0230</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1-----------+
+
+<A NAME = "0240_X"></A><A HREF = "resrsp_c.htm#0240">0240</A>       ----- Segment group 3  ------------------ C   5-----------+
+<A NAME = "0250_X"></A><A HREF = "resrsp_c.htm#0250">0250</A>   <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information             M   1           |
+<A NAME = "0260_X"></A><A HREF = "resrsp_c.htm#0260">0260</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1-----------+
+
+<A NAME = "0270_X"></A><A HREF = "resrsp_c.htm#0270">0270</A>       ----- Segment group 4  ------------------ C   99----------+
+<A NAME = "0280_X"></A><A HREF = "resrsp_c.htm#0280">0280</A>   <A HREF = "../tisd/tisdrul.htm">RUL</A> Rule information                          M   1           |
+<A NAME = "0290_X"></A><A HREF = "resrsp_c.htm#0290">0290</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   1           |
+<A NAME = "0300_X"></A><A HREF = "resrsp_c.htm#0300">0300</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   1-----------+
+
+<A NAME = "0310_X"></A><A HREF = "resrsp_c.htm#0310">0310</A>       ----- Segment group 5  ------------------ C   999---------+
+<A NAME = "0320_X"></A><A HREF = "resrsp_c.htm#0320">0320</A>   <A HREF = "../tisd/tisdtif.htm">TIF</A> Traveller information                     M   1           |
+<A NAME = "0330_X"></A><A HREF = "resrsp_c.htm#0330">0330</A>   <A HREF = "../tisd/tisdfti.htm">FTI</A> Frequent traveller information            C   1           |
+<A NAME = "0340_X"></A><A HREF = "resrsp_c.htm#0340">0340</A>   <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information            C   1           |
+<A NAME = "0350_X"></A><A HREF = "resrsp_c.htm#0350">0350</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1           |
+<A NAME = "0360_X"></A><A HREF = "resrsp_c.htm#0360">0360</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1           |
+<A NAME = "0370_X"></A><A HREF = "resrsp_c.htm#0370">0370</A>   <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information                      C   1           |
+<A NAME = "0380_X"></A><A HREF = "resrsp_c.htm#0380">0380</A>   <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details                           C   1           |
+<A NAME = "0390_X"></A><A HREF = "resrsp_c.htm#0390">0390</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   1           |
+<A NAME = "0400_X"></A><A HREF = "resrsp_c.htm#0400">0400</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   9           |
+<A NAME = "0410_X"></A><A HREF = "resrsp_c.htm#0410">0410</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   9           |
+<A NAME = "0420_X"></A><A HREF = "resrsp_c.htm#0420">0420</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information            C   9           |
+                                                                     |
+<A NAME = "0430_X"></A><A HREF = "resrsp_c.htm#0430">0430</A>       ----- Segment group 6  ------------------ C   99---------+|
+<A NAME = "0440_X"></A><A HREF = "resrsp_c.htm#0440">0440</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               M   1          ||
+<A NAME = "0450_X"></A><A HREF = "resrsp_c.htm#0450">0450</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1----------++
+
+<A NAME = "0460_X"></A><A HREF = "resrsp_c.htm#0460">0460</A>       ----- Segment group 7  ------------------ C   99----------+
+<A NAME = "0470_X"></A><A HREF = "resrsp_c.htm#0470">0470</A>   <A HREF = "../tisd/tisdtvl.htm">TVL</A> Travel product information                M   1           |
+<A NAME = "0480_X"></A><A HREF = "resrsp_c.htm#0480">0480</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details                    C   1           |
+<A NAME = "0490_X"></A><A HREF = "resrsp_c.htm#0490">0490</A>   <A HREF = "../tisd/tisdrci.htm">RCI</A> Reservation control information           C   1           |
+<A NAME = "0500_X"></A><A HREF = "resrsp_c.htm#0500">0500</A>   <A HREF = "../tisd/tisdrpi.htm">RPI</A> Quantity and action details               C   1           |
+<A NAME = "0510_X"></A><A HREF = "resrsp_c.htm#0510">0510</A>   <A HREF = "../tisd/tisdmov.htm">MOV</A> Car delivery instruction                  C   1           |
+<A NAME = "0520_X"></A><A HREF = "resrsp_c.htm#0520">0520</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information                       C   1           |
+<A NAME = "0530_X"></A><A HREF = "resrsp_c.htm#0530">0530</A>   <A HREF = "../tisd/tisdati.htm">ATI</A> Tour information                          C   1           |
+<A NAME = "0540_X"></A><A HREF = "resrsp_c.htm#0540">0540</A>   <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information                      C   1           |
+<A NAME = "0550_X"></A><A HREF = "resrsp_c.htm#0550">0550</A>   <A HREF = "../tisd/tisdaai.htm">AAI</A> Accommodation allocation information      C   1           |
+<A NAME = "0560_X"></A><A HREF = "resrsp_c.htm#0560">0560</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1           |
+<A NAME = "0570_X"></A><A HREF = "resrsp_c.htm#0570">0570</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   1           |
+<A NAME = "0580_X"></A><A HREF = "resrsp_c.htm#0580">0580</A>   <A HREF = "../tisd/tisdnme.htm">NME</A> Name                                      C   1           |
+<A NAME = "0590_X"></A><A HREF = "resrsp_c.htm#0590">0590</A>   <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details                           C   1           |
+<A NAME = "0600_X"></A><A HREF = "resrsp_c.htm#0600">0600</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units                           C   1           |
+<A NAME = "0610_X"></A><A HREF = "resrsp_c.htm#0610">0610</A>   <A HREF = "../tisd/tisdcmn.htm">CMN</A> Commission information                    C   1           |
+<A NAME = "0620_X"></A><A HREF = "resrsp_c.htm#0620">0620</A>   <A HREF = "../tisd/tisdcnx.htm">CNX</A> Connection details                        C   1           |
+<A NAME = "0630_X"></A><A HREF = "resrsp_c.htm#0630">0630</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   9           |
+<A NAME = "0640_X"></A><A HREF = "resrsp_c.htm#0640">0640</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   99          |
+<A NAME = "0650_X"></A><A HREF = "resrsp_c.htm#0650">0650</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information            C   9           |
+<A NAME = "0660_X"></A><A HREF = "resrsp_c.htm#0660">0660</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   99          |
+                                                                     |
+<A NAME = "0670_X"></A><A HREF = "resrsp_c.htm#0670">0670</A>       ----- Segment group 8  ------------------ C   9----------+|
+<A NAME = "0680_X"></A><A HREF = "resrsp_c.htm#0680">0680</A>   <A HREF = "../tisd/tisdveh.htm">VEH</A> Vehicle                                   M   1          ||
+<A NAME = "0690_X"></A><A HREF = "resrsp_c.htm#0690">0690</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information                       C   1----------+|
+                                                                     |
+<A NAME = "0700_X"></A><A HREF = "resrsp_c.htm#0700">0700</A>       ----- Segment group 9  ------------------ C   99---------+|
+<A NAME = "0710_X"></A><A HREF = "resrsp_c.htm#0710">0710</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               M   1          ||
+<A NAME = "0720_X"></A><A HREF = "resrsp_c.htm#0720">0720</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1----------+|
+                                                                     |
+<A NAME = "0730_X"></A><A HREF = "resrsp_c.htm#0730">0730</A>       ----- Segment group 10 ------------------ C   5----------+|
+<A NAME = "0740_X"></A><A HREF = "resrsp_c.htm#0740">0740</A>   <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information             M   1          ||
+<A NAME = "0750_X"></A><A HREF = "resrsp_c.htm#0750">0750</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1----------+|
+                                                                     |
+<A NAME = "0760_X"></A><A HREF = "resrsp_c.htm#0760">0760</A>       ----- Segment group 11 ------------------ C   99---------+|
+<A NAME = "0770_X"></A><A HREF = "resrsp_c.htm#0770">0770</A>   <A HREF = "../tisd/tisdrul.htm">RUL</A> Rule information                          M   1          ||
+<A NAME = "0780_X"></A><A HREF = "resrsp_c.htm#0780">0780</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   1----------+|
+                                                                     |
+<A NAME = "0790_X"></A><A HREF = "resrsp_c.htm#0790">0790</A>       ----- Segment group 12 ------------------ C   999--------+|
+<A NAME = "0800_X"></A><A HREF = "resrsp_c.htm#0800">0800</A>   <A HREF = "../tisd/tisdtif.htm">TIF</A> Traveller information                     M   1          ||
+<A NAME = "0810_X"></A><A HREF = "resrsp_c.htm#0810">0810</A>   <A HREF = "../tisd/tisdfti.htm">FTI</A> Frequent traveller information            C   1          ||
+<A NAME = "0820_X"></A><A HREF = "resrsp_c.htm#0820">0820</A>   <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information            C   1          ||
+<A NAME = "0830_X"></A><A HREF = "resrsp_c.htm#0830">0830</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1          ||
+<A NAME = "0840_X"></A><A HREF = "resrsp_c.htm#0840">0840</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1          ||
+<A NAME = "0850_X"></A><A HREF = "resrsp_c.htm#0850">0850</A>   <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details                           C   1          ||
+<A NAME = "0860_X"></A><A HREF = "resrsp_c.htm#0860">0860</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   9          ||
+<A NAME = "0870_X"></A><A HREF = "resrsp_c.htm#0870">0870</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   9          ||
+<A NAME = "0880_X"></A><A HREF = "resrsp_c.htm#0880">0880</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   99         ||
+                                                                    ||
+<A NAME = "0890_X"></A><A HREF = "resrsp_c.htm#0890">0890</A>       ----- Segment group 13 ------------------ C   99--------+||
+<A NAME = "0900_X"></A><A HREF = "resrsp_c.htm#0900">0900</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               M   1         |||
+<A NAME = "0910_X"></A><A HREF = "resrsp_c.htm#0910">0910</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1---------+++
+
+<A NAME = "0920_X"></A><A HREF = "resrsp_c.htm#0920">0920</A>       ----- Segment group 14 ------------------ C   99----------+
+<A NAME = "0930_X"></A><A HREF = "resrsp_c.htm#0930">0930</A>   <A HREF = "../tisd/tisdodi.htm">ODI</A> Origin and destination details            M   1           |
+<A NAME = "0940_X"></A><A HREF = "resrsp_c.htm#0940">0940</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details                    C   1           |
+<A NAME = "0950_X"></A><A HREF = "resrsp_c.htm#0950">0950</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1           |
+                                                                     |
+<A NAME = "0960_X"></A><A HREF = "resrsp_c.htm#0960">0960</A>       ----- Segment group 15 ------------------ C   5----------+|
+<A NAME = "0970_X"></A><A HREF = "resrsp_c.htm#0970">0970</A>   <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information             M   1          ||
+<A NAME = "0980_X"></A><A HREF = "resrsp_c.htm#0980">0980</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1----------+|
+                                                                     |
+<A NAME = "0990_X"></A><A HREF = "resrsp_c.htm#0990">0990</A>       ----- Segment group 16 ------------------ C   99---------+|
+<A NAME = "1000_X"></A><A HREF = "resrsp_c.htm#1000">1000</A>   <A HREF = "../tisd/tisdtvl.htm">TVL</A> Travel product information                M   1          ||
+<A NAME = "1010_X"></A><A HREF = "resrsp_c.htm#1010">1010</A>   <A HREF = "../tisd/tisdapd.htm">APD</A> Additional transport details              C   1          ||
+<A NAME = "1020_X"></A><A HREF = "resrsp_c.htm#1020">1020</A>   <A HREF = "../tisd/tisdrpi.htm">RPI</A> Quantity and action details               C   1          ||
+<A NAME = "1030_X"></A><A HREF = "resrsp_c.htm#1030">1030</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units                           C   1          ||
+<A NAME = "1040_X"></A><A HREF = "resrsp_c.htm#1040">1040</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information                       C   1          ||
+<A NAME = "1050_X"></A><A HREF = "resrsp_c.htm#1050">1050</A>   <A HREF = "../tisd/tisdati.htm">ATI</A> Tour information                          C   1          ||
+<A NAME = "1060_X"></A><A HREF = "resrsp_c.htm#1060">1060</A>   <A HREF = "../tisd/tisdaai.htm">AAI</A> Accommodation allocation information      C   1          ||
+<A NAME = "1070_X"></A><A HREF = "resrsp_c.htm#1070">1070</A>   <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information                      C   1          ||
+<A NAME = "1080_X"></A><A HREF = "resrsp_c.htm#1080">1080</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   1          ||
+<A NAME = "1090_X"></A><A HREF = "resrsp_c.htm#1090">1090</A>   <A HREF = "../tisd/tisdrci.htm">RCI</A> Reservation control information           C   1          ||
+<A NAME = "1100_X"></A><A HREF = "resrsp_c.htm#1100">1100</A>   <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details                           C   1          ||
+<A NAME = "1110_X"></A><A HREF = "resrsp_c.htm#1110">1110</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   9          ||
+<A NAME = "1120_X"></A><A HREF = "resrsp_c.htm#1120">1120</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   9          ||
+                                                                    ||
+<A NAME = "1130_X"></A><A HREF = "resrsp_c.htm#1130">1130</A>       ----- Segment group 17 ------------------ C   9---------+||
+<A NAME = "1140_X"></A><A HREF = "resrsp_c.htm#1140">1140</A>   <A HREF = "../tisd/tisdveh.htm">VEH</A> Vehicle                                   M   1         |||
+<A NAME = "1150_X"></A><A HREF = "resrsp_c.htm#1150">1150</A>   <A HREF = "../tisd/tisdpdt.htm">PDT</A> Product information                       C   1---------+||
+                                                                    ||
+<A NAME = "1160_X"></A><A HREF = "resrsp_c.htm#1160">1160</A>       ----- Segment group 18 ------------------ C   99--------+||
+<A NAME = "1170_X"></A><A HREF = "resrsp_c.htm#1170">1170</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               M   1         |||
+<A NAME = "1180_X"></A><A HREF = "resrsp_c.htm#1180">1180</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   1         |||
+<A NAME = "1190_X"></A><A HREF = "resrsp_c.htm#1190">1190</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1         |||
+<A NAME = "1200_X"></A><A HREF = "resrsp_c.htm#1200">1200</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   1         |||
+<A NAME = "1210_X"></A><A HREF = "resrsp_c.htm#1210">1210</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1---------+||
+                                                                    ||
+<A NAME = "1220_X"></A><A HREF = "resrsp_c.htm#1220">1220</A>       ----- Segment group 19 ------------------ C   5---------+||
+<A NAME = "1230_X"></A><A HREF = "resrsp_c.htm#1230">1230</A>   <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information             M   1         |||
+<A NAME = "1240_X"></A><A HREF = "resrsp_c.htm#1240">1240</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1---------+++
+<A NAME = "1250_X"></A><A HREF = "resrsp_c.htm#1250">1250</A>   <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer               M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

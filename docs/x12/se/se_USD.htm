@@ -1,0 +1,95 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>USD </font><font size=+1>Usage-Sensitive Detail</font><blockquote>To specify usage-sensitive details which qualify for discounts or are subject to special rates</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/811.htm">811</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/662.htm"> 662</a></td>
+<td width=300><a href="../de/662.htm">Relationship Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/350.htm"> 350</a></td>
+<td width=300><a href="../de/350.htm">Assigned Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/20</td></tr>
+<tr><td>03</td>
+<td><a href="../de/118.htm"> 118</a></td>
+<td width=300><a href="../de/118.htm">Rate</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/9</td></tr>
+<tr><td>04</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>05</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>X</td><td>
+<tr><td>06</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>07</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>08</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>09</td>
+<td><a href="../de/610.htm"> 610</a></td>
+<td width=300><a href="../de/610.htm">Amount</a></td>
+<td></td>
+<td>X/Z</td><td>N2</td><td>1/15</td></tr>
+<tr><td>10</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>X</td><td>
+<tr><td>11</td>
+<td><a href="../de/740.htm"> 740</a></td>
+<td width=300><a href="../de/740.htm">Range Minimum</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/20</td></tr>
+<tr><td>12</td>
+<td><a href="../de/741.htm"> 741</a></td>
+<td width=300><a href="../de/741.htm">Range Maximum</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/20</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>E0304 - Only one of USD03 or USD04 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>L03060708 - If USD03 is present, then at least one of USD06, USD07 or USD08 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>L040809 - If USD04 is present, then at least one of USD08 or USD09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either USD05 or USD06 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C070506 - If USD07 is present, then USD05 and USD06 are required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>L101112 - If USD10 is present, then at least one of USD11 or USD12 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>C1110 - If USD11 is present, then USD10 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>C1210 - If USD12 is present, then USD10 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>USD01 is a code indicating the relationship of the price or amount to the associated segment.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>USD03 is the allowance or charge rate per unit.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>USD04 is the discount percentage.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>USD06 is the quantity of usage.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>USD07 is a quantity of usage different than the quantity in USD06. When USD07 is present, it is used in conjunction with USD06, and then the rate USD03 is applied.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>USD09 is the total amount of terms discount.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>If both USD03 and USD08 are present, then USD08 takes precedence.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>If USD11 is present and USD12 is not present, then the range is open ended.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>If USD12 is present and USD11 is not present, then the minimum is zero.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

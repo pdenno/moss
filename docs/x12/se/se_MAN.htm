@@ -1,0 +1,57 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>MAN </font><font size=+1>Marks and Numbers Information</font><blockquote>To indicate identifying marks and numbers for shipping containers</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/211.htm">211</a></font></td><td width=30><font size=-1><a href="../ts/212.htm">212</a></font></td><td width=30><font size=-1><a href="../ts/214.htm">214</a></font></td><td width=30><font size=-1><a href="../ts/215.htm">215</a></font></td><td width=30><font size=-1><a href="../ts/219.htm">219</a></font></td><td width=30><font size=-1><a href="../ts/220.htm">220</a></font></td><td width=30><font size=-1><a href="../ts/240.htm">240</a></font></td><td width=30><font size=-1><a href="../ts/284.htm">284</a></font></td><td width=30><font size=-1><a href="../ts/304.htm">304</a></font></td><td width=30><font size=-1><a href="../ts/309.htm">309</a></font></td><td width=30><font size=-1><a href="../ts/325.htm">325</a></font></td><td width=30><font size=-1><a href="../ts/511.htm">511</a></font></td><td width=30><font size=-1><a href="../ts/601.htm">601</a></font></td><td width=30><font size=-1><a href="../ts/830.htm">830</a></font></td><td width=30><font size=-1><a href="../ts/840.htm">840</a></font></td><td width=30><font size=-1><a href="../ts/843.htm">843</a></font></td><td width=30><font size=-1><a href="../ts/846.htm">846</a></font></td><td width=30><font size=-1><a href="../ts/850.htm">850</a></font></td><td width=30><font size=-1><a href="../ts/855.htm">855</a></font></td><td width=30><font size=-1><a href="../ts/856.htm">856</a></font></td></tr>
+<tr><td width=30><font size=-1><a href="../ts/857.htm">857</a></font></td><td width=30><font size=-1><a href="../ts/860.htm">860</a></font></td><td width=30><font size=-1><a href="../ts/861.htm">861</a></font></td><td width=30><font size=-1><a href="../ts/865.htm">865</a></font></td><td width=30><font size=-1><a href="../ts/867.htm">867</a></font></td><td width=30><font size=-1><a href="../ts/920.htm">920</a></font></td><td width=30><font size=-1><a href="../ts/940.htm">940</a></font></td><td width=30><font size=-1><a href="../ts/944.htm">944</a></font></td><td width=30><font size=-1><a href="../ts/945.htm">945</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/88.htm">  88</a></td>
+<td width=300><a href="../de/88.htm">Marks and Numbers Qualifier</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/87.htm">  87</a></td>
+<td width=300><a href="../de/87.htm">Marks and Numbers</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/48</td></tr>
+<tr><td>03</td>
+<td><a href="../de/87.htm">  87</a></td>
+<td width=300><a href="../de/87.htm">Marks and Numbers</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/48</td></tr>
+<tr><td>04</td>
+<td><a href="../de/88.htm">  88</a></td>
+<td width=300><a href="../de/88.htm">Marks and Numbers Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/87.htm">  87</a></td>
+<td width=300><a href="../de/87.htm">Marks and Numbers</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/48</td></tr>
+<tr><td>06</td>
+<td><a href="../de/87.htm">  87</a></td>
+<td width=300><a href="../de/87.htm">Marks and Numbers</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/48</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either MAN04 or MAN05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If MAN06 is present, then MAN05 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>MAN01/MAN02 and MAN04/MAN05 may be used to identify two different marks and numbers assigned to the same physical container.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>When both MAN02 and MAN03 are used, MAN02 is the starting number of a sequential range and MAN03 is the ending number of that range.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>When both MAN05 and MAN06 are used, MAN05 is the starting number of a sequential range, and MAN06 is the ending number of that range.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>When MAN01 contains code "UC" (U.P.C. Shipping Container Code) and MAN05/MAN06 contain a range of ID numbers, MAN03 is not used. The reason for this is that the U.P.C. Shipping Container code is the same on every carton that is represented in the range in MAN05/MAN06.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>MAN03 and/or MAN06 are only used when sending a range(s) of ID numbers.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>When both MAN02/MAN03 and MAN05/MAN06 are used to send ranges of ID numbers, the integrity of the two ID numbers must be maintained.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

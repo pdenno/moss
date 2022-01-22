@@ -1,0 +1,164 @@
+Hi, 
+
+Last Wednesday, Nenad hosted a meeting about the shared interest in testing among
+the MOSS and QOD projects. I missed that meeting, so I thought I'd try
+to catch up with some thoughts about the general area of testing. I know that the meeting 
+was just a follow-on to what we did in the last MOSS meeting and therefore it was probably much
+more down in the weeds when compared to the following, but perhaps this can be helpful. 
+
+For the impatient, here is the summary: Testing is done in the context of requirements. 
+The requirements that should concern us are those that are the concern of manufacturers. 
+Refinements of those requirements concern the manufacturer's business processes not 
+the technology used in modeling, nor representing the content, nor the exchange. 
+[In going forward we should not continue isolate testing in the manner we have. 
+ That approach works in the context of XML technology and things ITL could do, 
+ but it doesn't work in the context of manufacturing domain. But there is no
+ road forward from there. 
+  ]
+
+With the focus on the business process, the testing we ought to do should focus on modeling 
+the business processes and the communication of information that directs those processes. 
+This testing cannot be isolated into a separate "testing activity" and there 
+isn't much we could add to what ITL and QoD have done in that regard. There isn't 
+
+
+The way forward in testing is to be prepared to 
+
+
+unnecessary "mission creep" to isolate the testing from business processes [needs work]
+
+Here are some definitions I think most systems engineers would find reasonable (they are
+not all my own either):
+
+A "requirement" is a optative statement about the environment with and without the system.
+
+"Validation" (also "validation testing") is the systems engineering task of ensuring that 
+a system meets stakeholder requirements. 
+
+To "validate" a requirement is to ensure that it is met.
+
+Whatever sort of testing you might choose to define and emphasize, 
+("conformance testing" "structure checking" "interoperability testing" "semantic interoperability testing"
+etc) we should agree that they all must serve the greater purpose of validation testing, because if 
+the testing does not help ensure that the system meets stakeholder requirements, why do it?
+The corollary here is that testing has no purpose except in the context of some requirement.
+
+In a perfect world, the systems engineer's would have an economical means to validate 
+every requirement, from whatever perspective it was expressed. In a realistic world, 
+there may be economical means only when the means is mechanistic. Mechanistic means
+(assuming no AI), operates on a formalism. XML Schema, EXPRESS, and OCL are examples
+of formalisms that enable mechanistic validation testing, but depending on the system, 
+so are finite element analysis and computational fluid dynamics. 
+
+The stakeholders probably don't "speak" in the language of the formalism. In order for
+the original requirement to be validated, it has to be translated into an equivalent statement 
+in the language of the formalism. For a great many of the system's requirements this is impossible. 
+The requirements addressed by the formalism are a translation of a subset of the system 
+requirements.
+
+As toolsmiths of validation tools, we sometimes forget how small the scope of applicability
+of our tools is when compared to the validation task that confronts the systems engineer.
+The whole XML community should be reminded of this daily. They just don't get it.
+
+
+
+
+
+;;;==============================================
+
+It may be the case that you do not intend to test all the requirements of the system, and you 
+may only have tools to test a certain class of requirements. [Sometimes we cannot work like
+the ideal systems engineer, but rather as toolsmiths of 
+
+In fact, to a large degree, 
+the technology that you possess to validate requirements dict
+
+The scope of requirements that you can address in necessarily diminished when the language in
+which you state them concerns on some stakeholders or some viewpoints. 
+
+
+because we sometimes approach testing 
+with greater knowledge of the 
+
+When you have particularly testing tools 
+
+To a large degree, how you characterize "the environment"
+
+
+
+However, sometimes we don't want to test "a system" but 
+
+You can define requirements for a broad class of systems, 
+for example, systems that exchange XML content. Necessarily, requirements defined
+for this class of systems can only concern XML technology. You can define requirements
+for a narrow class of systems, for example, systems that exchange component delivery 
+information for production. Requirements for this class of system will concern
+
+
+
+
+Just to fill in the gaps, I'll provide a definition of verification:
+
+"Verification" is the systems engineering task of ensuring that the methods applied in the 
+development of the system are sound, appropriate to the problem at hand, and in fact, 
+being applied.
+
+Verification : (1) determines whether product meets its specification 
+               (2) has a process focus 
+               (3) uses baseline, consistency, traceability tools
+
+Validation : (1) determines whether product meets customer requirements
+             (2) has a product focus
+	     (3) is customer-oriented
+
+It is, of course, possible to perform validation testing of software from a viewpoint
+that ignores its role in a business process. Testing in this context focuses on conformance
+to requirements of the exchange technology (e.g. XML Schema) and protocols used. This
+is what 
+
+an abstract, technology-focused viewpoint that it would be hard to trace the
+requirements on which the tests are based to manufacturing requirements. 
+
+Likewise, it is conceivable to study verification from such an abstract,
+technology-focused viewpoint that 
+
+That is 
+most of what a Capability Maturity Model (CMM) does. 
+Unlike "testing," it is conceivable to study verification in the abstract. 
+
+validation testing
+semantic interoperability testing
+conformance testing
+business process testing
+interoperability testing
+
+First, it makes little sense to me for the division to have a separate "testing activity." 
+Wearing my systems engineering hat, I can't even guess what that would mean. What would those
+of us dedicated to the division's "testing activity" be doing? Considering how difficult it has 
+been simply to communicate the idea of manufacturing interoperability as a division mission, 
+I can't imagine the trouble we'd have describing the role of a separate group dedicated to testing.
+
+Testing has no purpose except in the context of some requirements.  What should distinguish our work 
+from ITL's is that the requirements are immediate concerns of manufacturers. 
+
+
+In order to perform validation testing you need a system and the requirements to
+which it was developed.
+
+
+
+
+
+Zave: knowledge about the domain serves principally to refine the requirements.
+
+
+
+
+
+
+
+
+
+
+
+

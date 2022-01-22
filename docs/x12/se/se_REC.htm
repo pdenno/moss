@@ -1,0 +1,92 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>REC </font><font size=+1>Real Estate Condition</font><blockquote>To indicate the condition of real estate property and, if applicable, the actions needed to correct damage</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/206.htm">206</a></font></td><td width=30><font size=-1><a href="../ts/255.htm">255</a></font></td><td width=30><font size=-1><a href="../ts/260.htm">260</a></font></td><td width=30><font size=-1><a href="../ts/261.htm">261</a></font></td><td width=30><font size=-1><a href="../ts/262.htm">262</a></font></td><td width=30><font size=-1><a href="../ts/264.htm">264</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/689.htm"> 689</a></td>
+<td width=300><a href="../de/689.htm">Occupancy Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/726.htm"> 726</a></td>
+<td width=300><a href="../de/726.htm">Real Estate Property Condition Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/448.htm"> 448</a></td>
+<td width=300><a href="../de/448.htm">Property Damage Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/815.htm"> 815</a></td>
+<td width=300><a href="../de/815.htm">Property Inspection Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/673.htm"> 673</a></td>
+<td width=300><a href="../de/673.htm">Quantity Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>10</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>X</td><td>
+<tr><td>11</td>
+<td><a href="../de/816.htm"> 816</a></td>
+<td width=300><a href="../de/816.htm">Occupancy Verification Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/363.htm"> 363</a></td>
+<td width=300><a href="../de/363.htm">Note Reference Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>13</td>
+<td><a href="../de/3.htm">   3</a></td>
+<td width=300><a href="../de/3.htm">Free-form Message</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/60</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0602 - If REC06 is present, then REC02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either REC08 or REC09 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>L08060709101213 - If REC08 is present, then at least one of REC06, REC07, REC09, REC10, REC12 or REC13 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C0906 - If REC09 is present, then REC06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1009 - If REC10 is present, then REC09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>C1213 - If REC12 is present, then REC13 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>REC01 specifies the occupancy status of the real estate property.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>REC03 indicates specified damage types such as fire, flood, earthquake, etc.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>REC04 indicates whether there was other (nonsurchargeable) damage, i.e., damage which may not be added to the lender's claim for mortgage insurance benefits. A "Y" indicates there was other damage; an "N" indicates there was not.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>REC05 indicates the number of living units.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

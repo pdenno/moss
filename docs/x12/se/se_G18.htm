@@ -1,0 +1,42 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>G18 </font><font size=+1>Store Category Size</font><blockquote>To identify the shelf size of a department or product category within a retail store</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/885.htm">885</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/98.htm">  98</a></td>
+<td width=300><a href="../de/98.htm">Entity Identifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/82.htm">  82</a></td>
+<td width=300><a href="../de/82.htm">Length</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>E0102 - Only one of G1801 or G1802 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either G1803 or G1804 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>G1801 identifies the store department.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>G1802 is the product category code available from the Uniform Code Council (UCC).</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>G1803 is the linear length or running length of the department or product category.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

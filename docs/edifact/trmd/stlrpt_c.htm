@@ -1,0 +1,613 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  STLRPT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : STLRPT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG9 Travel, Tourism and Leisure
+
+
+
+                               CONTENTS
+
+               Settlement transaction reporting message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+       3.2   Message terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Settlement
+       transaction reporting message (STLRPT) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A Settlement transaction reporting message is exchanged between
+       participants in the Billing and Settlement Plan (BSP) to report
+       transaction data for processing and account settlement
+       purposes. BSP participants include airlines, agents, Computer
+       Reservations Systems (CRS) and the BSP Centre.
+
+1.2    Field of application
+
+       The Settlement transaction reporting message may be used for
+       both national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       A Billing and Settlement Plan (BSP) provides a central system
+       and a global standard for reporting and settling accounts for
+       transactions in the travel, tourism and leisure industry.
+       
+       The Settlement transaction reporting message has two distinct
+       functions:
+       
+       (1) for a Computer Reservation System (CRS) to report agent
+       transactions to the BSP Centre (BSPC);
+       (2) for the BSP Centre (BSPC) to report agent transactions and
+       totals to BSP participating airlines.
+       
+       In the CRS to the BSPC functional message, the data is
+       transmitted on an agent transaction basis. In the BSPC to
+       airline functional message, the data is transmitted on an
+       airline agent basis.
+       
+       Totals of all transactions for an airline by reporting period,
+       agent and transaction type are only transmitted in the BSPC to
+       airline functional message.
+
+2.     REFERENCES
+
+       IATA BSP Data Interchange Specifications Handbook
+       Effective 01 June 1995.
+       
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+3.2    Message terms and definitions
+
+       IATA BSP Data Interchange Specifications Handbook
+       - Effective 01 June 1995
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "stlrpt_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Settlement transaction reporting
+       message is STLRPT.
+
+       Note: Settlement transaction reporting messages conforming to
+       this document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 STLRPT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "stlrpt_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the type and function of the message.
+
+<A NAME = "0030"></A><A HREF = "stlrpt_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate processing dates and times.
+
+<A NAME = "0040"></A><A HREF = "stlrpt_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+       A segment identifying either the reporting agent or the BSP.
+
+
+<A NAME = "0050"></A><A HREF = "stlrpt_c.htm#0050_X">0050</A>   Segment group 1:  CUX-EQN-MOA
+       A group of segments occurring in the BSP-to-airline functional
+       message to specify transaction totals of all agents by
+       specified currency.
+
+<A NAME = "0060"></A><A HREF = "stlrpt_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment to specify the currency for the total amount.
+
+<A NAME = "0070"></A><A HREF = "stlrpt_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+          A segment to specify the number of agents reporting
+          transactions for the specified currency.
+
+<A NAME = "0080"></A><A HREF = "stlrpt_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment to indicate the transaction totals for the
+          specified currency.
+
+
+<A NAME = "0090"></A><A HREF = "stlrpt_c.htm#0090_X">0090</A>   Segment group 2:  DTM-GEI-SG3-SG4
+       A group of segments to specify either the transactions for the
+       reporting period in the CRS-to-BSPC functional message, or the
+       billing analysis transactions and totals in the BSPC-to-airline
+       functional message.
+
+<A NAME = "0100"></A><A HREF = "stlrpt_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate BSP reporting dates.
+
+<A NAME = "0110"></A><A HREF = "stlrpt_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to specify indicators relating to the BSP
+          processing of the transactions.
+
+
+<A NAME = "0120"></A><A HREF = "stlrpt_c.htm#0120_X">0120</A>      Segment group 3:  CUX-EQN-MOA-QVR
+          A group of segments occurring in the BSP-to-airline
+          functional message to specify the transactions totals for
+          all agents by specified currency for a billing analysis
+          period.
+
+<A NAME = "0130"></A><A HREF = "stlrpt_c.htm#0130_X">0130</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to specify the currency for the total amount.
+
+<A NAME = "0140"></A><A HREF = "stlrpt_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+             A segment to specify the number of agents reporting
+             transactions for the specified currency.
+
+<A NAME = "0150"></A><A HREF = "stlrpt_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to indicate the transaction totals for the
+             specified currency.
+
+<A NAME = "0160"></A><A HREF = "stlrpt_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdqvr.htm">QVR</A>, Quantity variances
+             A segment to indicate monetary variances relating to BSP
+             processing.
+
+
+<A NAME = "0170"></A><A HREF = "stlrpt_c.htm#0170_X">0170</A>      Segment group 4:  RFF-LOC-DTM-FTX-SG5-SG6-CNT
+          A group of segments to specify the transaction data for an
+          agent.
+
+<A NAME = "0180"></A><A HREF = "stlrpt_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the reporting agent.
+
+<A NAME = "0190"></A><A HREF = "stlrpt_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to identify the locale of the agent.
+
+<A NAME = "0200"></A><A HREF = "stlrpt_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to indicate the BSP remittance period ending
+             date.
+
+<A NAME = "0210"></A><A HREF = "stlrpt_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify free text information relating to
+             the agent transactions.
+
+
+<A NAME = "0220"></A><A HREF = "stlrpt_c.htm#0220_X">0220</A>         Segment group 5:  CUX-MOA-QVR
+             A group of segments occurring in the BSP-to-airline
+             functional message to specify transaction totals for the
+             agent.
+
+<A NAME = "0230"></A><A HREF = "stlrpt_c.htm#0230_X">0230</A>            <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment to specify the currency for the total
+                amounts.
+
+<A NAME = "0240"></A><A HREF = "stlrpt_c.htm#0240_X">0240</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to indicate the transaction totals for the
+                specified currency.
+
+<A NAME = "0250"></A><A HREF = "stlrpt_c.htm#0250_X">0250</A>            <A HREF = "../trsd/trsdqvr.htm">QVR</A>, Quantity variances
+                A segment to indicate monetary variances relating to
+                BSP processing for the agent.
+
+
+<A NAME = "0260"></A><A HREF = "stlrpt_c.htm#0260_X">0260</A>         Segment group 6:  BUS-SG7-SG8
+             A group of segments to specify transaction type data.
+
+<A NAME = "0270"></A><A HREF = "stlrpt_c.htm#0270_X">0270</A>            <A HREF = "../trsd/trsdbus.htm">BUS</A>, Business function
+                A segment to specify the transaction type.
+
+
+<A NAME = "0280"></A><A HREF = "stlrpt_c.htm#0280_X">0280</A>            Segment group 7:  CUX-MOA-QVR
+                A group of segments occurring in the BSP-to-airline
+                functional message to specify transaction type totals
+                of an agent by specified currency.
+
+<A NAME = "0290"></A><A HREF = "stlrpt_c.htm#0290_X">0290</A>               <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                   A segment to specify the currency for the total
+                   amounts.
+
+<A NAME = "0300"></A><A HREF = "stlrpt_c.htm#0300_X">0300</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to indicate the transaction type totals
+                   for the specified currency.
+
+<A NAME = "0310"></A><A HREF = "stlrpt_c.htm#0310_X">0310</A>               <A HREF = "../trsd/trsdqvr.htm">QVR</A>, Quantity variances
+                   A segment to indicate transaction type monetary
+                   variances relating to BSP processing for the agent.
+
+
+<A NAME = "0320"></A><A HREF = "stlrpt_c.htm#0320_X">0320</A>            Segment group 8:  LIN-DTM-RFF-NAD-LOC-CUX-GEI-IMD-MOA-
+                                  ALC-FTX-TAX-SG9-SG10-SG11
+                A group of segments to specify the transaction
+                details.
+
+<A NAME = "0330"></A><A HREF = "stlrpt_c.htm#0330_X">0330</A>               <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+                   A segment to specify the transaction.
+
+<A NAME = "0340"></A><A HREF = "stlrpt_c.htm#0340_X">0340</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to indicate the date of issue of the
+                   transaction.
+
+<A NAME = "0350"></A><A HREF = "stlrpt_c.htm#0350_X">0350</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the reference numbers
+                   relating to a transaction.
+
+<A NAME = "0360"></A><A HREF = "stlrpt_c.htm#0360_X">0360</A>               <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                   A segment identifying the agent and passenger
+                   involved in the transaction.
+
+<A NAME = "0370"></A><A HREF = "stlrpt_c.htm#0370_X">0370</A>               <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                   A segment to identify the location where the
+                   transaction took place.
+
+<A NAME = "0380"></A><A HREF = "stlrpt_c.htm#0380_X">0380</A>               <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                   A segment to indicate the currency relating to the
+                   transaction.
+
+<A NAME = "0390"></A><A HREF = "stlrpt_c.htm#0390_X">0390</A>               <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                   A segment to specify indicators relating to the
+                   processing of the transaction.
+
+<A NAME = "0400"></A><A HREF = "stlrpt_c.htm#0400_X">0400</A>               <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                   A segment to specify the type of transaction, in
+                   coded form.
+
+<A NAME = "0410"></A><A HREF = "stlrpt_c.htm#0410_X">0410</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to indicate transaction monetary amounts.
+
+<A NAME = "0420"></A><A HREF = "stlrpt_c.htm#0420_X">0420</A>               <A HREF = "../trsd/trsdalc.htm">ALC</A>, Allowance or charge
+                   A segment to indicate the charge.
+
+<A NAME = "0430"></A><A HREF = "stlrpt_c.htm#0430_X">0430</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to specify free text information relating
+                   to the transaction.
+
+<A NAME = "0440"></A><A HREF = "stlrpt_c.htm#0440_X">0440</A>               <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+                   A segment to specify tax and commission amounts.
+
+
+<A NAME = "0450"></A><A HREF = "stlrpt_c.htm#0450_X">0450</A>               Segment group 9:  DOC-DTM-FTX-PIA-SEQ
+                   A group of segments to specify the ticket details.
+
+<A NAME = "0460"></A><A HREF = "stlrpt_c.htm#0460_X">0460</A>                  <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                      A segment to specify the ticket number.
+
+<A NAME = "0470"></A><A HREF = "stlrpt_c.htm#0470_X">0470</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment to indicate the date of issue of a
+                      refunded ticket.
+
+<A NAME = "0480"></A><A HREF = "stlrpt_c.htm#0480_X">0480</A>                  <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                      A segment to specify free text information
+                      relating to the ticket.
+
+<A NAME = "0490"></A><A HREF = "stlrpt_c.htm#0490_X">0490</A>                  <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+                      A segment to specify the substituted ticket
+                      number.
+
+<A NAME = "0500"></A><A HREF = "stlrpt_c.htm#0500_X">0500</A>                  <A HREF = "../trsd/trsdseq.htm">SEQ</A>, Sequence details
+                      A segment to specify the product delivery
+                      sequence number.
+
+
+<A NAME = "0510"></A><A HREF = "stlrpt_c.htm#0510_X">0510</A>               Segment group 10: PYT-MOA-RFF-DTM-AGR-GEI-NAD-FTX-
+                                     IMD
+                   A group of segments to specify the terms of payment
+                   details.
+
+<A NAME = "0520"></A><A HREF = "stlrpt_c.htm#0520_X">0520</A>                  <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+                      A segment to specify the terms of payment.
+
+<A NAME = "0530"></A><A HREF = "stlrpt_c.htm#0530_X">0530</A>                  <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                      A segment to indicate the monetary amounts
+                      associated with the terms of payment.
+
+<A NAME = "0540"></A><A HREF = "stlrpt_c.htm#0540_X">0540</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying references relating to the
+                      terms of payment.
+
+<A NAME = "0550"></A><A HREF = "stlrpt_c.htm#0550_X">0550</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment to indicate the dates associated with
+                      the terms of payment.
+
+<A NAME = "0560"></A><A HREF = "stlrpt_c.htm#0560_X">0560</A>                  <A HREF = "../trsd/trsdagr.htm">AGR</A>, Agreement identification
+                      A segment to specify the agreement details.
+
+<A NAME = "0570"></A><A HREF = "stlrpt_c.htm#0570_X">0570</A>                  <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                      A segment to indicate payment processing codes.
+
+<A NAME = "0580"></A><A HREF = "stlrpt_c.htm#0580_X">0580</A>                  <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                      A segment identifying the client.
+
+<A NAME = "0590"></A><A HREF = "stlrpt_c.htm#0590_X">0590</A>                  <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                      A segment to specify optional free text
+                      information.
+
+<A NAME = "0600"></A><A HREF = "stlrpt_c.htm#0600_X">0600</A>                  <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                      A segment to specify the form of payment, in
+                      coded form.
+
+
+<A NAME = "0610"></A><A HREF = "stlrpt_c.htm#0610_X">0610</A>               Segment group 11: GIR-IMD-GIN-SG12
+                   A group of segments to specify related document
+                   details.
+
+<A NAME = "0620"></A><A HREF = "stlrpt_c.htm#0620_X">0620</A>                  <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+                      A segment to specify the related document
+                      number.
+
+<A NAME = "0630"></A><A HREF = "stlrpt_c.htm#0630_X">0630</A>                  <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                      A segment to specify the type of related
+                      document.
+
+<A NAME = "0640"></A><A HREF = "stlrpt_c.htm#0640_X">0640</A>                  <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                      A segment to specify stock control numbers.
+
+
+<A NAME = "0650"></A><A HREF = "stlrpt_c.htm#0650_X">0650</A>                  Segment group 12: SEQ-FTX-ALC-GIN-RFF-IMD-NAD-
+                                        TDT-DTM-LOC
+                      A group of segments to specify coupon
+                      information.
+
+<A NAME = "0660"></A><A HREF = "stlrpt_c.htm#0660_X">0660</A>                     <A HREF = "../trsd/trsdseq.htm">SEQ</A>, Sequence details
+                         A segment to specify the coupon delivery
+                         sequence.
+
+<A NAME = "0670"></A><A HREF = "stlrpt_c.htm#0670_X">0670</A>                     <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                         A segment to specify print and service
+                         provider information in free text format.
+
+<A NAME = "0680"></A><A HREF = "stlrpt_c.htm#0680_X">0680</A>                     <A HREF = "../trsd/trsdalc.htm">ALC</A>, Allowance or charge
+                         A segment to indicate the coupon charge.
+
+<A NAME = "0690"></A><A HREF = "stlrpt_c.htm#0690_X">0690</A>                     <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                         A segment to specify coupon stock control
+                         numbers.
+
+<A NAME = "0700"></A><A HREF = "stlrpt_c.htm#0700_X">0700</A>                     <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                         A segment to specify a frequent flyer number.
+
+<A NAME = "0710"></A><A HREF = "stlrpt_c.htm#0710_X">0710</A>                     <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                         A segment to specify services and products
+                         relating to the coupon or flight details.
+
+<A NAME = "0720"></A><A HREF = "stlrpt_c.htm#0720_X">0720</A>                     <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                         A segment identifying the party to be billed.
+
+<A NAME = "0730"></A><A HREF = "stlrpt_c.htm#0730_X">0730</A>                     <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+                         A segment identifying the carrier and flight
+                         number.
+
+<A NAME = "0740"></A><A HREF = "stlrpt_c.htm#0740_X">0740</A>                     <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                         A segment to indicate flight departure dates
+                         and times, and, coupon validity dates.
+
+<A NAME = "0750"></A><A HREF = "stlrpt_c.htm#0750_X">0750</A>                     <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                         A segment to specify airports of departure
+                         and arrival and to indicate transit stops.
+
+<A NAME = "0760"></A><A HREF = "stlrpt_c.htm#0760_X">0760</A>         <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+             A segment to specify the total number of transactions per
+             agent.
+
+<A NAME = "0770"></A><A HREF = "stlrpt_c.htm#0770_X">0770</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification
+          <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details
+          <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "stlrpt_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "stlrpt_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "stlrpt_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   2     
+<A NAME = "0040_X"></A><A HREF = "stlrpt_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1     
+
+<A NAME = "0050_X"></A><A HREF = "stlrpt_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   999---------+
+<A NAME = "0060_X"></A><A HREF = "stlrpt_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0070_X"></A><A HREF = "stlrpt_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           M   1           |
+<A NAME = "0080_X"></A><A HREF = "stlrpt_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   6-----------+
+
+<A NAME = "0090_X"></A><A HREF = "stlrpt_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ M   9-----------+
+<A NAME = "0100_X"></A><A HREF = "stlrpt_c.htm#0100">0100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1           |
+<A NAME = "0110_X"></A><A HREF = "stlrpt_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1           |
+                                                                     |
+<A NAME = "0120_X"></A><A HREF = "stlrpt_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   999--------+|
+<A NAME = "0130_X"></A><A HREF = "stlrpt_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1          ||
+<A NAME = "0140_X"></A><A HREF = "stlrpt_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           M   1          ||
+<A NAME = "0150_X"></A><A HREF = "stlrpt_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   6          ||
+<A NAME = "0160_X"></A><A HREF = "stlrpt_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances                        C   1----------+|
+                                                                     |
+<A NAME = "0170_X"></A><A HREF = "stlrpt_c.htm#0170">0170</A>       ----- Segment group 4  ------------------ M   999999-----+|
+<A NAME = "0180_X"></A><A HREF = "stlrpt_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0190_X"></A><A HREF = "stlrpt_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+<A NAME = "0200_X"></A><A HREF = "stlrpt_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0210_X"></A><A HREF = "stlrpt_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME = "0220_X"></A><A HREF = "stlrpt_c.htm#0220">0220</A>       ----- Segment group 5  ------------------ C   999-------+||
+<A NAME = "0230_X"></A><A HREF = "stlrpt_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1         |||
+<A NAME = "0240_X"></A><A HREF = "stlrpt_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   9         |||
+<A NAME = "0250_X"></A><A HREF = "stlrpt_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances                        C   1---------+||
+                                                                    ||
+<A NAME = "0260_X"></A><A HREF = "stlrpt_c.htm#0260">0260</A>       ----- Segment group 6  ------------------ M   99--------+||
+<A NAME = "0270_X"></A><A HREF = "stlrpt_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function                         M   1         |||
+                                                                   |||
+<A NAME = "0280_X"></A><A HREF = "stlrpt_c.htm#0280">0280</A>       ----- Segment group 7  ------------------ C   999------+|||
+<A NAME = "0290_X"></A><A HREF = "stlrpt_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1        ||||
+<A NAME = "0300_X"></A><A HREF = "stlrpt_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   9        ||||
+<A NAME = "0310_X"></A><A HREF = "stlrpt_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdqvr.htm">QVR</A> Quantity variances                        C   1--------+|||
+                                                                   |||
+<A NAME = "0320_X"></A><A HREF = "stlrpt_c.htm#0320">0320</A>       ----- Segment group 8  ------------------ M   99999----+|||
+<A NAME = "0330_X"></A><A HREF = "stlrpt_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1        ||||
+<A NAME = "0340_X"></A><A HREF = "stlrpt_c.htm#0340">0340</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1        ||||
+<A NAME = "0350_X"></A><A HREF = "stlrpt_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9        ||||
+<A NAME = "0360_X"></A><A HREF = "stlrpt_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9        ||||
+<A NAME = "0370_X"></A><A HREF = "stlrpt_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1        ||||
+<A NAME = "0380_X"></A><A HREF = "stlrpt_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1        ||||
+<A NAME = "0390_X"></A><A HREF = "stlrpt_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   2        ||||
+<A NAME = "0400_X"></A><A HREF = "stlrpt_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9        ||||
+<A NAME = "0410_X"></A><A HREF = "stlrpt_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9        ||||
+<A NAME = "0420_X"></A><A HREF = "stlrpt_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge                       C   9        ||||
+<A NAME = "0430_X"></A><A HREF = "stlrpt_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99       ||||
+<A NAME = "0440_X"></A><A HREF = "stlrpt_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      C   999      ||||
+                                                                  ||||
+<A NAME = "0450_X"></A><A HREF = "stlrpt_c.htm#0450">0450</A>       ----- Segment group 9  ------------------ C   99------+||||
+<A NAME = "0460_X"></A><A HREF = "stlrpt_c.htm#0460">0460</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1       |||||
+<A NAME = "0470_X"></A><A HREF = "stlrpt_c.htm#0470">0470</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1       |||||
+<A NAME = "0480_X"></A><A HREF = "stlrpt_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1       |||||
+<A NAME = "0490_X"></A><A HREF = "stlrpt_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   1       |||||
+<A NAME = "0500_X"></A><A HREF = "stlrpt_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details                          C   1-------+||||
+                                                                  ||||
+<A NAME = "0510_X"></A><A HREF = "stlrpt_c.htm#0510">0510</A>       ----- Segment group 10 ------------------ C   9999----+||||
+<A NAME = "0520_X"></A><A HREF = "stlrpt_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             M   1       |||||
+<A NAME = "0530_X"></A><A HREF = "stlrpt_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9       |||||
+<A NAME = "0540_X"></A><A HREF = "stlrpt_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9       |||||
+<A NAME = "0550_X"></A><A HREF = "stlrpt_c.htm#0550">0550</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2       |||||
+<A NAME = "0560_X"></A><A HREF = "stlrpt_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification                  C   1       |||||
+<A NAME = "0570_X"></A><A HREF = "stlrpt_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   2       |||||
+<A NAME = "0580_X"></A><A HREF = "stlrpt_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   1       |||||
+<A NAME = "0590_X"></A><A HREF = "stlrpt_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9       |||||
+<A NAME = "0600_X"></A><A HREF = "stlrpt_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   2-------+||||
+                                                                  ||||
+<A NAME = "0610_X"></A><A HREF = "stlrpt_c.htm#0610">0610</A>       ----- Segment group 11 ------------------ C   999-----+||||
+<A NAME = "0620_X"></A><A HREF = "stlrpt_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            M   1       |||||
+<A NAME = "0630_X"></A><A HREF = "stlrpt_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   2       |||||
+<A NAME = "0640_X"></A><A HREF = "stlrpt_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   2       |||||
+                                                                 |||||
+<A NAME = "0650_X"></A><A HREF = "stlrpt_c.htm#0650">0650</A>       ----- Segment group 12 ------------------ C   99-----+|||||
+<A NAME = "0660_X"></A><A HREF = "stlrpt_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details                          M   1      ||||||
+<A NAME = "0670_X"></A><A HREF = "stlrpt_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99     ||||||
+<A NAME = "0680_X"></A><A HREF = "stlrpt_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdalc.htm">ALC</A> Allowance or charge                       C   1      ||||||
+<A NAME = "0690_X"></A><A HREF = "stlrpt_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   1      ||||||
+<A NAME = "0700_X"></A><A HREF = "stlrpt_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   2      ||||||
+<A NAME = "0710_X"></A><A HREF = "stlrpt_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9      ||||||
+<A NAME = "0720_X"></A><A HREF = "stlrpt_c.htm#0720">0720</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   1      ||||||
+<A NAME = "0730_X"></A><A HREF = "stlrpt_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     C   1      ||||||
+<A NAME = "0740_X"></A><A HREF = "stlrpt_c.htm#0740">0740</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9      ||||||
+<A NAME = "0750_X"></A><A HREF = "stlrpt_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9------++++||
+<A NAME = "0760_X"></A><A HREF = "stlrpt_c.htm#0760">0760</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             M   1----------++
+<A NAME = "0770_X"></A><A HREF = "stlrpt_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

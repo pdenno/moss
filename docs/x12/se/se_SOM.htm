@@ -1,0 +1,94 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>SOM </font><font size=+1>Status of Mortgage</font><blockquote>To provide information on the status of a mortgage and the date actions were taken regarding the loan and the property</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/205.htm">205</a></font></td><td width=30><font size=-1><a href="../ts/264.htm">264</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1307.htm">1307</a></td>
+<td width=300><a href="../de/1307.htm">Loan Status Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/35</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/104.htm"> 104</a></td>
+<td width=300><a href="../de/104.htm">Type of Bankruptcy Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1307.htm">1307</a></td>
+<td width=300><a href="../de/1307.htm">Loan Status Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1307.htm">1307</a></td>
+<td width=300><a href="../de/1307.htm">Loan Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either SOM05 or SOM06 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either SOM09 or SOM10 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>P1213 - If either SOM12 or SOM13 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>SOM01 indicates the status of a mortgage. For example, "01" indicates the mortgage is delinquent.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>SOM02 and SOM03 indicate the date of the action taken towards the mortgage.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>SOM04 indicates if bankruptcy has been filed by the mortgagor or the co-mortgagor. A "Y" indicates that bankruptcy has been filed; an "N" indicates that it has not been filed.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>SOM05 indicates the type of bankruptcy that was filed. For example, "2" indicates Chapter 11 bankruptcy has been filed by the principal mortgagor or the co-mortgagor.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>SOM06 provides the bankruptcy filing date.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>SOM07 indicates if a forbearance plan has been accepted. A "Y" indicates that a forbearance plan has been accepted; an "N" indicates that is has not been accepted.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>If SOM07 is "Y", then SOM11 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>SOM08 and SOM11 indicate the additional actions taken towards the mortgage.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>SOM09 through SOM10 and SOM12 through SOM13 provide the dates of the additional actions in SOM08 and SOM11.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

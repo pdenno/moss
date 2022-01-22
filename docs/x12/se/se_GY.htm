@@ -1,0 +1,104 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>GY </font><font size=+1>Geography</font><blockquote>To define the geographic region from or to which a rate docket applies</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/106.htm">106</a></font></td><td width=30><font size=-1><a href="../ts/107.htm">107</a></font></td><td width=30><font size=-1><a href="../ts/217.htm">217</a></font></td><td width=30><font size=-1><a href="../ts/460.htm">460</a></font></td><td width=30><font size=-1><a href="../ts/490.htm">490</a></font></td><td width=30><font size=-1><a href="../ts/494.htm">494</a></font></td><td width=30><font size=-1><a href="../ts/602.htm">602</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/262.htm"> 262</a></td>
+<td width=300><a href="../de/262.htm">Geography Qualifier Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/699.htm"> 699</a></td>
+<td width=300><a href="../de/699.htm">Commodity/Geographic Logical Connector Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/30</td></tr>
+<tr><td>06</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>08</td>
+<td><a href="../de/259.htm"> 259</a></td>
+<td width=300><a href="../de/259.htm">Change Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>10</td>
+<td><a href="../de/697.htm"> 697</a></td>
+<td width=300><a href="../de/697.htm">Docket Control Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/7</td></tr>
+<tr><td>11</td>
+<td><a href="../de/690.htm"> 690</a></td>
+<td width=300><a href="../de/690.htm">Docket Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/11</td></tr>
+<tr><td>12</td>
+<td><a href="../de/260.htm"> 260</a></td>
+<td width=300><a href="../de/260.htm">Group Title</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/30</td></tr>
+<tr><td>13</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>14</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/30</td></tr>
+<tr><td>15</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0503 - If GY05 is present, then GY03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If GY06 is present, then GY05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P091011 - If either GY09, GY10 or GY11 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>C12091011 - If GY12 is present, then GY09, GY10 and GY11 are required.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>P1314 - If either GY13 or GY14 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>If GY01 is "B" (between) in this iteration of the loop, it must be "B" in the corresponding iteration of the loop. If GY01 is "F" (from) in this iteration of the loop, it must be "T" (to) in the corresponding iteration of the loop. If GY01 is "T" (to) in this iteration of the loop, it must be "F" (from) in the corresponding iteration of the loop.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>If GY02 is "M" (minus), there must be at least one GY02 that is "P" (plus) within the same loop.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>GY07 is the Standard Carrier Alpha Code (SCAC) of the location stated in GY05 and GY06.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>GY09 is the Standard Carrier Alpha Code (SCAC) of the docket owner.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>If GY15 is "Y", then the location named in GY04 through GY07 will include revenue switching areas. If "N", then this will not include revenue switching areas.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>If both GY05 and GY06 are present, a range is indicated.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

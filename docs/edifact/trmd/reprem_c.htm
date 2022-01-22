@@ -1,0 +1,398 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  REPREM Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : REPREM
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG8 Insurance
+
+
+
+                               CONTENTS
+
+                      Reinsurance premium message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Reinsurance
+       premium message (REPREM) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Reinsurance Premium Message (REPREM) allows to support the
+       technical entries for any premium or brokerage adjustment
+       amount. For this purpose, it enables to render all the relevant
+       data (mainly amounts and the way they are built up) used in the
+       actual calculation of the adjustment, as well as the other
+       relevant elements used in the specific formula.
+
+1.2    Field of application
+
+       The Reinsurance premium message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       A reinsurance technical account (catered for in the RETACC
+       message) is only acceptable by the receiver if certain figures
+       are supported by specific calculations, in which the sender
+       explains how he arrived at these figures. This message caters
+       for 3 of these specific calculations, i.e. premium adjustment
+       (flat or retrospective - considering the past loss history for
+       the contract), reinstatement premium (which is an additional
+       premium to be paid by the reinsured in order to reinstate the
+       cover granted by the reinsurer) and brokerage adjustment
+       (triggered by a premium adjustment).
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "reprem_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Reinsurance premium message is
+       REPREM.
+
+       Note: Reinsurance premium messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 REPREM
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "reprem_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment to give processing indicators relating to the whole
+       message.
+
+
+<A NAME = "0030"></A><A HREF = "reprem_c.htm#0030_X">0030</A>   Segment group 1:  NAD-CTA-COM-RFF
+       A group or segments to specify relevant parties for the whole
+       transaction.
+
+<A NAME = "0040"></A><A HREF = "reprem_c.htm#0040_X">0040</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to specify the name and address and the related
+          function of the party involved.
+
+<A NAME = "0050"></A><A HREF = "reprem_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment to identify a person or a department to whom
+          communication should be directed.
+
+<A NAME = "0060"></A><A HREF = "reprem_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment to identify a communication number of a
+          department, or a person to whom communication should be
+          directed.
+
+<A NAME = "0070"></A><A HREF = "reprem_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify the reference of the party identified
+          in the leading NAD segment.
+
+<A NAME = "0080"></A><A HREF = "reprem_c.htm#0080_X">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to specify pertinent dates, times and periods
+       relating to the whole message.
+
+<A NAME = "0090"></A><A HREF = "reprem_c.htm#0090_X">0090</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to provide descriptive information regarding the
+       message, the reinsurance contract or the underlying contract.
+
+
+<A NAME = "0100"></A><A HREF = "reprem_c.htm#0100_X">0100</A>   Segment group 2:  REL-RFF-GEI-CUX-DTM-QTY-LOC-PCD-FTX-SG3
+       A group of segments to identify the sections for which data
+       rendered, or to specify that data are reported at total
+       contract level, or to give the formula used at this level as
+       well as its relevant components.
+
+<A NAME = "0110"></A><A HREF = "reprem_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+          A segment to identify the direct relationship between the
+          data contained in the segments of group 2.
+
+<A NAME = "0120"></A><A HREF = "reprem_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to identify the section for which data are
+          rendered, or to indicate the reinstatement number where
+          various reinstatement conditions are stated in the contract.
+
+<A NAME = "0130"></A><A HREF = "reprem_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to specify indicators relating to the section.
+
+<A NAME = "0140"></A><A HREF = "reprem_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment to specify the currency in which the amounts of
+          the MOA segment triggering group 4 will be expressed and
+          used for calculation purposes.
+
+<A NAME = "0150"></A><A HREF = "reprem_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify relevant years or periods, if data can
+          be grouped under this criterion.
+
+<A NAME = "0160"></A><A HREF = "reprem_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to allow the identification of any figure used in
+          the calculation.
+
+<A NAME = "0170"></A><A HREF = "reprem_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to identify the geographical scope to which the
+          section data pertains.
+
+<A NAME = "0180"></A><A HREF = "reprem_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment to allow the identification of percentages used in
+          the calculation.
+
+<A NAME = "0190"></A><A HREF = "reprem_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify non-standard section information.
+
+
+<A NAME = "0200"></A><A HREF = "reprem_c.htm#0200_X">0200</A>      Segment group 3:  ARD-SG4
+          A group of segments used to group the amounts relating to
+          the premium, loss or result breakdown.
+
+<A NAME = "0210"></A><A HREF = "reprem_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+             A segment to report amounts by their function.
+
+
+<A NAME = "0220"></A><A HREF = "reprem_c.htm#0220_X">0220</A>         Segment group 4:  MOA-GEI-PCD-FTX-DTM-SG5-SG6
+             A group of segments to report the amounts and additional
+             information for these amounts.
+
+<A NAME = "0230"></A><A HREF = "reprem_c.htm#0230_X">0230</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify amounts that are used in the
+                calculation.
+
+<A NAME = "0240"></A><A HREF = "reprem_c.htm#0240_X">0240</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment to specify indicators which define the
+                method of processing the related amount.
+
+<A NAME = "0250"></A><A HREF = "reprem_c.htm#0250_X">0250</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to specify the rate used for the calculation
+                of the amount in the leading MOA segment, or to
+                express the order percentage or the receiver's share
+                percentage, or to specify the reapportionment
+                percentage that the amount represents in the aggregate
+                total of all amounts of the same type.
+
+<A NAME = "0260"></A><A HREF = "reprem_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to give the loss name or more information
+                about the amount given in the leading MOA segment.
+
+<A NAME = "0270"></A><A HREF = "reprem_c.htm#0270_X">0270</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify date, time or period relating to
+                the amount given in the leading MOA segment.
+
+
+<A NAME = "0280"></A><A HREF = "reprem_c.htm#0280_X">0280</A>            Segment group 5:  RFF-DTM-COM-FTX
+                A group of segments to allow references and, if
+                required, the type of communication and date of an
+                associated message to be given.
+
+<A NAME = "0290"></A><A HREF = "reprem_c.htm#0290_X">0290</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment to specify references of the associated
+                   message or document.
+
+<A NAME = "0300"></A><A HREF = "reprem_c.htm#0300_X">0300</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to give relevant date, time or period
+                   indications relating to the supported or supporting
+                   message or document.
+
+<A NAME = "0310"></A><A HREF = "reprem_c.htm#0310_X">0310</A>               <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment to specify the means by which the
+                   supported message or document has been, or will be
+                   transmitted.
+
+<A NAME = "0320"></A><A HREF = "reprem_c.htm#0320_X">0320</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to provide free text information
+                   regarding the document or message that is
+                   referenced.
+
+
+<A NAME = "0330"></A><A HREF = "reprem_c.htm#0330_X">0330</A>            Segment group 6:  CUX-MOA-AJT
+                A group of segments to report the amounts in the
+                original currency when applicable, and the exchange
+                rate used.
+
+<A NAME = "0340"></A><A HREF = "reprem_c.htm#0340_X">0340</A>               <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                   A segment to specify the original currency and
+                   exchange rate used to convert the original amount
+                   (possibly given in the underneath MOA segment) into
+                   the one given in the leading MOA segment.
+
+<A NAME = "0350"></A><A HREF = "reprem_c.htm#0350_X">0350</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to report the relevant monetary amount in
+                   the original currency.
+
+<A NAME = "0360"></A><A HREF = "reprem_c.htm#0360_X">0360</A>               <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+                   A segment to identify the reason for an adjustment.
+
+<A NAME = "0370"></A><A HREF = "reprem_c.htm#0370_X">0370</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details
+          <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "reprem_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "reprem_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   5     
+
+<A NAME = "0030_X"></A><A HREF = "reprem_c.htm#0030">0030</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0040_X"></A><A HREF = "reprem_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0050_X"></A><A HREF = "reprem_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0060_X"></A><A HREF = "reprem_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5           |
+<A NAME = "0070_X"></A><A HREF = "reprem_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-----------+
+<A NAME = "0080_X"></A><A HREF = "reprem_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0090_X"></A><A HREF = "reprem_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   3     
+
+<A NAME = "0100_X"></A><A HREF = "reprem_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ M   99----------+
+<A NAME = "0110_X"></A><A HREF = "reprem_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1           |
+<A NAME = "0120_X"></A><A HREF = "reprem_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0130_X"></A><A HREF = "reprem_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   5           |
+<A NAME = "0140_X"></A><A HREF = "reprem_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0150_X"></A><A HREF = "reprem_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0160_X"></A><A HREF = "reprem_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9           |
+<A NAME = "0170_X"></A><A HREF = "reprem_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1           |
+<A NAME = "0180_X"></A><A HREF = "reprem_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+<A NAME = "0190_X"></A><A HREF = "reprem_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   3           |
+                                                                     |
+<A NAME = "0200_X"></A><A HREF = "reprem_c.htm#0200">0200</A>       ----- Segment group 3  ------------------ M   9----------+|
+<A NAME = "0210_X"></A><A HREF = "reprem_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1          ||
+                                                                    ||
+<A NAME = "0220_X"></A><A HREF = "reprem_c.htm#0220">0220</A>       ----- Segment group 4  ------------------ M   99--------+||
+<A NAME = "0230_X"></A><A HREF = "reprem_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0240_X"></A><A HREF = "reprem_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9         |||
+<A NAME = "0250_X"></A><A HREF = "reprem_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9         |||
+<A NAME = "0260_X"></A><A HREF = "reprem_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   2         |||
+<A NAME = "0270_X"></A><A HREF = "reprem_c.htm#0270">0270</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+                                                                   |||
+<A NAME = "0280_X"></A><A HREF = "reprem_c.htm#0280">0280</A>       ----- Segment group 5  ------------------ C   9--------+|||
+<A NAME = "0290_X"></A><A HREF = "reprem_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0300_X"></A><A HREF = "reprem_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2        ||||
+<A NAME = "0310_X"></A><A HREF = "reprem_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   1        ||||
+<A NAME = "0320_X"></A><A HREF = "reprem_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------+|||
+                                                                   |||
+<A NAME = "0330_X"></A><A HREF = "reprem_c.htm#0330">0330</A>       ----- Segment group 6  ------------------ C   1--------+|||
+<A NAME = "0340_X"></A><A HREF = "reprem_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1        ||||
+<A NAME = "0350_X"></A><A HREF = "reprem_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1        ||||
+<A NAME = "0360_X"></A><A HREF = "reprem_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1--------++++
+<A NAME = "0370_X"></A><A HREF = "reprem_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

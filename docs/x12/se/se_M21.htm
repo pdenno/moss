@@ -1,0 +1,107 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>M21 </font><font size=+1>Supplementary In-Bond Information</font><blockquote>To transmit data relating to a U.S. Customs in-bond movement</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/355.htm">355</a></font></td><td width=30><font size=-1><a href="../ts/357.htm">357</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/581.htm"> 581</a></td>
+<td width=300><a href="../de/581.htm">Customs Entry Type Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>04</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/25</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1428.htm">1428</a></td>
+<td width=300><a href="../de/1428.htm">Master In-bond Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/603.htm"> 603</a></td>
+<td width=300><a href="../de/603.htm">In-bond Control Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/25</td></tr>
+<tr><td>07</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>08</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/25</td></tr>
+<tr><td>09</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>10</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/25</td></tr>
+<tr><td>11</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>12</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>13</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>14</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>15</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either M2107 or M2108 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either M2109 or M2110 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>P1415 - If either M2114 or M2115 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>M2101 is the existing In-Bond Type Code.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>M2102 is the new port of destination code. </font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>M2103 is the unique bill of lading issuer code.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>M2104 is the unique bill of lading number.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>M2107 is the issuer code for the house bill of lading.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>M2108 is the bill of lading number for the house bill of lading.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>M2109 is the issuer code for the sub-house bill of lading.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>M2110 is the bill of the lading number for the sub-house bill of lading number.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>M2111 is the first secondary notify party.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>M2112 is the second secondary notify party.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>M2113 is the manifest quantity involved in the in-bond movement.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>M2114 carries the additional bonded carrier information for a subsequent bonded cargo movement, beyond the intended destination of the first  in-bond movement.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

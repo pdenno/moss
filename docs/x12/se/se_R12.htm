@@ -1,0 +1,77 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>R12 </font><font size=+1>Work Order Information</font><blockquote>To provide summary information for work order details for a specific piece of equipment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/412.htm">412</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/354.htm"> 354</a></td>
+<td width=300><a href="../de/354.htm">Number of Line Items</a></td>
+<td></td>
+<td>M/Z</td><td>N0</td><td>1/6</td></tr>
+<tr><td>02</td>
+<td><a href="../de/206.htm"> 206</a></td>
+<td width=300><a href="../de/206.htm">Equipment Initial</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/4</td></tr>
+<tr><td>03</td>
+<td><a href="../de/207.htm"> 207</a></td>
+<td width=300><a href="../de/207.htm">Equipment Number</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/322.htm"> 322</a></td>
+<td width=300><a href="../de/322.htm">Load/Empty Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/206.htm"> 206</a></td>
+<td width=300><a href="../de/206.htm">Equipment Initial</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/4</td></tr>
+<tr><td>09</td>
+<td><a href="../de/207.htm"> 207</a></td>
+<td width=300><a href="../de/207.htm">Equipment Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>10</td>
+<td><a href="../de/761.htm"> 761</a></td>
+<td width=300><a href="../de/761.htm">Equipment Number Check Digit</a></td>
+<td></td>
+<td>O/Z</td><td>N0</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either R1208 or R1209 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R1201 is the total number of Line Item Repairs (R13's) included in the work order.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R1202 is the equipment initial of the equipment serviced on the work order.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>R1203 is the equipment number of the equipment serviced on the work order.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>R1204 is the work order number.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>R1205 is the repair date.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>R1206 is the location at which the work order was performed.  Standard Point Location Code is preferred.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>R1208 is the equipment initial of the associated equipment.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>R1209 is the equipment number of the associated equipment.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>R1210 is the check digit for the equipment number in R1203.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

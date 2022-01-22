@@ -1,0 +1,79 @@
+
+The idea: 
+
+I'd like a way to identify all the information used in the use cases, so that we
+can work toward designing messages that contain that information. 
+
+Q: Has this been done already, for some of the EDI 2 XML stuff. (OASIS? OAG? Other?)
+   Specifically it would be nice to get a matchup to 
+
+
+1) Assume that Mike's MOSSdataMatrix contains all the messages referenced in the use cases.
+2) EDIFACT EDED is a subset of the UNTDED numbers provided, so in many cases the element will be the same.
+3) But in most cases these numbers only specify data type (such as "sequence number" (EDED 1004) or "date" (EDED 2001)).
+
+REFERENCES:
+http://www.unece.org/trade/untdid/d01a/trsd/trsdeqd.htm
+does element--compositeElement--message linking. 
+
+;;;=============================
+;;; JUNK
+;;;=============================
+
+PROBLEM: I'd like to link the UNTDED number to the EDI element, or composite element
+that describes it. The EDIFACT stuff such as:
+http://www.unece.org/trade/untdid/d01a/trsd/trsdeqd.htm
+does element--compositeElement--message linking. 
+
+The EDI element  (from the EDED) is here:
+http://www.xml-edifact.org/LIB/xml-edifact-03/eded.html
+
+SOOOO... The numbers are the same? If I know the UNTDED number, I've got the EDIFACT number?
+
+So what is left? First step: Pull down the EDIFACT message stuff from the website containing it.
+The MOSSDataMatrix contains the UNTDED numbers. Some of these won't be found in the EDIFACT
+EDED (example 1016 reservation number of shipment). 
+WHY THIS WON'T BE USEFUL: In many cases, these numbers only identify a datatype 
+(such as "sequence number" (EDED 1004) or "date" (EDED 2001)).
+
+
+The G7 Stuff:
+http://www.wcoomd.org/ie/en/topics_issues/facilitationcustomsprocedures/Understanding/Html/ex1/tc1.htm
+links G7 data to Edifact, but it is not clear how these tables relate to the dataset (the G7 dataset
+didn't have identifiers for the rows of its matrix). These pages are for complete messages 
+(such as CUSDEC) -- SOMETHING LIKE WHAT I'M TRYING TO DO FOR THE MOSS MESSAGES ??? -- Sort of,
+but I think I want the inverse table, for a given data item, show which messages use it. 
+
+
+The problem is that the use cases do not describe that information at the element 
+level, it is described at the message (document/edi transaction) level. 
+
+Here is where Mike C. is getting the codes!
+
+http://www.wcoomd.org/ie/en/topics_issues/facilitationcustomsprocedures/Understanding/Html/Im12/df1.htm
+http://www.wcoomd.org/ie/en/topics_issues/facilitationcustomsprocedures/Understanding/Html/Im22/df1.htm
+http://www.wcoomd.org/ie/en/topics_issues/facilitationcustomsprocedures/Understanding/Html/Ex12/df1.htm
+http://www.wcoomd.org/ie/en/topics_issues/facilitationcustomsprocedures/Understanding/Html/Ex22/df1.htm
+
+
+a) Find the union of concepts represented in the messages below.
+b) Cross-reference codes used for each data time.
+c) Cross-reference WCO data set.
+
+DELFOR	
+DELJIT	
+Invoice	
+856 ASN	
+Packing List	
+EX1	
+Nota Fiscal	
+204 
+Load Tender		
+214 Status	
+RECADV	
+DESADV	
+BOL Instructions
+
+
+
+QUESTION: Why doesn't this list include 315? How close is the 214 to the 315? 

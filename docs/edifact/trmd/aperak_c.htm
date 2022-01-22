@@ -1,0 +1,331 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  APERAK Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : APERAK
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 4
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+            Application error and acknowledgement message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Application
+       error and acknowledgement message (APERAK) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The function of this message is: 
+       a)  to inform a message issuer that his message has been
+       received by the addressee's application and has been rejected
+       due to errors encountered during its processing in the
+       application.
+       b)  to acknowledge to a message issuer the receipt of his
+       message by the addressee's application.
+
+1.2    Field of application
+
+       The Application error and acknowledgement message may be used
+       for both national and international applications. It is based
+       on universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       A message being first controlled at system level (CONTRL) to
+       detect syntax errors and to acknowledge its receipt is then
+       transmitted to the application process to be processed.
+        
+       If an error is detected at the application level, which
+       prevents its complete processing, an APERAK message is sent to
+       the original message issuer giving details of the error(s)
+       encountered.
+       If no error has been detected and when an acknowledgement is
+       necessary (when no dedicated answer to the original message
+       exists) an APERAK message is sent precising the reasons of
+       acknowledgement.
+       In case of application error, the APERAK message will need
+       manual processing e.g. when the underlying reason is a
+       programming error.
+       
+       In case of acknowledgement the APERAK message may be
+       automatically or manually processed at recipient's discretion.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "aperak_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Application error and
+       acknowledgement message is APERAK.
+
+       Note: Application error and acknowledgement messages conforming
+       to this document must contain the following data in segment
+       UNH, composite S009:
+
+       Data element  0065 APERAK
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "aperak_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the type and function of the message and
+       to transmit the identifying number.
+
+<A NAME = "0030"></A><A HREF = "aperak_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to specify related date/time.
+
+<A NAME = "0040"></A><A HREF = "aperak_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to specify free form or processable supplementary
+       information related to the whole message. In computer-to-
+       computer exchanges free form text will normally require the
+       receiver to process this segment manually.
+
+<A NAME = "0050"></A><A HREF = "aperak_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to provide message control totals.
+
+
+<A NAME = "0060"></A><A HREF = "aperak_c.htm#0060_X">0060</A>   Segment group 1:  DOC-DTM
+       A segment group to provide information on the document being
+       acknowledged.
+
+<A NAME = "0070"></A><A HREF = "aperak_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment to provide the necessary identification
+          information about the document being acknowledged.
+
+<A NAME = "0080"></A><A HREF = "aperak_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to provide the relevant dates concerning the
+          document being acknowledged.
+
+
+<A NAME = "0090"></A><A HREF = "aperak_c.htm#0090_X">0090</A>   Segment group 2:  RFF-DTM
+       A group of segments to specify the document/message to which
+       the current message relates, and related date and time.
+
+<A NAME = "0100"></A><A HREF = "aperak_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to indicate the reference number of the
+          document/message.
+
+<A NAME = "0110"></A><A HREF = "aperak_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify the date and time of the referenced
+          document/message.
+
+
+<A NAME = "0120"></A><A HREF = "aperak_c.htm#0120_X">0120</A>   Segment group 3:  NAD-CTA-COM
+       A group of segments to specify the identifications of message
+       sender and message receiver with their contacts and
+       communication channels.
+
+<A NAME = "0130"></A><A HREF = "aperak_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to specify the identification of the message
+          issuer and message receiver.
+
+<A NAME = "0140"></A><A HREF = "aperak_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment to specify a person or department inside the
+          party's organization, to which communication should be
+          directed.
+
+<A NAME = "0150"></A><A HREF = "aperak_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment to indicate communication channel type and number
+          inside the party's organization, to which communication
+          should be directed.
+
+
+<A NAME = "0160"></A><A HREF = "aperak_c.htm#0160_X">0160</A>   Segment group 4:  ERC-FTX-SG5
+       A group of segments to identify the application error(s) within
+       a specified received message and to give specific details
+       related to the error type or to precise the type of
+       acknowledgement.
+
+<A NAME = "0170"></A><A HREF = "aperak_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsderc.htm">ERC</A>, Application error information
+          A segment identifying the type of application error or
+          acknowledgement within the referenced message.
+          In case of an error, the error code may specify the error in
+          detail (e.g. a measurement relating to a piece of equipment
+          is wrong) or as a rough indication (e.g. a measurement is
+          wrong).
+
+<A NAME = "0180"></A><A HREF = "aperak_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide explanation and/or supplementary
+          information related to the specified application error or
+          acknowledgement.
+          For example, the explanation may provide exact details
+          relating to a generic error code.
+
+
+<A NAME = "0190"></A><A HREF = "aperak_c.htm#0190_X">0190</A>      Segment group 5:  RFF-FTX
+          A group of segments to specify the functional entity
+          reference (e.g. goods item level, equipment level) relating
+          to the specified error; further details can be added to
+          identify the error more precisely.
+
+<A NAME = "0200"></A><A HREF = "aperak_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to provide a reference relating to the
+             acknowledgement type or the specified error (e.g.
+             functional entity reference such as equipment level).
+
+<A NAME = "0210"></A><A HREF = "aperak_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide additional details relating to the
+             reference, e.g. the content of the wrong data (and its
+             exact place in the message).
+
+<A NAME = "0220"></A><A HREF = "aperak_c.htm#0220_X">0220</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsderc.htm">ERC</A> Application error information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "aperak_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "aperak_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "aperak_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "aperak_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+<A NAME = "0050_X"></A><A HREF = "aperak_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+
+<A NAME = "0060_X"></A><A HREF = "aperak_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0070_X"></A><A HREF = "aperak_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0080_X"></A><A HREF = "aperak_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99----------+
+
+<A NAME = "0090_X"></A><A HREF = "aperak_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   9-----------+
+<A NAME = "0100_X"></A><A HREF = "aperak_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0110_X"></A><A HREF = "aperak_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0120_X"></A><A HREF = "aperak_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   9-----------+
+<A NAME = "0130_X"></A><A HREF = "aperak_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0140_X"></A><A HREF = "aperak_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   9           |
+<A NAME = "0150_X"></A><A HREF = "aperak_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9-----------+
+
+<A NAME = "0160_X"></A><A HREF = "aperak_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   99999-------+
+<A NAME = "0170_X"></A><A HREF = "aperak_c.htm#0170">0170</A>   <A HREF = "../trsd/trsderc.htm">ERC</A> Application error information             M   1           |
+<A NAME = "0180_X"></A><A HREF = "aperak_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1           |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "aperak_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0200_X"></A><A HREF = "aperak_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0210_X"></A><A HREF = "aperak_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+<A NAME = "0220_X"></A><A HREF = "aperak_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

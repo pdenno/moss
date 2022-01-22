@@ -1,0 +1,61 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>AT3 </font><font size=+1>Bill of Lading Rates and Charges</font><blockquote>To specify Bill of Lading rates and charges</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/211.htm">211</a></font></td><td width=30><font size=-1><a href="../ts/222.htm">222</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/58.htm">  58</a></td>
+<td width=300><a href="../de/58.htm">Amount Charged</a></td>
+<td></td>
+<td>M/Z</td><td>N2</td><td>1/12</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1600.htm">1600</a></td>
+<td width=300><a href="../de/1600.htm">Freight Rate Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/60.htm">  60</a></td>
+<td width=300><a href="../de/60.htm">Freight Rate</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/9</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1601.htm">1601</a></td>
+<td width=300><a href="../de/1601.htm">Rated-as Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1602.htm">1602</a></td>
+<td width=300><a href="../de/1602.htm">Bill of Lading Charge Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>07</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/10</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>P0203 - If either AT302 or AT303 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>E020607 - Only one of AT302, AT306 or AT307 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R020607 - At least one of AT302, AT306 or AT307 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either AT304 or AT305 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0402 - If AT304 is present, then AT302 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>AT301 is the charge per Bill of Lading line item.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>AT307 is the percent discount that was used to determine the charge in AT301.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>AT305 is the quantity of units (miles, gallons, deficit weight, etc.) as defined by the qualifier in AT304.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

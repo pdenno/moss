@@ -1,0 +1,85 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>M13 </font><font size=+1>Manifest Amendment Details</font><blockquote>To correct a manifest record prior to conveyance arrival or to amend a manifest record after conveyance arrival</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/309.htm">309</a></font></td><td width=30><font size=-1><a href="../ts/355.htm">355</a></font></td><td width=30><font size=-1><a href="../ts/357.htm">357</a></font></td><td width=30><font size=-1><a href="../ts/358.htm">358</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/580.htm"> 580</a></td>
+<td width=300><a href="../de/580.htm">Amendment Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/25</td></tr>
+<tr><td>05</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/393.htm"> 393</a></td>
+<td width=300><a href="../de/393.htm">Amendment Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/25</td></tr>
+<tr><td>09</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>10</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>11</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0810 - If either M1308 or M1310 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either M1311 or M1312 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>M1301 is the bill of lading issuer code.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>M1302 is used for discharge port (four-digit numeric census schedule D).</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>M1305 is new manifest quantity and is used if M1303 equals "R".</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>M1308 is used to report individual portions of a consolidated shipment.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>M1309 is the conveyance operator's Standard Carrier Alpha Code (SCAC).</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>M1310 is the issuer code for the consolidated shipment.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

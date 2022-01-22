@@ -1,0 +1,716 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  CUSCAR Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : CUSCAR
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 11
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG4 Customs
+
+
+
+                               CONTENTS
+
+                     Customs cargo report message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Customs cargo
+       report message (CUSCAR) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       This message permits the transfer of data from a carrier to a
+       Customs administration for the purpose of meeting Customs cargo
+       reporting requirements.
+
+1.2    Field of application
+
+       The Customs cargo report message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       It is envisaged that the Customs Cargo Inventory Report Message
+       may be initiated by the carrier to report single or multiple
+       consignments to a Customs administration. The message is
+       transmitted upon arrival of the goods, or where national
+       legislation permits, prior to arrival. The data provides
+       Customs with a means of "writing off" or acquitting the cargo
+       report against Goods declarations. It also allows Customs to
+       undertake selectivity processing in order to select high risk
+       shipments requiring examination.
+       
+       The message may be used for reporting:
+       
+       (a) onward transit/transhipment;
+       (b) short and part shipped goods;
+       (c) empty containers;
+       (d) import/export cargo;
+       (e) house and masterbill relationships
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "cuscar_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Customs cargo report message is
+       CUSCAR.
+
+       Note: Customs cargo report messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 CUSCAR
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "cuscar_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the message name, type, number and
+       functionality.
+
+<A NAME = "0030"></A><A HREF = "cuscar_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate the date/time of message creation and the
+       date and time of cargo report to Customs.
+
+<A NAME = "0040"></A><A HREF = "cuscar_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+       A segment to indicate the place and/or port where report is
+       made.
+
+<A NAME = "0050"></A><A HREF = "cuscar_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+       A segment to indicate the number of persons onboard.
+
+
+<A NAME = "0060"></A><A HREF = "cuscar_c.htm#0060_X">0060</A>   Segment group 1:  RFF-DTM
+       A group of segments to identify the unique reference number and
+       date time details for the whole message.
+
+<A NAME = "0070"></A><A HREF = "cuscar_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to provide the unique reference number for the
+          message, e.g. manifest number.
+
+<A NAME = "0080"></A><A HREF = "cuscar_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate the date/time of the reference number
+          for the message.
+
+
+<A NAME = "0090"></A><A HREF = "cuscar_c.htm#0090_X">0090</A>   Segment group 2:  NAD-DTM-SG3
+       A group of segments to identify contact and communication
+       contact information related to the person responsible for the
+       cargo reporting and/or to report crew members on a conveyance.
+
+<A NAME = "0100"></A><A HREF = "cuscar_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the person or party reporting the
+          cargo and/or acting as a crew member on a conveyance.
+
+<A NAME = "0110"></A><A HREF = "cuscar_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to provide the birth date for each crew member on
+          a conveyance.
+
+
+<A NAME = "0120"></A><A HREF = "cuscar_c.htm#0120_X">0120</A>      Segment group 3:  CTA-COM
+          A group of segments to identify a contact and its
+          communication related party.
+
+<A NAME = "0130"></A><A HREF = "cuscar_c.htm#0130_X">0130</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within a
+             party.
+
+<A NAME = "0140"></A><A HREF = "cuscar_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify the communication numbers of
+             persons or department to whom communication should be
+             directed.
+
+<A NAME = "0150"></A><A HREF = "cuscar_c.htm#0150_X">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to provide reason for change in report.
+
+
+<A NAME = "0160"></A><A HREF = "cuscar_c.htm#0160_X">0160</A>   Segment group 4:  TDT-LOC-DTM
+       A group of segments to identify details of transport, locations
+       and associated dates/times.
+
+<A NAME = "0170"></A><A HREF = "cuscar_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to identify the primary identity of the conveyance
+          e.g. voyage/flight number, vehicle number, railway car
+          initials and numbers and name of vessel reference number.
+
+<A NAME = "0180"></A><A HREF = "cuscar_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate locations relevant to the details of
+          transport, such as port/place of loading, port/place of
+          discharge and port/place of initial arrival.
+
+<A NAME = "0190"></A><A HREF = "cuscar_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify dates/times related to details of
+          transport.
+
+<A NAME = "0200"></A><A HREF = "cuscar_c.htm#0200_X">0200</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment to specify the various customs processing indicators
+       for the whole message.
+
+
+<A NAME = "0210"></A><A HREF = "cuscar_c.htm#0210_X">0210</A>   Segment group 5:  EQD-TSR-MEA-DIM-SEL-NAD-GEI-LOC-SG6
+       A group of segments to specify details of the equipment
+       including information related to measurement, dimensions,
+       seals, empty container responsible party, container quarantine
+       indicator, license registration, as well as temperature/range
+       and use indicator.
+
+<A NAME = "0220"></A><A HREF = "cuscar_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify the type of equipment, empty container
+          indicator, and container number.
+
+<A NAME = "0230"></A><A HREF = "cuscar_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+          A segment to specify the contract, carriage conditions,
+          service and priority requirements for the transport.
+
+<A NAME = "0240"></A><A HREF = "cuscar_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify the measurements details for the
+          equipment.
+
+<A NAME = "0250"></A><A HREF = "cuscar_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify the dimensions.
+
+<A NAME = "0260"></A><A HREF = "cuscar_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment to specify the seal number.
+
+<A NAME = "0270"></A><A HREF = "cuscar_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to specify the name and address of the empty
+          container responsible party.
+
+<A NAME = "0280"></A><A HREF = "cuscar_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to specify the container quarantine indicator.
+
+<A NAME = "0290"></A><A HREF = "cuscar_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify the place of license or other
+          registration.
+
+
+<A NAME = "0300"></A><A HREF = "cuscar_c.htm#0300_X">0300</A>      Segment group 6:  TMP-RNG
+          A group of segments to indicate temperature information.
+
+<A NAME = "0310"></A><A HREF = "cuscar_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to specify temperature settings and indicator
+             that refrigeration is in use.
+
+<A NAME = "0320"></A><A HREF = "cuscar_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to specify a range of temperatures to be
+             maintained on refrigeration equipment.
+
+<A NAME = "0330"></A><A HREF = "cuscar_c.htm#0330_X">0330</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to specify the total number of masters bills in the
+       message.
+
+
+<A NAME = "0340"></A><A HREF = "cuscar_c.htm#0340_X">0340</A>   Segment group 7:  CNI-CNT-SG8
+       A group of segments to provide details of the consignment(s).
+
+<A NAME = "0350"></A><A HREF = "cuscar_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdcni.htm">CNI</A>, Consignment information
+          A segment to sequentially number master bills reported in a
+          multi-consignment message. For a single consignment message,
+          this sequence number will always be 1.
+
+<A NAME = "0360"></A><A HREF = "cuscar_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+          A segment to specify the total number of house bills
+          reported under one master bill.
+
+
+<A NAME = "0370"></A><A HREF = "cuscar_c.htm#0370_X">0370</A>      Segment group 8:  RFF-CNT-MOA-LOC-GEI-CUX-CPI-SG9-SG11-SG13-
+                            SG14
+          A group of segments specifying the details of each
+          consignment.
+
+<A NAME = "0380"></A><A HREF = "cuscar_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to identify the bill number referring to the
+             appropriate type of bill (e.g. master bill of lading,
+             house bill of lading, straight air waybill).
+
+<A NAME = "0390"></A><A HREF = "cuscar_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+             A segment to specify total consignment quantity and
+             weight.
+
+<A NAME = "0400"></A><A HREF = "cuscar_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment to specify the onward carriage shipment value,
+             amount of insurance, value of Customs in-bond movement,
+             declared value for Customs, declared value for carriage,
+             no Customs value, transport charge amount, freight
+             payment amount.
+
+<A NAME = "0410"></A><A HREF = "cuscar_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to specify the Customs clearance office/place,
+             place of origin of carriage, place of acceptance by
+             importing carrier, place of ultimate destination of
+             goods, place of transhipment, place of departure, place
+             of customs examination and place/port of discharge.
+
+<A NAME = "0420"></A><A HREF = "cuscar_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment to specify processing indicators such as
+             import/export/transit indicator, container quarantine
+             indicator, onward movement type indicator and status of
+             the goods.
+
+<A NAME = "0430"></A><A HREF = "cuscar_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to specify the default currency for the
+             consignment, e.g. air waybill currency.
+
+<A NAME = "0440"></A><A HREF = "cuscar_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsdcpi.htm">CPI</A>, Charge payment instructions
+             A segment to specify the cargo category type, e.g. weight
+             valuation, prepaid/collect and method of payment.
+
+
+<A NAME = "0450"></A><A HREF = "cuscar_c.htm#0450_X">0450</A>         Segment group 9:  TDT-LOC-DTM-MEA-SG10
+             A group of segments to identify details of onward
+             carriage for each consignment.
+
+<A NAME = "0460"></A><A HREF = "cuscar_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+                A segment to specify the identity of the onward
+                conveyance.
+
+<A NAME = "0470"></A><A HREF = "cuscar_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate locations relevant to the onward
+                transport of the goods.
+
+<A NAME = "0480"></A><A HREF = "cuscar_c.htm#0480_X">0480</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify dates/times related to details of
+                onward transport.
+
+<A NAME = "0490"></A><A HREF = "cuscar_c.htm#0490_X">0490</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify physical measurements, including
+                dimension tolerances, weights and counts (e.g. vehicle
+                weight details).
+
+
+<A NAME = "0500"></A><A HREF = "cuscar_c.htm#0500_X">0500</A>            Segment group 10: RFF-TSR
+                A group of segments to provide booking details
+                (reference and type).
+
+<A NAME = "0510"></A><A HREF = "cuscar_c.htm#0510_X">0510</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment to specify onward carriage control
+                   number, onward carriage bond number and secondary
+                   conveyance identification numbers.
+
+<A NAME = "0520"></A><A HREF = "cuscar_c.htm#0520_X">0520</A>               <A HREF = "../trsd/trsdtsr.htm">TSR</A>, Transport service requirements
+                   A segment to specify the contract and carriage
+                   conditions and service and priority requirements
+                   for the transport.
+
+
+<A NAME = "0530"></A><A HREF = "cuscar_c.htm#0530_X">0530</A>         Segment group 11: NAD-DTM-RFF-SG12
+             A group of segments to identify the parties, contacts and
+             related references and dates.
+
+<A NAME = "0540"></A><A HREF = "cuscar_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment specifying the name and address of the
+                consignor, shipper, notifier, consignee, empty
+                container responsible party, nominated reporting
+                agent, railway issuing waybill, and reporting party.
+
+<A NAME = "0550"></A><A HREF = "cuscar_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify date and/or time or period
+                related to the party(s) identified in the NAD segment
+                (e.g. date of birth).
+
+<A NAME = "0560"></A><A HREF = "cuscar_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify a reference used by a party e.g.
+                reporting party's reference number.
+
+
+<A NAME = "0570"></A><A HREF = "cuscar_c.htm#0570_X">0570</A>            Segment group 12: CTA-COM
+                A group of segments identifying a contact and its
+                communication related to the party.
+
+<A NAME = "0580"></A><A HREF = "cuscar_c.htm#0580_X">0580</A>               <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify a person or department within
+                   a party.
+
+<A NAME = "0590"></A><A HREF = "cuscar_c.htm#0590_X">0590</A>               <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment to identify the communication numbers of
+                   persons or department to whom communication should
+                   be directed.
+
+
+<A NAME = "0600"></A><A HREF = "cuscar_c.htm#0600_X">0600</A>         Segment group 13: QTY-FTX
+             A group of segments to specify, at the consignment level,
+             the quantity manifested, quantity landed and reason for
+             change.
+
+<A NAME = "0610"></A><A HREF = "cuscar_c.htm#0610_X">0610</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment identifying quantity manifested and quantity
+                landed.
+
+<A NAME = "0620"></A><A HREF = "cuscar_c.htm#0620_X">0620</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to indicate the reason for change e.g.
+                part/short/overshipped cargo.
+
+
+<A NAME = "0630"></A><A HREF = "cuscar_c.htm#0630_X">0630</A>         Segment group 14: GID-PAC-HAN-FTX-MEA-MOA-SGP-DGS-PCI-
+                               CST-LOC-TMD-SG15-SG16
+             A group of segments specifying goods item details
+             including number and type of packages, handling
+             instructions, quantity variances, package identification,
+             goods description, monetary amounts, measurements,
+             indicators for split goods placement, indicator for
+             dangerous goods, status of the goods, documents.
+
+<A NAME = "0640"></A><A HREF = "cuscar_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdgid.htm">GID</A>, Goods item details
+                A segment identifying the line item number, as well as
+                number and type of packages.
+
+<A NAME = "0650"></A><A HREF = "cuscar_c.htm#0650_X">0650</A>            <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+                A segment identifying the level of packaging.
+
+<A NAME = "0660"></A><A HREF = "cuscar_c.htm#0660_X">0660</A>            <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+                A segment identifying handling instructions.
+
+<A NAME = "0670"></A><A HREF = "cuscar_c.htm#0670_X">0670</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to identify the description of goods.
+
+<A NAME = "0680"></A><A HREF = "cuscar_c.htm#0680_X">0680</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to identify the goods item gross/net weight.
+
+<A NAME = "0690"></A><A HREF = "cuscar_c.htm#0690_X">0690</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                Values per item.
+
+<A NAME = "0700"></A><A HREF = "cuscar_c.htm#0700_X">0700</A>            <A HREF = "../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+                A segment to indicate the placement of goods in one or
+                more containers.
+
+<A NAME = "0710"></A><A HREF = "cuscar_c.htm#0710_X">0710</A>            <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+                A segment to identify dangerous goods.
+
+<A NAME = "0720"></A><A HREF = "cuscar_c.htm#0720_X">0720</A>            <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+                A segment identifying shipping marks.
+
+<A NAME = "0730"></A><A HREF = "cuscar_c.htm#0730_X">0730</A>            <A HREF = "../trsd/trsdcst.htm">CST</A>, Customs status of goods
+                A segment to identify Harmonized System codes related
+                to each goods item.
+
+<A NAME = "0740"></A><A HREF = "cuscar_c.htm#0740_X">0740</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate the location onboard the
+                conveyance where the goods and/or ship's stores is
+                stored.
+
+<A NAME = "0750"></A><A HREF = "cuscar_c.htm#0750_X">0750</A>            <A HREF = "../trsd/trsdtmd.htm">TMD</A>, Transport movement details
+                A segment used to describe specific transport movement
+                details for goods related to the transportation
+                information.
+
+
+<A NAME = "0760"></A><A HREF = "cuscar_c.htm#0760_X">0760</A>            Segment group 15: GEI-DTM-DOC-PAC-MEA
+                A group of segments specifying general indicators,
+                associated date/time/details, documentary requirements
+                and the weight and number of packages transported to
+                another place in the port.
+
+<A NAME = "0770"></A><A HREF = "cuscar_c.htm#0770_X">0770</A>               <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                   A segment to indicate other government requirements
+                   (e.g. government quarantine indicator) to be met
+                   prior to onward movement and status of the goods.
+
+<A NAME = "0780"></A><A HREF = "cuscar_c.htm#0780_X">0780</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to specify a date/time related to the
+                   whole group.
+
+<A NAME = "0790"></A><A HREF = "cuscar_c.htm#0790_X">0790</A>               <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                   A segment to indicate other government agency
+                   documentary requirements which must be met prior to
+                   onward movement.
+
+<A NAME = "0800"></A><A HREF = "cuscar_c.htm#0800_X">0800</A>               <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+                   A segment to indicate the number of packages
+                   transported to another place within the port.
+
+<A NAME = "0810"></A><A HREF = "cuscar_c.htm#0810_X">0810</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to indicate the gross weight of the
+                   packages transported to another place within the
+                   port.
+
+
+<A NAME = "0820"></A><A HREF = "cuscar_c.htm#0820_X">0820</A>            Segment group 16: QTY-FTX
+                A group of segments to specify, at goods item level,
+                the quantity manifested, quantity landed and reason
+                for change.
+
+<A NAME = "0830"></A><A HREF = "cuscar_c.htm#0830_X">0830</A>               <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment identifying quantity manifested and
+                   quantity landed.
+
+<A NAME = "0840"></A><A HREF = "cuscar_c.htm#0840_X">0840</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to indicate the reason for change e.g.
+                   part/short/overshipped cargo.
+
+
+<A NAME = "0850"></A><A HREF = "cuscar_c.htm#0850_X">0850</A>   Segment group 17: AUT-DTM-RFF
+       A group of segments to specify the authentication of the
+       message.
+
+<A NAME = "0860"></A><A HREF = "cuscar_c.htm#0860_X">0860</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment to specify the results of the application of an
+          authentication procedure, including the authenticity of
+          sender to ensure integrity of data.
+
+<A NAME = "0870"></A><A HREF = "cuscar_c.htm#0870_X">0870</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify the date/time/period when a message is
+          authenticated.
+
+<A NAME = "0880"></A><A HREF = "cuscar_c.htm#0880_X">0880</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to indicate any references to the authentication
+          process.
+
+<A NAME = "0890"></A><A HREF = "cuscar_c.htm#0890_X">0890</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcni.htm">CNI</A> Consignment information
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcpi.htm">CPI</A> Charge payment instructions
+          <A HREF = "../trsd/trsdcst.htm">CST</A> Customs status of goods
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number
+          <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtmd.htm">TMD</A> Transport movement details
+          <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF = "../trsd/trsdtsr.htm">TSR</A> Transport service requirements
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "cuscar_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "cuscar_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "cuscar_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "cuscar_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9     
+<A NAME = "0050_X"></A><A HREF = "cuscar_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9     
+
+<A NAME = "0060_X"></A><A HREF = "cuscar_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0070_X"></A><A HREF = "cuscar_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0080_X"></A><A HREF = "cuscar_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0090_X"></A><A HREF = "cuscar_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0100_X"></A><A HREF = "cuscar_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0110_X"></A><A HREF = "cuscar_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+                                                                     |
+<A NAME = "0120_X"></A><A HREF = "cuscar_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0130_X"></A><A HREF = "cuscar_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0140_X"></A><A HREF = "cuscar_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+<A NAME = "0150_X"></A><A HREF = "cuscar_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+
+<A NAME = "0160_X"></A><A HREF = "cuscar_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   9-----------+
+<A NAME = "0170_X"></A><A HREF = "cuscar_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0180_X"></A><A HREF = "cuscar_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99          |
+<A NAME = "0190_X"></A><A HREF = "cuscar_c.htm#0190">0190</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99----------+
+<A NAME = "0200_X"></A><A HREF = "cuscar_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9     
+
+<A NAME = "0210_X"></A><A HREF = "cuscar_c.htm#0210">0210</A>       ----- Segment group 5  ------------------ C   9999--------+
+<A NAME = "0220_X"></A><A HREF = "cuscar_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0230_X"></A><A HREF = "cuscar_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9           |
+<A NAME = "0240_X"></A><A HREF = "cuscar_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0250_X"></A><A HREF = "cuscar_c.htm#0250">0250</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME = "0260_X"></A><A HREF = "cuscar_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number                               C   9           |
+<A NAME = "0270_X"></A><A HREF = "cuscar_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9           |
+<A NAME = "0280_X"></A><A HREF = "cuscar_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9           |
+<A NAME = "0290_X"></A><A HREF = "cuscar_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1           |
+                                                                     |
+<A NAME = "0300_X"></A><A HREF = "cuscar_c.htm#0300">0300</A>       ----- Segment group 6  ------------------ C   9----------+|
+<A NAME = "0310_X"></A><A HREF = "cuscar_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               M   1          ||
+<A NAME = "0320_X"></A><A HREF = "cuscar_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------++
+<A NAME = "0330_X"></A><A HREF = "cuscar_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+
+<A NAME = "0340_X"></A><A HREF = "cuscar_c.htm#0340">0340</A>       ----- Segment group 7  ------------------ C   9999--------+
+<A NAME = "0350_X"></A><A HREF = "cuscar_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdcni.htm">CNI</A> Consignment information                   M   1           |
+<A NAME = "0360_X"></A><A HREF = "cuscar_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9           |
+                                                                     |
+<A NAME = "0370_X"></A><A HREF = "cuscar_c.htm#0370">0370</A>       ----- Segment group 8  ------------------ C   9999-------+|
+<A NAME = "0380_X"></A><A HREF = "cuscar_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0390_X"></A><A HREF = "cuscar_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9          ||
+<A NAME = "0400_X"></A><A HREF = "cuscar_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9          ||
+<A NAME = "0410_X"></A><A HREF = "cuscar_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99         ||
+<A NAME = "0420_X"></A><A HREF = "cuscar_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9          ||
+<A NAME = "0430_X"></A><A HREF = "cuscar_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   9          ||
+<A NAME = "0440_X"></A><A HREF = "cuscar_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdcpi.htm">CPI</A> Charge payment instructions               C   9          ||
+                                                                    ||
+<A NAME = "0450_X"></A><A HREF = "cuscar_c.htm#0450">0450</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0460_X"></A><A HREF = "cuscar_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1         |||
+<A NAME = "0470_X"></A><A HREF = "cuscar_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME = "0480_X"></A><A HREF = "cuscar_c.htm#0480">0480</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0490_X"></A><A HREF = "cuscar_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9         |||
+                                                                   |||
+<A NAME = "0500_X"></A><A HREF = "cuscar_c.htm#0500">0500</A>       ----- Segment group 10 ------------------ C   9--------+|||
+<A NAME = "0510_X"></A><A HREF = "cuscar_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0520_X"></A><A HREF = "cuscar_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdtsr.htm">TSR</A> Transport service requirements            C   9--------++||
+                                                                    ||
+<A NAME = "0530_X"></A><A HREF = "cuscar_c.htm#0530">0530</A>       ----- Segment group 11 ------------------ C   99--------+||
+<A NAME = "0540_X"></A><A HREF = "cuscar_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME = "0550_X"></A><A HREF = "cuscar_c.htm#0550">0550</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0560_X"></A><A HREF = "cuscar_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+                                                                   |||
+<A NAME = "0570_X"></A><A HREF = "cuscar_c.htm#0570">0570</A>       ----- Segment group 12 ------------------ C   9--------+|||
+<A NAME = "0580_X"></A><A HREF = "cuscar_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME = "0590_X"></A><A HREF = "cuscar_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9--------++||
+                                                                    ||
+<A NAME = "0600_X"></A><A HREF = "cuscar_c.htm#0600">0600</A>       ----- Segment group 13 ------------------ C   9---------+||
+<A NAME = "0610_X"></A><A HREF = "cuscar_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "0620_X"></A><A HREF = "cuscar_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9---------+||
+                                                                    ||
+<A NAME = "0630_X"></A><A HREF = "cuscar_c.htm#0630">0630</A>       ----- Segment group 14 ------------------ M   9999------+||
+<A NAME = "0640_X"></A><A HREF = "cuscar_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details                        M   1         |||
+<A NAME = "0650_X"></A><A HREF = "cuscar_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   C   9         |||
+<A NAME = "0660_X"></A><A HREF = "cuscar_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9         |||
+<A NAME = "0670_X"></A><A HREF = "cuscar_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+<A NAME = "0680_X"></A><A HREF = "cuscar_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   99        |||
+<A NAME = "0690_X"></A><A HREF = "cuscar_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME = "0700_X"></A><A HREF = "cuscar_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement                     C   9999      |||
+<A NAME = "0710_X"></A><A HREF = "cuscar_c.htm#0710">0710</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           C   99        |||
+<A NAME = "0720_X"></A><A HREF = "cuscar_c.htm#0720">0720</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   9         |||
+<A NAME = "0730_X"></A><A HREF = "cuscar_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdcst.htm">CST</A> Customs status of goods                   C   1         |||
+<A NAME = "0740_X"></A><A HREF = "cuscar_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME = "0750_X"></A><A HREF = "cuscar_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdtmd.htm">TMD</A> Transport movement details                C   9         |||
+                                                                   |||
+<A NAME = "0760_X"></A><A HREF = "cuscar_c.htm#0760">0760</A>       ----- Segment group 15 ------------------ C   9--------+|||
+<A NAME = "0770_X"></A><A HREF = "cuscar_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1        ||||
+<A NAME = "0780_X"></A><A HREF = "cuscar_c.htm#0780">0780</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "0790_X"></A><A HREF = "cuscar_c.htm#0790">0790</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9        ||||
+<A NAME = "0800_X"></A><A HREF = "cuscar_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   C   9        ||||
+<A NAME = "0810_X"></A><A HREF = "cuscar_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9--------+|||
+                                                                   |||
+<A NAME = "0820_X"></A><A HREF = "cuscar_c.htm#0820">0820</A>       ----- Segment group 16 ------------------ C   9--------+|||
+<A NAME = "0830_X"></A><A HREF = "cuscar_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1        ||||
+<A NAME = "0840_X"></A><A HREF = "cuscar_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------++++
+
+<A NAME = "0850_X"></A><A HREF = "cuscar_c.htm#0850">0850</A>       ----- Segment group 17 ------------------ C   1-----------+
+<A NAME = "0860_X"></A><A HREF = "cuscar_c.htm#0860">0860</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0870_X"></A><A HREF = "cuscar_c.htm#0870">0870</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0880_X"></A><A HREF = "cuscar_c.htm#0880">0880</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-----------+
+<A NAME = "0890_X"></A><A HREF = "cuscar_c.htm#0890">0890</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

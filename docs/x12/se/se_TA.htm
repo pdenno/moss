@@ -1,0 +1,62 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>TA </font><font size=+1>Tax Authority</font><blockquote>To identify a jurisdiction's taxing authority</blockquote>
+<table border=1>
+<tr><td width=650><font size=-1>Changes purpose of segment. </font></td><td width=10><font size=-1>B</font></td><td width=40><font size=-1><a href="../dm/045102.htm">045102</a></font></td></tr>
+</table>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/158.htm">158</a></font></td><td width=30><font size=-1><a href="../ts/245.htm">245</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/955.htm"> 955</a></td>
+<td width=300><a href="../de/955.htm">Tax Jurisdiction Code Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/956.htm"> 956</a></td>
+<td width=300><a href="../de/956.htm">Tax Jurisdiction Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/10</td></tr>
+<tr><td>03</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1721.htm">1721</a></td>
+<td width=300><a href="../de/1721.htm">Type of Taxing Authority Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1719.htm">1719</a></td>
+<td width=300><a href="../de/1719.htm">Tax Service Payment Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/546.htm"> 546</a></td>
+<td width=300><a href="../de/546.htm">Status Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P0102 - If either TA01 or TA02 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R0203 - At least one of TA02 or TA03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either TA04 or TA05 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>TA01 defines the source of the Tax Agency code.  If TA01 is not equal to "MB," "VE," or "ST," then TA03, TA04 and TA05 are required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>TA03 contains the name of the tax agency.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>TA05 contains the name of the tax agency type and defines the type of entity in TA04.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>TA07 contains the status of the taxing authority.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,94 @@
+
+COMPUTER INTERPRETABLE REQUIREMENTS SPECIFICATIONS
+
+15% of all shipments in the auto industry are delayed by errors in the information technology
+coordinating the movement of goods. These errors arise because much of the shared information is
+faxed, phoned or re-keyed when it is passed to downstream partners. The potential now exists to
+formally codify the requirements inherent in actual shipping environments. An "actual shipping
+environment" consists of the characteristics of stakeholder messaging systems and back-end IT
+systems, and the data requirements mandated by customs administrations for valuation and
+import/export control. With a formally codified actual shipping environment, formal computational
+techniques can be applied to construct "bottom-up" a goal-oriented mapping from low-level concrete
+characteristics of the goods being shipped to detailed message specifications. The techniques that
+MEL will investigate may have profound implications: They may enable the automation of systems
+engineering techniques that are today applied manually to construct the 'one-off' messaging systems
+needed to eliminate the phoning, faxing and re-keying that are part of present-day supply chain
+management.
+
+
+And the Bonus Topic:
+
+SEMANTIC FOUNDATION OF NORMATIVE CODES
+
+"Codes" comprise a very signifcant portion of the messages communicated among supply chain
+partners. These codes, defined by standards bodies such as ISO and UN/CEFACT, identify kinds of
+currency, countries, characteristics of ports, responsibility and risk in trade, and a multitude of
+other terms used in the supply chain. Yet the meaning associated with codes are rarely defined in
+computer interpretable form. Rather, English language explanations are provided in the standards
+document. If the code were rendered in computer interpretable form, automated techniques could be
+applied to ensure that what is entailed by use of the term is consistent with the requirements of
+the supply chain transaction taking place. ... [more on this later if you interested. Gotta go. Also
+I have some comments on how the explanation of XML and XML Schema could be made better.]
+
+
+(MDA, all over again)
+
+Requirements are typically written in natural language. Requirements are then used in downstream engineering processes to derive product specifications and to validate the resulting design. Formalization of the problem typically only begins in detailed engineering analysis. Because of this, there is no computationally traceable relationship between the the requirement and the design. Without traceability, system validation and verification requires a reiteration of the interpretation of requirements. Since detailed design typically derives additional, implied, requirements, there is an additional problem of knowing what must be validated. Existing methods to capture requirements such as ISO 10303-233 and SysML are inadequate toward the automatic generation of validation procedures because of the informal means of expressing the requirement, and in particular their inability to distinguish the descriptive from the optative. MEL will investigate methods to formally encode requirements that resolve these problems. The opportunities that arise when requirements are formally provided are significant: validation of resulting designs, and the development of testing procedures may be automated, as can the preparation and validation of analytical methods used in detailed design. 
+
+Descriptive from optative
+
+
+
+
+A significant portion of the information content found in messages used in communications
+among supply chain partners is based on "codes" defined in standards specifications.
+(Example codes: ISO Codes for currency and country, Incoterms trade terms, 
+UN/CEFACT codes for EDI messaging) 
+
+
+
+
+
+MEL will 
+
+the back-end IT systems 
+
+These data are easily identified: Some are inherent in the goods being shipped, their size and weight, 
+for example. Others are .
+Some are the available directly as the requirements of 
+With actual shipping environments formally codified, 
+
+The potential for formally codifying the requirements 
+
+
+because the essential data that drive the supply chain are easily identified:  Some are provided by the requirements of 
+stakeholder back-end IT systems. MEL will define a formal 
+
+
+requirements 
+and 
+
+A detailed logistics must emerge from these high-level goals and
+
+The logistics are enacted using messages that coordinate the activities of parties
+and inform their back-end systems. To date the 
+
+
+
+The high-level goals of supply chain management are easily stated, they are to
+move goods through the supply chain efficiently, and to provide the customer with 
+real-time visibility into the status of the shipment.
+
+
+- I wouldn't use 'specification' in the title because systems engineers 
+use the same term to mean 'design' -- that is, requirements lead to specifications.
+
+- Formal requirements enable formal methods of interface specification
+- Problem: Goals are easily stated (move goods efficiently through the supply chain,
+  provide the customer with real-time visibility of the shipment, 
+
+
+
+
+
+

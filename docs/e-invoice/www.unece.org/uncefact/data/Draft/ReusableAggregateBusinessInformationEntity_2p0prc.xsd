@@ -1,0 +1,2153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!-- ===== Reusable Aggregate Business Information Entity Schema Module 				===== -->
+<!-- ====================================================================== -->
+<!--
+Schema agency: UN/CEFACT
+Schema version: 2.0
+Schema date: 29 March 2007
+
+Copyright (C) UN/CEFACT (2007). All Rights Reserved.
+
+This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way, such as by removing the copyright notice or references to UN/CEFACT, except as needed for the purpose of developing UN/CEFACT	specifications, in which case the procedures for copyrights defined in the UN/CEFACT Intellectual Property Rights document must be followed, or as required to translate it into languages other than English.
+
+The limited permissions granted above are perpetual and will not be revoked by UN/CEFACT or its successors or assigns.
+
+This document and the information contained herein is provided on an "AS IS" basis and UN/CEFACT DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR 	FITNESS FOR A PARTICULAR PURPOSE.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ram="urn:un:unece:uncefact:data:draft:ReusableAggregateBusinessInformationEntity:2" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" xmlns:qdt="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" xmlns:ccts="urn:un:unece:uncefact:data:standard:CoreComponentsTechnicalSpecification:2" targetNamespace="urn:un:unece:uncefact:data:draft:ReusableAggregateBusinessInformationEntity:2" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.0">
+	<!-- ======================================================================= -->
+	<!-- ===== Imports 													               ==== -->
+	<!-- ======================================================================= -->
+	<!-- ======================================================================= -->
+	<!-- ===== Import of Unqualified DataType Schema Module 	              ===== -->
+	<!-- ======================================================================= -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" schemaLocation="http://www.unece.org/uncefact/data/standard/UnqualifiedDataType_3p0.xsd"/>
+	<!-- ======================================================================= -->
+	<!-- ===== Import of Qualified DataType Schema Module 	              ===== -->
+	<!-- ======================================================================= -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" schemaLocation="http://www.unece.org/uncefact/data/draft/QualifiedDataType_1p0.xsd"/>
+	<!-- ======================================================================= -->
+	<!-- ===== Element Declarations 											        ===== -->
+	<!-- ======================================================================= -->
+	<xsd:element name="AccountServicingFinancialInstitution" type="ram:AccountServicingFinancialInstitutionType"/>
+	<xsd:element name="AdvancePayment" type="ram:AdvancePaymentType"/>
+	<xsd:element name="AllowanceChargeCurrencyExchange" type="ram:AllowanceChargeCurrencyExchangeType"/>
+	<xsd:element name="AlternativePaymentCurrencyExchange" type="ram:AlternativePaymentCurrencyExchangeType"/>
+	<xsd:element name="ApplicationExaminationResult" type="ram:ApplicationExaminationResultType"/>
+	<xsd:element name="ApplicationOrganization" type="ram:ApplicationOrganizationType"/>
+	<xsd:element name="AppliedAllowanceCharge" type="ram:AppliedAllowanceChargeType"/>
+	<xsd:element name="AppliedTax" type="ram:AppliedTaxType"/>
+	<xsd:element name="AssetExpenseAccountingAccount" type="ram:AssetExpenseAccountingAccountType"/>
+	<xsd:element name="BasicWorkItem" type="ram:BasicWorkItemType"/>
+	<xsd:element name="BathingFacility" type="ram:BathingFacilityType"/>
+	<xsd:element name="BidBondGuarantee" type="ram:BidBondGuaranteeType"/>
+	<xsd:element name="BidPrice" type="ram:BidPriceType"/>
+	<xsd:element name="BilledDelivery" type="ram:BilledDeliveryType"/>
+	<xsd:element name="BillingAdjustment" type="ram:BillingAdjustmentType"/>
+	<xsd:element name="BillingCurrencyExchange" type="ram:BillingCurrencyExchangeType"/>
+	<xsd:element name="BillingDocument" type="ram:BillingDocumentType"/>
+	<xsd:element name="BillingLineMonetarySummation" type="ram:BillingLineMonetarySummationType"/>
+	<xsd:element name="BillingMonetarySummation" type="ram:BillingMonetarySummationType"/>
+	<xsd:element name="BillingPayment" type="ram:BillingPaymentType"/>
+	<xsd:element name="BillingPeriod" type="ram:BillingPeriodType"/>
+	<xsd:element name="BusinessLicenceRegistration" type="ram:BusinessLicenceRegistrationType"/>
+	<xsd:element name="BusinessSupportRoomFacility" type="ram:BusinessSupportRoomFacilityType"/>
+	<xsd:element name="BuyerParty" type="ram:BuyerPartyType"/>
+	<xsd:element name="CalculatedPrice" type="ram:CalculatedPriceType"/>
+	<xsd:element name="CalculatedTax" type="ram:CalculatedTaxType"/>
+	<xsd:element name="CategorySubtotalTax" type="ram:CategorySubtotalTaxType"/>
+	<xsd:element name="CommodityOriginCountry" type="ram:CommodityOriginCountryType"/>
+	<xsd:element name="ConsigneeParty" type="ram:ConsigneePartyType"/>
+	<xsd:element name="ConsignorParty" type="ram:ConsignorPartyType"/>
+	<xsd:element name="CustomerAccountantParty" type="ram:CustomerAccountantPartyType"/>
+	<xsd:element name="CustomerParty" type="ram:CustomerPartyType"/>
+	<xsd:element name="DelegateeOrganization" type="ram:DelegateeOrganizationType"/>
+	<xsd:element name="EndUserParty" type="ram:EndUserPartyType"/>
+	<xsd:element name="ExaminationResultNotificationDocument" type="ram:ExaminationResultNotificationDocumentType"/>
+	<xsd:element name="GroupedWorkItem" type="ram:GroupedWorkItemType"/>
+	<xsd:element name="GuaranteeCreditorOrganization" type="ram:GuaranteeCreditorOrganizationType"/>
+	<xsd:element name="GuaranteeOrganization" type="ram:GuaranteeOrganizationType"/>
+	<xsd:element name="GuaranteeRequestingOrganization" type="ram:GuaranteeRequestingOrganizationType"/>
+	<xsd:element name="GuestRoomFacility" type="ram:GuestRoomFacilityType"/>
+	<xsd:element name="HotSpringsSource" type="ram:HotSpringsSourceType"/>
+	<xsd:element name="IndividualTendererResult" type="ram:IndividualTendererResultType"/>
+	<xsd:element name="InvoiceeParty" type="ram:InvoiceePartyType"/>
+	<xsd:element name="InvoiceeTaxAccountingAccount" type="ram:InvoiceeTaxAccountingAccountType"/>
+	<xsd:element name="InvoiceIssuerParty" type="ram:InvoiceIssuerPartyType"/>
+	<xsd:element name="InvoiceIssuerTaxAccountingAccount" type="ram:InvoiceIssuerTaxAccountingAccountType"/>
+	<xsd:element name="InvoiceTradeLineItem" type="ram:InvoiceTradeLineItemType"/>
+	<xsd:element name="LocalOrganization" type="ram:LocalOrganizationType"/>
+	<xsd:element name="LodgingHouseBuilding" type="ram:LodgingHouseBuildingType"/>
+	<xsd:element name="LodgingHouseContact" type="ram:LodgingHouseContactType"/>
+	<xsd:element name="LodgingHouseContract" type="ram:LodgingHouseContractType"/>
+	<xsd:element name="LodgingHouseFeature" type="ram:LodgingHouseFeatureType"/>
+	<xsd:element name="LodgingHouseLocation" type="ram:LodgingHouseLocationType"/>
+	<xsd:element name="LodgingHouseOrganization" type="ram:LodgingHouseOrganizationType"/>
+	<xsd:element name="LodgingHouseParty" type="ram:LodgingHousePartyType"/>
+	<xsd:element name="LodgingHousePicture" type="ram:LodgingHousePictureType"/>
+	<xsd:element name="LodgingHouseRoute" type="ram:LodgingHouseRouteType"/>
+	<xsd:element name="LodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType"/>
+	<xsd:element name="ManufacturerParty" type="ram:ManufacturerPartyType"/>
+	<xsd:element name="MeetingRoomFacility" type="ram:MeetingRoomFacilityType"/>
+	<xsd:element name="ParkingFacility" type="ram:ParkingFacilityType"/>
+	<xsd:element name="PayableAccountingAccount" type="ram:PayableAccountingAccountType"/>
+	<xsd:element name="PayeeFinancialAccount" type="ram:PayeeFinancialAccountType"/>
+	<xsd:element name="PayeeParty" type="ram:PayeePartyType"/>
+	<xsd:element name="PaymentCurrencyExchange" type="ram:PaymentCurrencyExchangeType"/>
+	<xsd:element name="PostBoxAddress" type="ram:PostBoxAddressType"/>
+	<xsd:element name="PrequalificationApplicationDocument" type="ram:PrequalificationApplicationDocumentType"/>
+	<xsd:element name="ProcurementRequiringOrganization" type="ram:ProcurementRequiringOrganizationType"/>
+	<xsd:element name="ProcuringOrganization" type="ram:ProcuringOrganizationType"/>
+	<xsd:element name="ProcuringProject" type="ram:ProcuringProjectType"/>
+	<xsd:element name="ProductIdentity" type="ram:ProductIdentityType"/>
+	<xsd:element name="ProductionSoftware" type="ram:ProductionSoftwareType"/>
+	<xsd:element name="ProductUnitIdentity" type="ram:ProductUnitIdentityType"/>
+	<xsd:element name="ProjectActualizationLocation" type="ram:ProjectActualizationLocationType"/>
+	<xsd:element name="ProjectSoftware" type="ram:ProjectSoftwareType"/>
+	<xsd:element name="QualificationApplicationDocument" type="ram:QualificationApplicationDocumentType"/>
+	<xsd:element name="QualificationResultNoticeDocument" type="ram:QualificationResultNoticeDocumentType"/>
+	<xsd:element name="QualifiedStaff" type="ram:QualifiedStaffType"/>
+	<xsd:element name="ReceiptDocument" type="ram:ReceiptDocumentType"/>
+	<xsd:element name="ReceivableAccountingAccount" type="ram:ReceivableAccountingAccountType"/>
+	<xsd:element name="RecreationFacility" type="ram:RecreationFacilityType"/>
+	<xsd:element name="ReferencedDocument" type="ram:ReferencedDocumentType"/>
+	<xsd:element name="ReferenceDocument" type="ram:ReferenceDocumentType"/>
+	<xsd:element name="RegistrationAgencyContact" type="ram:RegistrationAgencyContactType"/>
+	<xsd:element name="RegistrationApplicationDocument" type="ram:RegistrationApplicationDocumentType"/>
+	<xsd:element name="ReservationRequirement" type="ram:ReservationRequirementType"/>
+	<xsd:element name="RestaurantFacility" type="ram:RestaurantFacilityType"/>
+	<xsd:element name="SalesAccountingAccount" type="ram:SalesAccountingAccountType"/>
+	<xsd:element name="SellerParty" type="ram:SellerPartyType"/>
+	<xsd:element name="SightseeingFacility" type="ram:SightseeingFacilityType"/>
+	<xsd:element name="SpecificationQuery" type="ram:SpecificationQueryType"/>
+	<xsd:element name="SpecificationResponse" type="ram:SpecificationResponseType"/>
+	<xsd:element name="SpecifiedCommunication" type="ram:SpecifiedCommunicationType"/>
+	<xsd:element name="SpecifiedPeriod" type="ram:SpecifiedPeriodType"/>
+	<xsd:element name="SpecifiedPreference" type="ram:SpecifiedPreferenceType"/>
+	<xsd:element name="SpecifiedServiceOption" type="ram:SpecifiedServiceOptionType"/>
+	<xsd:element name="StructuredAddress" type="ram:StructuredAddressType"/>
+	<xsd:element name="SubordinateBusinessType" type="ram:SubordinateBusinessTypeType"/>
+	<xsd:element name="SupplementalService" type="ram:SupplementalServiceType"/>
+	<xsd:element name="SupplierAccountantParty" type="ram:SupplierAccountantPartyType"/>
+	<xsd:element name="SupplierFactory" type="ram:SupplierFactoryType"/>
+	<xsd:element name="SupplierParty" type="ram:SupplierPartyType"/>
+	<xsd:element name="TaxCurrencyExchange" type="ram:TaxCurrencyExchangeType"/>
+	<xsd:element name="TaxRepresentativeParty" type="ram:TaxRepresentativePartyType"/>
+	<xsd:element name="TenderBillOfQuantities" type="ram:TenderBillOfQuantitiesType"/>
+	<xsd:element name="TenderDocument" type="ram:TenderDocumentType"/>
+	<xsd:element name="TendererOrganization" type="ram:TendererOrganizationType"/>
+	<xsd:element name="TendererParty" type="ram:TendererPartyType"/>
+	<xsd:element name="TenderGuaranteeDocument" type="ram:TenderGuaranteeDocumentType"/>
+	<xsd:element name="TenderInformationDocument" type="ram:TenderInformationDocumentType"/>
+	<xsd:element name="TenderInformationRequestDocument" type="ram:TenderInformationRequestDocumentType"/>
+	<xsd:element name="TenderingAddress" type="ram:TenderingAddressType"/>
+	<xsd:element name="TenderingAssignment" type="ram:TenderingAssignmentType"/>
+	<xsd:element name="TenderingBusinessProfile" type="ram:TenderingBusinessProfileType"/>
+	<xsd:element name="TenderingBusinessType" type="ram:TenderingBusinessTypeType"/>
+	<xsd:element name="TenderingCommunication" type="ram:TenderingCommunicationType"/>
+	<xsd:element name="TenderingCompletedWork" type="ram:TenderingCompletedWorkType"/>
+	<xsd:element name="TenderingContact" type="ram:TenderingContactType"/>
+	<xsd:element name="TenderingContractAwardNotice" type="ram:TenderingContractAwardNoticeType"/>
+	<xsd:element name="TenderingDeliverable" type="ram:TenderingDeliverableType"/>
+	<xsd:element name="TenderingLocation" type="ram:TenderingLocationType"/>
+	<xsd:element name="TenderingPeriod" type="ram:TenderingPeriodType"/>
+	<xsd:element name="TenderingTechnicalCapability" type="ram:TenderingTechnicalCapabilityType"/>
+	<xsd:element name="TenderingTenderResult" type="ram:TenderingTenderResultType"/>
+	<xsd:element name="TenderingWorkCapability" type="ram:TenderingWorkCapabilityType"/>
+	<xsd:element name="TenderInvitationDocument" type="ram:TenderInvitationDocumentType"/>
+	<xsd:element name="TenderLetterInvitationDocument" type="ram:TenderLetterInvitationDocumentType"/>
+	<xsd:element name="TenderResultNoticeDocument" type="ram:TenderResultNoticeDocumentType"/>
+	<xsd:element name="TenderTenderingProcess" type="ram:TenderTenderingProcessType"/>
+	<xsd:element name="TradeAllowanceCharge" type="ram:TradeAllowanceChargeType"/>
+	<xsd:element name="TradeContact" type="ram:TradeContactType"/>
+	<xsd:element name="TradeContract" type="ram:TradeContractType"/>
+	<xsd:element name="TradeDeliveryTerms" type="ram:TradeDeliveryTermsType"/>
+	<xsd:element name="TradeLocation" type="ram:TradeLocationType"/>
+	<xsd:element name="TradeNote" type="ram:TradeNoteType"/>
+	<xsd:element name="TradePaymentMeans" type="ram:TradePaymentMeansType"/>
+	<xsd:element name="TradePaymentTerms" type="ram:TradePaymentTermsType"/>
+	<xsd:element name="TradePrice" type="ram:TradePriceType"/>
+	<xsd:element name="TradeTransportMeans" type="ram:TradeTransportMeansType"/>
+	<xsd:element name="TradeTransportMode" type="ram:TradeTransportModeType"/>
+	<xsd:element name="TransactionPeriod" type="ram:TransactionPeriodType"/>
+	<xsd:element name="UniversalCommunication" type="ram:UniversalCommunicationType"/>
+	<xsd:element name="UnstructuredAddress" type="ram:UnstructuredAddressType"/>
+	<xsd:element name="WorkItemComplexDescription" type="ram:WorkItemComplexDescriptionType"/>
+	<xsd:element name="WorkItemDimension" type="ram:WorkItemDimensionType"/>
+	<xsd:element name="WorkItemQuantityAnalysis" type="ram:WorkItemQuantityAnalysisType"/>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definitions  ===== -->
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AccountServicingFinancialInstitutionType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AccountServicingFinancialInstitutionType">
+		<xsd:sequence>
+			<xsd:element name="AlternativeID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="BICID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="BranchName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AdvancePaymentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AdvancePaymentType">
+		<xsd:sequence>
+			<xsd:element name="PaidAmount" type="udt:AmountType"/>
+			<xsd:element name="ReceivedDateTime" type="qdt:DateMandatoryDateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AllowanceChargeCurrencyExchangeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AllowanceChargeCurrencyExchangeType">
+		<xsd:sequence>
+			<xsd:element name="SourceCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="SourceUnitBasisNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TargetCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="TargetUnitBaseNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="MarketID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ConversionRate" type="udt:RateType"/>
+			<xsd:element name="ConversionRateDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ApplicableTradeContract" type="ram:TradeContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AlternativePaymentCurrencyExchangeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AlternativePaymentCurrencyExchangeType">
+		<xsd:sequence>
+			<xsd:element name="SourceCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="SourceUnitBasisNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TargetCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="TargetUnitBaseNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="MarketID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ConversionRate" type="udt:RateType"/>
+			<xsd:element name="ConversionRateDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ApplicableTradeContract" type="ram:TradeContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ApplicationExaminationResultType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ApplicationExaminationResultType">
+		<xsd:sequence>
+			<xsd:element name="BusinessAdministrationCapabilityEvaluationPointNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TechnicalCapabilityEvaluationPointNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TotalCapabilityEvaluationPointNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="DisqualificationReason" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="StatusCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="BusinessTypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ApprovalIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="Condition" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ApplicationOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ApplicationOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="BusinessTypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="InternationalName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ContactRequiredIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="AuthorizedBusinessLicenceRegistration" type="ram:BusinessLicenceRegistrationType" minOccurs="0"/>
+			<xsd:element name="DesignatedTenderingContact" type="ram:TenderingContactType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SubordinateLocalOrganization" type="ram:LocalOrganizationType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AppliedAllowanceChargeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AppliedAllowanceChargeType">
+		<xsd:sequence>
+			<xsd:element name="ActualAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ReasonCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="CalculationPercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="BasisAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ChargeIndicator" type="udt:IndicatorType"/>
+			<xsd:element name="CategoryAppliedTax" type="ram:AppliedTaxType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AppliedTaxType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AppliedTaxType">
+		<xsd:sequence>
+			<xsd:element name="CalculatedAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="CalculatedRate" type="udt:RateType" minOccurs="0"/>
+			<xsd:element name="BasisAmount" type="udt:AmountType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: AssetExpenseAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="AssetExpenseAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BasicWorkItemType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BasicWorkItemType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="ReferenceID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="PrimaryClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AlternativeClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Comment" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="TotalQuantityClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="IndexValue" type="udt:ValueType" minOccurs="0"/>
+			<xsd:element name="StatusCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ReferenceFileBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualWorkItemComplexDescription" type="ram:WorkItemComplexDescriptionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalQuantityWorkItemQuantityAnalysis" type="ram:WorkItemQuantityAnalysisType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="UnitCalculatedPrice" type="ram:CalculatedPriceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalCalculatedPrice" type="ram:CalculatedPriceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SubordinateBasicWorkItem" type="ram:BasicWorkItemType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BathingFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BathingFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="MarketingPhrase" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SituatedAtHotSpringsSource" type="ram:HotSpringsSourceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BidBondGuaranteeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BidBondGuaranteeType">
+		<xsd:sequence>
+			<xsd:element name="Description" type="udt:TextType"/>
+			<xsd:element name="LiabilityAmount" type="udt:AmountType"/>
+			<xsd:element name="AmountRate" type="udt:RateType"/>
+			<xsd:element name="CreditChargeGuaranteeCreditorOrganization" type="ram:GuaranteeCreditorOrganizationType"/>
+			<xsd:element name="EffectiveTenderingPeriod" type="ram:TenderingPeriodType"/>
+			<xsd:element name="SubscriberGuaranteeRequestingOrganization" type="ram:GuaranteeRequestingOrganizationType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BidPriceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BidPriceType">
+		<xsd:sequence>
+			<xsd:element name="ChargeAmount" type="udt:AmountType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BilledDeliveryType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BilledDeliveryType">
+		<xsd:sequence>
+			<xsd:element name="DeliveredDateTime" type="qdt:DateMandatoryDateTimeType" minOccurs="0"/>
+			<xsd:element name="DespatchedDateTime" type="qdt:DateMandatoryDateTimeType" minOccurs="0"/>
+			<xsd:element name="TaxPointDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="DespatchedQuantity" type="udt:QuantityType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="BilledQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="GrossWeightMeasure" type="udt:MeasureType" minOccurs="0"/>
+			<xsd:element name="NetWeightMeasure" type="udt:MeasureType" minOccurs="0"/>
+			<xsd:element name="TheoreticalWeightMeasure" type="udt:MeasureType" minOccurs="0"/>
+			<xsd:element name="ProductUnitQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="PackageUnitQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="ShippingMarks" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingAdjustmentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingAdjustmentType">
+		<xsd:sequence>
+			<xsd:element name="ReasonCode" type="qdt:AdjustmentReasonCodeType" minOccurs="0"/>
+			<xsd:element name="Reason" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ActualAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ReferenceReferencedDocument" type="ram:ReferencedDocumentType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingCurrencyExchangeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingCurrencyExchangeType">
+		<xsd:sequence>
+			<xsd:element name="SourceCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="SourceUnitBasisNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TargetCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="TargetUnitBaseNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="MarketID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ConversionRate" type="udt:RateType"/>
+			<xsd:element name="ConversionRateDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ApplicableTradeContract" type="ram:TradeContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingDocumentType">
+		<xsd:sequence>
+			<xsd:element name="IssuerAssignedID" type="udt:IDType"/>
+			<xsd:element name="IssueDateTime" type="qdt:DateMandatoryDateTimeType"/>
+			<xsd:element name="TypeCode" type="qdt:BillingDocumentCodeType" minOccurs="0"/>
+			<xsd:element name="CopyIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="LanguageID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="BillingCurrencyCode" type="qdt:CurrencyCodeType" minOccurs="0"/>
+			<xsd:element name="PriceCurrencyCode" type="qdt:CurrencyCodeType" minOccurs="0"/>
+			<xsd:element name="PaymentCurrencyCode" type="qdt:CurrencyCodeType" minOccurs="0"/>
+			<xsd:element name="AlternativePaymentCurrencyCode" type="qdt:CurrencyCodeType" minOccurs="0"/>
+			<xsd:element name="LineCountNumeric" type="udt:NumericType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingLineMonetarySummationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingLineMonetarySummationType">
+		<xsd:sequence>
+			<xsd:element name="LineTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ChargeTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="AllowanceTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TaxBasisTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TaxTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="RoundingAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="GrandTotalAmount" type="udt:AmountType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingMonetarySummationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingMonetarySummationType">
+		<xsd:sequence>
+			<xsd:element name="LineTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ChargeTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="AllowanceTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TaxBasisTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TaxTotalAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="RoundingAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="GrandTotalAmount" type="udt:AmountType"/>
+			<xsd:element name="TransportTaxBasisInformationAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TransportTaxInformationAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TransportCostInformationAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="InsuranceCostInformationAmount" type="udt:AmountType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingPaymentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingPaymentType">
+		<xsd:sequence>
+			<xsd:element name="PaidAmount" type="udt:AmountType"/>
+			<xsd:element name="DueDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="DiscountPercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="PenaltyPercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="IdentifiedTradePaymentTerms" type="ram:TradePaymentTermsType" minOccurs="0"/>
+			<xsd:element name="IdentifiedTradePaymentMeans" type="ram:TradePaymentMeansType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BillingPeriodType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BillingPeriodType">
+		<xsd:sequence>
+			<xsd:element name="StartDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EndDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BusinessLicenceRegistrationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BusinessLicenceRegistrationType">
+		<xsd:sequence>
+			<xsd:element name="TypeCode" type="udt:CodeType"/>
+			<xsd:element name="RecordedDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LicenceID" type="udt:IDType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BusinessSupportRoomFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BusinessSupportRoomFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: BuyerPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="BuyerPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CalculatedPriceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CalculatedPriceType">
+		<xsd:sequence>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ChargeAmount" type="udt:AmountType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="RelatedAppliedAllowanceCharge" type="ram:AppliedAllowanceChargeType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CalculatedTaxType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CalculatedTaxType">
+		<xsd:sequence>
+			<xsd:element name="CalculationSequenceNumeric" type="udt:NumericType"/>
+			<xsd:element name="CategoryCode" type="qdt:TaxCategoryCodeType" minOccurs="0"/>
+			<xsd:element name="CurrencyCode" type="qdt:CurrencyCodeType" minOccurs="0"/>
+			<xsd:element name="CustomsDutyIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="qdt:TaxTypeCodeType" minOccurs="0"/>
+			<xsd:element name="CalculatedRate" type="udt:RateType" minOccurs="0"/>
+			<xsd:element name="AllowanceRateCalculatedRate" type="udt:RateType" minOccurs="0"/>
+			<xsd:element name="ExemptionReason" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ExemptionReasonCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Jurisdiction" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="BasisAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="TaxBasisAllowanceRate" type="udt:RateType" minOccurs="0"/>
+			<xsd:element name="CalculatedAmount" type="udt:AmountType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CategorySubtotalTaxType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CategorySubtotalTaxType">
+		<xsd:sequence>
+			<xsd:element name="CustomsDutyIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="CategoryCode" type="qdt:TaxCategoryCodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="qdt:TaxTypeCodeType" minOccurs="0"/>
+			<xsd:element name="CalculatedRate" type="udt:RateType" minOccurs="0"/>
+			<xsd:element name="BasisAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="CalculatedAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ExemptionReason" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ExemptionReasonCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="SpecifiedInvoiceIssuerTaxAccountingAccount" type="ram:InvoiceIssuerTaxAccountingAccountType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SpecifiedInvoiceeTaxAccountingAccount" type="ram:InvoiceeTaxAccountingAccountType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CommodityOriginCountryType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CommodityOriginCountryType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="qdt:CountryIDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ConsigneePartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ConsigneePartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ConsignorPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ConsignorPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CustomerAccountantPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CustomerAccountantPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: CustomerPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="CustomerPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: DelegateeOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="DelegateeOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DesignatedTenderingContact" type="ram:TenderingContactType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: EndUserPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="EndUserPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ExaminationResultNotificationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ExaminationResultNotificationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="IssueDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EffectiveTenderingPeriod" type="ram:TenderingPeriodType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: GroupedWorkItemType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="GroupedWorkItemType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="PrimaryClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AlternativeClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="IndexValue" type="udt:ValueType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Comment" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ReferenceFileBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="SubordinateGroupedWorkItem" type="ram:GroupedWorkItemType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SubordinateBasicWorkItem" type="ram:BasicWorkItemType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalCalculatedPrice" type="ram:CalculatedPriceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: GuaranteeCreditorOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="GuaranteeCreditorOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: GuaranteeOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="GuaranteeOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SubordinateLocalOrganization" type="ram:LocalOrganizationType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: GuaranteeRequestingOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="GuaranteeRequestingOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: GuestRoomFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="GuestRoomFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: HotSpringsSourceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="HotSpringsSourceType">
+		<xsd:sequence>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="MarketingPhrase" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="WaterCharacteristic" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="HealthBenefit" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="BathingProhibitionCaution" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DrinkingProhibitionCaution" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: IndividualTendererResultType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="IndividualTendererResultType">
+		<xsd:sequence>
+			<xsd:element name="QuotedPriceAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ItemQuotedQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="ResultCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TendererID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="TendererName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="AppliedTenderingDeliverable" type="ram:TenderingDeliverableType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: InvoiceePartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="InvoiceePartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: InvoiceeTaxAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="InvoiceeTaxAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: InvoiceIssuerPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="InvoiceIssuerPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: InvoiceIssuerTaxAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="InvoiceIssuerTaxAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: InvoiceTradeLineItemType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="InvoiceTradeLineItemType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="ShipmentConsignorParty" type="ram:ConsignorPartyType" minOccurs="0"/>
+			<xsd:element name="ShipmentConsigneeParty" type="ram:ConsigneePartyType" minOccurs="0"/>
+			<xsd:element name="ProductEndUserParty" type="ram:EndUserPartyType" minOccurs="0"/>
+			<xsd:element name="ProductionCommodityOriginCountry" type="ram:CommodityOriginCountryType" minOccurs="0"/>
+			<xsd:element name="ShipmentTradeTransportMode" type="ram:TradeTransportModeType" minOccurs="0"/>
+			<xsd:element name="ShipmentTradeTransportMeans" type="ram:TradeTransportMeansType" minOccurs="0"/>
+			<xsd:element name="SpecifiedBilledDelivery" type="ram:BilledDeliveryType" minOccurs="0"/>
+			<xsd:element name="SuppliedProductIdentity" type="ram:ProductIdentityType" minOccurs="0"/>
+			<xsd:element name="SuppliedProductUnitIdentity" type="ram:ProductUnitIdentityType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ExtendedTradePrice" type="ram:TradePriceType" minOccurs="0"/>
+			<xsd:element name="ActualBillingMonetarySummation" type="ram:BillingMonetarySummationType" minOccurs="0"/>
+			<xsd:element name="TotalCalculatedTax" type="ram:CalculatedTaxType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AccountAssetExpenseAccountingAccount" type="ram:AssetExpenseAccountingAccountType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AccountSalesAccountingAccount" type="ram:SalesAccountingAccountType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ReferenceReferencedDocument" type="ram:ReferencedDocumentType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AdditionalInformationTradeNote" type="ram:TradeNoteType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LocalOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LocalOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="DistrictID" type="udt:IDType"/>
+			<xsd:element name="AuthorizedBusinessLicenceRegistration" type="ram:BusinessLicenceRegistrationType" minOccurs="0"/>
+			<xsd:element name="PrimaryTenderingContact" type="ram:TenderingContactType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseBuildingType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseBuildingType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="FormalName" type="udt:TextType" maxOccurs="unbounded"/>
+			<xsd:element name="FamiliarName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="OriginalConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseContactType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseContactType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="JobTitle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Responsibility" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="PersonName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PrimaryIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TelephoneUniversalCommunication" type="ram:UniversalCommunicationType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AvailableSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseContractType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseContractType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="TradingPartnerID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="StartDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="AutomaticExtensionIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="EffectiveSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0"/>
+			<xsd:element name="IdentifiedLodgingHouseParty" type="ram:LodgingHousePartyType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseFeatureType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseFeatureType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="LocaleName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="MarketingPhrase" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="KeywordMarketingPhrase" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="OccupantCapacityQuantity" type="udt:QuantityType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseLocationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseLocationType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Directions" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" maxOccurs="unbounded"/>
+			<xsd:element name="ChainName" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="BrandName" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" maxOccurs="unbounded"/>
+			<xsd:element name="BusinessTypeCode" type="udt:CodeType" maxOccurs="unbounded"/>
+			<xsd:element name="AssociationMembershipName" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AllianceName" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OwnerName" type="udt:TextType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHousePartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHousePartyType">
+		<xsd:sequence>
+			<xsd:element name="RoleCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AccessRightsCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LanguageCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DefinedLodgingHouseContact" type="ram:LodgingHouseContactType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHousePictureType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHousePictureType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="TitleName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CopyrightOwnerName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Subject" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CopyrightRegisteredID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="DigitalImageBinaryObject" type="udt:BinaryObjectType" minOccurs="0"/>
+			<xsd:element name="TakenDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="AreaIncluded" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseRouteType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseRouteType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="MapBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DeparturePoint" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TransportMeans" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: LodgingHouseUsageConditionType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="LodgingHouseUsageConditionType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="GroupApplicableIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="ReservationRequiredIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="GroupAllowedDuration" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="GenderLimitation" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="AgeLimitation" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalCharacteristic" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="AppropriateClothing" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="MaximumOccupancy" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ManufacturerPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ManufacturerPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: MeetingRoomFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="MeetingRoomFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ParkingFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ParkingFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Category" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DefinedLodgingHouseContact" type="ram:LodgingHouseContactType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PayableAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PayableAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PayeeFinancialAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PayeeFinancialAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="IBANID" type="qdt:IBANIDType" minOccurs="0"/>
+			<xsd:element name="AccountName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ServicingAccountServicingFinancialInstitution" type="ram:AccountServicingFinancialInstitutionType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PayeePartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PayeePartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PaymentCurrencyExchangeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PaymentCurrencyExchangeType">
+		<xsd:sequence>
+			<xsd:element name="SourceCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="SourceUnitBasisNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TargetCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="TargetUnitBaseNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="MarketID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ConversionRate" type="udt:RateType"/>
+			<xsd:element name="ConversionRateDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ApplicableTradeContract" type="ram:TradeContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PostBoxAddressType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PostBoxAddressType">
+		<xsd:sequence>
+			<xsd:element name="PostcodeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="PostOfficeBox" type="udt:TextType"/>
+			<xsd:element name="CityName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryID" type="qdt:CountryIDType" minOccurs="0"/>
+			<xsd:element name="CountrySubDivisionName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: PrequalificationApplicationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="PrequalificationApplicationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="AttachmentBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProcurementRequiringOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProcurementRequiringOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="InternationalName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="PrimaryTenderingContact" type="ram:TenderingContactType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProcuringOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProcuringOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="BureauID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="DivisionID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="InternationalName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PrimaryTenderingContact" type="ram:TenderingContactType" minOccurs="0"/>
+			<xsd:element name="AlternateDesignatedTenderingContact" type="ram:TenderingContactType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProcuringProjectType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProcuringProjectType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="WorksTypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SubWorksTypeCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ConstraintIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="TotalBudgetAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="NetBudgetAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="PhysicalProjectActualizationLocation" type="ram:ProjectActualizationLocationType" minOccurs="0"/>
+			<xsd:element name="PlanTenderingPeriod" type="ram:TenderingPeriodType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProductIdentityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProductIdentityType">
+		<xsd:sequence>
+			<xsd:element name="CustomerAssignedID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="SupplierAssignedID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ManufacturerAssignedID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CustomsAssignedTariffID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ManufacturerAssignedLotID" type="udt:IDType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProductionSoftwareType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProductionSoftwareType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="AuthorName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="VersionID" type="udt:IDType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProductUnitIdentityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProductUnitIdentityType">
+		<xsd:sequence>
+			<xsd:element name="SupplierAssignedID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ManufacturerAssignedID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ManufacturerAssignedLotID" type="udt:IDType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProjectActualizationLocationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProjectActualizationLocationType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DistrictID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ProjectSoftwareType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ProjectSoftwareType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="VersionID" type="udt:IDType"/>
+			<xsd:element name="AuthorName" type="udt:TextType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: QualificationApplicationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="QualificationApplicationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="AttachmentBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: QualificationResultNoticeDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="QualificationResultNoticeDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: QualifiedStaffType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="QualifiedStaffType">
+		<xsd:sequence>
+			<xsd:element name="TotalQuantity" type="udt:QuantityType"/>
+			<xsd:element name="GradeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LicenceLevelOneClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LicenceLevelTwoClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LicenceLevelThreeClassificationCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ReceiptDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ReceiptDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ReceiptDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ReceivableAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ReceivableAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: RecreationFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="RecreationFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Category" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ReferencedDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ReferencedDocumentType">
+		<xsd:sequence>
+			<xsd:element name="IssuerAssignedID" type="udt:IDType"/>
+			<xsd:element name="URIID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="IssueDateTime" type="qdt:DateMandatoryDateTimeType" minOccurs="0"/>
+			<xsd:element name="StatusCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="CopyIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="LineID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="LineStatusCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="qdt:DocumentCodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ReferenceDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ReferenceDocumentType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: RegistrationAgencyContactType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="RegistrationAgencyContactType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="JobTitle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="GovernmentalResponsibility" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PersonName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: RegistrationApplicationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="RegistrationApplicationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: ReservationRequirementType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="ReservationRequirementType">
+		<xsd:sequence>
+			<xsd:element name="AcceptableCreditCardNamePaymentInformation" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="LodgingHouseCovenantRule" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ActualLodgingHouseContract" type="ram:LodgingHouseContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: RestaurantFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="RestaurantFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="FoodCategory" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SalesAccountingAccountType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SalesAccountingAccountType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SetTriggerCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="AmountTypeCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SellerPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SellerPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SightseeingFacilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SightseeingFacilityType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ArchitecturalStyle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ConstructionDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="LatestRenovationDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Category" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PhysicalLodgingHouseLocation" type="ram:LodgingHouseLocationType" minOccurs="0"/>
+			<xsd:element name="SpecifiedLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DistinctiveLodgingHouseFeature" type="ram:LodgingHouseFeatureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OfferedSupplementalService" type="ram:SupplementalServiceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="DefinedLodgingHouseContact" type="ram:LodgingHouseContactType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecificationQueryType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecificationQueryType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Content" type="udt:TextType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecificationResponseType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecificationResponseType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="QueryID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Content" type="udt:TextType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecifiedCommunicationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecifiedCommunicationType">
+		<xsd:sequence>
+			<xsd:element name="URIID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="CompleteNumber" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecifiedPeriodType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecifiedPeriodType">
+		<xsd:sequence>
+			<xsd:element name="DurationMeasure" type="udt:MeasureType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="InclusiveIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="StartDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EndDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="CompleteDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="OpenIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="SeasonCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecifiedPreferenceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecifiedPreferenceType">
+		<xsd:sequence>
+			<xsd:element name="PriorityRankingNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="PreferredIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="UnavailableSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0"/>
+			<xsd:element name="AvailableSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SpecifiedServiceOptionType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SpecifiedServiceOptionType">
+		<xsd:sequence>
+			<xsd:element name="TypeCode" type="udt:CodeType"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="MaximumAvailability" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PublishedPrice" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ApplicableLodgingHouseUsageCondition" type="ram:LodgingHouseUsageConditionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OperatingSpecifiedPeriod" type="ram:SpecifiedPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualLodgingHousePicture" type="ram:LodgingHousePictureType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: StructuredAddressType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="StructuredAddressType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="PostcodeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="BuildingName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="StreetName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CityName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="CitySubDivisionName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountrySubDivisionName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="BlockName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PlotIdentification" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SubordinateBusinessTypeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SubordinateBusinessTypeType">
+		<xsd:sequence>
+			<xsd:element name="ClassificationCode" type="udt:CodeType"/>
+			<xsd:element name="RegistrationIndicator" type="udt:IndicatorType"/>
+			<xsd:element name="PreferenceOrderNumeric" type="udt:NumericType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SupplementalServiceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SupplementalServiceType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SpecificSpecifiedServiceOption" type="ram:SpecifiedServiceOptionType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SupplierAccountantPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SupplierAccountantPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SupplierFactoryType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SupplierFactoryType">
+		<xsd:sequence>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+			<xsd:element name="DesignatedTenderingContact" type="ram:TenderingContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: SupplierPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="SupplierPartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TaxCurrencyExchangeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TaxCurrencyExchangeType">
+		<xsd:sequence>
+			<xsd:element name="SourceCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="SourceUnitBasisNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="TargetCurrencyCode" type="qdt:CurrencyCodeType"/>
+			<xsd:element name="TargetUnitBaseNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="MarketID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ConversionRate" type="udt:RateType"/>
+			<xsd:element name="ConversionRateDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ApplicableTradeContract" type="ram:TradeContractType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TaxRepresentativePartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TaxRepresentativePartyType">
+		<xsd:sequence>
+			<xsd:element name="PrimaryID" type="udt:IDType"/>
+			<xsd:element name="AdditionalID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TaxID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalStructuredAddress" type="ram:StructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalUnstructuredAddress" type="ram:UnstructuredAddressType" minOccurs="0"/>
+			<xsd:element name="PostalPostBoxAddress" type="ram:PostBoxAddressType" minOccurs="0"/>
+			<xsd:element name="DefinedTradeContact" type="ram:TradeContactType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderBillOfQuantitiesType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderBillOfQuantitiesType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="MeasurementMethodID" type="udt:IDType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="CreationDateTime" type="udt:DateTimeType"/>
+			<xsd:element name="ExchangePhaseStatusCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="DefaultCurrencyCode" type="udt:CodeType"/>
+			<xsd:element name="DefaultLanguageCode" type="udt:CodeType"/>
+			<xsd:element name="Comment" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ReferenceFileBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ItemGroupedWorkItem" type="ram:GroupedWorkItemType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ItemBasicWorkItem" type="ram:BasicWorkItemType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="TotalCalculatedPrice" type="ram:CalculatedPriceType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="CreationProductionSoftware" type="ram:ProductionSoftwareType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="BillOfQuantitiesAttachmentBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TendererOrganizationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TendererOrganizationType">
+		<xsd:sequence>
+			<xsd:element name="BusinessTypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType"/>
+			<xsd:element name="InternationalName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="DesignatedTenderingContact" type="ram:TenderingContactType" maxOccurs="unbounded"/>
+			<xsd:element name="SubordinateDelegateeOrganization" type="ram:DelegateeOrganizationType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TendererPartyType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TendererPartyType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderGuaranteeDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderGuaranteeDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderInformationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderInformationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="IssueDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderInformationRequestDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderInformationRequestDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="SubmissionDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingAddressType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingAddressType">
+		<xsd:sequence>
+			<xsd:element name="PostcodeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LineOne" type="udt:TextType"/>
+			<xsd:element name="LineTwo" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingAssignmentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingAssignmentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="EffectiveTenderingPeriod" type="ram:TenderingPeriodType" minOccurs="0"/>
+			<xsd:element name="LimitedProcuringProject" type="ram:ProcuringProjectType" minOccurs="0"/>
+			<xsd:element name="DelegatedApplicationOrganization" type="ram:ApplicationOrganizationType"/>
+			<xsd:element name="DelegatingApplicationOrganization" type="ram:ApplicationOrganizationType"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingBusinessProfileType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingBusinessProfileType">
+		<xsd:sequence>
+			<xsd:element name="OperatingYearsQuantity" type="udt:QuantityType"/>
+			<xsd:element name="BusinessClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ProcuringProjectClassificationCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TotalEmployeeQuantity" type="udt:QuantityType"/>
+			<xsd:element name="ManufacturerIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType"/>
+			<xsd:element name="ApplicationTenderingWorkCapability" type="ram:TenderingWorkCapabilityType"/>
+			<xsd:element name="OwnedSupplierFactory" type="ram:SupplierFactoryType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ExperienceTenderingCompletedWork" type="ram:TenderingCompletedWorkType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingBusinessTypeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingBusinessTypeType">
+		<xsd:sequence>
+			<xsd:element name="ClassificationCode" type="udt:CodeType"/>
+			<xsd:element name="AvailableSubordinateBusinessType" type="ram:SubordinateBusinessTypeType" maxOccurs="unbounded"/>
+			<xsd:element name="AvailableProjectActualizationLocation" type="ram:ProjectActualizationLocationType" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingCommunicationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingCommunicationType">
+		<xsd:sequence>
+			<xsd:element name="ChannelCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="EmailURIID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="LocalNumber" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingCompletedWorkType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingCompletedWorkType">
+		<xsd:sequence>
+			<xsd:element name="SubTypeCode" type="udt:CodeType"/>
+			<xsd:element name="AnnualAverageAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="CapacityStandardYearDate" type="udt:DateType" minOccurs="0"/>
+			<xsd:element name="OrganizationCapacityAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingContactType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingContactType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="JobTitle" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Responsibility" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="GovernmentDepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="BureauDepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DivisionDepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="OfficeCounterDepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PersonName" type="udt:TextType"/>
+			<xsd:element name="TelephoneTenderingCommunication" type="ram:TenderingCommunicationType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="FaxTenderingCommunication" type="ram:TenderingCommunicationType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="URITenderingCommunication" type="ram:TenderingCommunicationType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingContractAwardNoticeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingContractAwardNoticeType">
+		<xsd:sequence>
+			<xsd:element name="WinIndicator" type="udt:IndicatorType"/>
+			<xsd:element name="PriceAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ItemQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="EvaluationScoreValue" type="udt:ValueType" minOccurs="0"/>
+			<xsd:element name="LossReason" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ApplicableTenderingDeliverable" type="ram:TenderingDeliverableType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingDeliverableType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingDeliverableType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="SecondaryID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Specification" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SpecificationReference" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ReferenceBinaryObject" type="udt:BinaryObjectType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="OriginCountryName" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ProcurementQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="ProcurementAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="SupplementaryTenderingDeliverable" type="ram:TenderingDeliverableType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ApplicableTenderingPeriod" type="ram:TenderingPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingLocationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingLocationType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="PostalTenderingAddress" type="ram:TenderingAddressType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingPeriodType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingPeriodType">
+		<xsd:sequence>
+			<xsd:element name="StartDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EndDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingTechnicalCapabilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingTechnicalCapabilityType">
+		<xsd:sequence>
+			<xsd:element name="QualifiedEngineerTotalProfessionalQuantity" type="udt:QuantityType"/>
+			<xsd:element name="ProfessionalQualifiedStaff" type="ram:QualifiedStaffType" maxOccurs="unbounded"/>
+			<xsd:element name="ApplicableTenderingBusinessType" type="ram:TenderingBusinessTypeType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingTenderResultType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingTenderResultType">
+		<xsd:sequence>
+			<xsd:element name="ResultCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="AwardPriceAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="WinningTendererParty" type="ram:TendererPartyType" minOccurs="0"/>
+			<xsd:element name="DetailedIndividualTendererResult" type="ram:IndividualTendererResultType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderingWorkCapabilityType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderingWorkCapabilityType">
+		<xsd:sequence>
+			<xsd:element name="LicenceID" type="udt:IDType"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ExperienceTenderingCompletedWork" type="ram:TenderingCompletedWorkType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SupportedTenderingTechnicalCapability" type="ram:TenderingTechnicalCapabilityType" minOccurs="0"/>
+			<xsd:element name="SupportedTenderingDeliverable" type="ram:TenderingDeliverableType" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderInvitationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderInvitationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderLetterInvitationDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderLetterInvitationDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="Remarks" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="NominationDescription" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="IssueDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderResultNoticeDocumentType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderResultNoticeDocumentType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TenderTenderingProcessType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TenderTenderingProcessType">
+		<xsd:sequence>
+			<xsd:element name="InvitationToTenderEventDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="ExplanationRequestDeadlineEventDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="OpeningTendersEventDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="TenderExplanationEventDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EvaluationRulesDescription" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="InstructionsDescription" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="InvalidCriteriaDescription" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TenderingProcedureCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="JudgingCriteriaCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TenderInvitationRevisionCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="EntryFeeIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="EntryFeeAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="ThresholdPricePercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="ReferenceDocumentIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="UrgencyIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="RequiredReferenceDocument" type="ram:ReferenceDocumentType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AcceptanceTenderingPeriod" type="ram:TenderingPeriodType" minOccurs="0"/>
+			<xsd:element name="SpecifiedTransactionPeriod" type="ram:TransactionPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ExplanationSiteTenderingLocation" type="ram:TenderingLocationType" minOccurs="0"/>
+			<xsd:element name="InformationAccessSiteTenderingLocation" type="ram:TenderingLocationType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeAllowanceChargeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeAllowanceChargeType">
+		<xsd:sequence>
+			<xsd:element name="ChargeIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="SequenceNumeric" type="udt:NumericType" minOccurs="0"/>
+			<xsd:element name="CalculationPercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="BasisAmount" type="udt:AmountType" minOccurs="0"/>
+			<xsd:element name="BasisQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="PrepaidIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="ActualAllowanceChargeCurrencyExchange" type="ram:AllowanceChargeCurrencyExchangeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeContactType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeContactType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="PersonName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="DepartmentName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TelephoneSpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+			<xsd:element name="DirectTelephoneSpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+			<xsd:element name="MobileTelephoneSpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+			<xsd:element name="FaxSpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+			<xsd:element name="TelexSpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+			<xsd:element name="EmailURISpecifiedCommunication" type="ram:SpecifiedCommunicationType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeContractType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeContractType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="IssueDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeDeliveryTermsType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeDeliveryTermsType">
+		<xsd:sequence>
+			<xsd:element name="DeliveryTypeCode" type="qdt:DeliveryTermsCodeType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="RelevantTradeLocation" type="ram:TradeLocationType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeLocationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeLocationType">
+		<xsd:sequence>
+			<xsd:element name="CountryID" type="qdt:CountryIDType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="Name" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountrySubDivisionName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeNoteType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeNoteType">
+		<xsd:sequence>
+			<xsd:element name="SubjectCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Content" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ContentCode" type="udt:CodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradePaymentMeansType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradePaymentMeansType">
+		<xsd:sequence>
+			<xsd:element name="PaymentMethodCode" type="qdt:PaymentMethodCodeType" minOccurs="0"/>
+			<xsd:element name="GuaranteeMethodCode" type="qdt:PaymentGuaranteeMeansCodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="qdt:PaymentMeansCodeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradePaymentTermsType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradePaymentTermsType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="qdt:PaymentTermsIDType" minOccurs="0"/>
+			<xsd:element name="FromEventCode" type="qdt:PaymentTermsEventTimeReferenceCodeType" minOccurs="0"/>
+			<xsd:element name="SettlementPeriodMeasure" type="udt:MeasureType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradePriceType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradePriceType">
+		<xsd:sequence>
+			<xsd:element name="NetPriceIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="qdt:PriceTypeCodeType" minOccurs="0"/>
+			<xsd:element name="ChargeAmount" type="udt:AmountType"/>
+			<xsd:element name="BasisQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="ValidityBillingPeriod" type="ram:BillingPeriodType" minOccurs="0"/>
+			<xsd:element name="AppliedTradeAllowanceCharge" type="ram:TradeAllowanceChargeType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeTransportMeansType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeTransportMeansType">
+		<xsd:sequence>
+			<xsd:element name="TypeCode" type="qdt:TransportMeansCodeType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TradeTransportModeType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TradeTransportModeType">
+		<xsd:sequence>
+			<xsd:element name="TypeCode" type="qdt:TransportModeCodeType" minOccurs="0"/>
+			<xsd:element name="Type" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: TransactionPeriodType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="TransactionPeriodType">
+		<xsd:sequence>
+			<xsd:element name="Description" type="udt:TextType"/>
+			<xsd:element name="StartDateTime" type="udt:DateTimeType" minOccurs="0"/>
+			<xsd:element name="EndDateTime" type="udt:DateTimeType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: UniversalCommunicationType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="UniversalCommunicationType">
+		<xsd:sequence>
+			<xsd:element name="URIID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ChannelCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LocalNumber" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CompleteNumber" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryNumberCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="ExtensionNumber" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="AreaNumberCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="Access" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="UseCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="HTMLPreferredIndicator" type="udt:IndicatorType" minOccurs="0"/>
+			<xsd:element name="UsageSpecifiedPreference" type="ram:SpecifiedPreferenceType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: UnstructuredAddressType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="UnstructuredAddressType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="PostcodeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="LineOne" type="udt:TextType"/>
+			<xsd:element name="LineTwo" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="LineThree" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="LineFour" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="LineFive" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CityName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="CitySubDivisionName" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="CountryName" type="udt:TextType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: WorkItemComplexDescriptionType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="WorkItemComplexDescriptionType">
+		<xsd:sequence>
+			<xsd:element name="Abstract" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="Content" type="udt:TextType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="RequestingSpecificationQuery" type="ram:SpecificationQueryType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="RespondingSpecificationResponse" type="ram:SpecificationResponseType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="SubsetWorkItemComplexDescription" type="ram:WorkItemComplexDescriptionType" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: WorkItemDimensionType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="WorkItemDimensionType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType" minOccurs="0"/>
+			<xsd:element name="ValueMeasure" type="udt:MeasureType"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType"/>
+			<xsd:element name="ComponentWorkItemDimension" type="ram:WorkItemDimensionType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- ================================================================== -->
+	<!-- ===== Type Definition: WorkItemQuantityAnalysisType ===== -->
+	<!-- ================================================================== -->
+	<xsd:complexType name="WorkItemQuantityAnalysisType">
+		<xsd:sequence>
+			<xsd:element name="ID" type="udt:IDType"/>
+			<xsd:element name="ActualQuantity" type="udt:QuantityType" minOccurs="0"/>
+			<xsd:element name="Description" type="udt:TextType" minOccurs="0"/>
+			<xsd:element name="ActualQuantityPercent" type="udt:PercentType" minOccurs="0"/>
+			<xsd:element name="StatusCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="TypeCode" type="udt:CodeType" minOccurs="0"/>
+			<xsd:element name="PrimaryClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="AlternativeClassificationCode" type="udt:CodeType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="ActualQuantityWorkItemDimension" type="ram:WorkItemDimensionType" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="BreakdownWorkItemQuantityAnalysis" type="ram:WorkItemQuantityAnalysisType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,664 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  IFTDGN Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : IFTDGN
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 7
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+                 Dangerous goods notification message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Dangerous
+       goods notification message (IFTDGN) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The International Forwarding and Transport Dangerous Goods
+       Notification message is a message from the party responsible to
+       declare the dangerous goods (e.g. carrier's agent, freight
+       forwarder) to the party acting on behalf of the local authority
+       performing the checks on conformance with the legal
+       requirements on the control of dangerous goods, normally Port
+       Authority, conveying the information relating to one
+       conveyance/voyage of a means of transport such as a vessel,
+       train, truck or barge, on the dangerous goods being loaded,
+       unloaded, and/or in transit.
+
+1.2    Field of application
+
+       The Dangerous goods notification message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       This message is meant to comply with the legal requirements of
+       authorities concerning the notification/declaration of
+       dangerous goods.
+       
+       1- One message relates to one conveyance/voyage of a means of
+       transport.
+       Remark: the message structure is aligned with the IFCSUM
+       message (Forwarding and consolidation summary message).
+       
+       2- One message is to be suitable to declare both the dangerous
+       goods to be discharged and loaded and the dangerous goods that
+       remain on board (in transit). Only one handling operation per
+       IFTDGN message can be reported, or a handling operation can be
+       specified per consignment in IFTDGN.
+       
+       3- One message may relate to all dangerous goods information
+       that the sender of the message is responsible for or to a
+       certain part of that information; the information may be split
+       in different messages, e.g. as it known at different times or
+       the discharging information is sent separately from loading
+       information or the information is split up in different
+       messages for the different dangerous goods classes.
+       
+       4- One message is to be based on the local legal information
+       requirements regarding the notification of dangerous goods to
+       the (port) authority.
+       N.B. This may mean that in a certain port the condition for a
+       data element (or qualifier) that is conditional according to
+       this specification, is that the data element (or qualifier)
+       becomes mandatory for that port.
+       
+       5- A dangerous goods notification message may contain several
+       consignments.
+       
+       6- A consignment may contain several goods items/dangerous
+       goods classes.
+       
+       7- Each goods item can only contain one dangerous goods class.
+       A goods item reflects the operational description of the goods.
+       
+       8- A dangerous goods class may be transported in one or more
+       equipment, and a single equipment may contain one or more
+       dangerous goods classes.
+       
+       9- The message has to cater for the provision of sending
+       updates (change, deletion or cancellation).
+       
+       Remark: To cover all dangerous goods information relating to
+       one conveyance/voyage of a means of transport might imply
+       accumulation of several Dangerous Goods Notification messages
+       from the same or several agents/forwarders.
+       
+       The Dangerous Goods Acknowledgement message is a message from
+       the party acting on behalf of the local authority to the party
+       responsible to declare the dangerous goods.
+       
+       Agent                                                Port
+                                                         Authority
+             -------  Dangerous Goods Notification    ------>
+             <------  Dangerous Goods Acknowledgement -------
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "iftdgn_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Dangerous goods notification
+       message is IFTDGN.
+
+       Note: Dangerous goods notification messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 IFTDGN
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "iftdgn_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of the message by
+       identifying the message by a document/message number.
+       It is recommended to sequentially number the messages relating
+       to the same conveyance/voyage of the means of transport.
+       Update (change or replace) messages can be accommodated using
+       Message function code together with the Reference to previous
+       message (in RFF segment) quoting the document/message number of
+       the message being updated by this message.
+
+<A NAME = "0030"></A><A HREF = "iftdgn_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate a date and time applying to the whole
+       message, such as date and time of document/message issue.
+
+<A NAME = "0040"></A><A HREF = "iftdgn_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to give information on the changes in the message in
+       case of changes to previously sent message. The text subject to
+       be qualified:
+       - Change information
+
+<A NAME = "0050"></A><A HREF = "iftdgn_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+       A segment to report a handling operation to be taken on the
+       hazardous cargo. (Some ports oblige the agents to report only
+       one handling operation of hazardous cargo per IFTDGN message).
+
+
+<A NAME = "0060"></A><A HREF = "iftdgn_c.htm#0060_X">0060</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify a reference relating to the
+       whole message and its date and time.
+
+<A NAME = "0070"></A><A HREF = "iftdgn_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the entire
+          message.
+          The reference to be qualified:
+          - Carrier's agent reference number
+          - Freight forwarders reference number
+          - Reference to previous message
+
+<A NAME = "0080"></A><A HREF = "iftdgn_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and time relating to the
+          reference.
+
+
+<A NAME = "0090"></A><A HREF = "iftdgn_c.htm#0090_X">0090</A>   Segment group 2:  TDT-DTM-RFF-SG3
+       A group of segments to indicate the details of the movement of
+       goods such as means of transport, locations, arrival
+       date/times. The following conditions apply: 
+       1 This group should be completed when the IFTDGN relates to a
+       seagoing vessel.
+       2 This group is not necessarily used when the IFTDGN does not
+       relate to a seagoing vessel.
+
+<A NAME = "0100"></A><A HREF = "iftdgn_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to indicate the transport information related to
+          the visit of a means of transport in the port. The transport
+          details to be specified:
+            - Main transport
+
+<A NAME = "0110"></A><A HREF = "iftdgn_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify estimated date(s) and time(s) of the
+          arrival and departure of the means of transport.
+
+<A NAME = "0120"></A><A HREF = "iftdgn_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to indicate the transport licence reference
+          number(s) of the main transport.
+
+
+<A NAME = "0130"></A><A HREF = "iftdgn_c.htm#0130_X">0130</A>      Segment group 3:  LOC-DTM
+          A segment group to specify locations related to the arrival
+          of the means of transport.
+
+<A NAME = "0140"></A><A HREF = "iftdgn_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to indicate locations related to the arrival of
+             the means of transport including port of discharge, port
+             of origin as well as berths.
+
+<A NAME = "0150"></A><A HREF = "iftdgn_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify estimated date(s) and time(s) of
+             arrival at, and departure from the location.
+
+
+<A NAME = "0160"></A><A HREF = "iftdgn_c.htm#0160_X">0160</A>   Segment group 4:  NAD-SG5
+       A group of segments to identify a party relevant to the entire
+       message, and its related contacts.
+
+<A NAME = "0170"></A><A HREF = "iftdgn_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party's name, address and function
+          relevant to the entire message. The functions to be
+          qualified:
+          - Carrier 
+          - either Carrier's agent or Freight forwarder 
+          Remark: the place of this segment group in the message is
+          derived from the single consignment based (IFTMxx) messages
+          (and not the IFCSUM message).
+          e.g.: Message recipient,
+                 Message sender,
+                 Acknowledgement recipient,
+                 Notify party (in case of calamity).
+
+
+<A NAME = "0180"></A><A HREF = "iftdgn_c.htm#0180_X">0180</A>      Segment group 5:  CTA-COM
+          A group of segments identifying a contact and its
+          communications related to the party, e.g. to whom an
+          acknowledgement is to be sent or who is to be contacted in
+          case of a calamity.
+
+<A NAME = "0190"></A><A HREF = "iftdgn_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within a
+             party.
+
+<A NAME = "0200"></A><A HREF = "iftdgn_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom communication should be directed,
+             e.g. e-mail number, telefax number, telephone number.
+
+
+<A NAME = "0210"></A><A HREF = "iftdgn_c.htm#0210_X">0210</A>   Segment group 6:  EQD-MEA-SEL
+       A group of segments to specify the equipment in which the
+       dangerous cargo is transported.
+
+<A NAME = "0220"></A><A HREF = "iftdgn_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify the equipment identification and the
+          equipment size and type of the equipment used in the
+          transport. The equipment to be qualified:
+               - Barge, lighter
+               - Container
+               - Trailer
+
+<A NAME = "0230"></A><A HREF = "iftdgn_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify measurements, other than dimensions,
+          associated with the equipment. The measurement to be
+          qualified:
+               - Maximum payload (of the barge)
+
+<A NAME = "0240"></A><A HREF = "iftdgn_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdsel.htm">SEL</A>, Seal number
+          A segment to identify the seal(s) and seal issuer associated
+          with the equipment.
+
+
+<A NAME = "0250"></A><A HREF = "iftdgn_c.htm#0250_X">0250</A>   Segment group 7:  CNI-HAN-DTM-LOC-SG8-SG10-SG12
+       A group of segments to describe a consignment of dangerous
+       goods carried or to be carried on the means of transport
+       specified before.
+
+<A NAME = "0260"></A><A HREF = "iftdgn_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdcni.htm">CNI</A>, Consignment information
+          A segment to identify the consignment and to indicate
+          whether the consignment is to be loaded, discharged or in
+          transit.
+
+<A NAME = "0270"></A><A HREF = "iftdgn_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to report a handling operation to be taken on the
+          hazardous cargo of the consignment. Some ports allow to
+          report one handling operation of hazardous cargo per
+          consignment in the IFTDGN message.
+
+<A NAME = "0280"></A><A HREF = "iftdgn_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate time and date of the load or discharge
+          operation. The date/time to be qualified:
+            - Date/time of operation
+            - Estimated date/time of arrival
+            - Estimated date/time of departure
+
+<A NAME = "0290"></A><A HREF = "iftdgn_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate locations related to the arrival of a
+          consignment. The location to be qualified:
+            - place/port of loading
+            - place/port of discharge
+            - berth (as the place where the discharge/load/in transit
+          action is to take place)
+            - warehouse (as the place where the consignment will be
+          stored)
+
+
+<A NAME = "0300"></A><A HREF = "iftdgn_c.htm#0300_X">0300</A>      Segment group 8:  TDT-RFF-SG9
+          A group of segments to specify transport details of the
+          consignment.
+
+<A NAME = "0310"></A><A HREF = "iftdgn_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment to indicate the transport information related
+             to the arrival (pre-carriage) or the departure (on-
+             carriage) of the consignment. The transport details to be
+             specified:
+               - Pre-carriage
+               - On-carriage
+
+<A NAME = "0320"></A><A HREF = "iftdgn_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to indicate the transport licence number(s) of
+             the pre- or on- carriage transport.
+
+
+<A NAME = "0330"></A><A HREF = "iftdgn_c.htm#0330_X">0330</A>         Segment group 9:  LOC-DTM
+             A group of segments to specify the location and
+             associated date(s) and time(s) related to the arrival and
+             departure of the consignment.
+
+<A NAME = "0340"></A><A HREF = "iftdgn_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to specify a location related to the pre-
+                carriage and on-carriage of the consignment.
+
+<A NAME = "0350"></A><A HREF = "iftdgn_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify the date(s) and time(s) related
+                to the arrival and departure of the consignment.
+
+
+<A NAME = "0360"></A><A HREF = "iftdgn_c.htm#0360_X">0360</A>      Segment group 10: NAD-SG11-RFF
+          A group of segments to identify a party related to the
+          consignment.
+
+<A NAME = "0370"></A><A HREF = "iftdgn_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to identify a party's name and address relevant
+             to the consignment. The function to be qualified:
+             - Consignor
+             - either Carrier's agent or Freight forwarder
+
+
+<A NAME = "0380"></A><A HREF = "iftdgn_c.htm#0380_X">0380</A>         Segment group 11: CTA-COM
+             A group of segments to identify a contact and its
+             communications related to the party.
+
+<A NAME = "0390"></A><A HREF = "iftdgn_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or a department within
+                the party.
+
+<A NAME = "0400"></A><A HREF = "iftdgn_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communication number of the
+                contact to whom communication should be directed.
+
+<A NAME = "0410"></A><A HREF = "iftdgn_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to express a reference for the consignment
+             related to the party. The reference to be qualified:
+             - Carrier's agent reference number
+             - Freight forwarders reference number
+
+
+<A NAME = "0420"></A><A HREF = "iftdgn_c.htm#0420_X">0420</A>      Segment group 12: GID-FTX-PCI-SG13-SG14
+          A group of segments to specify a goods item within the
+          consignment.
+
+<A NAME = "0430"></A><A HREF = "iftdgn_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdgid.htm">GID</A>, Goods item details
+             A segment to identify a goods item within the consignment
+             and to indicate the heading of a goods item with the
+             number of packages.
+
+<A NAME = "0440"></A><A HREF = "iftdgn_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify processable supplementary
+             information relating to the goods item. The text subject
+             to be qualified:
+                 - Description of goods
+                 - Remarks
+
+<A NAME = "0450"></A><A HREF = "iftdgn_c.htm#0450_X">0450</A>         <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+             A segment to specify marks and numbers of the goods item.
+
+
+<A NAME = "0460"></A><A HREF = "iftdgn_c.htm#0460_X">0460</A>         Segment group 13: SGP-MEA
+             A group of segments to specify the distribution of a
+             goods item among the transport equipment.
+
+<A NAME = "0470"></A><A HREF = "iftdgn_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+                A segment to identify the equipment (such as barge
+                identification) in which the goods are transported.
+
+<A NAME = "0480"></A><A HREF = "iftdgn_c.htm#0480_X">0480</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify measurements of that portion of
+                the goods item in the equipment.
+
+
+<A NAME = "0490"></A><A HREF = "iftdgn_c.htm#0490_X">0490</A>         Segment group 14: DGS-FTX-MEA-LOC-RFF-SG15
+             A group of segments to specify the dangerous goods
+             details of the goods item. A goods item can be classified
+             by only one dangerous goods class.
+
+<A NAME = "0500"></A><A HREF = "iftdgn_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+                A segment to indicate the dangerous goods regulation
+                information, e.g. IMO code, UNDG number, dangerous
+                goods class, packing group.
+
+<A NAME = "0510"></A><A HREF = "iftdgn_c.htm#0510_X">0510</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to specify processable supplementary
+                information relating to the dangerous goods. The text
+                subject to be qualified (each qualifier may occur only
+                once):
+                 - Dangerous goods technical name
+                 - Dangerous goods additional information
+
+<A NAME = "0520"></A><A HREF = "iftdgn_c.htm#0520_X">0520</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify a measurement of the dangerous
+                part of the goods item. The measurement to be
+                qualified:
+                - Net weight
+                - Gross weight
+
+<A NAME = "0530"></A><A HREF = "iftdgn_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to indicate the cell location on board of
+                the means of transport.
+
+<A NAME = "0540"></A><A HREF = "iftdgn_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment by which the declaring party can refer to
+                (a) number(s) of approval concerning exceptions on the
+                existing hazardous goods regulation, obtained from the
+                responsible authority.
+
+
+<A NAME = "0550"></A><A HREF = "iftdgn_c.htm#0550_X">0550</A>            Segment group 15: SGP-LOC-MEA
+                A group of segments to specify the distribution of the
+                dangerous goods among transport equipment.
+
+<A NAME = "0560"></A><A HREF = "iftdgn_c.htm#0560_X">0560</A>               <A HREF = "../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+                   A segment to identify the equipment (such as
+                   container number, barge identification, trailer
+                   identification) in which the dangerous goods is
+                   placed and the number of packages in that
+                   equipment.
+
+<A NAME = "0570"></A><A HREF = "iftdgn_c.htm#0570_X">0570</A>               <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                   A segment to indicate the cell location on board of
+                   the means of transport, for each equipment in which
+                   dangerous cargo is stored.
+
+<A NAME = "0580"></A><A HREF = "iftdgn_c.htm#0580_X">0580</A> |             <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify a measurement of a placement
+                   in the equipment. The transport measurements to be
+                   qualified include:
+                   - Net weight
+                   - Gross weight
+
+<A NAME = "0590"></A><A HREF = "iftdgn_c.htm#0590_X">0590</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcni.htm">CNI</A> Consignment information
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number
+          <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "iftdgn_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "iftdgn_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "iftdgn_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "iftdgn_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+<A NAME = "0050_X"></A><A HREF = "iftdgn_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1     
+
+<A NAME = "0060_X"></A><A HREF = "iftdgn_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0070_X"></A><A HREF = "iftdgn_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0080_X"></A><A HREF = "iftdgn_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0090_X"></A><A HREF = "iftdgn_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   1-----------+
+<A NAME = "0100_X"></A><A HREF = "iftdgn_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0110_X"></A><A HREF = "iftdgn_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0120_X"></A><A HREF = "iftdgn_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0130_X"></A><A HREF = "iftdgn_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   99---------+|
+<A NAME = "0140_X"></A><A HREF = "iftdgn_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0150_X"></A><A HREF = "iftdgn_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------++
+
+<A NAME = "0160_X"></A><A HREF = "iftdgn_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   9-----------+
+<A NAME = "0170_X"></A><A HREF = "iftdgn_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "iftdgn_c.htm#0180">0180</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0190_X"></A><A HREF = "iftdgn_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0200_X"></A><A HREF = "iftdgn_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0210_X"></A><A HREF = "iftdgn_c.htm#0210">0210</A>       ----- Segment group 6  ------------------ C   999---------+
+<A NAME = "0220_X"></A><A HREF = "iftdgn_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0230_X"></A><A HREF = "iftdgn_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0240_X"></A><A HREF = "iftdgn_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number                               C   99----------+
+
+<A NAME = "0250_X"></A><A HREF = "iftdgn_c.htm#0250">0250</A>       ----- Segment group 7  ------------------ M   999---------+
+<A NAME = "0260_X"></A><A HREF = "iftdgn_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdcni.htm">CNI</A> Consignment information                   M   1           |
+<A NAME = "0270_X"></A><A HREF = "iftdgn_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1           |
+<A NAME = "0280_X"></A><A HREF = "iftdgn_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   4           |
+<A NAME = "0290_X"></A><A HREF = "iftdgn_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   4           |
+                                                                     |
+<A NAME = "0300_X"></A><A HREF = "iftdgn_c.htm#0300">0300</A>       ----- Segment group 8  ------------------ C   1----------+|
+<A NAME = "0310_X"></A><A HREF = "iftdgn_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+<A NAME = "0320_X"></A><A HREF = "iftdgn_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+                                                                    ||
+<A NAME = "0330_X"></A><A HREF = "iftdgn_c.htm#0330">0330</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0340_X"></A><A HREF = "iftdgn_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME = "0350_X"></A><A HREF = "iftdgn_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+                                                                     |
+<A NAME = "0360_X"></A><A HREF = "iftdgn_c.htm#0360">0360</A>       ----- Segment group 10 ------------------ C   2----------+|
+<A NAME = "0370_X"></A><A HREF = "iftdgn_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+                                                                    ||
+<A NAME = "0380_X"></A><A HREF = "iftdgn_c.htm#0380">0380</A>       ----- Segment group 11 ------------------ C   1---------+||
+<A NAME = "0390_X"></A><A HREF = "iftdgn_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0400_X"></A><A HREF = "iftdgn_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   1---------+||
+<A NAME = "0410_X"></A><A HREF = "iftdgn_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1----------+|
+                                                                     |
+<A NAME = "0420_X"></A><A HREF = "iftdgn_c.htm#0420">0420</A>       ----- Segment group 12 ------------------ M   99---------+|
+<A NAME = "0430_X"></A><A HREF = "iftdgn_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdgid.htm">GID</A> Goods item details                        M   1          ||
+<A NAME = "0440_X"></A><A HREF = "iftdgn_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   2          ||
+<A NAME = "0450_X"></A><A HREF = "iftdgn_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   1          ||
+                                                                    ||
+<A NAME = "0460_X"></A><A HREF = "iftdgn_c.htm#0460">0460</A>       ----- Segment group 13 ------------------ C   99--------+||
+<A NAME = "0470_X"></A><A HREF = "iftdgn_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement                     M   1         |||
+<A NAME = "0480_X"></A><A HREF = "iftdgn_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9---------+||
+                                                                    ||
+<A NAME = "0490_X"></A><A HREF = "iftdgn_c.htm#0490">0490</A>       ----- Segment group 14 ------------------ M   1---------+||
+<A NAME = "0500_X"></A><A HREF = "iftdgn_c.htm#0500">0500</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1         |||
+<A NAME = "0510_X"></A><A HREF = "iftdgn_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 M   9         |||
+<A NAME = "0520_X"></A><A HREF = "iftdgn_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   9         |||
+<A NAME = "0530_X"></A><A HREF = "iftdgn_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99        |||
+<A NAME = "0540_X"></A><A HREF = "iftdgn_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+                                                                   |||
+<A NAME = "0550_X"></A><A HREF = "iftdgn_c.htm#0550">0550</A>       ----- Segment group 15 ------------------ C   99-------+|||
+<A NAME = "0560_X"></A><A HREF = "iftdgn_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement                     M   1        ||||
+<A NAME = "0570_X"></A><A HREF = "iftdgn_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1        ||||
+<A NAME = "0580_X"></A><A HREF = "iftdgn_c.htm#0580">0580</A> * <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9--------++++
+<A NAME = "0590_X"></A><A HREF = "iftdgn_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

@@ -1,0 +1,641 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  PAYEXT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : PAYEXT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG5 Finance
+
+
+
+                               CONTENTS
+
+                    Extended payment order message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Extended
+       payment order message (PAYEXT) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       An Extended Payment Order is sent by the Ordering Customer (or
+       Payor or Agent on behalf of the Ordering Customer) to the
+       Ordered Bank, to instruct the Ordered Bank to debit an account
+       it services for the Ordering Customer, and to arrange for the
+       payment of a specified amount to the Beneficiary (or Payee or
+       Agent in favour of Beneficiary) in settlement of the referenced
+       business transaction(s), and to provide to the Payee full
+       details of the transactions to which the Extended Payment Order
+       relates.
+       
+       Throughout this document, the term 'Ordering Customer' refers
+       to either an Ordering Customer, or a Payor or Agent acting on
+       behalf of the Ordering Customer; likewise the term
+       'Beneficiary' refers to either a Beneficiary, or a Payee or
+       Agent acting on behalf of the Beneficiary.
+
+1.2    Field of application
+
+       The Extended payment order message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+       
+       This message may be applied for both national and international
+       settlements.
+
+1.3    Principles
+
+       An Extended Payment Order may cover the financial settlement of
+       one or more commercial trade transactions, such as invoices,
+       credit notes, debit notes, etc. It is not intended for use in
+       securities trading.
+       
+       The Ordered Bank may need a confirmation/ authorization to be
+       able to process the Extended Payment Order Message.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "payext_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Extended payment order message is
+       PAYEXT.
+
+       Note: Extended payment order messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 PAYEXT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "payext_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Extended Payment
+       Order, the type of Extended Payment Order and its function. The
+       requirement for a response, e.g., related debit advice, may be
+       indicated.
+       
+       Note: The identification will be passed back to the Ordering
+       Customer for reconciliation purposes; it would be used in the
+       case of a cancellation or confirmation of an Extended Payment
+       Order.
+
+<A NAME = "0030"></A><A HREF = "payext_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A>, Business function
+       A segment identifying certain characteristics of the Extended
+       Payment Order, such as its business function. In so doing, it
+       provides information about the message that may be used to
+       route the message within an institution, for tariffing, or for
+       the provision of some statistical information.
+
+<A NAME = "0040"></A><A HREF = "payext_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+       A segment specifying the conditions, guarantee, method and
+       channel of payment for the Extended Payment Order.
+
+<A NAME = "0050"></A><A HREF = "payext_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdfca.htm">FCA</A>, Financial charges allocation
+       A segment specifying the method for allocation of charges and
+       allowances (e.g., charges borne by the Ordering Customer, the
+       Beneficiary or both), and identifying the Ordering Customers's
+       account to which such charges or allowances should be directed
+       where it is different from the principal account.
+
+<A NAME = "0060"></A><A HREF = "payext_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the date and, when required, the time at
+       which the message has been created as well as other dates and
+       times relevant to the financial transaction.
+
+
+<A NAME = "0070"></A><A HREF = "payext_c.htm#0070_X">0070</A>   Segment group 1:  RFF-DTM
+       A group of segments identifying a previously-sent message.
+
+<A NAME = "0080"></A><A HREF = "payext_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying a previously-sent message.
+
+<A NAME = "0090"></A><A HREF = "payext_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying the date/time of the previously-sent
+          message.
+
+
+<A NAME = "0100"></A><A HREF = "payext_c.htm#0100_X">0100</A>   Segment group 2:  MOA-CUX-DTM-RFF
+       A group of segments identifying the monetary amount and, if
+       necessary, the currencies, exchange rate and date for that
+       payment.
+
+<A NAME = "0110"></A><A HREF = "payext_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment giving the amount value of the payment.
+
+<A NAME = "0120"></A><A HREF = "payext_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the reference currency and the target
+          currency of the transaction when they are different. The
+          rate of exchange is solely used when previously agreed
+          between the Ordering Customer and the Ordered Bank.
+
+<A NAME = "0130"></A><A HREF = "payext_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying the effective date and/or time the
+          rate of exchange was fixed.
+
+<A NAME = "0140"></A><A HREF = "payext_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying other transactions to which funds
+          associated with the Extended Payment Order are related, such
+          as a separate foreign exchange deal.
+
+
+<A NAME = "0150"></A><A HREF = "payext_c.htm#0150_X">0150</A>   Segment group 3:  FII-CTA-COM
+       A group of segments providing information about the financial
+       institutions and accounts related to the Extended Payment
+       Order, together with details of any parties to be contacted in
+       relation to the transaction.
+
+<A NAME = "0160"></A><A HREF = "payext_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment identifying the financial institution (e.g., bank)
+          and relevant account number and currency for each party
+          involved in the transaction. The Ordering Customer may
+          indicate the previously agreed choice of financial
+          institution for payment.
+
+<A NAME = "0170"></A><A HREF = "payext_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment identifying a person or a department for the
+          financial institution specified in the FII segment and to
+          whom communication should be directed.
+
+<A NAME = "0180"></A><A HREF = "payext_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment providing a communication number for the party
+          identified in the FII segment and optionally for the contact
+          identified in the associated CTA segment.
+
+
+<A NAME = "0190"></A><A HREF = "payext_c.htm#0190_X">0190</A>   Segment group 4:  NAD-CTA-COM
+       A group of segments identifying the name and address of the
+       non-financial institutions involved in the transaction and
+       their contacts.
+
+<A NAME = "0200"></A><A HREF = "payext_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the name and address of the non-
+          financial institutions associated with the Extended Payment
+          Order and their functions.
+
+<A NAME = "0210"></A><A HREF = "payext_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment identifying a person or a department for the party
+          specified in the NAD segment and to whom communication
+          should be directed.
+
+<A NAME = "0220"></A><A HREF = "payext_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment providing a communication number for the party
+          identified in the NAD segment and optionally for the contact
+          identified in the associated CTA segment.
+
+
+<A NAME = "0230"></A><A HREF = "payext_c.htm#0230_X">0230</A>   Segment group 5:  INP-FTX-DTM
+       A group of segments containing instructions from the Ordering
+       Customer relating to parties identified in the NAD and FII
+       segments. It specifies action to be taken by the identified
+       parties, and the date (and optionally time) by which such
+       action needs to be taken.
+
+<A NAME = "0240"></A><A HREF = "payext_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+          A segment identifying the party originating the instruction
+          and the parties to be contacted at or by the associated
+          financial institution on matters concerning the execution of
+          the payment. It specifies where appropriate the instruction
+          in coded form.
+
+<A NAME = "0250"></A><A HREF = "payext_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment providing free text instruction relating to the
+          associated INP segment.
+
+<A NAME = "0260"></A><A HREF = "payext_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the earliest and the latest dates and
+          times by which the instruction specified in the INP and FTX
+          segments needs to be carried out.
+
+
+<A NAME = "0270"></A><A HREF = "payext_c.htm#0270_X">0270</A>   Segment group 6:  GEI-MOA-LOC-NAD-RCS-FTX
+       A group of segments providing information for subsequent use by
+       regulatory authorities requiring statistical and other types of
+       data. It also identifies the regulatory authority for which the
+       information is intended followed by the information itself.
+
+<A NAME = "0280"></A><A HREF = "payext_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment identifying what processing should be completed
+          for regulatory authorities.
+
+<A NAME = "0290"></A><A HREF = "payext_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment giving the amount and the currency of each
+          transaction to be reported.
+
+<A NAME = "0300"></A><A HREF = "payext_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving the different origins/destinations (places)
+          of goods/investment/services.
+
+<A NAME = "0310"></A><A HREF = "payext_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the recipient of the associated
+          informative text.
+
+<A NAME = "0320"></A><A HREF = "payext_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+          A segment giving the nature (e.g. goods, transport services)
+          and direction of each transaction to be recorded in coded
+          form.
+
+<A NAME = "0330"></A><A HREF = "payext_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment giving information, in coded or clear form, to
+          provide information relevant to regulatory authorities
+          requirements.
+
+
+<A NAME = "0340"></A><A HREF = "payext_c.htm#0340_X">0340</A>   Segment group 7:  PRC-FTX-SG8-SG14
+       A group of segments giving information in free or in coded form
+       about the purpose of the payment from the ordering customer to
+       the beneficiary.
+
+<A NAME = "0350"></A><A HREF = "payext_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdprc.htm">PRC</A>, Process identification
+          A segment identifying the kind of process at the
+          beneficiary's side.
+
+<A NAME = "0360"></A><A HREF = "payext_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment in clear form to provide information from the
+          ordering customer to the beneficiary.
+
+
+<A NAME = "0370"></A><A HREF = "payext_c.htm#0370_X">0370</A>      Segment group 8:  DOC-MOA-DTM-RFF-NAD-SG9-SG10-SG11
+          A group of segments providing details of all documents,
+          e.g., invoices, statements, despatch advices, etc..., to
+          which the Extended Payment Order refers. It includes
+          information on the monetary amounts for each document and on
+          any adjustments (with an indication of the reason for
+          adjustments) and discounts. For information purposes an
+          indication of the tax element can be provided.
+
+<A NAME = "0380"></A><A HREF = "payext_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment identifying the reference document against
+             which payment is being made.
+
+<A NAME = "0390"></A><A HREF = "payext_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment giving the monetary amounts of each reference
+             document (e.g., original amount, discount amount etc...).
+             The amount due and the amount remitted are mandatory.
+
+<A NAME = "0400"></A><A HREF = "payext_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date of the referenced document
+             and indicating any other relevant dates applicable.
+
+<A NAME = "0410"></A><A HREF = "payext_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for the inclusion of any additional references
+             related to the reference document.
+
+<A NAME = "0420"></A><A HREF = "payext_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying a party name and address, either by
+             coded identification or in a clear form.
+
+
+<A NAME = "0430"></A><A HREF = "payext_c.htm#0430_X">0430</A>         Segment group 9:  CUX-DTM
+             A group of segments specifying the currencies and the
+             related dates/periods valid to the referenced document
+             where different to the reference currency.
+
+<A NAME = "0440"></A><A HREF = "payext_c.htm#0440_X">0440</A>            <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment identifying the currency and associated
+                exchange rate of the referenced document where
+                different to the remittance currency.
+
+<A NAME = "0450"></A><A HREF = "payext_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date/time/period related to
+                the rate of exchange.
+
+
+<A NAME = "0460"></A><A HREF = "payext_c.htm#0460_X">0460</A>         Segment group 10: AJT-MOA-RFF-FTX
+             A group of segments indicating adjustment amounts and
+             their referenced documents.
+
+<A NAME = "0470"></A><A HREF = "payext_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+                A segment indicating any adjustments to the amounts
+                originally specified in the referenced document, and
+                to which items such adjustments apply, with the
+                associated reason for adjustment.
+
+<A NAME = "0480"></A><A HREF = "payext_c.htm#0480_X">0480</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving the monetary amounts of the
+                adjustments of each reference document (e.g. original
+                amounts, discount amount, etc.). The currency data
+                elements should not be used.
+
+<A NAME = "0490"></A><A HREF = "payext_c.htm#0490_X">0490</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for the inclusion of any additional
+                references related to the reference document.
+
+<A NAME = "0500"></A><A HREF = "payext_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment providing free text information related to
+                the payment details.
+
+
+<A NAME = "0510"></A><A HREF = "payext_c.htm#0510_X">0510</A>         Segment group 11: DLI-MOA-PIA-DTM-SG12-SG13
+             A group of segments which may be used when required to
+             provide details of individual line items in the reference
+             document.
+
+<A NAME = "0520"></A><A HREF = "payext_c.htm#0520_X">0520</A>            <A HREF = "../trsd/trsddli.htm">DLI</A>, Document line identification
+                A segment identifying a specific line item within the
+                referenced document.
+
+<A NAME = "0530"></A><A HREF = "payext_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving the monetary amounts for this line
+                item.
+
+<A NAME = "0540"></A><A HREF = "payext_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+                A segment specifying item identification codes where
+                required.
+
+<A NAME = "0550"></A><A HREF = "payext_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date/time/period related to
+                the line item.
+
+
+<A NAME = "0560"></A><A HREF = "payext_c.htm#0560_X">0560</A>            Segment group 12: CUX-DTM
+                A group of segments identifying the currency and the
+                related dates/periods of the line item where different
+                to the remittance and document currency.
+
+<A NAME = "0570"></A><A HREF = "payext_c.htm#0570_X">0570</A>               <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                   A segment identifying the currency and associated
+                   exchange rate of the line item, where different to
+                   the reference and target currency.
+
+<A NAME = "0580"></A><A HREF = "payext_c.htm#0580_X">0580</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the effective date and/or time
+                   the rate of exchange was fixed.
+
+
+<A NAME = "0590"></A><A HREF = "payext_c.htm#0590_X">0590</A>            Segment group 13: AJT-MOA-RFF-FTX
+                A group of segments indicating adjustment amounts and
+                their referenced documents for this line item.
+
+<A NAME = "0600"></A><A HREF = "payext_c.htm#0600_X">0600</A>               <A HREF = "../trsd/trsdajt.htm">AJT</A>, Adjustment details
+                   A segment indicating any adjustments to the amounts
+                   originally specified for this line item and the
+                   reason for the adjustments.
+
+<A NAME = "0610"></A><A HREF = "payext_c.htm#0610_X">0610</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment giving the monetary amounts of the
+                   adjustment for this line item.
+
+<A NAME = "0620"></A><A HREF = "payext_c.htm#0620_X">0620</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment for the inclusion of any additional
+                   references related to the reference document.
+
+<A NAME = "0630"></A><A HREF = "payext_c.htm#0630_X">0630</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment providing free text information related
+                   to the payment details.
+
+
+<A NAME = "0640"></A><A HREF = "payext_c.htm#0640_X">0640</A>      Segment group 14: GEI-MOA
+          A group of segments indicating the end of the details of
+          payment and specifying hash total amounts for control
+          purposes.
+
+<A NAME = "0650"></A><A HREF = "payext_c.htm#0650_X">0650</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment specifying the end of the detail of payment.
+
+<A NAME = "0660"></A><A HREF = "payext_c.htm#0660_X">0660</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment indicating total amounts for control purposes.
+
+
+<A NAME = "0670"></A><A HREF = "payext_c.htm#0670_X">0670</A>   Segment group 15: AUT-DTM
+       A group of segments specifying the details of authentication.
+
+<A NAME = "0680"></A><A HREF = "payext_c.htm#0680_X">0680</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment specifying the details of any authentication
+          (validation) procedure applied to the Extended Payment Order
+          message.
+
+<A NAME = "0690"></A><A HREF = "payext_c.htm#0690_X">0690</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying the date and, where necessary, the
+          time of validation.
+
+<A NAME = "0700"></A><A HREF = "payext_c.htm#0700_X">0700</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddli.htm">DLI</A> Document line identification
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfca.htm">FCA</A> Financial charges allocation
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "payext_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "payext_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "payext_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function                         C   1     
+<A NAME = "0040_X"></A><A HREF = "payext_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   1     
+<A NAME = "0050_X"></A><A HREF = "payext_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdfca.htm">FCA</A> Financial charges allocation              C   1     
+<A NAME = "0060_X"></A><A HREF = "payext_c.htm#0060">0060</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   4     
+
+<A NAME = "0070_X"></A><A HREF = "payext_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ C   5-----------+
+<A NAME = "0080_X"></A><A HREF = "payext_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0090_X"></A><A HREF = "payext_c.htm#0090">0090</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME = "0100_X"></A><A HREF = "payext_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ M   1-----------+
+<A NAME = "0110_X"></A><A HREF = "payext_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1           |
+<A NAME = "0120_X"></A><A HREF = "payext_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1           |
+<A NAME = "0130_X"></A><A HREF = "payext_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2           |
+<A NAME = "0140_X"></A><A HREF = "payext_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1-----------+
+
+<A NAME = "0150_X"></A><A HREF = "payext_c.htm#0150">0150</A>       ----- Segment group 3  ------------------ C   4-----------+
+<A NAME = "0160_X"></A><A HREF = "payext_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         M   1           |
+<A NAME = "0170_X"></A><A HREF = "payext_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0180_X"></A><A HREF = "payext_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5-----------+
+
+<A NAME = "0190_X"></A><A HREF = "payext_c.htm#0190">0190</A>       ----- Segment group 4  ------------------ C   6-----------+
+<A NAME = "0200_X"></A><A HREF = "payext_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0210_X"></A><A HREF = "payext_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0220_X"></A><A HREF = "payext_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5-----------+
+
+<A NAME = "0230_X"></A><A HREF = "payext_c.htm#0230">0230</A>       ----- Segment group 5  ------------------ C   4-----------+
+<A NAME = "0240_X"></A><A HREF = "payext_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   M   1           |
+<A NAME = "0250_X"></A><A HREF = "payext_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1           |
+<A NAME = "0260_X"></A><A HREF = "payext_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-----------+
+
+<A NAME = "0270_X"></A><A HREF = "payext_c.htm#0270">0270</A>       ----- Segment group 6  ------------------ C   10----------+
+<A NAME = "0280_X"></A><A HREF = "payext_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0290_X"></A><A HREF = "payext_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1           |
+<A NAME = "0300_X"></A><A HREF = "payext_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2           |
+<A NAME = "0310_X"></A><A HREF = "payext_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   1           |
+<A NAME = "0320_X"></A><A HREF = "payext_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               C   1           |
+<A NAME = "0330_X"></A><A HREF = "payext_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10----------+
+
+<A NAME = "0340_X"></A><A HREF = "payext_c.htm#0340">0340</A>       ----- Segment group 7  ------------------ C   1-----------+
+<A NAME = "0350_X"></A><A HREF = "payext_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification                    M   1           |
+<A NAME = "0360_X"></A><A HREF = "payext_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5           |
+                                                                     |
+<A NAME = "0370_X"></A><A HREF = "payext_c.htm#0370">0370</A>       ----- Segment group 8  ------------------ C   9999-------+|
+<A NAME = "0380_X"></A><A HREF = "payext_c.htm#0380">0380</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME = "0390_X"></A><A HREF = "payext_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   5          ||
+<A NAME = "0400_X"></A><A HREF = "payext_c.htm#0400">0400</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0410_X"></A><A HREF = "payext_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5          ||
+<A NAME = "0420_X"></A><A HREF = "payext_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   2          ||
+                                                                    ||
+<A NAME = "0430_X"></A><A HREF = "payext_c.htm#0430">0430</A>       ----- Segment group 9  ------------------ C   5---------+||
+<A NAME = "0440_X"></A><A HREF = "payext_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1         |||
+<A NAME = "0450_X"></A><A HREF = "payext_c.htm#0450">0450</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME = "0460_X"></A><A HREF = "payext_c.htm#0460">0460</A>       ----- Segment group 10 ------------------ C   100-------+||
+<A NAME = "0470_X"></A><A HREF = "payext_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1         |||
+<A NAME = "0480_X"></A><A HREF = "payext_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1         |||
+<A NAME = "0490_X"></A><A HREF = "payext_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1         |||
+<A NAME = "0500_X"></A><A HREF = "payext_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5---------+||
+                                                                    ||
+<A NAME = "0510_X"></A><A HREF = "payext_c.htm#0510">0510</A>       ----- Segment group 11 ------------------ C   9999------+||
+<A NAME = "0520_X"></A><A HREF = "payext_c.htm#0520">0520</A>   <A HREF = "../trsd/trsddli.htm">DLI</A> Document line identification              M   1         |||
+<A NAME = "0530_X"></A><A HREF = "payext_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   5         |||
+<A NAME = "0540_X"></A><A HREF = "payext_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   5         |||
+<A NAME = "0550_X"></A><A HREF = "payext_c.htm#0550">0550</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5         |||
+                                                                   |||
+<A NAME = "0560_X"></A><A HREF = "payext_c.htm#0560">0560</A>       ----- Segment group 12 ------------------ C   5--------+|||
+<A NAME = "0570_X"></A><A HREF = "payext_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1        ||||
+<A NAME = "0580_X"></A><A HREF = "payext_c.htm#0580">0580</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1--------+|||
+                                                                   |||
+<A NAME = "0590_X"></A><A HREF = "payext_c.htm#0590">0590</A>       ----- Segment group 13 ------------------ C   10-------+|||
+<A NAME = "0600_X"></A><A HREF = "payext_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdajt.htm">AJT</A> Adjustment details                        M   1        ||||
+<A NAME = "0610_X"></A><A HREF = "payext_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1        ||||
+<A NAME = "0620_X"></A><A HREF = "payext_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1        ||||
+<A NAME = "0630_X"></A><A HREF = "payext_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5--------+++|
+                                                                     |
+<A NAME = "0640_X"></A><A HREF = "payext_c.htm#0640">0640</A>       ----- Segment group 14 ------------------ C   1----------+|
+<A NAME = "0650_X"></A><A HREF = "payext_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0660_X"></A><A HREF = "payext_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   5----------++
+
+<A NAME = "0670_X"></A><A HREF = "payext_c.htm#0670">0670</A>       ----- Segment group 15 ------------------ C   5-----------+
+<A NAME = "0680_X"></A><A HREF = "payext_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0690_X"></A><A HREF = "payext_c.htm#0690">0690</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+<A NAME = "0700_X"></A><A HREF = "payext_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

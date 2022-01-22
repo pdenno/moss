@@ -1,0 +1,87 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>G83 </font><font size=+1>Line Item Detail/Direct Store Delivery</font><blockquote>To specify the basic, and most frequently used line item data for the delivery record transaction</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/894.htm">894</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/204.htm"> 204</a></td>
+<td width=300><a href="../de/204.htm">Direct Store Delivery Sequence Number</a></td>
+<td></td>
+<td>M</td><td>N0</td><td>1/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>M</td><td>R</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/766.htm"> 766</a></td>
+<td width=300><a href="../de/766.htm">U.P.C./EAN Consumer Package Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>12/12</td></tr>
+<tr><td>05</td>
+<td><a href="../de/235.htm"> 235</a></td>
+<td width=300><a href="../de/235.htm">Product/Service ID Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/234.htm"> 234</a></td>
+<td width=300><a href="../de/234.htm">Product/Service ID</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/48</td></tr>
+<tr><td>07</td>
+<td><a href="../de/438.htm"> 438</a></td>
+<td width=300><a href="../de/438.htm">U.P.C. Case Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>12/12</td></tr>
+<tr><td>08</td>
+<td><a href="../de/237.htm"> 237</a></td>
+<td width=300><a href="../de/237.htm">Item List Cost</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/9</td></tr>
+<tr><td>09</td>
+<td><a href="../de/356.htm"> 356</a></td>
+<td width=300><a href="../de/356.htm">Pack</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>1/6</td></tr>
+<tr><td>10</td>
+<td><a href="../de/878.htm"> 878</a></td>
+<td width=300><a href="../de/878.htm">Cash Register Item Description</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/20</td></tr>
+<tr><td>11</td>
+<td><a href="../de/235.htm"> 235</a></td>
+<td width=300><a href="../de/235.htm">Product/Service ID Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/234.htm"> 234</a></td>
+<td width=300><a href="../de/234.htm">Product/Service ID</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/48</td></tr>
+<tr><td>13</td>
+<td><a href="../de/810.htm"> 810</a></td>
+<td width=300><a href="../de/810.htm">Inner Pack</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/6</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>R0405 - At least one of G8304 or G8305 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0506 - If either G8305 or G8306 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0709 - If G8307 is present, then G8309 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either G8311 or G8312 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>G8303 qualifies G8302.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

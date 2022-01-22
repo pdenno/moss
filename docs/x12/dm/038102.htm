@@ -1,0 +1,29 @@
+<html><head><title>X12 Workbook: Data Maintenance Summary</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<table cellspacing=3><tr><th align=right valign=bottom>DM#</th><th align=left><font size=+2>038102 </font></th></tr>
+<tr><td align=right>Status:</td><td>Recommended for Ballot by X12J</td></tr>
+<tr><td align=right>Submitter:</td><td>TODD DELAHANTY</td></tr>
+<tr><td align=right>Company:</td><td>HEWITT ASSOCIATES</td></tr>
+<tr><td align=right>Subcommittees:</td><td>J</td></tr>
+</table>
+<hr><b>Reason For Change</b><blockquote>Originators of the 834 often need to send the data described below as part of a benefits enrollment transaction.<br><br>Entities which are responsible for calculating and reporting the costs associated with periods of coverage use data elements which vary by relationship between payer and sponsor.  We will refer to these data as "reporting categories," although it is important to remember that these data are often used to place individual subscribers in specific benefit "buckets" at carriers.  These data often determine the amount of money the plan sponsor owes for coverage of a subscriber during a particular period, making the ability to transmit the dates during which a particular value is in force crucial to an accurate bill/pay process.<br><br>Because these data are also used  in reporting back to plan sponsors, it is further necessary to communicate the relationship of the reporting categories.  This relationship is akin to a GL account structure, but diverges in two important ways.  First, the position in the relationship of an individual reporting category may vary by trading partner and second, the value of a particular reporting category for an individual subscriber or member changes over time.</blockquote>
+<hr><b>Action Summary</b><blockquote><font size=-1>
+<b>Transaction Sets</b><hr noshade>Adds segment(s) to transaction set 834. <br><br>
+</font></blockquote>
+<hr><b>Impact Summary</b><blockquote>
+<font size=-1><b>Transaction Sets:</b></font>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/834.htm">834</a></font></td></tr>
+</table>
+</table>
+</table>
+</table>
+</blockquote>
+<b>Development History</b><font size=-1><blockquote>
+<b>DECEMBER 2001</b><hr noshade>TAS COMMENTS<br>1. Can the N1 loop at 1/1000 be used instead?<br><br>2. The LS and LE segments are not needed in Table 2 as there is no segment collision.<br><br>DM 038102 has been referred to X12N.<br><br>
+<b>FEBRUARY 2002</b><hr noshade>SC RESPONSE<br><br>1.  No, this needs to be at the member (INS) level.<br><br>2.  X12J (TAS ) verified there would be collision without the LS/LE Segments.<br><br>DM 038102 has been approved as modified for February 30-day ballot.<br><br>
+</blockquote>
+<hr><font size=-1><a href="./dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,371 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  WASDIS Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : WASDIS
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 4
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+                  Waste disposal information message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Waste
+       disposal information message (WASDIS) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to convey information on last inspection and/or on
+       waste and cargo residues on board of a means of transport (e.g.
+       vessel) and/or equipment related to a means of transport - and
+       still to be disposed in the next place or port of call of the
+       means of transport.
+
+1.2    Field of application
+
+       The Waste disposal information message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The message has been designed to enable control of pollution
+       caused by a means of transport, e.g. in the maritime and port
+       environment. 
+       * The message relates to one means of transport and/or
+       equipment related to a means of transport. 
+       * The message can be sent by a shipping agent to an authority
+       (e.g. a port) or a centralized database of authorities
+       * The message can be sent by an authority (e.g. a port)  to an
+       authority in the next place or port of call of the means of
+       transport (e.g. a vessel) or to a search or rescue organization
+       Business area: control of pollution by a means of transport
+       (e.g. maritime pollution)
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "wasdis_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Waste disposal information
+       message is WASDIS.
+
+       Note: Waste disposal information messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 WASDIS
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "wasdis_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit the identifying number.
+
+<A NAME = "0030"></A><A HREF = "wasdis_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to provide the date and time of the message.
+
+
+<A NAME = "0040"></A><A HREF = "wasdis_c.htm#0040_X">0040</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify a reference applying to the
+       whole message.
+
+<A NAME = "0050"></A><A HREF = "wasdis_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference, e.g. reference to previous
+          message.
+
+<A NAME = "0060"></A><A HREF = "wasdis_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate a date and time related to the
+          reference.
+
+
+<A NAME = "0070"></A><A HREF = "wasdis_c.htm#0070_X">0070</A>   Segment group 2:  LOC-DTM-GOR
+       A group of segments to give information about the inspection of
+       the means of transport and the associated results.
+
+<A NAME = "0080"></A><A HREF = "wasdis_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify the place where the means of transport
+          has been inspected.
+
+<A NAME = "0090"></A><A HREF = "wasdis_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate the date and time of the inspection.
+
+<A NAME = "0100"></A><A HREF = "wasdis_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdgor.htm">GOR</A>, Governmental requirements
+          A segment to indicate the government agency involved (e.g.
+          Maritime pollution inspection agency), the government
+          involvement (e.g. an indication that a certain procedure is
+          completed or required) and the government procedure (e.g. to
+          indicate that charge of waste is required).
+
+
+<A NAME = "0110"></A><A HREF = "wasdis_c.htm#0110_X">0110</A>   Segment group 3:  TDT-DTM-LOC-RFF-MEA-FTX-QTY
+       A group of segments to indicate the details of the means of
+       transport, with related  quantities, locations,  dates and
+       times, measurement, etc..
+
+<A NAME = "0120"></A><A HREF = "wasdis_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to identify the means of transport (e.g. by
+          Lloyd's Register number of a vessel, or by the license plate
+          number of a truck) and the type of the means of transport.
+
+<A NAME = "0130"></A><A HREF = "wasdis_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate the date and time of departure in the
+          place or port of call.
+
+<A NAME = "0140"></A><A HREF = "wasdis_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate a location relating to the means of
+          transport, such as: - place or port of departure - next
+          place or port of call.
+
+<A NAME = "0150"></A><A HREF = "wasdis_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference as an additional
+          identification of the means of transport, e.g. radio call
+          sign of a vessel.
+
+<A NAME = "0160"></A><A HREF = "wasdis_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify a measurement of the means of
+          transport, e.g. gross tonnage (of a vessel).
+
+<A NAME = "0170"></A><A HREF = "wasdis_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment used for free text information, in coded or clear
+          form.
+
+<A NAME = "0180"></A><A HREF = "wasdis_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to indicate quantities related to the means of
+          transport.
+
+
+<A NAME = "0190"></A><A HREF = "wasdis_c.htm#0190_X">0190</A>   Segment group 4:  NAD-SG5
+       A group of segments to identify a party which could give
+       further information on the conveyance of the means of
+       transport.
+
+<A NAME = "0200"></A><A HREF = "wasdis_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party's name, address and function
+          from which further information can be obtained (e.g. port
+          authority, harbour master).
+
+
+<A NAME = "0210"></A><A HREF = "wasdis_c.htm#0210_X">0210</A>      Segment group 5:  CTA-COM
+          A group of segments to indicate a contact within the party.
+
+<A NAME = "0220"></A><A HREF = "wasdis_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department within the
+             party.
+
+<A NAME = "0230"></A><A HREF = "wasdis_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of the
+             contact to whom communication should be directed.
+
+
+<A NAME = "0240"></A><A HREF = "wasdis_c.htm#0240_X">0240</A>   Segment group 6:  DGS-MEA-SGP-FTX-LOC-DTM-NAD
+       A group of segments to specify the details regarding waste and
+       cargo residues.
+
+<A NAME = "0250"></A><A HREF = "wasdis_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+          A segment to specify the type of marine pollutant and its 
+          subdivision according to the MARPOL regulation (i.e.
+          Maritime Pollution Regulation).
+
+<A NAME = "0260"></A><A HREF = "wasdis_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify the net weight of waste to be
+          discharged, for the MARPOL type and subdivision of goods as
+          indicated in DGS.
+
+<A NAME = "0270"></A><A HREF = "wasdis_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdsgp.htm">SGP</A>, Split goods placement
+          A segment to indicate the equipment in which the dangerous
+          goods are loaded.
+
+<A NAME = "0280"></A><A HREF = "wasdis_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment used for free text information, in coded or clear
+          form related to the waste and cargo residues.
+
+<A NAME = "0290"></A><A HREF = "wasdis_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate locations relating to the waste and
+          cargo residues.
+
+<A NAME = "0300"></A><A HREF = "wasdis_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate dates relating to the waste and cargo
+          residues.
+
+<A NAME = "0310"></A><A HREF = "wasdis_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party's name and address related to
+          the waste.
+
+<A NAME = "0320"></A><A HREF = "wasdis_c.htm#0320_X">0320</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgor.htm">GOR</A> Governmental requirements
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "wasdis_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "wasdis_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "wasdis_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+
+<A NAME = "0040_X"></A><A HREF = "wasdis_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0050_X"></A><A HREF = "wasdis_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0060_X"></A><A HREF = "wasdis_c.htm#0060">0060</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0070_X"></A><A HREF = "wasdis_c.htm#0070">0070</A>       ----- Segment group 2  ------------------ C   1-----------+
+<A NAME = "0080_X"></A><A HREF = "wasdis_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME = "0090_X"></A><A HREF = "wasdis_c.htm#0090">0090</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME = "0100_X"></A><A HREF = "wasdis_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdgor.htm">GOR</A> Governmental requirements                 C   1-----------+
+
+<A NAME = "0110_X"></A><A HREF = "wasdis_c.htm#0110">0110</A>       ----- Segment group 3  ------------------ M   1-----------+
+<A NAME = "0120_X"></A><A HREF = "wasdis_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0130_X"></A><A HREF = "wasdis_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0140_X"></A><A HREF = "wasdis_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0150_X"></A><A HREF = "wasdis_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   2           |
+<A NAME = "0160_X"></A><A HREF = "wasdis_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1           |
+<A NAME = "0170_X"></A><A HREF = "wasdis_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0180_X"></A><A HREF = "wasdis_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9-----------+
+
+<A NAME = "0190_X"></A><A HREF = "wasdis_c.htm#0190">0190</A> *     ----- Segment group 4  ------------------ C   9-----------+
+<A NAME = "0200_X"></A><A HREF = "wasdis_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0210_X"></A><A HREF = "wasdis_c.htm#0210">0210</A>       ----- Segment group 5  ------------------ C   1----------+|
+<A NAME = "0220_X"></A><A HREF = "wasdis_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0230_X"></A><A HREF = "wasdis_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   3----------++
+
+<A NAME = "0240_X"></A><A HREF = "wasdis_c.htm#0240">0240</A>       ----- Segment group 6  ------------------ C   99----------+
+<A NAME = "0250_X"></A><A HREF = "wasdis_c.htm#0250">0250</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1           |
+<A NAME = "0260_X"></A><A HREF = "wasdis_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0270_X"></A><A HREF = "wasdis_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdsgp.htm">SGP</A> Split goods placement                     C   999         |
+<A NAME = "0280_X"></A><A HREF = "wasdis_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0290_X"></A><A HREF = "wasdis_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0300_X"></A><A HREF = "wasdis_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0310_X"></A><A HREF = "wasdis_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9-----------+
+<A NAME = "0320_X"></A><A HREF = "wasdis_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

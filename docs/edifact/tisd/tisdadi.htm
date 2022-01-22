@@ -1,0 +1,87 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Segment: ADI Release: D.05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+<B>      Change indicators</B>
+
+        a plus sign (+)    for an addition
+        an asterisk (*)    for an amendment to structure
+        a hash sign (#)    for changes to names
+        a vertical bar (|) for changes to text for descriptions,
+                           notes and functions
+        a minus sign (-)   for a deletion
+        an X sign (X)      for marked for deletion
+
+
+<H3>       ADI  HEALTH CARE CLAIM ADJUDICATION INFORMATION</H3>
+
+       Function: To provide adjudication information for all
+                 services in a health care claim.
+
+010    <A HREF = "../ticd/ticde206.htm">E206</A> OBJECT IDENTIFICATION                      M    3
+       <A HREF = "../tred/tred7402.htm">7402</A>  Object identifier                         M      an..35
+       <A HREF = "../tred/tred7405.htm">7405</A>  Object identification code qualifier      C      an..3
+       <A HREF = "../tred/tred4405.htm">4405</A>  Status description code                   C      an..3
+
+020    <A HREF = "../ticd/ticde021.htm">E021</A> SERVICE                                    C    3
+       <A HREF = "../tred/tred7135.htm">7135</A>  Product identifier                        M      an..35
+       <A HREF = "../tred/tred1131.htm">1131</A>  Code list identification code             C      an..17
+       <A HREF = "../tred/tred9629.htm">9629</A>  Procedure modification code               C      an..3
+       <A HREF = "../tred/tred9629.htm">9629</A>  Procedure modification code               C      an..3
+       <A HREF = "../tred/tred9629.htm">9629</A>  Procedure modification code               C      an..3
+       <A HREF = "../tred/tred9629.htm">9629</A>  Procedure modification code               C      an..3
+
+030    <A HREF = "../tred/tred1229.htm">1229</A> ACTION REQUEST/NOTIFICATION DESCRIPTION
+            CODE                                       C    1 an..3
+
+040    <A HREF = "../ticd/ticde017.htm">E017</A> MONETARY AMOUNT                            C   15
+       <A HREF = "../tred/tred5025.htm">5025</A>  Monetary amount type code qualifier       C      an..3
+       <A HREF = "../tred/tred5004.htm">5004</A>  Monetary amount                           C      n..35
+       <A HREF = "../tred/tred6345.htm">6345</A>  Currency identification code              C      an..3
+       <A HREF = "../tred/tred6343.htm">6343</A>  Currency type code qualifier              C      an..3
+       <A HREF = "../tred/tred4405.htm">4405</A>  Status description code                   C      an..3
+
+050    <A HREF = "../tred/tred6060.htm">6060</A> QUANTITY                                   C    3 an..35
+
+060    <A HREF = "../ticd/ticde030.htm">E030</A> ADJUSTMENT INFORMATION                     C   15
+       <A HREF = "../tred/tred9619.htm">9619</A>  Adjustment category code                  M      an..3
+       <A HREF = "../tred/tred4465.htm">4465</A>  Adjustment reason description code        M      an..3
+       <A HREF = "../tred/tred5004.htm">5004</A>  Monetary amount                           C      n..35
+
+070    <A HREF = "../tred/tred9620.htm">9620</A> POLICY LIMITATION IDENTIFIER               C    4 an..10
+
+080    <A HREF = "../tred/tred5389.htm">5389</A> PRODUCT GROUP NAME CODE                    C    1 an..25
+
+090    <A HREF = "../ticd/ticde507.htm">E507</A> DATE/TIME/PERIOD                           C    1
+       <A HREF = "../tred/tred2005.htm">2005</A>  Date or time or period function code
+             qualifier                                 M      an..3
+       <A HREF = "../tred/tred2380.htm">2380</A>  Date or time or period text               C      an..35
+       <A HREF = "../tred/tred2379.htm">2379</A>  Date or time or period format code        C      an..3
+
+100    <A HREF = "../tred/tred9639.htm">9639</A> DIAGNOSIS CATEGORY CODE                    C    1 an..3
+
+110    <A HREF = "../tred/tred5482.htm">5482</A> PERCENTAGE                                 C    1 n..10
+
+<P>
+<P>
+<P>Segment ADI is used in the following Messages: <P>
+<P>       <A HREF = "../timd/ihclme_c.htm">IHCLME</A>
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

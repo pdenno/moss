@@ -1,0 +1,1051 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  BUSCRD Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : BUSCRD
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG12 Accounting and Auditing, Registration, Financial
+        Information Services
+
+
+                               CONTENTS
+
+                    Business credit report message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Business
+       credit report message (BUSCRD) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Business credit report message is used by credit reporting
+       agencies to provide business credit information about a company
+       to the agency's trading partners. Business credit information
+       includes, but is not limited to, company name(s) or
+       location(s), financial, operational, legal and business credit
+       rating information
+       
+       BUSCRD relates solely to the exchange of corporate or company
+       credit information and is intended to enable the automation of
+       business decision processing.
+
+1.2    Field of application
+
+       The Business credit report message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       BUSCRD is bi-directional. It can be used by buyers, sellers,
+       marketeers, and financial institutions to request from a party
+       holding such information, all or part of the credit information
+       of an existing or potential trading partner. It can also be
+       used by parties holding credit information to respond to
+       requests, with all or part of the information as may be
+       available in a data base. Upon receipt, the information can be
+       used to support automated business decision processing and to
+       update business data bases. BUSCRD may also be used to cancel
+       previously transmitted information
+       
+       A single occurrence of BUSCRD may be used to request or to send
+       information for one or more entities or to cancel one or more
+       previous transmissions. The message beginning segment is used
+       to indicate the specific message functionality.
+       
+       Cross referencing is permitted within the message to identify a
+       related electronic exchange. There is typically no requirement
+       to directly link external objects (e.g., associated data) to a
+       business credit report. Stored data will normally be
+       transmitted within the confines of the message structure.
+       
+       Changes to previously submitted data are considered as updates
+       or replacements to the original data. The BUSCRD message
+       structure does not provide for the identification of
+       incremental changes. The receiving application should update
+       the existing data with the revised or new data. If business
+       practice requires retention of an auditable track of all data,
+       then the receiving application should recognize the new data as
+       a complete replacement, providing the necessary distinguishing
+       criteria.
+       
+       While the BUSCRD message is independent of system applications,
+       its structure derives from the manner in which credit
+       information is developed and stored in data bases. Typically,
+       credit information can be classified by category and type.
+       BUSCRD structure is sufficiently flexible to accommodate
+       industry and sectorial differences in data structures.
+       
+       The trigger segment of the group defining the hierarchy is used
+       as the mechanism for accommodating differences in data content
+       and data structure among users. Augmented functionality is
+       attributed to this trigger segment permitting the
+       identification of data dependencies and the content of
+       hierarchically related segment groups. The continuation of
+       parent and/or child relationships is permitted at all necessary
+       levels as is the identification of the level to which the
+       hierarchy applies. This permits the transmission of
+       hierarchical information to as many differing levels as may be
+       necessary to report credit information, the relationship of
+       credit history data, and the relationships among business
+       entities such as parent, subsidiaries affiliates and similar
+       entities.
+       
+       Information conveyed within a BUSCRD message may be considered
+       as business sensitive data. Notwithstanding, there are no
+       special security requirements incorporated in the message
+       structure. Security issues should be treated as matters to be
+       resolved among trading partners and will likely involve varying
+       solutions.
+       
+       BUSCRD may be used to provide information about a company, its
+       branches, subsidiaries, affiliates, or parent company. Names,
+       addresses, work experiences, business or professional titles of
+       management within a company may be included. Other names (e.g.,
+       previous) and length of time a business has been operational
+       may be reported. History of a company may include its previous
+       locations, original starting details, and legal changes.
+       
+       Operational data about a company may be included. This
+       information may consist of detailed descriptions of activities.
+       Such as buying and selling patterns. It may also include
+       buildings or other facilities used, whether owned or rented,
+       number of employees, and/or monetary or quantity amounts of
+       products produced, sold or held in inventory.
+       
+       Financial information could be the largest part of a Business
+       credit report message. This may include typical balance sheet
+       information of assets, liabilities, income and expenses.
+       Outstanding debt such as loans or debentures may be reported as
+       well as repayment history. Required governmental, financial
+       statement information, its format periodicity and completeness
+       may be sent. Financial institution account information may be
+       stated with information pertaining to types of accounts and
+       average balance in each account. A comparison to industry norms
+       may be included.
+       
+       Payment information forms another large part of the BUSCRD
+       message. This may include history of payments to suppliers and
+       vendors. Breakdowns of payment amounts to specific payees.
+       Payments made within contract terms, and past due or slow
+       payments. A history of invoice payment terms to specific payees
+       may be included along with discount percent and discount days
+       due granted. A payment score indication promptness of payments
+       over a period of time may be included.
+       
+       Public filings and legal actions may be reported although this
+       varies among countries. Included may be any type of legal
+       actions citing plaintiffs, defendants, attorneys, dates,
+       status, legal damages and awards.
+       
+       An overall credit or risk assessment rating based upon the
+       credit reporting agency's detailed analysis may be assigned. A
+       detailed analysis of risk factors and credit or financial
+       worthiness may be included.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "buscrd_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Business credit report message is
+       BUSCRD.
+
+       Note: Business credit report messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 BUSCRD
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "buscrd_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to identify the individual business credit report
+       document, its unique identifier, and specific message function.
+
+<A NAME = "0030"></A><A HREF = "buscrd_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to identify the Business credit report message date.
+
+<A NAME = "0040"></A><A HREF = "buscrd_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment to identify any other relevant references to this
+       message such as a previously sent Business credit report
+       message.
+
+
+<A NAME = "0050"></A><A HREF = "buscrd_c.htm#0050_X">0050</A>   Segment group 1:  PNA-ADR-SG2
+       A group of segments to identify, at a minimum, the sender and
+       receiver of the message and appropriate contact information.
+
+<A NAME = "0060"></A><A HREF = "buscrd_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment to identify names of parties, in coded or clear
+          form, and their function relevant to the message.
+          Identification of the sender and receiver is mandatory for
+          the Business credit report message.
+
+<A NAME = "0070"></A><A HREF = "buscrd_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment to provide addresses of identified parties.
+          Address information may not be necessary when the parties
+          are identified in a coded manner.
+
+
+<A NAME = "0080"></A><A HREF = "buscrd_c.htm#0080_X">0080</A>      Segment group 2:  CTA-COM
+          A group of segments to identify contact and communication
+          numbers for each named party.
+
+<A NAME = "0090"></A><A HREF = "buscrd_c.htm#0090_X">0090</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to provide a contact person's name for each
+             named party.
+
+<A NAME = "0100"></A><A HREF = "buscrd_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify the phone number, fax number, e-
+             mail, or other communication number for the contact
+             party.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0110"></A><A HREF = "buscrd_c.htm#0110_X">0110</A>   Segment group 3:  LIN-DTM-PNA-CUX-LAN-IFD-FTX-SG4
+       A group of segments to identify the entity for which the
+       requested detailed information is provided or requested. For
+       example, the segment group may be used to identify a broad
+       category of information such as all payment history related to
+       an entity, and in addition, default values for currency and
+       language codes.
+
+<A NAME = "0120"></A><A HREF = "buscrd_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying a line item by a number which is
+          assigned to the company being reported. A data group number
+          may also be included.
+
+<A NAME = "0130"></A><A HREF = "buscrd_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment that provides the dates associated with the
+          business credit report.
+
+<A NAME = "0140"></A><A HREF = "buscrd_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment to identify the entity(ies) being reported.
+
+<A NAME = "0150"></A><A HREF = "buscrd_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment specifying the currency of the monetary amounts
+          sent in the report. The currency can be overridden at a
+          lower level when necessary.
+
+<A NAME = "0160"></A><A HREF = "buscrd_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+          A segment identifying the language of any text information
+          sent in the message. This includes text in clear values of
+          data elements and in the specific segment used for free
+          text.
+
+<A NAME = "0170"></A><A HREF = "buscrd_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+          A segment identifying at a broad level, the information
+          categories and types.
+
+<A NAME = "0180"></A><A HREF = "buscrd_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide free text that is related to the entity
+          at an overall level.
+
+
+<A NAME = "0190"></A><A HREF = "buscrd_c.htm#0190_X">0190</A>      Segment group 4:  HYN-IRQ-IFD-PCD-DTM-RFF-MEA-CUX-FTX-SG5-
+                            SG6-SG7-SG8-SG10-SG11-SG12-SG14-SG15-SG16-
+                            SG18-SG19-SG22
+          A group of segments that identify the hierarchical level and
+          the data associated with the level.
+
+<A NAME = "0200"></A><A HREF = "buscrd_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdhyn.htm">HYN</A>, Hierarchy information
+             A segment that defines a hierarchical level, and its
+             relationship to other hierarchical levels such as its
+             parent. The use of codes within this segment define its
+             data relationship to previous iterations of the segment
+             group, if any.
+
+<A NAME = "0210"></A><A HREF = "buscrd_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdirq.htm">IRQ</A>, Information required
+             A segment specifying at a broad level the type of
+             information requested or sent, such as company locations,
+             facilities, names associated with companies and legal
+             actions.
+
+<A NAME = "0220"></A><A HREF = "buscrd_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+             A segment providing the category and type of information
+             details that supplement the broad level preceding data.
+
+<A NAME = "0230"></A><A HREF = "buscrd_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment to provide percentage amounts relating to the
+             details of the information.
+
+<A NAME = "0240"></A><A HREF = "buscrd_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment providing the dates related to the details of
+             the information.
+
+<A NAME = "0250"></A><A HREF = "buscrd_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to provide related reference numbers such as a
+             Value Added Tax Registration number, a Business
+             Registration number or a filing number.
+
+<A NAME = "0260"></A><A HREF = "buscrd_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to provide measurement values related to the
+             type of information, as may be included in public
+             filings.
+
+<A NAME = "0270"></A><A HREF = "buscrd_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to provide the currency code applicable to all
+             subsequent monetary amounts. These amounts are related to
+             the type of information. This segment may override, or
+             replace (in the current segment group occurrence only),
+             preceding higher level currency information.
+
+<A NAME = "0280"></A><A HREF = "buscrd_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to provide free text information where coded
+             data is non-existent. This segment may contain legally
+             required phrases.
+
+
+<A NAME = "0290"></A><A HREF = "buscrd_c.htm#0290_X">0290</A>         Segment group 5:  MOA-ARD-PCD-FTX
+             A group of segments to provide monetary amounts and
+             percents related to the type of information specified
+             above. Other necessary, detailed monetary amounts are
+             nested within the following applicable segment group.
+
+<A NAME = "0300"></A><A HREF = "buscrd_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to provide a monetary amount related to the
+                subject area.
+
+<A NAME = "0310"></A><A HREF = "buscrd_c.htm#0310_X">0310</A>            <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                A segment to identify one or more incremental
+                relationships associated with a monetary amount.
+
+<A NAME = "0320"></A><A HREF = "buscrd_c.htm#0320_X">0320</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to provide percentages related to the
+                monetary amount, such as a percentage change that this
+                monetary amount represents compared to an amount in
+                another time period.
+
+<A NAME = "0330"></A><A HREF = "buscrd_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide text information related to a
+                monetary amount.
+
+
+<A NAME = "0340"></A><A HREF = "buscrd_c.htm#0340_X">0340</A>         Segment group 6:  ATT-MEA-PCD
+             A group of segments containing information related to the
+             payment manner of the entity, such as payments made in
+             categories of promptness (e.g., prompt, slow, etc.)
+
+<A NAME = "0350"></A><A HREF = "buscrd_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment specifying the type of payment manner.
+
+<A NAME = "0360"></A><A HREF = "buscrd_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to provide significance information either
+                as a single or range of values.
+
+<A NAME = "0370"></A><A HREF = "buscrd_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to provide the percent of this payment
+                manner as compared against the total payments.
+
+
+<A NAME = "0380"></A><A HREF = "buscrd_c.htm#0380_X">0380</A>         Segment group 7:  RSL-CAV-FTX
+             A group of segments to provide a rating value or score of
+             the entity being reported upon.
+
+<A NAME = "0390"></A><A HREF = "buscrd_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdrsl.htm">RSL</A>, Result
+                A segment to provide the rating value or score as
+                determined by the credit agency.
+
+<A NAME = "0400"></A><A HREF = "buscrd_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment to provide an industry code or text
+                characteristic of the rating or score.
+
+<A NAME = "0410"></A><A HREF = "buscrd_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide descriptive text associated with
+                the rating. A text rating or score may also be
+                provided when codes or values do not exist.
+
+
+<A NAME = "0420"></A><A HREF = "buscrd_c.htm#0420_X">0420</A>         Segment group 8:  RCS-IFD-MEA-ATT-SG9
+             A group of segments to specify conditions related to
+             information, and associated ranges of values and monetary
+             amounts The segment group may be used for financial
+             statement information or results obtained from credit
+             inquiries.
+
+<A NAME = "0430"></A><A HREF = "buscrd_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+                A segment to provide information on a subject area and
+                any conditions or action taken. This segment is used
+                to identify a subject area such as a financial
+                statement or an interview and the action taken
+                therefrom.
+
+<A NAME = "0440"></A><A HREF = "buscrd_c.htm#0440_X">0440</A>            <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+                A segment to provide information details related to
+                the subject area such as type of financial statement,
+                any relevant details and status.
+
+<A NAME = "0450"></A><A HREF = "buscrd_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to provide a value or range of values
+                related to the subject area.
+
+<A NAME = "0460"></A><A HREF = "buscrd_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment to provide attribute information related to
+                the subject area, such as format of a financial
+                statement.
+
+
+<A NAME = "0470"></A><A HREF = "buscrd_c.htm#0470_X">0470</A>            Segment group 9:  MOA-ARD-FTX
+                A group of segments to provide monetary amounts
+                related to stated conditions.
+
+<A NAME = "0480"></A><A HREF = "buscrd_c.htm#0480_X">0480</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to provide a monetary amount related to
+                   the subject area.
+
+<A NAME = "0490"></A><A HREF = "buscrd_c.htm#0490_X">0490</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   A segment to identify one or more incremental
+                   relationships associated with a monetary amount.
+
+<A NAME = "0500"></A><A HREF = "buscrd_c.htm#0500_X">0500</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to provide text information related to a
+                   monetary amount.
+
+
+<A NAME = "0510"></A><A HREF = "buscrd_c.htm#0510_X">0510</A>         Segment group 10: QTY-FTX
+             A group of segments to provide quantity information
+             related to the entity. The segment group is primarily
+             used in conjunction with other segment groups at this
+             level that provide meaning to the quantity information.
+
+<A NAME = "0520"></A><A HREF = "buscrd_c.htm#0520_X">0520</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to provide quantity information related to
+                the entity, such as number of employees, number of
+                square feet in a facility, etc.
+
+<A NAME = "0530"></A><A HREF = "buscrd_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide text information related to a
+                quantity.
+
+
+<A NAME = "0540"></A><A HREF = "buscrd_c.htm#0540_X">0540</A>         Segment group 11: BUS-PYT-DTM-RNG-PCD
+             A group of segments to provide the underlying business
+             function, including payment terms (i.e., net terms,
+             discount, terms, discount percent and discount periods)
+             provided by a vendor(s) to the entity over a period of
+             time.
+
+<A NAME = "0550"></A><A HREF = "buscrd_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdbus.htm">BUS</A>, Business function
+                A segment to identify the specific business function,
+                e.g., discount.
+
+<A NAME = "0560"></A><A HREF = "buscrd_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+                A segment to provide the type of payment terms.
+
+<A NAME = "0570"></A><A HREF = "buscrd_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to provide the dates related to the payment
+                terms.
+
+<A NAME = "0580"></A><A HREF = "buscrd_c.htm#0580_X">0580</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment to identify the discount percent range or
+                discount period range, or both, usually expressed in
+                days.
+
+<A NAME = "0590"></A><A HREF = "buscrd_c.htm#0590_X">0590</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to specify the percent of a specific payment
+                to total payments.
+
+
+<A NAME = "0600"></A><A HREF = "buscrd_c.htm#0600_X">0600</A>         Segment group 12: GEI-IMD-CAV-PCD-EQN-RFF-SG13
+             A group of segments to provide information about the
+             assets of a company and their ownership. This may
+             include, but is not limited to, securities, inventory,
+             and facilities.
+
+<A NAME = "0610"></A><A HREF = "buscrd_c.htm#0610_X">0610</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment to specify a processing indicator.
+
+<A NAME = "0620"></A><A HREF = "buscrd_c.htm#0620_X">0620</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                A segment to identify a type of asset.
+
+<A NAME = "0630"></A><A HREF = "buscrd_c.htm#0630_X">0630</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment to identify characteristics related to the
+                asset.
+
+<A NAME = "0640"></A><A HREF = "buscrd_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to identify the percentage of the asset as
+                specified in the processing indicator.
+
+<A NAME = "0650"></A><A HREF = "buscrd_c.htm#0650_X">0650</A>            <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+                A segment to identify the number of units of the
+                asset.
+
+<A NAME = "0660"></A><A HREF = "buscrd_c.htm#0660_X">0660</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to identify references associated with an
+                asset.
+
+
+<A NAME = "0670"></A><A HREF = "buscrd_c.htm#0670_X">0670</A>            Segment group 13: MOA-ARD-FTX
+                A group of segments to provide information related to
+                the monetary value of the assets.
+
+<A NAME = "0680"></A><A HREF = "buscrd_c.htm#0680_X">0680</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to provide a monetary amount related to
+                   the asset(s).
+
+<A NAME = "0690"></A><A HREF = "buscrd_c.htm#0690_X">0690</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   A segment to identify one or more incremental
+                   relationships associated with a monetary amount.
+
+<A NAME = "0700"></A><A HREF = "buscrd_c.htm#0700_X">0700</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to provide text information related to a
+                   monetary amount.
+
+
+<A NAME = "0710"></A><A HREF = "buscrd_c.htm#0710_X">0710</A>         Segment group 14: REL-ATT
+             A group of segments to identify a relationship and its
+             attributes. This may be used to specify the type of
+             financial relationship between the entity and a financial
+             institution.
+
+<A NAME = "0720"></A><A HREF = "buscrd_c.htm#0720_X">0720</A>            <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                A segment to identify the type of relationship of the
+                entity with a financial institution, such as a
+                checking account or an outstanding loan.
+
+<A NAME = "0730"></A><A HREF = "buscrd_c.htm#0730_X">0730</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment to identify attributes of the relationship,
+                such as the type of loan.
+
+
+<A NAME = "0740"></A><A HREF = "buscrd_c.htm#0740_X">0740</A>         Segment group 15: STS-ATT
+             A group of segments to provide status information and
+             related attributes. The segment group may be used for
+             information related to status or process codes on a
+             specific public record filing.
+
+<A NAME = "0750"></A><A HREF = "buscrd_c.htm#0750_X">0750</A>            <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+                A segment to provide a status of an associated
+                attribute.
+
+<A NAME = "0760"></A><A HREF = "buscrd_c.htm#0760_X">0760</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment specifying the attribute.
+
+
+<A NAME = "0770"></A><A HREF = "buscrd_c.htm#0770_X">0770</A>         Segment group 16: PNA-REL-ADR-FII-ATT-PDI-EMP-NAT-RFF-
+                               LAN-DTM-IFD-PCD-COM-QTY-FTX-SG17
+             A group of segments providing information about companies
+             or individuals, pertinent dates, percentages and
+             quantities of information details related to the entity.
+
+<A NAME = "0780"></A><A HREF = "buscrd_c.htm#0780_X">0780</A>            <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                A segment to identify a company or individual related
+                to the entity. Some examples of names are the property
+                owner, name associated with a business (such as
+                business name change) or name associated with a legal
+                filing.
+
+<A NAME = "0790"></A><A HREF = "buscrd_c.htm#0790_X">0790</A>            <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                A segment to identify the relationships among
+                entities.
+
+<A NAME = "0800"></A><A HREF = "buscrd_c.htm#0800_X">0800</A>            <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                A segment to provide address information for a named
+                company or individual.
+
+<A NAME = "0810"></A><A HREF = "buscrd_c.htm#0810_X">0810</A>            <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+                A segment that provides financial institution account
+                details of the party identified in the preceding
+                segment identifying the entity name.
+
+<A NAME = "0820"></A><A HREF = "buscrd_c.htm#0820_X">0820</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment to provide attribute information for a named
+                individual, such as a business or professional title,
+                ethnicity code, etc.
+
+<A NAME = "0830"></A><A HREF = "buscrd_c.htm#0830_X">0830</A>            <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+                A segment to specify the gender or marital status of a
+                named individual.
+
+<A NAME = "0840"></A><A HREF = "buscrd_c.htm#0840_X">0840</A>            <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+                A segment to identify employment details related to a
+                named individual.
+
+<A NAME = "0850"></A><A HREF = "buscrd_c.htm#0850_X">0850</A>            <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+                A segment to specify the nationality of a named
+                individual.
+
+<A NAME = "0860"></A><A HREF = "buscrd_c.htm#0860_X">0860</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment to provide reference numbers related to a
+                company or individual, such as a social security
+                number.
+
+<A NAME = "0870"></A><A HREF = "buscrd_c.htm#0870_X">0870</A>            <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+                A segment to specify the language of an individual
+                either for oral or written communication.
+
+<A NAME = "0880"></A><A HREF = "buscrd_c.htm#0880_X">0880</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify related dates.
+
+<A NAME = "0890"></A><A HREF = "buscrd_c.htm#0890_X">0890</A>            <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+                A segment to provide information details.
+
+<A NAME = "0900"></A><A HREF = "buscrd_c.htm#0900_X">0900</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to provide percent information for details
+                related to a company or individual.
+
+<A NAME = "0910"></A><A HREF = "buscrd_c.htm#0910_X">0910</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to provide a communications contact for a
+                named company or individual.
+
+<A NAME = "0920"></A><A HREF = "buscrd_c.htm#0920_X">0920</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to provide quantity information related to a
+                company or individual.
+
+<A NAME = "0930"></A><A HREF = "buscrd_c.htm#0930_X">0930</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide any associated text data.
+
+
+<A NAME = "0940"></A><A HREF = "buscrd_c.htm#0940_X">0940</A>            Segment group 17: MOA-ARD-FTX
+                A group of segments to provide monetary values and
+                other information related to the named parties.
+
+<A NAME = "0950"></A><A HREF = "buscrd_c.htm#0950_X">0950</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to provide a monetary amount related to
+                   the subject area.
+
+<A NAME = "0960"></A><A HREF = "buscrd_c.htm#0960_X">0960</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   A segment to identify one or more incremental
+                   relationships associated with a monetary amount.
+
+<A NAME = "0970"></A><A HREF = "buscrd_c.htm#0970_X">0970</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to provide text information related to a
+                   monetary amount.
+
+
+<A NAME = "0980"></A><A HREF = "buscrd_c.htm#0980_X">0980</A>         Segment group 18: EVE-DTM-IFD-FTX
+             A group of segments to provide information related to
+             legal filings. Included is type of public filing, related
+             dates, related information details and associated
+             historical events.
+
+<A NAME = "0990"></A><A HREF = "buscrd_c.htm#0990_X">0990</A>            <A HREF = "../trsd/trsdeve.htm">EVE</A>, Event
+                A segment to identify the type of legal event or a
+                public filing.
+
+<A NAME = "1000"></A><A HREF = "buscrd_c.htm#1000_X">1000</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to provide relevant dates, such as date of
+                filing or date of resolution.
+
+<A NAME = "1010"></A><A HREF = "buscrd_c.htm#1010_X">1010</A>            <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+                A segment to provide detailed information about the
+                legal event. It may include bankruptcy or reasons for
+                law suits codes. Historical information related to a
+                public filing or legal event may be included.
+
+<A NAME = "1020"></A><A HREF = "buscrd_c.htm#1020_X">1020</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide any textual information related
+                to the legal event or for non-coded information such
+                as contingency statements from the court.
+
+
+<A NAME = "1030"></A><A HREF = "buscrd_c.htm#1030_X">1030</A>         Segment group 19: LOC-REL-ADR-DTM-COM-IFD-FTX-SG20-SG21
+             A group of segments to provide location information
+             related to the entity as well as addresses, dates, names
+             and communication contacts associated with the location.
+
+<A NAME = "1040"></A><A HREF = "buscrd_c.htm#1040_X">1040</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to specify the type and/or function of a
+                location, such as an industrial or central business
+                area.
+
+<A NAME = "1050"></A><A HREF = "buscrd_c.htm#1050_X">1050</A>            <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                A segment to identify the relationship between the
+                data related t the location and the other information
+                attributed to the entity.
+
+<A NAME = "1060"></A><A HREF = "buscrd_c.htm#1060_X">1060</A>            <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                A segment to provide the address of the entity at this
+                location.
+
+<A NAME = "1070"></A><A HREF = "buscrd_c.htm#1070_X">1070</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to provide related date information, such as
+                the date the entity located there.
+
+<A NAME = "1080"></A><A HREF = "buscrd_c.htm#1080_X">1080</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to provide the communication contact of the
+                entity at this location.
+
+<A NAME = "1090"></A><A HREF = "buscrd_c.htm#1090_X">1090</A>            <A HREF = "../trsd/trsdifd.htm">IFD</A>, Information detail
+                A segment to provide detailed information about the
+                entity at this location, such as type of construction
+                of a building or fire protection capabilities.
+
+<A NAME = "1100"></A><A HREF = "buscrd_c.htm#1100_X">1100</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide textual information related to
+                the location when the data is not codified.
+
+
+<A NAME = "1110"></A><A HREF = "buscrd_c.htm#1110_X">1110</A>            Segment group 20: PNA-REL
+                A group of segments to identify the entity and parties
+                associated with the entity at the location.
+
+<A NAME = "1120"></A><A HREF = "buscrd_c.htm#1120_X">1120</A>               <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                   A segment to identify the name of an entity related
+                   to this location, such as a building manager or
+                   owner.
+
+<A NAME = "1130"></A><A HREF = "buscrd_c.htm#1130_X">1130</A>               <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                   A segment to identify the relationship between the
+                   entity and the location, e.g., the spouse of the
+                   corporate officer for the entity at this location.
+
+
+<A NAME = "1140"></A><A HREF = "buscrd_c.htm#1140_X">1140</A>            Segment group 21: MOA-ARD-FTX
+                A group of segments to provide monetary information
+                related to the entity location.
+
+<A NAME = "1150"></A><A HREF = "buscrd_c.htm#1150_X">1150</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment to provide monetary information related
+                   to the location, such as insurance coverage or
+                   value of goods produced at the location.
+
+<A NAME = "1160"></A><A HREF = "buscrd_c.htm#1160_X">1160</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   A segment to identify one or more incremental
+                   relationships associated with a monetary amount.
+
+<A NAME = "1170"></A><A HREF = "buscrd_c.htm#1170_X">1170</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment to provide text information related to a
+                   monetary amount.
+
+
+<A NAME = "1180"></A><A HREF = "buscrd_c.htm#1180_X">1180</A>         Segment group 22: APR-LOC-PCD-FTX
+             A group of segments to provide class of trade information
+             and associated percentages specific to a location.
+
+<A NAME = "1190"></A><A HREF = "buscrd_c.htm#1190_X">1190</A>            <A HREF = "../trsd/trsdapr.htm">APR</A>, Additional price information
+                A segment to provide the class of trade of an entity.
+
+<A NAME = "1200"></A><A HREF = "buscrd_c.htm#1200_X">1200</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to identify the territory such as a region
+                of a country or a country for the stated class of
+                trade.
+
+<A NAME = "1210"></A><A HREF = "buscrd_c.htm#1210_X">1210</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to specify the percent of the total volume
+                of business in a class of trade. If a specific
+                location is identified, the percent is that of the
+                class of trade in the stated location.
+
+<A NAME = "1220"></A><A HREF = "buscrd_c.htm#1220_X">1220</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment to provide text information on class of
+                trade when the information is not codified.
+
+<A NAME = "1230"></A><A HREF = "buscrd_c.htm#1230_X">1230</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdapr.htm">APR</A> Additional price information
+          <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdeve.htm">EVE</A> Event
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information
+          <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required
+          <A HREF = "../trsd/trsdlan.htm">LAN</A> Language
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdrsl.htm">RSL</A> Result
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "buscrd_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "buscrd_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "buscrd_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0040_X"></A><A HREF = "buscrd_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99    
+
+<A NAME = "0050_X"></A><A HREF = "buscrd_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0060_X"></A><A HREF = "buscrd_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0070_X"></A><A HREF = "buscrd_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+                                                                     |
+<A NAME = "0080_X"></A><A HREF = "buscrd_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0090_X"></A><A HREF = "buscrd_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0100_X"></A><A HREF = "buscrd_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+           DETAIL SECTION
+
+<A NAME = "0110_X"></A><A HREF = "buscrd_c.htm#0110">0110</A>       ----- Segment group 3  ------------------ C   999999------+
+<A NAME = "0120_X"></A><A HREF = "buscrd_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0130_X"></A><A HREF = "buscrd_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99          |
+<A NAME = "0140_X"></A><A HREF = "buscrd_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   9           |
+<A NAME = "0150_X"></A><A HREF = "buscrd_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1           |
+<A NAME = "0160_X"></A><A HREF = "buscrd_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   1           |
+<A NAME = "0170_X"></A><A HREF = "buscrd_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99          |
+<A NAME = "0180_X"></A><A HREF = "buscrd_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "buscrd_c.htm#0190">0190</A>       ----- Segment group 4  ------------------ C   999999-----+|
+<A NAME = "0200_X"></A><A HREF = "buscrd_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information                     M   1          ||
+<A NAME = "0210_X"></A><A HREF = "buscrd_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required                      C   99         ||
+<A NAME = "0220_X"></A><A HREF = "buscrd_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99         ||
+<A NAME = "0230_X"></A><A HREF = "buscrd_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   99         ||
+<A NAME = "0240_X"></A><A HREF = "buscrd_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99         ||
+<A NAME = "0250_X"></A><A HREF = "buscrd_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99         ||
+<A NAME = "0260_X"></A><A HREF = "buscrd_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   99         ||
+<A NAME = "0270_X"></A><A HREF = "buscrd_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME = "0280_X"></A><A HREF = "buscrd_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "0290_X"></A><A HREF = "buscrd_c.htm#0290">0290</A>       ----- Segment group 5  ------------------ C   999-------+||
+<A NAME = "0300_X"></A><A HREF = "buscrd_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0310_X"></A><A HREF = "buscrd_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   9         |||
+<A NAME = "0320_X"></A><A HREF = "buscrd_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9         |||
+<A NAME = "0330_X"></A><A HREF = "buscrd_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0340_X"></A><A HREF = "buscrd_c.htm#0340">0340</A>       ----- Segment group 6  ------------------ C   999-------+||
+<A NAME = "0350_X"></A><A HREF = "buscrd_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0360_X"></A><A HREF = "buscrd_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9         |||
+<A NAME = "0370_X"></A><A HREF = "buscrd_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1---------+||
+                                                                    ||
+<A NAME = "0380_X"></A><A HREF = "buscrd_c.htm#0380">0380</A>       ----- Segment group 7  ------------------ C   999-------+||
+<A NAME = "0390_X"></A><A HREF = "buscrd_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdrsl.htm">RSL</A> Result                                    M   1         |||
+<A NAME = "0400_X"></A><A HREF = "buscrd_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   99        |||
+<A NAME = "0410_X"></A><A HREF = "buscrd_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------+||
+                                                                    ||
+<A NAME = "0420_X"></A><A HREF = "buscrd_c.htm#0420">0420</A>       ----- Segment group 8  ------------------ C   99999-----+||
+<A NAME = "0430_X"></A><A HREF = "buscrd_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1         |||
+<A NAME = "0440_X"></A><A HREF = "buscrd_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99        |||
+<A NAME = "0450_X"></A><A HREF = "buscrd_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9         |||
+<A NAME = "0460_X"></A><A HREF = "buscrd_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99        |||
+                                                                   |||
+<A NAME = "0470_X"></A><A HREF = "buscrd_c.htm#0470">0470</A>       ----- Segment group 9  ------------------ C   999------+|||
+<A NAME = "0480_X"></A><A HREF = "buscrd_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1        ||||
+<A NAME = "0490_X"></A><A HREF = "buscrd_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   9        ||||
+<A NAME = "0500_X"></A><A HREF = "buscrd_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------++||
+                                                                    ||
+<A NAME = "0510_X"></A><A HREF = "buscrd_c.htm#0510">0510</A>       ----- Segment group 10 ------------------ C   999-------+||
+<A NAME = "0520_X"></A><A HREF = "buscrd_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "0530_X"></A><A HREF = "buscrd_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0540_X"></A><A HREF = "buscrd_c.htm#0540">0540</A>       ----- Segment group 11 ------------------ C   99--------+||
+<A NAME = "0550_X"></A><A HREF = "buscrd_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function                         M   1         |||
+<A NAME = "0560_X"></A><A HREF = "buscrd_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   9         |||
+<A NAME = "0570_X"></A><A HREF = "buscrd_c.htm#0570">0570</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0580_X"></A><A HREF = "buscrd_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   9         |||
+<A NAME = "0590_X"></A><A HREF = "buscrd_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1---------+||
+                                                                    ||
+<A NAME = "0600_X"></A><A HREF = "buscrd_c.htm#0600">0600</A>       ----- Segment group 12 ------------------ C   999-------+||
+<A NAME = "0610_X"></A><A HREF = "buscrd_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1         |||
+<A NAME = "0620_X"></A><A HREF = "buscrd_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   99        |||
+<A NAME = "0630_X"></A><A HREF = "buscrd_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   99        |||
+<A NAME = "0640_X"></A><A HREF = "buscrd_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME = "0650_X"></A><A HREF = "buscrd_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1         |||
+<A NAME = "0660_X"></A><A HREF = "buscrd_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99        |||
+                                                                   |||
+<A NAME = "0670_X"></A><A HREF = "buscrd_c.htm#0670">0670</A>       ----- Segment group 13 ------------------ C   9--------+|||
+<A NAME = "0680_X"></A><A HREF = "buscrd_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1        ||||
+<A NAME = "0690_X"></A><A HREF = "buscrd_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   9        ||||
+<A NAME = "0700_X"></A><A HREF = "buscrd_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------++||
+                                                                    ||
+<A NAME = "0710_X"></A><A HREF = "buscrd_c.htm#0710">0710</A>       ----- Segment group 14 ------------------ C   999-------+||
+<A NAME = "0720_X"></A><A HREF = "buscrd_c.htm#0720">0720</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1         |||
+<A NAME = "0730_X"></A><A HREF = "buscrd_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99--------+||
+                                                                    ||
+<A NAME = "0740_X"></A><A HREF = "buscrd_c.htm#0740">0740</A>       ----- Segment group 15 ------------------ C   999-------+||
+<A NAME = "0750_X"></A><A HREF = "buscrd_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    M   1         |||
+<A NAME = "0760_X"></A><A HREF = "buscrd_c.htm#0760">0760</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99--------+||
+                                                                    ||
+<A NAME = "0770_X"></A><A HREF = "buscrd_c.htm#0770">0770</A>       ----- Segment group 16 ------------------ C   999-------+||
+<A NAME = "0780_X"></A><A HREF = "buscrd_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1         |||
+<A NAME = "0790_X"></A><A HREF = "buscrd_c.htm#0790">0790</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   9         |||
+<A NAME = "0800_X"></A><A HREF = "buscrd_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   99        |||
+<A NAME = "0810_X"></A><A HREF = "buscrd_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   9         |||
+<A NAME = "0820_X"></A><A HREF = "buscrd_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99        |||
+<A NAME = "0830_X"></A><A HREF = "buscrd_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1         |||
+<A NAME = "0840_X"></A><A HREF = "buscrd_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        C   9         |||
+<A NAME = "0850_X"></A><A HREF = "buscrd_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9         |||
+<A NAME = "0860_X"></A><A HREF = "buscrd_c.htm#0860">0860</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+<A NAME = "0870_X"></A><A HREF = "buscrd_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   9         |||
+<A NAME = "0880_X"></A><A HREF = "buscrd_c.htm#0880">0880</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99        |||
+<A NAME = "0890_X"></A><A HREF = "buscrd_c.htm#0890">0890</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99        |||
+<A NAME = "0900_X"></A><A HREF = "buscrd_c.htm#0900">0900</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9         |||
+<A NAME = "0910_X"></A><A HREF = "buscrd_c.htm#0910">0910</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9         |||
+<A NAME = "0920_X"></A><A HREF = "buscrd_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   99        |||
+<A NAME = "0930_X"></A><A HREF = "buscrd_c.htm#0930">0930</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+                                                                   |||
+<A NAME = "0940_X"></A><A HREF = "buscrd_c.htm#0940">0940</A>       ----- Segment group 17 ------------------ C   999------+|||
+<A NAME = "0950_X"></A><A HREF = "buscrd_c.htm#0950">0950</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1        ||||
+<A NAME = "0960_X"></A><A HREF = "buscrd_c.htm#0960">0960</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   9        ||||
+<A NAME = "0970_X"></A><A HREF = "buscrd_c.htm#0970">0970</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------++||
+                                                                    ||
+<A NAME = "0980_X"></A><A HREF = "buscrd_c.htm#0980">0980</A>       ----- Segment group 18 ------------------ C   999-------+||
+<A NAME = "0990_X"></A><A HREF = "buscrd_c.htm#0990">0990</A>   <A HREF = "../trsd/trsdeve.htm">EVE</A> Event                                     M   1         |||
+<A NAME = "1000_X"></A><A HREF = "buscrd_c.htm#1000">1000</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99        |||
+<A NAME = "1010_X"></A><A HREF = "buscrd_c.htm#1010">1010</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99        |||
+<A NAME = "1020_X"></A><A HREF = "buscrd_c.htm#1020">1020</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------+||
+                                                                    ||
+<A NAME = "1030_X"></A><A HREF = "buscrd_c.htm#1030">1030</A>       ----- Segment group 19 ------------------ C   999-------+||
+<A NAME = "1040_X"></A><A HREF = "buscrd_c.htm#1040">1040</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME = "1050_X"></A><A HREF = "buscrd_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   9         |||
+<A NAME = "1060_X"></A><A HREF = "buscrd_c.htm#1060">1060</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9         |||
+<A NAME = "1070_X"></A><A HREF = "buscrd_c.htm#1070">1070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99        |||
+<A NAME = "1080_X"></A><A HREF = "buscrd_c.htm#1080">1080</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   99        |||
+<A NAME = "1090_X"></A><A HREF = "buscrd_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdifd.htm">IFD</A> Information detail                        C   99        |||
+<A NAME = "1100_X"></A><A HREF = "buscrd_c.htm#1100">1100</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+                                                                   |||
+<A NAME = "1110_X"></A><A HREF = "buscrd_c.htm#1110">1110</A>       ----- Segment group 20 ------------------ C   999------+|||
+<A NAME = "1120_X"></A><A HREF = "buscrd_c.htm#1120">1120</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1        ||||
+<A NAME = "1130_X"></A><A HREF = "buscrd_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   99-------+|||
+                                                                   |||
+<A NAME = "1140_X"></A><A HREF = "buscrd_c.htm#1140">1140</A>       ----- Segment group 21 ------------------ C   99-------+|||
+<A NAME = "1150_X"></A><A HREF = "buscrd_c.htm#1150">1150</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1        ||||
+<A NAME = "1160_X"></A><A HREF = "buscrd_c.htm#1160">1160</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   9        ||||
+<A NAME = "1170_X"></A><A HREF = "buscrd_c.htm#1170">1170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------++||
+                                                                    ||
+<A NAME = "1180_X"></A><A HREF = "buscrd_c.htm#1180">1180</A>       ----- Segment group 22 ------------------ C   999-------+||
+<A NAME = "1190_X"></A><A HREF = "buscrd_c.htm#1190">1190</A>   <A HREF = "../trsd/trsdapr.htm">APR</A> Additional price information              M   1         |||
+<A NAME = "1200_X"></A><A HREF = "buscrd_c.htm#1200">1200</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99        |||
+<A NAME = "1210_X"></A><A HREF = "buscrd_c.htm#1210">1210</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME = "1220_X"></A><A HREF = "buscrd_c.htm#1220">1220</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------+++
+<A NAME = "1230_X"></A><A HREF = "buscrd_c.htm#1230">1230</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

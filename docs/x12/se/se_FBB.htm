@@ -1,0 +1,57 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>FBB </font><font size=+1>Foreign and Industry Business</font><blockquote>To specify amount or percentage of foreign and/or industry business by the trading partner</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/838.htm">838</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>04</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/18</td></tr>
+<tr><td>07</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R0203 - At least one of FBB02 or FBB03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>L040607 - If FBB04 is present, then at least one of FBB06 or FBB07 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either FBB04 or FBB05 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>FBB01 through FBB03 indicate the total amount of business; FBB04 through FBB07 indicate some portion of that total amount.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>A specific industry location can be identified in FBB04 and FBB05.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

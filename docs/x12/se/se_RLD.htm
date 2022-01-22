@@ -1,0 +1,42 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RLD </font><font size=+1>Down Payment Data</font><blockquote>To provide amount or nature of loan down payment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/202.htm">202</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1083.htm">1083</a></td>
+<td width=300><a href="../de/1083.htm">Type of Funds Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>04</td>
+<td><a href="../de/522.htm"> 522</a></td>
+<td width=300><a href="../de/522.htm">Amount Qualifier Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0402 - If RLD04 is present, then RLD02 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>RLD01 defines the type of down payment.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>RLD02 is the amount of the down payment in dollars, unless qualified by RLD04.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>RLD03 is the source of the down payment.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>RLD04 is the type of funding, either closing costs or secondary financing.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

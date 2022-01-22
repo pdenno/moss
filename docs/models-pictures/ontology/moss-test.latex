@@ -1,0 +1,349 @@
+\documentclass[12pt]{article}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+% with this we ensure that the chapter and section
+% headings are in lowercase.
+%\renewcommand{\chaptermark}[1]{%
+%\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{%
+\markright{\thesection\ #1}}
+\fancyhf{} % delete current header and footer
+\fancyhead[LE,RO]{\bfseries\thepage}
+\fancyhead[LO]{\bfseries\rightmark}
+\fancyhead[RE]{\bfseries\leftmark}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\headheight}{0.5pt} % space for the rule
+\fancypagestyle{plain}{%
+\fancyhead{} % get rid of headers on plain pages
+\renewcommand{\headrulewidth}{0pt} % and the line
+}
+
+%\marginparwidth{50pt}
+
+\oddsidemargin  0.0in
+\evensidemargin 0.0in
+\textwidth      6.5in
+\headheight     0.0in
+\topmargin      0.0in
+\textheight=9.0in
+
+\begin{document}
+\title{The MOSS Conceptual Model \newline \large{(Draft for review -- do not distribute)}}
+\author{Peter Denno}
+\maketitle
+\setcounter{secnumdepth}{0}
+
+\section{Package \tt{Goods}}
+\rule{130mm}{1pt} \newline
+\textbf{\large{Class \tt{CCustomsItem}}} \newline
+
+
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Item}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{LineItem}}
+\begin{description}
+\item[Definition:] This is regretable, and I'll investigate whether lineItemTotalPrice is always deriavable as unit-price*quantity. In the meantime...
+\end{description}
+\subsection{Class \tt{Packaging}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{SupplierItem}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+
+\section{Package \tt{Transport}}
+\subsection{Class \tt{Action}}
+\begin{description}
+\item[Definition:] POD The dateCode and eventPlace code don't really belong here. dateCode covers dates of events -- events more encompassing that Action. eventPlaceCode (e.g. Port of Discharge) is used.
+\end{description}
+\subsection{Class \tt{Combine}}
+\begin{description}
+\item[Definition:] POD: This was added because an inverse to Split seemed like a reasonable thing. However, it may well not be! This object may be eliminated soon.
+\end{description}
+\subsection{Class \tt{Consignment}}
+\begin{description}
+\item[Definition:] A Consignment represents 'the items specified in the commercial contract between the supplier and the customer and transported in a single or in multiple shipments' WCO Universal Consignment Reference (UCR), June, 2004. The Consignment is the point of interrelation between the Customer, the Supplier, the Invoice, the and the Shipment.   The MOSS recommendation is to identify the Consignment by UCR (Unique Consignment Reference). See the WCO Recommendation for more information about the UCR.   The UCR is the identifier to be used where UNTDED 1202 Consignment.identifier is required.
+\end{description}
+\subsection{Class \tt{ConsignmentItem}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Container}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ContractualTransportInstructions}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ConveyanceEquipment}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Dwell}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{FCLLoad}}
+\begin{description}
+\item[Definition:] Full Container Load (FCL) Load - a Load in which the Party responsible for this leg of the transport does NOT have the right to consolidate the Load with Loads from other Consignors, or to other Consignees. FCL transport implies a process that differs from LCL transport in this respect.
+\end{description}
+\subsection{Class \tt{LCLLoad}}
+\begin{description}
+\item[Definition:] Less than Container Load (LCL) Load - a Load in which the Party responsible for this leg of the transport has the right to consolidate the Load with Loads from other Consignors, or to other Consignees. LCL transport implies a process that differs from FCL transport in this respect.
+\end{description}
+\subsection{Class \tt{Load}}
+\begin{description}
+\item[Definition:] A collection of some goods that are, at some point in their transport, moved as a unit.
+\end{description}
+\subsection{Class \tt{LoadChange}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Move}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ObjectOfAction}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{PlaceOfVanning}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Seal}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Shipment}}
+\begin{description}
+\item[Definition:] A Shipment is the unit of goods corresponding to an OrderOrSchedule and is a response to that request for the goods.POD The problem remains between the role of Shipment and Consignment...Or does it? A Consignment can be associated with multiple Shipments.
+\end{description}
+\subsection{Class \tt{Split}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{SupplyChainEvent}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+
+\section{Package \tt{Documents}}
+\subsection{Class \tt{AuthorizationToShip}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{CommercialInvoice}}
+\begin{description}
+\item[Definition:] A Commercial Invoice represents a contract between a buyer and a seller.   An invoice contains an itemized list of goods shipped to a buyer, stating quantities, prices, shipping charges, etc.
+\end{description}
+\subsection{Class \tt{ExportInvoice}}
+\begin{description}
+\item[Definition:] An Invoice required by some exporting countries (especially in Europe and China?) to gain authorization to export.
+\end{description}
+\subsection{Class \tt{HarmonizedTariffSchedule}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Invoice}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{OceanBillOfLading}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ProFormaInvoice}}
+\begin{description}
+\item[Definition:] 'A detailed quotation prepared so as to resemble the actual commercial invoice likely to result if the quotation is successful....it gives buyers who open letters of credit a model document against which teh letter of credit can be structured' -- Reynolds 'INCOTERMS for Americans'
+\end{description}
+\subsection{Class \tt{PurchaseOrder}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{RailBillOfLading}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ShipAuthorization}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{TransportInstructions}}
+\begin{description}
+\item[Definition:] A Document issued by a carrier giving details and instructions relating to the shipment of a consignment of goods.
+\end{description}
+\subsection{Class \tt{TruckerProBill}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{WayBill}}
+\begin{description}
+\item[Definition:] A WayBill is a TransportationInstructions that has no legal significance.
+\end{description}
+
+\section{Package \tt{Roles}}
+\subsection{Class \tt{3PL}}
+\begin{description}
+\item[Definition:] AKA Materials Manager
+\end{description}
+\subsection{Class \tt{BusinessProcess}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Consolidator}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Contact}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Customer}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{CustomsAuthority}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{CustomsBroker}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Deconsolidator}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{DrayageCarrier}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{EntryCustoms}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ExportCustoms}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Facility }}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{FreightForwarder}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ImportCustoms}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{InlandDomesticCarrier}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{InlandForeignCarrier}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{OceanCarrier }}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Party}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{PortAuthority}}
+\begin{description}
+\item[Definition:] PortAuthority role is played by either port authority personnel or terminal operators.
+\end{description}
+\subsection{Class \tt{PortOfArrivalParty}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{PortOfDepartureParty}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ProofOfVanningParty}}
+\begin{description}
+\item[Definition:] This corresponds to the CBP 10+2 Consolidator name and address (for LCL).
+\end{description}
+\subsection{Class \tt{Role}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{SecondaryCarrier}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{ShipToParty}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Supplier}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{SupplyChainRole}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{VanningParty}}
+\begin{description}
+\item[Definition:] The party that stuffs the Container, or otherwise assigns the Load to conveyance equipment.
+\end{description}
+\subsection{Class \tt{WarehouseRep}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+
+\section{Package \tt{Supply Chain Data Types}}
+\subsection{Class \tt{Charge}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Duty}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Fee}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{PackingQuantity}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Quantity}}
+\begin{description}
+\item[Definition:] A quantity, which may be contextualized as one of its subtypes following the UN/CEFACT Rec 20 notion of 'Field of Application' See UN/CEFACT Rec 20 Rev4, 2006, or a TariffQuantity (not from Rec 20).
+\end{description}
+\subsection{Class \tt{SalesQuantity}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{TariffQuantity}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{Tax}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\subsection{Class \tt{TransportQuantity}}
+\begin{description}
+\item[Definition:] 
+\end{description}
+\end{document}

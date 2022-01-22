@@ -1,0 +1,51 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>NX2 </font><font size=+1>Location ID Component</font><blockquote>To define types and values of a geographic location</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/101.htm">101</a></font></td><td width=30><font size=-1><a href="../ts/105.htm">105</a></font></td><td width=30><font size=-1><a href="../ts/113.htm">113</a></font></td><td width=30><font size=-1><a href="../ts/155.htm">155</a></font></td><td width=30><font size=-1><a href="../ts/158.htm">158</a></font></td><td width=30><font size=-1><a href="../ts/187.htm">187</a></font></td><td width=30><font size=-1><a href="../ts/197.htm">197</a></font></td><td width=30><font size=-1><a href="../ts/198.htm">198</a></font></td><td width=30><font size=-1><a href="../ts/199.htm">199</a></font></td><td width=30><font size=-1><a href="../ts/200.htm">200</a></font></td><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/202.htm">202</a></font></td><td width=30><font size=-1><a href="../ts/203.htm">203</a></font></td><td width=30><font size=-1><a href="../ts/205.htm">205</a></font></td><td width=30><font size=-1><a href="../ts/206.htm">206</a></font></td><td width=30><font size=-1><a href="../ts/244.htm">244</a></font></td><td width=30><font size=-1><a href="../ts/245.htm">245</a></font></td><td width=30><font size=-1><a href="../ts/255.htm">255</a></font></td><td width=30><font size=-1><a href="../ts/261.htm">261</a></font></td><td width=30><font size=-1><a href="../ts/262.htm">262</a></font></td></tr>
+<tr><td width=30><font size=-1><a href="../ts/265.htm">265</a></font></td><td width=30><font size=-1><a href="../ts/280.htm">280</a></font></td><td width=30><font size=-1><a href="../ts/362.htm">362</a></font></td><td width=30><font size=-1><a href="../ts/620.htm">620</a></font></td><td width=30><font size=-1><a href="../ts/811.htm">811</a></font></td><td width=30><font size=-1><a href="../ts/833.htm">833</a></font></td><td width=30><font size=-1><a href="../ts/850.htm">850</a></font></td><td width=30><font size=-1><a href="../ts/855.htm">855</a></font></td><td width=30><font size=-1><a href="../ts/860.htm">860</a></font></td><td width=30><font size=-1><a href="../ts/865.htm">865</a></font></td><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1106.htm">1106</a></td>
+<td width=300><a href="../de/1106.htm">Address Component Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/166.htm"> 166</a></td>
+<td width=300><a href="../de/166.htm">Address Information</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/55</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1096.htm">1096</a></td>
+<td width=300><a href="../de/1096.htm">County Designator</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>5/5</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1106.htm">1106</a></td>
+<td width=300><a href="../de/1106.htm">Address Component Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/166.htm"> 166</a></td>
+<td width=300><a href="../de/166.htm">Address Information</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/55</td></tr>
+</table>
+<table border=1>
+<tr><td width=650><font size=-1>Adds data element to positions 04 and 05. </font></td><td width=10><font size=-1>B</font></td><td width=40><font size=-1><a href="../dm/045102.htm">045102</a></font></td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either NX204 or NX205 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>NX204 and NX205 are used in conjunction with NX201 and NX202 to convey a range of address components, such as "street address high" and "street address low."</font></td></tr>
+</table>
+<table border=1>
+<tr><td width=650><font size=-1>Adds syntax note to position 04. Adds semantic note to position 04. </font></td><td width=10><font size=-1>B</font></td><td width=40><font size=-1><a href="../dm/045102.htm">045102</a></font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,59 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RES </font><font size=+1>Real Estate Sales Price Change</font><blockquote>To provide the type, source, and amount of real estate sales price changes</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1706.htm">1706</a></td>
+<td width=300><a href="../de/1706.htm">Real Estate Sales Price Change Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1091.htm">1091</a></td>
+<td width=300><a href="../de/1091.htm">Source of Funds Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1083.htm">1083</a></td>
+<td width=300><a href="../de/1083.htm">Type of Funds Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>05</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>syntax Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0603 - If RES06 is present, then RES03 is required.</font></td></tr>
+<tr><td colspan=2><b>semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>If RES03 is "58 - Other", then RES05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>RES04 is the amount of the Real Estate Sales Price Change.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>RES05 is a free-form description of the Real Estate Sales Price Change Type of Funds.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>RES06 indicates if the Real Estate Sales Price Change funds are pledged.  A "Y" indicates that the funds are pledged, an "N" indicates that the funds are not pledged.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>If RES06 is "Y - Yes" then RES07 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>RES07 is the release date of the pledged funds.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

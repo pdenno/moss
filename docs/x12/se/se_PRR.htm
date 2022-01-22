@@ -1,0 +1,86 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PRR </font><font size=+1>Problem Report</font><blockquote>To describe a product condition causing an engineering change or the condition when presented for service, for a recall notice, or for a service bulletin</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/142.htm">142</a></font></td><td width=30><font size=-1><a href="../ts/143.htm">143</a></font></td><td width=30><font size=-1><a href="../ts/841.htm">841</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/350.htm"> 350</a></td>
+<td width=300><a href="../de/350.htm">Assigned Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/20</td></tr>
+<tr><td>02</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1229.htm">1229</a></td>
+<td width=300><a href="../de/1229.htm">Complaint Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>3/6</td></tr>
+<tr><td>05</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1233.htm">1233</a></td>
+<td width=300><a href="../de/1233.htm">Service Classification Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/4</td></tr>
+<tr><td>09</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/15</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1234.htm">1234</a></td>
+<td width=300><a href="../de/1234.htm">Severity Condition Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>C0204 - If PRR02 is present, then PRR04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If PRR03 is present, then PRR02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>R0405 - At least one of PRR04 or PRR05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0608 - If PRR06 is present, then PRR08 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0706 - If PRR07 is present, then PRR06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C0911 - If PRR09 is present, then PRR11 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>C1009 - If PRR10 is present, then PRR09 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PRR02 identifies the source of the following complaint code contained in PRR04.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PRR03 specifies a particular table of codes maintained by the agency identified in PRR02 for specifying the complaint code contained in PRR04.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PRR04 is the complaint code as reported by the customer.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PRR06 identifies the source of the following service classification code or severity condition code contained in PRR08 and PRR09, respectively.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>PRR07 specifies a particular table of codes maintained by the agency identified in PRR06 for specifying the service classification codes contained in PRR08.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>PRR08 identifies the gross reason for the service action.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>PRR11 identifies the urgency or severity of the condition which results in a service action.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

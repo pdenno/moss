@@ -1,0 +1,339 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  FINCAN Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : FINCAN
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 1
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG5 Finance
+
+
+
+                               CONTENTS
+
+                    Financial cancellation message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Financial
+       cancellation message (FINCAN) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A Financial Cancellation Message is sent by the Ordering
+       Customer (or Payor or Agent on behalf of the Ordering Customer)
+       or by a third party having authority on the Ordering Customer's
+       payments to the Ordered Bank to request cancellation of a given
+       financial message or transaction.
+       
+       Throughout this document: - The term 'Original Message' refers
+       to the message to be cancelled (in full or part thereof); the
+       term 'originator' refers to the sender of the original message.
+
+1.2    Field of application
+
+       The Financial cancellation message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       - This message contains one to many cancellation instructions.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following semantic principles applying to the message are
+       intended to facilitate the understanding of the message. 
+        
+       The Financial Cancellation message is structured in two levels:
+       A and B. 
+        
+       Level A Segment Groups 1, 2, 3 and 6 contains general data
+       related to the whole message. 
+        
+       Level B Segment Groups 4 and 5 contains data identifying the
+       message or transaction to be cancelled. 
+        
+       Where a choice of code or text is given, only the code element
+       should be used wherever possible.
+
+<A NAME = "0010"></A><A HREF = "fincan_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Financial cancellation message is
+       FINCAN.
+
+       Note: Financial cancellation messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 FINCAN
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "fincan_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Financial
+       Cancellation message, its type, number and function.
+
+<A NAME = "0030"></A><A HREF = "fincan_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment containing the creation date of the Financial
+       Cancellation Message.
+
+<A NAME = "0040"></A><A HREF = "fincan_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A>, Business function
+       A segment providing information for routing of the message.
+
+
+<A NAME = "0050"></A><A HREF = "fincan_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments identifying a previously sent message.
+
+<A NAME = "0060"></A><A HREF = "fincan_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment specifying the reference number of the previously
+          sent message.
+
+<A NAME = "0070"></A><A HREF = "fincan_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment indicating the creation date of the referenced
+          message.
+
+
+<A NAME = "0080"></A><A HREF = "fincan_c.htm#0080_X">0080</A>   Segment group 2:  FII-CTA-COM
+       A group of segments identifying the financial institutions
+       involved in the Financial Cancellation message.
+
+<A NAME = "0090"></A><A HREF = "fincan_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment identifying the financial institution which
+          received the original message which this message refers to.
+
+<A NAME = "0100"></A><A HREF = "fincan_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment identifying a person or department for the
+          financial institution identified in the FII segment and to
+          whom communication should be directed.
+
+<A NAME = "0110"></A><A HREF = "fincan_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment providing communication numbers for the financial
+          institution identified in the FII segment and optionally for
+          the contact identified in the associated CTA segment.
+
+
+<A NAME = "0120"></A><A HREF = "fincan_c.htm#0120_X">0120</A>   Segment group 3:  NAD-CTA-COM
+       A group of segments identifying the parties involved in the
+       exchange of the message and their contacts.
+
+<A NAME = "0130"></A><A HREF = "fincan_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the two parties involved in the
+          exchange of the message, i.e., the message sender and
+          message recipient. The message sender should be identical to
+          the originator of the original message (i.e. the message
+          which contains instructions to be cancelled).
+
+<A NAME = "0140"></A><A HREF = "fincan_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+          A segment identifying a person or a department for the party
+          specified in the NAD segment and to whom communication
+          should be directed.
+
+<A NAME = "0150"></A><A HREF = "fincan_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment providing communication numbers for the party
+          identified in the NAD segment and optionally for the contact
+          identified in the associated CTA segment.
+
+
+<A NAME = "0160"></A><A HREF = "fincan_c.htm#0160_X">0160</A>   Segment group 4:  LIN-SG5
+       A group of segments identifying a message or transaction to be
+       cancelled.
+
+<A NAME = "0170"></A><A HREF = "fincan_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment specifying the beginning of details referring to
+          the message/transaction to be cancelled.
+
+
+<A NAME = "0180"></A><A HREF = "fincan_c.htm#0180_X">0180</A>      Segment group 5:  RFF-DTM
+          A group of segments specifying reference numbers, dates
+          and/or times needed to identify a referenced message or
+          transaction.
+
+<A NAME = "0190"></A><A HREF = "fincan_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment indicating reference number(s) for the message
+             or transaction to be cancelled.
+
+<A NAME = "0200"></A><A HREF = "fincan_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date/time of the referenced
+             message or transaction.
+
+<A NAME = "0210"></A><A HREF = "fincan_c.htm#0210_X">0210</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment identifying the type of control checks and totals.
+
+
+<A NAME = "0220"></A><A HREF = "fincan_c.htm#0220_X">0220</A>   Segment group 6:  AUT-DTM
+       A segment specifying the details of any authentication
+       (validation) procedure applied to the Financial Cancellation
+       message.
+
+<A NAME = "0230"></A><A HREF = "fincan_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment specifying the details of any authentication
+          (validation) procedure applied to the Financial Cancellation
+          Message.
+
+<A NAME = "0240"></A><A HREF = "fincan_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment defining the date and time of the authentication.
+
+<A NAME = "0250"></A><A HREF = "fincan_c.htm#0250_X">0250</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "fincan_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "fincan_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "fincan_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1     
+<A NAME = "0040_X"></A><A HREF = "fincan_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdbus.htm">BUS</A> Business function                         C   1     
+
+<A NAME = "0050_X"></A><A HREF = "fincan_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   2-----------+
+<A NAME = "0060_X"></A><A HREF = "fincan_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "fincan_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME = "0080_X"></A><A HREF = "fincan_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   5-----------+
+<A NAME = "0090_X"></A><A HREF = "fincan_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         M   1           |
+<A NAME = "0100_X"></A><A HREF = "fincan_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0110_X"></A><A HREF = "fincan_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5-----------+
+
+<A NAME = "0120_X"></A><A HREF = "fincan_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   3-----------+
+<A NAME = "0130_X"></A><A HREF = "fincan_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0140_X"></A><A HREF = "fincan_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   1           |
+<A NAME = "0150_X"></A><A HREF = "fincan_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5-----------+
+
+<A NAME = "0160_X"></A><A HREF = "fincan_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ M   9999--------+
+<A NAME = "0170_X"></A><A HREF = "fincan_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "fincan_c.htm#0180">0180</A>       ----- Segment group 5  ------------------ C   5----------+|
+<A NAME = "0190_X"></A><A HREF = "fincan_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0200_X"></A><A HREF = "fincan_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------++
+<A NAME = "0210_X"></A><A HREF = "fincan_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   5     
+
+<A NAME = "0220_X"></A><A HREF = "fincan_c.htm#0220">0220</A>       ----- Segment group 6  ------------------ C   5-----------+
+<A NAME = "0230_X"></A><A HREF = "fincan_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0240_X"></A><A HREF = "fincan_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+<A NAME = "0250_X"></A><A HREF = "fincan_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

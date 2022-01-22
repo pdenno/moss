@@ -1,0 +1,415 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  CHACCO Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : CHACCO
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG12 Accounting and Auditing, Registration, Financial
+        Information Services
+
+
+                               CONTENTS
+
+                      Chart of accounts message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Chart of
+       accounts message (CHACCO) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       This message deals with the communication of charts of accounts
+       between an organization and whoever may use them for the
+       purpose of accounting, auditing, cost accounting,
+       consolidation, financial analysis, etc.
+
+1.2    Field of application
+
+       The Chart of accounts message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       The chart of accounts may be set up by an enterprise, a service
+       bureau, a chartered accountant or an auditor - referred to as
+       sender - for appropriate parties - known as recipient - such
+       another enterprise, another service bureau, another chartered
+       accountant or another auditor. 
+       
+       The chart of accounts is a systematically organized list of
+       accounts that is sufficiently detailed to allow the recording
+       of operations affecting the financial conditions of an
+       organization. The chart of accounts can be either in accordance
+       with sector-based accounting standards, national or
+       international, or those established by an organization. 
+       
+       The message CHACCO contains information about a set of accounts
+       for a given period. The frequency of data collection ranges
+       from daily to annually.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "chacco_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Chart of accounts message is
+       CHACCO.
+
+       Note: Chart of accounts messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 CHACCO
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "chacco_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment identifying the type of chart of accounts.
+
+<A NAME = "0030"></A><A HREF = "chacco_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment containing the date of the opening and closing period
+       of the chart of accounts message, and its preparation date.
+
+<A NAME = "0040"></A><A HREF = "chacco_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment containing the chart of accounts references (type and
+       version number).
+
+<A NAME = "0050"></A><A HREF = "chacco_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment providing currencies which are specific to the chart
+       of accounts message.
+
+<A NAME = "0060"></A><A HREF = "chacco_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       for the purpose of providing additional clarification.
+
+
+<A NAME = "0070"></A><A HREF = "chacco_c.htm#0070_X">0070</A>   Segment group 1:  NAD-RFF-SG2
+       A segment group giving information on sender, recipient and
+       intermediary.
+
+<A NAME = "0080"></A><A HREF = "chacco_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the sender, recipient or intermediary.
+
+<A NAME = "0090"></A><A HREF = "chacco_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to provide references which are specific to the
+          concerned party.
+
+
+<A NAME = "0100"></A><A HREF = "chacco_c.htm#0100_X">0100</A>      Segment group 2:  CTA-COM
+          A group of segments to identify contacts and related
+          communication numbers.
+
+<A NAME = "0110"></A><A HREF = "chacco_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to provide contacts related to the party.
+
+<A NAME = "0120"></A><A HREF = "chacco_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to provide communication numbers of the
+             contact.
+
+
+<A NAME = "0130"></A><A HREF = "chacco_c.htm#0130_X">0130</A>   Segment group 3:  CCI-CAV
+       A group of segments to provide accounting features of the chart
+       of accounts and the type of chart of accounts that has been
+       used as reference.
+
+<A NAME = "0140"></A><A HREF = "chacco_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+          A segment to identify an accounting characteristic of the
+          chart of accounts.
+
+<A NAME = "0150"></A><A HREF = "chacco_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+          A segment to provide the value of the above characteristic.
+
+
+<A NAME = "0160"></A><A HREF = "chacco_c.htm#0160_X">0160</A>   Segment group 4:  LIN-CPT-FTX-TAX-DTM-SG5-SG7
+       A segment group giving account related information.
+
+<A NAME = "0170"></A><A HREF = "chacco_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment indicating the chart of accounts line number
+          within the message.
+
+<A NAME = "0180"></A><A HREF = "chacco_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdcpt.htm">CPT</A>, Account identification
+          A segment containing detailed information identifying the
+          principal account number (general, subsidiary, analytical or
+          budget account).
+
+<A NAME = "0190"></A><A HREF = "chacco_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide the source of the account and
+          information about the creation of the account.
+
+<A NAME = "0200"></A><A HREF = "chacco_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+          A segment used to provide tax related information. Mainly
+          used to provide the tax rate.
+
+<A NAME = "0210"></A><A HREF = "chacco_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment giving detailed information on the opening and
+          closing dates of an account of the chart of accounts
+          message.
+
+
+<A NAME = "0220"></A><A HREF = "chacco_c.htm#0220_X">0220</A>      Segment group 5:  REL-CPT-FII-PYT-PAI-SG6
+          A segment group used to provide the legal status of the
+          account holder or settlement of an account.
+
+<A NAME = "0230"></A><A HREF = "chacco_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment to identify the relationship between a
+             principal account and other associated entities (sub-
+             account, bank account, etc.).
+
+<A NAME = "0240"></A><A HREF = "chacco_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdcpt.htm">CPT</A>, Account identification
+             A segment containing detailed information identifying the
+             account (general, subsidiary, analytical or budget
+             account) linked to the principal account.
+
+<A NAME = "0250"></A><A HREF = "chacco_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+             A segment identifying the associated bank account.
+
+<A NAME = "0260"></A><A HREF = "chacco_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+             A segment providing associated payment terms.
+
+<A NAME = "0270"></A><A HREF = "chacco_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+             A segment specifying instructions related to payment.
+
+
+<A NAME = "0280"></A><A HREF = "chacco_c.htm#0280_X">0280</A>         Segment group 6:  CCI-CAV
+             A segment group to provide legal or accounting
+             characteristics of the account.
+
+<A NAME = "0290"></A><A HREF = "chacco_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                A segment to identify a legal or accounting
+                characteristic of an account.
+
+<A NAME = "0300"></A><A HREF = "chacco_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment to provide the value of the above
+                characteristic.
+
+
+<A NAME = "0310"></A><A HREF = "chacco_c.htm#0310_X">0310</A>      Segment group 7:  NAD-RFF-SG8
+          A segment group identify parties related to the account. It
+          may be used to identify the accountant who is in charge of
+          the account in the account holder company.
+
+<A NAME = "0320"></A><A HREF = "chacco_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying the concerned party.
+
+<A NAME = "0330"></A><A HREF = "chacco_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment providing references related to the party. It
+             can be used to provide numbers such as the VAT number of
+             the account holder company.
+
+
+<A NAME = "0340"></A><A HREF = "chacco_c.htm#0340_X">0340</A>         Segment group 8:  CTA-COM
+             A segment group to identify contacts and related
+             communication numbers.
+
+<A NAME = "0350"></A><A HREF = "chacco_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to provide contacts related to the party.
+
+<A NAME = "0360"></A><A HREF = "chacco_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to provide communication numbers of the
+                contact.
+
+<A NAME = "0370"></A><A HREF = "chacco_c.htm#0370_X">0370</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+       A segment specifying the number of accounts in the chart of
+       accounts message.
+
+
+<A NAME = "0380"></A><A HREF = "chacco_c.htm#0380_X">0380</A>   Segment group 9:  AUT-DTM
+       A segment group to provide authentication information.
+
+<A NAME = "0390"></A><A HREF = "chacco_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment to provide results of the accounting application
+          of an authentication procedure.
+
+<A NAME = "0400"></A><A HREF = "chacco_c.htm#0400_X">0400</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to provide the date of the authentication.
+
+<A NAME = "0410"></A><A HREF = "chacco_c.htm#0410_X">0410</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcpt.htm">CPT</A> Account identification
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "chacco_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "chacco_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "chacco_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   99    
+<A NAME = "0040_X"></A><A HREF = "chacco_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99    
+<A NAME = "0050_X"></A><A HREF = "chacco_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   99    
+<A NAME = "0060_X"></A><A HREF = "chacco_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1     
+
+<A NAME = "0070_X"></A><A HREF = "chacco_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ M   99----------+
+<A NAME = "0080_X"></A><A HREF = "chacco_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0090_X"></A><A HREF = "chacco_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "chacco_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   99---------+|
+<A NAME = "0110_X"></A><A HREF = "chacco_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0120_X"></A><A HREF = "chacco_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0130_X"></A><A HREF = "chacco_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   99----------+
+<A NAME = "0140_X"></A><A HREF = "chacco_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1           |
+<A NAME = "0150_X"></A><A HREF = "chacco_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   1-----------+
+
+<A NAME = "0160_X"></A><A HREF = "chacco_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ M   99999-------+
+<A NAME = "0170_X"></A><A HREF = "chacco_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0180_X"></A><A HREF = "chacco_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcpt.htm">CPT</A> Account identification                    M   1           |
+<A NAME = "0190_X"></A><A HREF = "chacco_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1           |
+<A NAME = "0200_X"></A><A HREF = "chacco_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      C   1           |
+<A NAME = "0210_X"></A><A HREF = "chacco_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+                                                                     |
+<A NAME = "0220_X"></A><A HREF = "chacco_c.htm#0220">0220</A>       ----- Segment group 5  ------------------ C   99---------+|
+<A NAME = "0230_X"></A><A HREF = "chacco_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1          ||
+<A NAME = "0240_X"></A><A HREF = "chacco_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdcpt.htm">CPT</A> Account identification                    C   1          ||
+<A NAME = "0250_X"></A><A HREF = "chacco_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   1          ||
+<A NAME = "0260_X"></A><A HREF = "chacco_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1          ||
+<A NAME = "0270_X"></A><A HREF = "chacco_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   1          ||
+                                                                    ||
+<A NAME = "0280_X"></A><A HREF = "chacco_c.htm#0280">0280</A>       ----- Segment group 6  ------------------ C   9---------+||
+<A NAME = "0290_X"></A><A HREF = "chacco_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "0300_X"></A><A HREF = "chacco_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   1---------++|
+                                                                     |
+<A NAME = "0310_X"></A><A HREF = "chacco_c.htm#0310">0310</A>       ----- Segment group 7  ------------------ C   9----------+|
+<A NAME = "0320_X"></A><A HREF = "chacco_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "0330_X"></A><A HREF = "chacco_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+                                                                    ||
+<A NAME = "0340_X"></A><A HREF = "chacco_c.htm#0340">0340</A>       ----- Segment group 8  ------------------ C   9---------+||
+<A NAME = "0350_X"></A><A HREF = "chacco_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0360_X"></A><A HREF = "chacco_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+++
+<A NAME = "0370_X"></A><A HREF = "chacco_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           M   1     
+
+<A NAME = "0380_X"></A><A HREF = "chacco_c.htm#0380">0380</A>       ----- Segment group 9  ------------------ C   1-----------+
+<A NAME = "0390_X"></A><A HREF = "chacco_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0400_X"></A><A HREF = "chacco_c.htm#0400">0400</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+<A NAME = "0410_X"></A><A HREF = "chacco_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

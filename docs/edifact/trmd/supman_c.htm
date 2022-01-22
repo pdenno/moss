@@ -1,0 +1,548 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  SUPMAN Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : SUPMAN
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG8 Insurance
+
+
+
+                               CONTENTS
+
+                  Superannuation maintenance message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the
+       Superannuation maintenance message (SUPMAN) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Superannuation Maintenance Message is sent by a party to an
+       organisation administering a superannuation scheme, to specify
+       membership maintenance information about superannuation scheme
+       members.
+
+1.2    Field of application
+
+       The Superannuation maintenance message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       - A Superannuation Maintenance Message gives information about
+       updates or reviews of superannuation scheme member details for
+       retirement benefit purposes.
+       
+       - The message may be used to provide information about a single
+       member as well as multiple members employed by the same
+       employer.
+       
+       - The message structure is generalised by specifying several
+       conditional segments and segment groups. Only a subset of the
+       conditional segments may be needed to meet particular
+       requirements. If necessary, specific subsets may be associated
+       with the document/message name identification in the BGM
+       segment or with other provided identifiers. Users intending to
+       use the message should study the conditional segments and
+       segment groups to decide which are necessary for their
+       application.
+       
+       - A Superannuation Maintenance Message may be sent by an
+       employer, on behalf of an employer or any other authorised
+       party.
+       
+       - A Superannuation Maintenance Message is based on agreements
+       between the parties.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "supman_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Superannuation maintenance
+       message is SUPMAN.
+
+       Note: Superannuation maintenance messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 SUPMAN
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "supman_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Superannuation
+       Maintenance Message, the type of Superannuation Maintenance and
+       its function.
+
+<A NAME = "0030"></A><A HREF = "supman_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment for referencing the scheme/ plan number or other
+       associated reference related to the whole message.
+       Additionally, the employer number and other information related
+       to the whole message may be provided.
+
+<A NAME = "0040"></A><A HREF = "supman_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment giving the currency and the associated exchange rate
+       of any total monetary amount to be paid, if required.
+
+<A NAME = "0050"></A><A HREF = "supman_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment which may include the message date, the date and time
+       associated with any validation keys, and other dates relevant
+       to the whole of the message.
+
+<A NAME = "0060"></A><A HREF = "supman_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment for free text information in coded or clear form, to
+       give further clarification when required to the Superannuation
+       maintenance message. It should be noted that the use of clear
+       text may require special processing of this segment.
+
+
+<A NAME = "0070"></A><A HREF = "supman_c.htm#0070_X">0070</A>   Segment group 1:  NAD-SG2
+       A group of segments identifying names and addresses relevant to
+       the Superannuation Maintenance message.
+
+<A NAME = "0080"></A><A HREF = "supman_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the name and address of the parties
+          associated with the Superannuation Maintenance message and
+          their functions. Examples are: the employer, the receiving
+          party and the recipient system.
+
+
+<A NAME = "0090"></A><A HREF = "supman_c.htm#0090_X">0090</A>      Segment group 2:  CTA-COM
+          A group of segments identifying contact persons or
+          department and their communication number.
+
+<A NAME = "0100"></A><A HREF = "supman_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment giving additional contact information of a
+             person or department specified in the NAD segment and to
+             whom communication should be directed.
+
+<A NAME = "0110"></A><A HREF = "supman_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying communication contact number.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0120"></A><A HREF = "supman_c.htm#0120_X">0120</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A service segment placed at the start of the summary section to
+       avoid segment collision.
+
+
+<A NAME = "0130"></A><A HREF = "supman_c.htm#0130_X">0130</A>   Segment group 3:  NAD-DTM-ATT-RFF-SG4-SG5-SG7-SG8
+       A group of segments providing the required maintenance
+       information for each member. General indicators are given to
+       identify the type of the maintenance information for processing
+       purposes.
+
+<A NAME = "0140"></A><A HREF = "supman_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment providing the member's surname, identification
+          number, given name(s) or initials, maiden (mother's) name,
+          title, home address or associated details as required.
+
+<A NAME = "0150"></A><A HREF = "supman_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment giving membership related dates. The effective
+          date of any changes is usually mandatory. Other optional
+          dates include the member's date of birth, and dates
+          associated with the service, benefits, or employment.
+
+<A NAME = "0160"></A><A HREF = "supman_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment providing the member's sex or marital status
+          details.
+
+<A NAME = "0170"></A><A HREF = "supman_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing the member's scheme/ plan number,
+          any previous scheme/ plan number, previous member number in
+          the case of changes and other additional reference
+          information.
+
+
+<A NAME = "0180"></A><A HREF = "supman_c.htm#0180_X">0180</A>      Segment group 4:  REL-NAD-PCD
+          A group of segments identifying details of any
+          beneficiaries.
+
+<A NAME = "0190"></A><A HREF = "supman_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment providing the relationship between the member
+             and the member's beneficiary.
+
+<A NAME = "0200"></A><A HREF = "supman_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment providing name and address details of the
+             member's beneficiary.
+
+<A NAME = "0210"></A><A HREF = "supman_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment providing the percentage details of the
+             benefits assigned to the beneficiary.
+
+
+<A NAME = "0220"></A><A HREF = "supman_c.htm#0220_X">0220</A>      Segment group 5:  EMP-PCD-CUX-NAD-SG6
+          A group of segments providing employment related
+          information. The segment group allows for the case that the
+          same member is employed more than once, if required.
+
+<A NAME = "0230"></A><A HREF = "supman_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+             A segment giving required employment details of the
+             member, such as the member's employment category (e.g.
+             permanent, part time etc.), and, conditionally, the
+             occupation and/or trade classification.
+
+<A NAME = "0240"></A><A HREF = "supman_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment providing the percentage of part-time
+             employment or other relevant percentage details.
+
+<A NAME = "0250"></A><A HREF = "supman_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment identifying the currency and associated
+             exchange rate of the member's salary and contributions.
+
+<A NAME = "0260"></A><A HREF = "supman_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment providing the member's work address or
+             associated details, as well as any previous work name and
+             address. In addition, the name, and or identification of
+             a trade union or other relevant organisation may be
+             given. The segment may also be used to indicate any
+             previous home address of the member as well as well any
+             previous name of the member.
+
+
+<A NAME = "0270"></A><A HREF = "supman_c.htm#0270_X">0270</A>         Segment group 6:  MOA-PYT-DTM
+             A group of segments identifying the member's salary.
+             Repeats are to provide additional salary information such
+             as the notional salary amount, the superannuation salary
+             amount etc.
+
+<A NAME = "0280"></A><A HREF = "supman_c.htm#0280_X">0280</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving the salary monetary amount for the
+                period defined in the PYT segment (in the time
+                relation data element), or a mutually defined time
+                period. Repeating segments may provide a number of
+                different salary amounts relevant to the same
+                employment.
+
+<A NAME = "0290"></A><A HREF = "supman_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+                A segment giving the salary amount time relation (e.g.
+                yearly), and the salary payment frequency (e.g.
+                monthly)
+
+<A NAME = "0300"></A><A HREF = "supman_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment giving a date related to salary (e.g. the
+                salary effective date).
+
+
+<A NAME = "0310"></A><A HREF = "supman_c.htm#0310_X">0310</A>      Segment group 7:  GEI-DTM
+          A group of segments providing general indicators for
+          processing and associated dates where appropriate.
+
+<A NAME = "0320"></A><A HREF = "supman_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A repeating segment to indicate whether the data for a
+             member in segment group 3 are for a new member, a member
+             change or a periodic review. If required, an indicator
+             may be used to identify the existence of beneficiaries,
+             insurance cover, and additional/ voluntary contributions.
+             In addition, an indicator may also be used to positively
+             identify specific changes such as personal data changes,
+             a scheme/ plan change and other updates.
+
+<A NAME = "0330"></A><A HREF = "supman_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment giving the date associated with the general
+             indicator segment information.
+
+
+<A NAME = "0340"></A><A HREF = "supman_c.htm#0340_X">0340</A>      Segment group 8:  MEM-SG9-SG10
+          A group of segments identifying membership processing
+          details related to status, benefits and contributions.
+
+<A NAME = "0350"></A><A HREF = "supman_c.htm#0350_X">0350</A>         <A HREF = "../trsd/trsdmem.htm">MEM</A>, Membership details
+             A segment providing details related to the member
+             benefit/contribution category and status. Conditionally,
+             details on any insurance cover level or rate table, as
+             well as the reason for any change may be given.
+
+
+<A NAME = "0360"></A><A HREF = "supman_c.htm#0360_X">0360</A>         Segment group 9:  ATT-PCD
+             A group of segments identifying any additional member
+             attributes.
+
+<A NAME = "0370"></A><A HREF = "supman_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment providing details related to member
+                attribute information not otherwise specified.
+
+<A NAME = "0380"></A><A HREF = "supman_c.htm#0380_X">0380</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment providing the percentage of an associated
+                member attribute.
+
+
+<A NAME = "0390"></A><A HREF = "supman_c.htm#0390_X">0390</A>         Segment group 10: COT-MOA-PCD-DTM-PYT-FTX
+             A group of segments identifying member contribution
+             amount details and their type. This segment group may be
+             used to identify the rate or amount of any additional/
+             voluntary contributions. It may also be used for periodic
+             reviews, or for other relevant purposes.
+
+<A NAME = "0400"></A><A HREF = "supman_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdcot.htm">COT</A>, Contribution details
+                A segment identifying the type of contributions, any
+                investment instruction (e.g. an indication whether
+                multiple investment funds apply), the rate of any
+                additional/ voluntary contributions, and the reason
+                for any change in contributions as required. For
+                periodic review purposes, the contribution type (e.g.
+                member or company paid, additional or voluntary etc.)
+                is mandatory.
+
+<A NAME = "0410"></A><A HREF = "supman_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving a contribution amount which is to be,
+                or has been, paid for or by the member. This segment
+                is associated with the above COT segment (e.g. a
+                voluntary contribution amount or the contribution
+                amount relevant for review purposes could be given).
+                For periodic review purposes this segment is
+                mandatory.
+
+<A NAME = "0420"></A><A HREF = "supman_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment providing the percentage of any indicated
+                contribution.
+
+<A NAME = "0430"></A><A HREF = "supman_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the contribution start and end
+                dates, and the date of any contribution termination as
+                needed (mainly for review purposes).
+
+<A NAME = "0440"></A><A HREF = "supman_c.htm#0440_X">0440</A>            <A HREF = "../trsd/trsdpyt.htm">PYT</A>, Payment terms
+                A segment giving the payment frequency of
+                contributions (as part of the type of period). Other
+                payment terms information may also be provided.
+
+<A NAME = "0450"></A><A HREF = "supman_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment for free text information in coded or clear
+                form, to give information on additional attributes if
+                required. Coded text should be used where possible, as
+                the use of clear text may require special processing
+                of the FTX segment information.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0460"></A><A HREF = "supman_c.htm#0460_X">0460</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to provide message control totals as required. For
+       example, the total number of members included in the message
+       could be provided.
+
+<A NAME = "0470"></A><A HREF = "supman_c.htm#0470_X">0470</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+       A segment to specify the results of the application of an
+       authentication procedure, enabling to check the authenticity of
+       the sender and the integrity of the data.
+
+<A NAME = "0480"></A><A HREF = "supman_c.htm#0480_X">0480</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcot.htm">COT</A> Contribution details
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdmem.htm">MEM</A> Membership details
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "supman_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "supman_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "supman_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   6     
+<A NAME = "0040_X"></A><A HREF = "supman_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1     
+<A NAME = "0050_X"></A><A HREF = "supman_c.htm#0050">0050</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0060_X"></A><A HREF = "supman_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+
+<A NAME = "0070_X"></A><A HREF = "supman_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ C   6-----------+
+<A NAME = "0080_X"></A><A HREF = "supman_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0090_X"></A><A HREF = "supman_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   5----------+|
+<A NAME = "0100_X"></A><A HREF = "supman_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0110_X"></A><A HREF = "supman_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   1----------++
+
+           DETAIL SECTION
+
+<A NAME = "0120_X"></A><A HREF = "supman_c.htm#0120">0120</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0130_X"></A><A HREF = "supman_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ M   999999------+
+<A NAME = "0140_X"></A><A HREF = "supman_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0150_X"></A><A HREF = "supman_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   15          |
+<A NAME = "0160_X"></A><A HREF = "supman_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+<A NAME = "0170_X"></A><A HREF = "supman_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "supman_c.htm#0180">0180</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0190_X"></A><A HREF = "supman_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1          ||
+<A NAME = "0200_X"></A><A HREF = "supman_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "0210_X"></A><A HREF = "supman_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1----------+|
+                                                                     |
+<A NAME = "0220_X"></A><A HREF = "supman_c.htm#0220">0220</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0230_X"></A><A HREF = "supman_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        M   1          ||
+<A NAME = "0240_X"></A><A HREF = "supman_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1          ||
+<A NAME = "0250_X"></A><A HREF = "supman_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME = "0260_X"></A><A HREF = "supman_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9          ||
+                                                                    ||
+<A NAME = "0270_X"></A><A HREF = "supman_c.htm#0270">0270</A>       ----- Segment group 6  ------------------ C   9---------+||
+<A NAME = "0280_X"></A><A HREF = "supman_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0290_X"></A><A HREF = "supman_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1         |||
+<A NAME = "0300_X"></A><A HREF = "supman_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------++|
+                                                                     |
+<A NAME = "0310_X"></A><A HREF = "supman_c.htm#0310">0310</A>       ----- Segment group 7  ------------------ M   20---------+|
+<A NAME = "0320_X"></A><A HREF = "supman_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0330_X"></A><A HREF = "supman_c.htm#0330">0330</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0340_X"></A><A HREF = "supman_c.htm#0340">0340</A>       ----- Segment group 8  ------------------ C   9----------+|
+<A NAME = "0350_X"></A><A HREF = "supman_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdmem.htm">MEM</A> Membership details                        M   1          ||
+                                                                    ||
+<A NAME = "0360_X"></A><A HREF = "supman_c.htm#0360">0360</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0370_X"></A><A HREF = "supman_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0380_X"></A><A HREF = "supman_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1---------+||
+                                                                    ||
+<A NAME = "0390_X"></A><A HREF = "supman_c.htm#0390">0390</A>       ----- Segment group 10 ------------------ C   99--------+||
+<A NAME = "0400_X"></A><A HREF = "supman_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdcot.htm">COT</A> Contribution details                      M   1         |||
+<A NAME = "0410_X"></A><A HREF = "supman_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1         |||
+<A NAME = "0420_X"></A><A HREF = "supman_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME = "0430_X"></A><A HREF = "supman_c.htm#0430">0430</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   3         |||
+<A NAME = "0440_X"></A><A HREF = "supman_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdpyt.htm">PYT</A> Payment terms                             C   1         |||
+<A NAME = "0450_X"></A><A HREF = "supman_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   3---------+++
+
+           SUMMARY SECTION
+
+<A NAME = "0460_X"></A><A HREF = "supman_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+<A NAME = "0470_X"></A><A HREF = "supman_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     C   1     
+<A NAME = "0480_X"></A><A HREF = "supman_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

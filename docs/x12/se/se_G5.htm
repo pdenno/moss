@@ -1,0 +1,109 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>G5 </font><font size=+1>Scale Information</font><blockquote>To transmit scale information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/440.htm">440</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/206.htm"> 206</a></td>
+<td width=300><a href="../de/206.htm">Equipment Initial</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/207.htm"> 207</a></td>
+<td width=300><a href="../de/207.htm">Equipment Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/186.htm"> 186</a></td>
+<td width=300><a href="../de/186.htm">Waybill Number</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>1/6</td></tr>
+<tr><td>04</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>05</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>M</td><td>R</td><td>1/10</td></tr>
+<tr><td>06</td>
+<td><a href="../de/187.htm"> 187</a></td>
+<td width=300><a href="../de/187.htm">Weight Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/167.htm"> 167</a></td>
+<td width=300><a href="../de/167.htm">Tare Weight</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>3/8</td></tr>
+<tr><td>08</td>
+<td><a href="../de/571.htm"> 571</a></td>
+<td width=300><a href="../de/571.htm">Tare Qualifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/232.htm"> 232</a></td>
+<td width=300><a href="../de/232.htm">Weight Allowance</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>2/6</td></tr>
+<tr><td>10</td>
+<td><a href="../de/572.htm"> 572</a></td>
+<td width=300><a href="../de/572.htm">Weight Allowance Type Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>11</td>
+<td><a href="../de/60.htm">  60</a></td>
+<td width=300><a href="../de/60.htm">Freight Rate</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/9</td></tr>
+<tr><td>12</td>
+<td><a href="../de/122.htm"> 122</a></td>
+<td width=300><a href="../de/122.htm">Rate/Value Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/41.htm">  41</a></td>
+<td width=300><a href="../de/41.htm">Interchange Train Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/10</td></tr>
+<tr><td>14</td>
+<td><a href="../de/22.htm">  22</a></td>
+<td width=300><a href="../de/22.htm">Commodity Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/30</td></tr>
+<tr><td>15</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>16</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+<tr><td>17</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either G503 or G504 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either G507 or G508 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either G509 or G510 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either G511 or G512 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>P1516 - If either G515 or G516 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>G504 is the waybill date.</font></td></tr>
+<tr><td valign=top><font size=-2>17</font></td><td><font size=-2>G517 is the date associated with the reference identification.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

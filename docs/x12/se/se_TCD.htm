@@ -1,0 +1,111 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>TCD </font><font size=+1>Itemized Call Detail</font><blockquote>To specify detail information for itemized calls</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/811.htm">811</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/350.htm"> 350</a></td>
+<td width=300><a href="../de/350.htm">Assigned Identification</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/20</td></tr>
+<tr><td>02</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O</td><td>TM</td><td>4/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/30</td></tr>
+<tr><td>06</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/30</td></tr>
+<tr><td>09</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/739.htm"> 739</a></td>
+<td width=300><a href="../de/739.htm">Measurement Value</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/20</td></tr>
+<tr><td>11</td>
+<td><a href="../de/739.htm"> 739</a></td>
+<td width=300><a href="../de/739.htm">Measurement Value</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/20</td></tr>
+<tr><td>12</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>13</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>14</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>15</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>16</td>
+<td><a href="../de/662.htm"> 662</a></td>
+<td width=300><a href="../de/662.htm">Relationship Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either TCD04 or TCD05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either TCD07 or TCD08 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>TCD12 is an undiscounted amount.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>TCD13 is a net amount after the discount has been applied to the amount in TCD12.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>TCD14 is an undiscounted amount.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>TCD15 is a net amount after the discount has been applied to the amount in TCD14.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>TCD16 is a code indicating the relationship of the price or amount to the associated segment. </font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>TCD01 is the detail information.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>TCD02 is the date of the call.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>TCD03 is the connect time of the call.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>TCD04, TCD05, and TCD06 are the 'to' location of the call.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>TCD07, TCD08, and TCD09 are the 'from' location of the call.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>TCD10 and TCD11 are the total duration of the call. TCD10 is the time measured in minutes or minutes and tenths of minutes. TCD11 is time measured in seconds or seconds and tenths of seconds.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

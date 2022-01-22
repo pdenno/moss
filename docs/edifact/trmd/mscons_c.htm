@@ -1,0 +1,530 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  MSCONS Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : MSCONS
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+              Metered services consumption report message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Metered
+       services consumption report message (MSCONS) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A metered services consumption report is a communication
+       between trading parties, or their agents, providing consumption
+       and where associated technical, information at a location(s)
+       for a product(s) or service(s) where the supply is recorded
+       using a meter(s).
+
+1.2    Field of application
+
+       The Metered services consumption report message may be used for
+       both national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       - At least one delivery party (premise) shall be identified per
+       message.
+       
+       - Each metered services consumption report will define the
+       period of time for which the details contained are valid.
+       
+       - A metered services consumption report may be used to provide
+       consumption information which may directly relate to other
+       business functions, e.g. invoicing or process control.
+       
+       - A metered services consumption report may be sent by the
+       buyer or the seller to the other party.
+       
+       - Metered services consumption report will be provided for
+       premises as defined by trading partners.
+       
+       - Locations, products and, or services, and meters shall be
+       identified where ever possible within the report using codes to
+       facilitate automatic processing.
+       
+       - The metered services consumption report may be transmitted at
+       any time and may be related directly to either a delivery(ies)
+       and, or an invoice(s).
+       
+       - A metered services consumption report when used to support
+       the financial information contained in an invoice may only
+       relate to one invoice.
+       
+       - A metered services consumption report when used to indicate
+       consumption or qualitative information may relate to one or
+       many delivery parties (premises).
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       - Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       - Conditional data that is not required in the message should
+       not be included.
+       
+       - Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       - Free text information within the message should be avoided as
+       this inhibits automatic processing. It is only used when
+       additional information that cannot be accommodated within the
+       other segments is required.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "mscons_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Metered services consumption
+       report message is MSCONS.
+
+       Note: Metered services consumption report messages conforming
+       to this document must contain the following data in segment
+       UNH, composite S009:
+
+       Data element  0065 MSCONS
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "mscons_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the
+       metered services consumption report.
+
+<A NAME = "0030"></A><A HREF = "mscons_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the dates, and when relevant, the times
+       related to the whole message. The segment must be specified at
+       least once to specify the message date as allocated by the
+       sender.
+
+<A NAME = "0040"></A><A HREF = "mscons_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment to specify currencies and relevant details for the
+       rate of exchange.
+
+
+<A NAME = "0050"></A><A HREF = "mscons_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments for specifying any references and their
+       dates valid for the whole report.
+
+<A NAME = "0060"></A><A HREF = "mscons_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for the inclusion of any references related to the
+          complete report, e.g. invoice number, contract number.
+
+<A NAME = "0070"></A><A HREF = "mscons_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and where necessary the time
+          of the reference detailed in the preceding RFF segment.
+
+
+<A NAME = "0080"></A><A HREF = "mscons_c.htm#0080_X">0080</A>   Segment group 2:  NAD-SG3-SG4
+       A group of segments identifying the parties involved in the
+       transaction, reference numbers associated with the parties, and
+       any contact points and numbers.
+
+<A NAME = "0090"></A><A HREF = "mscons_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party name and address, either by
+          coded identification or in clear form. It is recommended
+          that were possible only the coded form of the party
+          identification should be specified, e.g. the buyer and
+          seller are known to each other, thus only the coded
+          identification is required.
+
+
+<A NAME = "0100"></A><A HREF = "mscons_c.htm#0100_X">0100</A>      Segment group 3:  RFF-DTM
+          A group of segments for specifying any references relating
+          to the party identified in the NAD segment.
+
+<A NAME = "0110"></A><A HREF = "mscons_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for inclusion of any references related to the
+             current party, e.g. fiscal number, government reference
+             number, etc.
+
+<A NAME = "0120"></A><A HREF = "mscons_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time of the reference detailed in the preceding RFF
+             segment.
+
+
+<A NAME = "0130"></A><A HREF = "mscons_c.htm#0130_X">0130</A>      Segment group 4:  CTA-COM
+          A group of segments identifying the contact person or
+          department for trading party and specifying the
+          communication channel and number.
+
+<A NAME = "0140"></A><A HREF = "mscons_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communication should be directed.
+
+<A NAME = "0150"></A><A HREF = "mscons_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying the communication channel and number
+             for the specified contact.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0160"></A><A HREF = "mscons_c.htm#0160_X">0160</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A segment placed at the start of the detail section to avoid
+       segment collision.
+
+
+<A NAME = "0170"></A><A HREF = "mscons_c.htm#0170_X">0170</A>   Segment group 5:  NAD-SG6
+       A group of segments identifying the delivery party (premise)
+       and the meter for which consumption is being reported.
+
+<A NAME = "0180"></A><A HREF = "mscons_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the delivery party (premise) for which
+          the following consumption information is being provided. It
+          is recommended that where possible codes be used to identify
+          the delivery party to facilitate the automatic processing.
+
+
+<A NAME = "0190"></A><A HREF = "mscons_c.htm#0190_X">0190</A>      Segment group 6:  LOC-DTM-SG7-SG8-SG9
+          A group of segments identifying the meter being reported,
+          the date of the meter read, associated references, the
+          physical characteristics of the meter, and the product or
+          service for which consumption information is reported.
+
+<A NAME = "0200"></A><A HREF = "mscons_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment to allow the identification of the meter to
+             which the consumption information relates. It is
+             recommended that where possible codes be used to identify
+             the delivery party to facilitate automatic processing.
+
+<A NAME = "0210"></A><A HREF = "mscons_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment to specify dates associated with the reading of
+             the meter.
+
+
+<A NAME = "0220"></A><A HREF = "mscons_c.htm#0220_X">0220</A>         Segment group 7:  RFF-DTM
+             A group of segments for specifying any references and
+             associated dates valid for the meter identified in the
+             LOC segment.
+
+<A NAME = "0230"></A><A HREF = "mscons_c.htm#0230_X">0230</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying any references related to the
+                meter identified in the LOC segment (e.g. serial
+                number).
+
+<A NAME = "0240"></A><A HREF = "mscons_c.htm#0240_X">0240</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify any dates associated with the
+                currently referenced document.
+
+
+<A NAME = "0250"></A><A HREF = "mscons_c.htm#0250_X">0250</A>         Segment group 8:  CCI-DTM
+             A group of segments used to provide characteristic
+             information and associated dates for the current meter.
+
+<A NAME = "0260"></A><A HREF = "mscons_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                A segment to describe the characteristics of the
+                currently identified meter (e.g. sealed meter, banded
+                meter).
+
+<A NAME = "0270"></A><A HREF = "mscons_c.htm#0270_X">0270</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and where necessary the
+                time related to the previously identified meter
+                characteristics (e.g. installation date, connection
+                date, meter banding date).
+
+
+<A NAME = "0280"></A><A HREF = "mscons_c.htm#0280_X">0280</A>         Segment group 9:  LIN-PIA-IMD-PRI-NAD-MOA-SG10-SG11
+             A group of segments providing details of the metered
+             products or services, quantities, characteristics, and
+             any associated dates.
+
+<A NAME = "0290"></A><A HREF = "mscons_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+                A segment identifying the metered product or service
+                for which consumption information is being provided.
+
+<A NAME = "0300"></A><A HREF = "mscons_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+                A segment providing additional identification to the
+                product or service specified in the LIN segment (e.g.
+                buyer's or supplier's product codes).
+
+<A NAME = "0310"></A><A HREF = "mscons_c.htm#0310_X">0310</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                A segment for describing the metered product or
+                service being reported. This segment should only be
+                used for metered products or services that cannot be
+                fully identified by an article number.
+
+<A NAME = "0320"></A><A HREF = "mscons_c.htm#0320_X">0320</A>            <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment providing the unit price of the currently
+                identified product or service.
+
+<A NAME = "0330"></A><A HREF = "mscons_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment to identify parties related to the supply of
+                the service (e.g. party telephoned) or related to the
+                party who supplied the service (e.g. a petrol filling
+                station).
+
+<A NAME = "0340"></A><A HREF = "mscons_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to specify the total cost of the product or
+                service currently being reported upon, e.g. the total
+                cost of local telephone calls.
+
+
+<A NAME = "0350"></A><A HREF = "mscons_c.htm#0350_X">0350</A>            Segment group 10: QTY-DTM-STS
+                A group of segments providing details of the meter
+                read, consumption, correction quantities, and
+                associated dates.
+
+<A NAME = "0360"></A><A HREF = "mscons_c.htm#0360_X">0360</A>               <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment identifying the consumption details, e.g.
+                   opening meter read, consumption, adjustments
+                   (correction).
+
+<A NAME = "0370"></A><A HREF = "mscons_c.htm#0370_X">0370</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to specify dates related to the
+                   previously specified consumption information.
+
+<A NAME = "0380"></A><A HREF = "mscons_c.htm#0380_X">0380</A>               <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+                   A segment giving a status for the quantity, e.g.
+                   metered, estimated or corrected.
+
+
+<A NAME = "0390"></A><A HREF = "mscons_c.htm#0390_X">0390</A>            Segment group 11: CCI-MEA-DTM
+                A group of segments providing characteristic details,
+                measurements, and dates related to the details for the
+                currently identified line item.
+
+<A NAME = "0400"></A><A HREF = "mscons_c.htm#0400_X">0400</A>               <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                   A segment used to describe the characteristics of
+                   the currently identified product or service (e.g.
+                   calorific values, chlorine content).
+
+<A NAME = "0410"></A><A HREF = "mscons_c.htm#0410_X">0410</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment enabling the indication of measurements
+                   related to the characteristics identified in the
+                   preceding CCI segment.
+
+<A NAME = "0420"></A><A HREF = "mscons_c.htm#0420_X">0420</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment to specify dates related to the
+                   previously specified characteristic information.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0430"></A><A HREF = "mscons_c.htm#0430_X">0430</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment by which control totals may be sent by the sender for
+       checking by the receiver.
+
+<A NAME = "0440"></A><A HREF = "mscons_c.htm#0440_X">0440</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "mscons_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "mscons_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "mscons_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0040_X"></A><A HREF = "mscons_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   9     
+
+<A NAME = "0050_X"></A><A HREF = "mscons_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0060_X"></A><A HREF = "mscons_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "mscons_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0080_X"></A><A HREF = "mscons_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0090_X"></A><A HREF = "mscons_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "mscons_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "mscons_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0120_X"></A><A HREF = "mscons_c.htm#0120">0120</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0130_X"></A><A HREF = "mscons_c.htm#0130">0130</A>       ----- Segment group 4  ------------------ C   9----------+|
+<A NAME = "0140_X"></A><A HREF = "mscons_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0150_X"></A><A HREF = "mscons_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+           DETAIL SECTION
+
+<A NAME = "0160_X"></A><A HREF = "mscons_c.htm#0160">0160</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0170_X"></A><A HREF = "mscons_c.htm#0170">0170</A>       ----- Segment group 5  ------------------ M   99999-------+
+<A NAME = "0180_X"></A><A HREF = "mscons_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "mscons_c.htm#0190">0190</A>       ----- Segment group 6  ------------------ M   99999------+|
+<A NAME = "0200_X"></A><A HREF = "mscons_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0210_X"></A><A HREF = "mscons_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+                                                                    ||
+<A NAME = "0220_X"></A><A HREF = "mscons_c.htm#0220">0220</A>       ----- Segment group 7  ------------------ C   99--------+||
+<A NAME = "0230_X"></A><A HREF = "mscons_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0240_X"></A><A HREF = "mscons_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------+||
+                                                                    ||
+<A NAME = "0250_X"></A><A HREF = "mscons_c.htm#0250">0250</A>       ----- Segment group 8  ------------------ C   99--------+||
+<A NAME = "0260_X"></A><A HREF = "mscons_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "0270_X"></A><A HREF = "mscons_c.htm#0270">0270</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99--------+||
+                                                                    ||
+<A NAME = "0280_X"></A><A HREF = "mscons_c.htm#0280">0280</A>       ----- Segment group 9  ------------------ C   99999-----+||
+<A NAME = "0290_X"></A><A HREF = "mscons_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1         |||
+<A NAME = "0300_X"></A><A HREF = "mscons_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   9         |||
+<A NAME = "0310_X"></A><A HREF = "mscons_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9         |||
+<A NAME = "0320_X"></A><A HREF = "mscons_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             C   9         |||
+<A NAME = "0330_X"></A><A HREF = "mscons_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9         |||
+<A NAME = "0340_X"></A><A HREF = "mscons_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+                                                                   |||
+<A NAME = "0350_X"></A><A HREF = "mscons_c.htm#0350">0350</A>       ----- Segment group 10 ------------------ M   9999-----+|||
+<A NAME = "0360_X"></A><A HREF = "mscons_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1        ||||
+<A NAME = "0370_X"></A><A HREF = "mscons_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "0380_X"></A><A HREF = "mscons_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   9--------+|||
+                                                                   |||
+<A NAME = "0390_X"></A><A HREF = "mscons_c.htm#0390">0390</A>       ----- Segment group 11 ------------------ C   99-------+|||
+<A NAME = "0400_X"></A><A HREF = "mscons_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1        ||||
+<A NAME = "0410_X"></A><A HREF = "mscons_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   99       ||||
+<A NAME = "0420_X"></A><A HREF = "mscons_c.htm#0420">0420</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9--------++++
+
+           SUMMARY SECTION
+
+<A NAME = "0430_X"></A><A HREF = "mscons_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   99    
+<A NAME = "0440_X"></A><A HREF = "mscons_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

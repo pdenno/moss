@@ -1,0 +1,669 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  SAFHAZ Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : SAFHAZ
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                    Safety and hazard data message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Safety and
+       hazard data message (SAFHAZ) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Safety and hazard data message is to enable the
+       communication of safety data and advice on relevant materials
+       supplied to industrial customers so as to enable them to take
+       measures to protect their employees and the environment from
+       any potential harmful effects from these materials.
+
+1.2    Field of application
+
+       The Safety and hazard data message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The Safety data message has been designed to meet the
+       requirements of both: the ISO recommendations and the EC
+       Directive on Safety Data Requirements.
+       
+       The message incorporates all North American requirements as
+       defined in the current ANSI transaction set.
+       
+       The message has been specifically designed to enable
+       structured, semi-structured and unstructured data to be
+       specified and transmitted.
+       
+       All future changes to the message must be checked against the
+       various regional and national statutory requirements before the
+       new version is published.
+       
+       A Safety data message relates to one dangerous or hazardous
+       substance.
+       
+       A Safety data message is issued by the supplier of dangerous or
+       hazardous substances.
+       
+       New or amended information about dangerous or hazardous
+       substances must be quickly provided to every industrial
+       recipient who has been supplied within a proscribed timescale.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates/times should be in the format 'ccyymmdd' or
+       'hhmm' unless all parties involved in the transaction agree
+       that there is a functional requirement for an alternative
+       format. Periods should be specified as whole numbers
+       representing the required period as indicated in the format
+       qualifier (weeks, months, etc.)
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included. Care must be taken that the segment qualifier in
+       dependent segments does not conflict with the segment qualifier
+       of the trigger segment of the group.
+
+<A NAME = "0010"></A><A HREF = "safhaz_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Safety and hazard data message is
+       SAFHAZ.
+
+       Note: Safety and hazard data messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 SAFHAZ
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "safhaz_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Safety and Hazard
+       Data Message.
+
+<A NAME = "0030"></A><A HREF = "safhaz_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment for referencing documents that relate to the entire
+       message, e.g. an EEC regulation number, and EPA regulation id,
+       etc.
+
+<A NAME = "0040"></A><A HREF = "safhaz_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the dates, times, and/or periods that are
+       relevant to the whole message. The segment must be specified at
+       least once to identify the document date.
+
+<A NAME = "0050"></A><A HREF = "safhaz_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       that applies to the entire message.
+
+
+<A NAME = "0060"></A><A HREF = "safhaz_c.htm#0060_X">0060</A>   Segment group 1:  NAD-RFF-SG2
+       A group of segments identifying the parties involved in the
+       transaction, the contact method(s) and mean(s), and optionally
+       any reference required for a specific party.
+
+<A NAME = "0070"></A><A HREF = "safhaz_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party name and address, either by
+          coded identification or in clear form. The identity of the
+          party responsible for placing the substances/materials on
+          the market must be identified in accordance with legal
+          requirements. It is recommended that where possible only the
+          coded form of the party ID should be specified, e.g. the
+          Buyer and Seller of Goods are known to each other, thus only
+          the coded ID is required.
+
+<A NAME = "0080"></A><A HREF = "safhaz_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing documents that relate to a
+          specific party, e.g. contract number, order number, etc.
+
+
+<A NAME = "0090"></A><A HREF = "safhaz_c.htm#0090_X">0090</A>      Segment group 2:  CTA-COM
+          A group of segments identifying the contact person or
+          department for a trading partner and specifying the
+          communication channel and number. This segment must appear
+          at least once to identify the emergency contact of the goods
+          supplier.
+
+<A NAME = "0100"></A><A HREF = "safhaz_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0110"></A><A HREF = "safhaz_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying the communication method, e.g.
+             telephone and means, e.g. telephone number, for the
+             specified contact.
+
+
+<A NAME = "0120"></A><A HREF = "safhaz_c.htm#0120_X">0120</A>   Segment group 3:  DOC-IMD-PIA-MEA-RCS-RFF-DTM-FTX-SG4-SG6
+       A group of segments providing the safety and hazard details of
+       a substance to enable appropriate precautions to be taken. Each
+       occurrence of the detail section relates directly to one Safety
+       Data Sheet, i.e. one substance or product.
+
+<A NAME = "0130"></A><A HREF = "safhaz_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment for identifying the start of the data relevant to
+          a specific substance and, where possible, identifying the
+          suppliers product id.
+
+<A NAME = "0140"></A><A HREF = "safhaz_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment for identifying or describing the substance. This
+          must be identical to the identification information provided
+          on the label. Other means of identification available may
+          also be given.
+
+<A NAME = "0150"></A><A HREF = "safhaz_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment providing additional codes to further identify the
+          substance specified in the LIN segment.
+
+<A NAME = "0160"></A><A HREF = "safhaz_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment enabling the physical measurements of the
+          substance to be specified where this is required for full
+          identification.
+
+<A NAME = "0170"></A><A HREF = "safhaz_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+          A segment enabling any necessary industry/national/
+          international regulations relating to the substance to be
+          identified.
+
+<A NAME = "0180"></A><A HREF = "safhaz_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing documents that relate to the
+          specific product or substance.
+
+<A NAME = "0190"></A><A HREF = "safhaz_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date of issue and/or change Safety
+          data.
+
+<A NAME = "0200"></A><A HREF = "safhaz_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with text information, in coded or clear form,
+          used when additional information relating to the substance
+          is needed but cannot be accommodated within other segments.
+
+
+<A NAME = "0210"></A><A HREF = "safhaz_c.htm#0210_X">0210</A>      Segment group 4:  NAD-RFF-SG5
+          A group of segments identifying the parties involved in the
+          transaction, the contact method(s) and mean(s), and
+          optionally any reference required for a specific party.
+
+<A NAME = "0220"></A><A HREF = "safhaz_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment to identify a party name and address, either by
+             coded identification or in clear form. The identity of
+             the party responsible for placing substances/materials on
+             the market must be identified in accordance with legal
+             requirements. It is recommended that where possible only
+             the coded form of the party ID should be specified, e.g.
+             the Buyer and Seller of Goods are known to each other,
+             thus only the coded is required.
+
+<A NAME = "0230"></A><A HREF = "safhaz_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for referencing documents that related to a
+             specific party, e.g. order number, contract number, etc.
+
+
+<A NAME = "0240"></A><A HREF = "safhaz_c.htm#0240_X">0240</A>         Segment group 5:  CTA-COM
+             A group of segments identifying the contact person or
+             department for a trading partner and specifying the
+             communication channel and number. This segment must
+             appear at least once to identify the emergency contact of
+             the goods supplier.
+
+<A NAME = "0250"></A><A HREF = "safhaz_c.htm#0250_X">0250</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department and their
+                function, to whom communications should be directed.
+
+<A NAME = "0260"></A><A HREF = "safhaz_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment specifying the communication method, e.g.
+                telephone and means e.g. telephone number, for the
+                specified contact.
+
+
+<A NAME = "0270"></A><A HREF = "safhaz_c.htm#0270_X">0270</A>      Segment group 6:  SFI-PIA-EQD-FTX-SG7-SG9-SG10-SG11-SG13
+          A group of segments specifying the relevant information for
+          one aspect of Safety and Hazard data.
+
+<A NAME = "0280"></A><A HREF = "safhaz_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdsfi.htm">SFI</A>, Safety information
+             A segment identifying the hazard/safety report section
+             (e.g. one of the 16 sections required by EEC law) or type
+             that the group of segments is associated with.
+
+<A NAME = "0290"></A><A HREF = "safhaz_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment identifying the specific substance related to
+             the hazard.
+
+<A NAME = "0300"></A><A HREF = "safhaz_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+             A segment identifying a type or specific piece of
+             equipment required to handle, store or transport the
+             substance.
+
+<A NAME = "0310"></A><A HREF = "safhaz_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with text information, in coded or clear form,
+             used when additional information related to the specific
+             hazard is needed but cannot be accommodated within other
+             segments.
+
+
+<A NAME = "0320"></A><A HREF = "safhaz_c.htm#0320_X">0320</A>         Segment group 7:  NAD-RFF-SG8
+             A group of segments identifying the parties involved in
+             the transaction, the contact method(s) and mean(s), and
+             optionally any reference required for specific party.
+
+<A NAME = "0330"></A><A HREF = "safhaz_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment to identify a party name and address, either
+                by coded identification or in clear form. The identity
+                of the party responsible for placing the
+                substances/materials on the market must be identified
+                in accordance with legal requirements. It is
+                recommended that where possible only the coded form of
+                the party ID should be specified, e.g. the Buyer and
+                Seller of Goods are known to each other, thus only the
+                coded ID is required.
+
+<A NAME = "0340"></A><A HREF = "safhaz_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for referencing documents that relate to a
+                specific party, e.g. order number, contract number,
+                etc.
+
+
+<A NAME = "0350"></A><A HREF = "safhaz_c.htm#0350_X">0350</A>            Segment group 8:  CTA-COM
+                A group of segments identifying the contact person or
+                department for a trading partner and specifying the
+                communications channel and number. This segment must
+                appear at least once to identify the emergency contact
+                of the good supplier.
+
+<A NAME = "0360"></A><A HREF = "safhaz_c.htm#0360_X">0360</A>               <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment to identify a person or department and
+                   their function, to whom communications should be
+                   directed.
+
+<A NAME = "0370"></A><A HREF = "safhaz_c.htm#0370_X">0370</A>               <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment specifying the communication method, e.g.
+                   telephone and means, e.g. telephone number, for the
+                   specified contact.
+
+
+<A NAME = "0380"></A><A HREF = "safhaz_c.htm#0380_X">0380</A>         Segment group 9:  HAN-FTX
+             A group of segments giving any necessary handling
+             information.
+
+<A NAME = "0390"></A><A HREF = "safhaz_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+                A segment providing information on the handling of
+                hazardous materials.
+
+<A NAME = "0400"></A><A HREF = "safhaz_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with text information, in coded or clear
+                form, used when additional information related to the
+                handling or storage of the substance is needed but
+                cannot be accommodated within other segments.
+
+
+<A NAME = "0410"></A><A HREF = "safhaz_c.htm#0410_X">0410</A>         Segment group 10: IMD-MEA-PCD-RFF-FTX
+             A group of segments providing safety and health hazard
+             information.
+
+<A NAME = "0420"></A><A HREF = "safhaz_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                A segment identifying a hazardous component of the
+                substance.
+
+<A NAME = "0430"></A><A HREF = "safhaz_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment specifying measurements and tolerances of
+                exposure, storage conditions, etc. for the component.
+
+<A NAME = "0440"></A><A HREF = "safhaz_c.htm#0440_X">0440</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment specifying the percentage of the hazardous
+                substance that the component occupies.
+
+<A NAME = "0450"></A><A HREF = "safhaz_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying documents or regulations
+                relevant to the specific component of the hazardous
+                substance.
+
+<A NAME = "0460"></A><A HREF = "safhaz_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with text information, in coded or clear
+                form, used when additional information related to the
+                safety or health hazard information is needed but
+                cannot be accommodated within other segments.
+
+
+<A NAME = "0470"></A><A HREF = "safhaz_c.htm#0470_X">0470</A>         Segment group 11: DGS-RFF-FTX-SG12
+             A group of segments providing information relating to the
+             transportation of a substance.
+
+<A NAME = "0480"></A><A HREF = "safhaz_c.htm#0480_X">0480</A>            <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+                A segment identifying transport related information
+                for the movement of hazardous goods.
+
+<A NAME = "0490"></A><A HREF = "safhaz_c.htm#0490_X">0490</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying additional documents or
+                regulations relevant to the movement of hazardous
+                goods.
+
+<A NAME = "0500"></A><A HREF = "safhaz_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with text information, in coded or clear
+                form, used when additional information related to the
+                transport of the hazardous goods is needed but cannot
+                be accommodated within other segments.
+
+
+<A NAME = "0510"></A><A HREF = "safhaz_c.htm#0510_X">0510</A>            Segment group 12: PAC-PCI
+                A group of segments providing information relating to
+                the packaging of a substance.
+
+<A NAME = "0520"></A><A HREF = "safhaz_c.htm#0520_X">0520</A>               <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+                   A segment describing the type of packages/physical
+                   units in which the substance is transported or
+                   stored.
+
+<A NAME = "0530"></A><A HREF = "safhaz_c.htm#0530_X">0530</A>               <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+                   A segment identifying the markings and labels on
+                   the packages containing the substance, i.e. the
+                   package/box label.
+
+
+<A NAME = "0540"></A><A HREF = "safhaz_c.htm#0540_X">0540</A>         Segment group 13: CCI-IMD-FTX-CAV-SG14-SG15
+             A group of segments providing information relating to the
+             physical and chemical characteristics and properties of a
+             substance. When required other related information will
+             be given, e.g. stability, ecological, etc.
+
+<A NAME = "0550"></A><A HREF = "safhaz_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                A segment identifying particular characteristic about
+                which information will be required.
+
+<A NAME = "0560"></A><A HREF = "safhaz_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                A segment further describing the characteristic of a
+                substance or component of a substance.
+
+<A NAME = "0570"></A><A HREF = "safhaz_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with text information, in coded or clear
+                form, used when additional information related to the
+                physical of chemical property is needed but cannot be
+                accommodated within other segments.
+
+<A NAME = "0580"></A><A HREF = "safhaz_c.htm#0580_X">0580</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment identifying the value of attributes.
+
+
+<A NAME = "0590"></A><A HREF = "safhaz_c.htm#0590_X">0590</A>            Segment group 14: RFF-DTM
+                A group of segments identifying documents/regulations
+                and, if required, their dates relevant to the
+                characteristic.
+
+<A NAME = "0600"></A><A HREF = "safhaz_c.htm#0600_X">0600</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying additional documents or
+                   regulations relevant to the specific
+                   characteristic.
+
+<A NAME = "0610"></A><A HREF = "safhaz_c.htm#0610_X">0610</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the dates, times, and/or
+                   periods that are relevant for the document or
+                   regulation.
+
+
+<A NAME = "0620"></A><A HREF = "safhaz_c.htm#0620_X">0620</A>            Segment group 15: MEA-TEM-DTM-RFF-FTX
+                A group of segments providing measurements and test
+                results related to the substances physical and
+                chemical property.
+
+<A NAME = "0630"></A><A HREF = "safhaz_c.htm#0630_X">0630</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment specifying the physical/chemical property
+                   measurements, e.g. melting point, boiling point,
+                   etc.
+
+<A NAME = "0640"></A><A HREF = "safhaz_c.htm#0640_X">0640</A>               <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+                   A segment specifying the type and nature of the
+                   test performed to obtain the measurement.
+
+<A NAME = "0650"></A><A HREF = "safhaz_c.htm#0650_X">0650</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment identifying the date/time/period when the
+                   test result was obtained.
+
+<A NAME = "0660"></A><A HREF = "safhaz_c.htm#0660_X">0660</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying documents or regulations
+                   relevant to the specific test result.
+
+<A NAME = "0670"></A><A HREF = "safhaz_c.htm#0670_X">0670</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment with text information, in coded or clear
+                   form, used to give additional information relating
+                   to the test.
+
+<A NAME = "0680"></A><A HREF = "safhaz_c.htm#0680_X">0680</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsfi.htm">SFI</A> Safety information
+          <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "safhaz_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "safhaz_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "safhaz_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10    
+<A NAME = "0040_X"></A><A HREF = "safhaz_c.htm#0040">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10    
+<A NAME = "0050_X"></A><A HREF = "safhaz_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+
+<A NAME = "0060_X"></A><A HREF = "safhaz_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   10----------+
+<A NAME = "0070_X"></A><A HREF = "safhaz_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0080_X"></A><A HREF = "safhaz_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10          |
+                                                                     |
+<A NAME = "0090_X"></A><A HREF = "safhaz_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   10---------+|
+<A NAME = "0100_X"></A><A HREF = "safhaz_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0110_X"></A><A HREF = "safhaz_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0120_X"></A><A HREF = "safhaz_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ M   1000--------+
+<A NAME = "0130_X"></A><A HREF = "safhaz_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0140_X"></A><A HREF = "safhaz_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   999         |
+<A NAME = "0150_X"></A><A HREF = "safhaz_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10          |
+<A NAME = "0160_X"></A><A HREF = "safhaz_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10          |
+<A NAME = "0170_X"></A><A HREF = "safhaz_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               C   10          |
+<A NAME = "0180_X"></A><A HREF = "safhaz_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10          |
+<A NAME = "0190_X"></A><A HREF = "safhaz_c.htm#0190">0190</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10          |
+<A NAME = "0200_X"></A><A HREF = "safhaz_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "0210_X"></A><A HREF = "safhaz_c.htm#0210">0210</A>       ----- Segment group 4  ------------------ C   10---------+|
+<A NAME = "0220_X"></A><A HREF = "safhaz_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "0230_X"></A><A HREF = "safhaz_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10         ||
+                                                                    ||
+<A NAME = "0240_X"></A><A HREF = "safhaz_c.htm#0240">0240</A>       ----- Segment group 5  ------------------ C   10--------+||
+<A NAME = "0250_X"></A><A HREF = "safhaz_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0260_X"></A><A HREF = "safhaz_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------++|
+                                                                     |
+<A NAME = "0270_X"></A><A HREF = "safhaz_c.htm#0270">0270</A>       ----- Segment group 6  ------------------ C   20---------+|
+<A NAME = "0280_X"></A><A HREF = "safhaz_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdsfi.htm">SFI</A> Safety information                        M   1          ||
+<A NAME = "0290_X"></A><A HREF = "safhaz_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10         ||
+<A NAME = "0300_X"></A><A HREF = "safhaz_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         C   99         ||
+<A NAME = "0310_X"></A><A HREF = "safhaz_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "0320_X"></A><A HREF = "safhaz_c.htm#0320">0320</A>       ----- Segment group 7  ------------------ C   10--------+||
+<A NAME = "0330_X"></A><A HREF = "safhaz_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME = "0340_X"></A><A HREF = "safhaz_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10        |||
+                                                                   |||
+<A NAME = "0350_X"></A><A HREF = "safhaz_c.htm#0350">0350</A>       ----- Segment group 8  ------------------ C   10-------+|||
+<A NAME = "0360_X"></A><A HREF = "safhaz_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME = "0370_X"></A><A HREF = "safhaz_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5--------++||
+                                                                    ||
+<A NAME = "0380_X"></A><A HREF = "safhaz_c.htm#0380">0380</A>       ----- Segment group 9  ------------------ C   10--------+||
+<A NAME = "0390_X"></A><A HREF = "safhaz_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     M   1         |||
+<A NAME = "0400_X"></A><A HREF = "safhaz_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------+||
+                                                                    ||
+<A NAME = "0410_X"></A><A HREF = "safhaz_c.htm#0410">0410</A>       ----- Segment group 10 ------------------ C   999-------+||
+<A NAME = "0420_X"></A><A HREF = "safhaz_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   1         |||
+<A NAME = "0430_X"></A><A HREF = "safhaz_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10        |||
+<A NAME = "0440_X"></A><A HREF = "safhaz_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   10        |||
+<A NAME = "0450_X"></A><A HREF = "safhaz_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10        |||
+<A NAME = "0460_X"></A><A HREF = "safhaz_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99--------+||
+                                                                    ||
+<A NAME = "0470_X"></A><A HREF = "safhaz_c.htm#0470">0470</A>       ----- Segment group 11 ------------------ C   10--------+||
+<A NAME = "0480_X"></A><A HREF = "safhaz_c.htm#0480">0480</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1         |||
+<A NAME = "0490_X"></A><A HREF = "safhaz_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10        |||
+<A NAME = "0500_X"></A><A HREF = "safhaz_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+                                                                   |||
+<A NAME = "0510_X"></A><A HREF = "safhaz_c.htm#0510">0510</A>       ----- Segment group 12 ------------------ C   10-------+|||
+<A NAME = "0520_X"></A><A HREF = "safhaz_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1        ||||
+<A NAME = "0530_X"></A><A HREF = "safhaz_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   10-------++||
+                                                                    ||
+<A NAME = "0540_X"></A><A HREF = "safhaz_c.htm#0540">0540</A>       ----- Segment group 13 ------------------ C   999-------+||
+<A NAME = "0550_X"></A><A HREF = "safhaz_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "0560_X"></A><A HREF = "safhaz_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10        |||
+<A NAME = "0570_X"></A><A HREF = "safhaz_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+<A NAME = "0580_X"></A><A HREF = "safhaz_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10        |||
+                                                                   |||
+<A NAME = "0590_X"></A><A HREF = "safhaz_c.htm#0590">0590</A>       ----- Segment group 14 ------------------ C   10-------+|||
+<A NAME = "0600_X"></A><A HREF = "safhaz_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0610_X"></A><A HREF = "safhaz_c.htm#0610">0610</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10-------+|||
+                                                                   |||
+<A NAME = "0620_X"></A><A HREF = "safhaz_c.htm#0620">0620</A>       ----- Segment group 15 ------------------ C   10-------+|||
+<A NAME = "0630_X"></A><A HREF = "safhaz_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME = "0640_X"></A><A HREF = "safhaz_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               C   10       ||||
+<A NAME = "0650_X"></A><A HREF = "safhaz_c.htm#0650">0650</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+<A NAME = "0660_X"></A><A HREF = "safhaz_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   10       ||||
+<A NAME = "0670_X"></A><A HREF = "safhaz_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99-------++++
+<A NAME = "0680_X"></A><A HREF = "safhaz_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

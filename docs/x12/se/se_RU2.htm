@@ -1,0 +1,63 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RU2 </font><font size=+1>Employing Carrier Response</font><blockquote>To communicate information (from the employing carrier to the United States Railroad Retirement Board) pertinent to the processing of retirement claims</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/429.htm">429</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/535.htm"> 535</a></td>
+<td width=300><a href="../de/535.htm">Rail Retirement Activity Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>03</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/584.htm"> 584</a></td>
+<td width=300><a href="../de/584.htm">Employment Status Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/610.htm"> 610</a></td>
+<td width=300><a href="../de/610.htm">Amount</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/594.htm"> 594</a></td>
+<td width=300><a href="../de/594.htm">Frequency Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X</td><td>DT</td><td>8/8</td></tr>
+<tr><td>08</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X</td><td>DT</td><td>8/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either RU203 or RU204 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C05060708 - If RU205 is present, then RU206, RU207 and RU208 are required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>RU202 must be a nine-position social security number.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>RU201 may only contain the following codes: "B", "D", or "T". When RU201 is code "B", then RU205 contains the guarantee amount, RU207 contains the guarantee begin date, and RU208 contains the guarantee end date.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>RU203 contains the effective date of the status code indicated in RU204.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

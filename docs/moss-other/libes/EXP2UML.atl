@@ -1,0 +1,940 @@
+
+-- ATL transformation: ISO STEP Express -> OMG UML 1.4
+
+-- THIS TRANSFORMATION DOES CURRENTLY ONLY IMPLEMENT PART 25
+-- AN EXTENSION NEEDS TO INCLUDE MAPPING ONTO OCL CONSTRAINTS
+
+-- TO DO ----------------------------------------------------------------------
+-- ordering of attributes/assocEnds
+-- explicit attributes of GeneralizedType
+
+-- rules for AggregationTypes might create several UML!Classes with same name => not unique
+-- DerivedAttributes: create TaggedValue 'derived' instead of prefixing attribute name with '/' => UML tool problems (see note in corresp. rule)
+-- rule SelectType: shared aggregations instead of generalizations?		
+-- extensions of EnumerationType & SelectType? (mapped on isRoot property of UML Class)
+-- redeclarations of attributes (as well as declarations of inverse attributes for associations "targeting" a supertype)
+-- ONEOF & SUBTYPE_CONSTRAINT (-> OCL constraints)
+
+		
+-- NOT MAPPED AS OF YET -------------------------------------------------------
+-- - GeneralizedAggregationTypes
+-- - supertype constraints
+-- - Expressions, Algorithms (Functions)
+-- - CommonElements which are defined in an AlgorithmScope (e.g. in a Function)
+-- - Constants
+--   ...
+
+		
+module EXP2UML;
+create OUT : UML from IN : EXP;
+
+
+-------------------------------------------------------------------------------
+-- HELPERS --------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+-- capitalizes the first letter of a given String
+-- (from library strings.atl)
+-- CONTEXT: String
+helper context String def: firstToUpper() : String =
+	self.substring(1, 1).toUpper() + self.substring(2, self.size());
+
+
+-- global variable which stores the UML Model and is set in rule UMLModel
+helper def: umlModel : UML!Model = OclUndefined;  -- init
+
+
+-- global variable which stores the needed UML Stereotypes and is updated in rule createStereotype()
+helper def: stereotypes : Set(UML!Stereotype) = Set{};  -- init
+
+
+-- get UML Stereotype with given name and baseClass 'Class'
+-- if the specified Stereotype doesn't exist as of yet, it is created by rule createStereotype()
+helper def: getStereotype(name : String) : UML!Stereotype =
+	let existing : Set(UML!Stereotype) = thisModule.stereotypes->select(s | s.name = name) in
+	if existing->notEmpty() then existing->first()
+	else thisModule.createStereotype(name) endif;
+
+
+-- returns true iff an attribute is of simple or aggregate simple type
+-- i.e. attr : STRING  |  attr : SET [0:?] OF STRING
+-- CONTEXT: EXP!Attribute
+helper context EXP!Attribute def: isOfSimpleType() : Boolean =
+	if self."attribute-type".oclIsKindOf(EXP!AggregationType) then  -- if attribute is aggregate
+		self."attribute-type"."member-type".oclIsKindOf(EXP!SimpleType)
+	else self."attribute-type".oclIsKindOf(EXP!SimpleType) endif;
+
+	
+-- get the AttributeType of an Attribute
+-- returns first instance of SimpleTypes, merges REALType and NUMBERType
+-- CONTEXT: EXP!Attribute
+helper context EXP!Attribute def: getAttributeType() : EXP!ParameterType =
+	let tmp : EXP!ParameterType = if self."attribute-type".oclIsKindOf(EXP!AggregationType)
+		then self."attribute-type"."member-type"  -- aggregate attribute
+		else self."attribute-type" endif in       -- single attribute
+	let paramType : EXP!ParameterType = if tmp.isSelectOrEnum()  -- i.e. TYPE "member-type" : SELECT | ENUMERATION
+		then tmp."underlying-type"  -- don't map on SpecializedType, but on its underlying-type
+		else tmp endif in
+	-- if paramType is a SimpleType, return its first instance
+	if paramType.oclIsKindOf(EXP!SimpleType) then
+		-- turn REALType into NUMBERType if existing (they have to be mapped to the same UML DataType)
+		if paramType.oclIsTypeOf(EXP!RealType) then
+			let numberTypes : Set(EXP!SimpleType) = EXP!NumericType.allInstances()->select(n | n.id = 'NUMBER') in
+			if numberTypes.notEmpty() then numberTypes->first()   -- first instance of NumberType
+			else thisModule.getFirstSimpleType(paramType.id) endif  -- first instance of RealType
+		else 
+	thisModule.getFirstSimpleType(paramType.id) endif  -- first instance of this SimpleType
+	else paramType endif;
+
+	
+-- returns first instance of the SimpleType specified by given id
+-- CONTEXT: thisModule
+helper def: getFirstSimpleType(id : String) : EXP!SimpleType =
+	EXP!SimpleType.allInstances()->select( s | s.id = id )->first();  -- emptySet->first() will result in undefined	
+	
+	
+-- returns true iff ParameterType is a SpecializedType with underlying-type = SelectType | EnumerationType
+-- CONTEXT: EXP!ParameterType
+helper context EXP!ParameterType def: isSelectOrEnum() : Boolean =
+	if self.oclIsTypeOf(EXP!SpecializedType)  -- there is an underlying-type
+	then if self."underlying-type".oclIsTypeOf(EXP!SelectType) then true else self."underlying-type".oclIsTypeOf(EXP!EnumerationType) endif
+	else false endif;
+
+
+-- get lower-bound of an Attribute
+-- CONTEXT: EXP!Attribute
+helper context EXP!Attribute def: getLowerBound() : Integer =
+	let isOptional : Boolean = if self.oclIsKindOf(EXP!ExplicitAttribute) then self.isOptional else false endif in
+	if isOptional then 0 else  -- OPTIONAL SET[1:?] -> SET[0:?]
+	if self."attribute-type".oclIsKindOf(EXP!AggregationType)
+	then self."attribute-type".getLowerBound()
+	else 1 endif endif;  -- default for non aggregate attribute
+
+
+-- get lower-bound of an AggregationType
+-- CONTEXT: EXP!AggregationType
+helper context EXP!AggregationType def: getLowerBound() : Integer =
+	if (if self."lower-bound".oclIsKindOf(EXP!SizeConstraint) then 
+		self."lower-bound".bound.oclIsKindOf(Integer) else false endif)
+	then self."lower-bound".bound
+	else 0 endif; -- set default value 0, since the bound doesn't need to be defined
+	
+	
+-- get upper-bound of an Attribute
+-- CONTEXT: EXP!Attribute
+helper context EXP!Attribute def: getUpperBound() : Integer =
+	if self."attribute-type".oclIsKindOf(EXP!AggregationType)
+	then self."attribute-type".getUpperBound()
+	else 1 endif;  -- default for non aggregate attribute 
+
+
+-- get upper-bound of an AggregationType
+-- CONTEXT: EXP!AggregationType
+helper context EXP!AggregationType def: getUpperBound() : Integer =
+	if (if self."upper-bound".oclIsKindOf(EXP!SizeConstraint) then 
+		self."upper-bound".bound.oclIsKindOf(Integer) else false endif)
+	then self."upper-bound".bound
+	else (0-1) endif; -- set default value -1, since the bound doesn't need to be defined
+
+	
+-- get the owning entity of an Attribute (the entity out of self.owning-entities, which directly declares this attribute)
+-- CONTEXT: EXP!Attribute
+helper context EXP!Attribute def: getOwningEntity() : EXP!EntityType =
+	self."of-entity"."derived-from";
+    -- insert attibute only for declaring entity, not for its subtypes
+	-- according to Part 25
+
+	
+-- recursive
+helper context EXP!InstantiableType def: getAggrTypeId() : String =
+	if self.oclIsKindOf(EXP!AggregationType)
+	then self.getKind() +'-of-'+ self."member-type".getAggrTypeId()
+	else if self.oclIsKindOf(EXP!SimpleType) then self.id.toLower().firstToUpper()
+	else self.id.localName endif endif;  -- NamedType
+
+
+-- recursive
+helper context EXP!AggregationType def: getKind() : String =
+	if self.oclIsTypeOf(EXP!ARRAYType) then 'Array'
+	else if self.oclIsTypeOf(EXP!BAGType) then 'Bag'
+	else if self.oclIsTypeOf(EXP!SETType) then 'Set'
+	else 'List' endif endif endif;
+
+	
+	
+	
+-------------------------------------------------------------------------------
+-- RULES ----------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+-- UML MODEL ------------------------------------------------------------------
+
+-- instantiates the UML!Model and all needed UML!Stereotypes
+-- (called rule which is implicitly invoked at the beginning of the transformation execution)
+entrypoint rule UMLModel() {
+	to 
+		model : UML!Model (  -- the UML!Model containing all Packages
+			ownedElement <- EXP!Schema.allInstances() -- only schemas owned by model? 
+							->union(EXP!SimpleType.allInstances()),  -- add SimpleTypes
+			name <- 'UML Model'.debug('created UML Model'),
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- true,
+			isSpecification <- false,
+			visibility <- #vk_public
+		)
+	do {
+		thisModule.umlModel <- model;  -- set global variable umlModel to model
+	}
+}
+
+
+-- creates a UML Stereotype with given name and baseClass 'Class'
+-- (called rule which is only called when a new Stereotype has to be created)
+rule createStereotype(name : String) {
+	to
+		stereotype : UML!Stereotype (
+			name <- name.debug('created Stereotype'),
+			namespace <- thisModule.umlModel,
+			baseClass <- 'Class',
+			visibility <- #vk_public,
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false
+		)
+	do {  
+		thisModule.stereotypes <- thisModule.stereotypes->including(stereotype);  -- add new Stereotype to list of already created Stereotypes
+		stereotype;  -- return created Stereotype
+	}
+}
+
+    
+-- SCHEMAS --------------------------------------------------------------------
+
+-- schema -> package within the already created UML model
+rule Schemas {
+	from 
+		s : EXP!Schema
+	to 
+		package : UML!Package (
+			namespace <- thisModule.umlModel,  -- redundant (rule UMLModel: model.ownedElement)
+			ownedElement <- s."schema-elements"->select(x | x.oclIsKindOf(EXP!NamedType))->asSet(), --asSequence() if ownedElement=ordered container
+			-- assumes that "schema-elements" does only contain NamedTypes, which is the current state of EXP2UML transformation
+			name <- s.name.firstToUpper().debug('Schema -> Package'),
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false,
+			visibility <- #vk_public
+		)
+}
+
+
+-- InterfacedElement -> ElementImport (according to Part25)
+rule Import {
+	from
+		e : EXP!InterfacedElement
+	to
+		import : UML!ElementImport (
+			importedElement <- e."refers-to",
+			package <- e."interfacing-schema",
+			alias <- if e.interfacedId.oclIsTypeOf(EXP!ScopedId) 
+				then e.interfacedId.localName.firstToUpper() else OclUndefined endif,
+			isSpecification <- false,
+			visibility <- #vk_public
+		)
+}
+
+
+
+-- ENTITIES -------------------------------------------------------------------
+
+-- EntityType -> Class
+rule EntityType {
+	from
+		e : EXP!EntityType ( e."defined-in"->asSet()->notEmpty() ) --not defined in an AlgorithmScope
+	to
+		class : UML!Class (
+			namespace <- e."defined-in",  -- redundant (Schema-rule: package.ownedElement)
+			name <- e.id.localName.firstToUpper().debug('EntityType -> Class'),
+			isAbstract <- e.isAbstract,
+			isLeaf <- false,  -- from Part 25
+			isRoot <- false,  -- from Part 25
+			isActive <- false,
+			isSpecification <- false,
+			visibility <- #vk_public,
+
+			--feature <- e.attributes->select(x | x.oclIsKindOf(EXP!ExplicitAttribute))->asSet()??,
+			  -- redundant (Attribute-rules: attribute.owner oppositeOf feature)
+			  -- PROBLEM: one has to distinguish betwwen attributes and associations (some elements out of e.attributes are transformed to UML!Associations)
+
+			--if the entity has supertypes:
+			generalization <- generalization_association --which is a (possibly empty) sequence
+		),
+		--create generalization associations
+		generalization_association : distinct UML!Generalization foreach ("super" in e."subtype-of") (
+			parent <- "super",
+			child <- e,
+			namespace <- e."defined-in",
+			visibility <- #vk_public,
+			isSpecification <- false,
+			discriminator <- ''
+		)
+}
+
+
+
+-- ATTRIBUTES -----------------------------------------------------------------
+
+-- EXPLICIT ATTRIBUTES
+
+-- single or aggregate EXPLICIT attribute of SimpleType (string, boolean, integer) -> ATTRIBUTE of corresp. class with corresp. multiplicities
+rule ExplicitAttributeOfSimpleType {
+	from
+		a : EXP!ExplicitAttribute ( a.isOfSimpleType() )
+	using { 
+		owningEntity : EXP!EntityType = a.getOwningEntity(); }
+	to
+		property : UML!Attribute (
+			name <- a.id.localName.debug('ExplicitAttribute of \''+ owningEntity.id.localName +'\' -> Attribute'),
+			owner <- owningEntity,
+			type <- a.getAttributeType(),
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m
+			--namespace[0-1] <- owningEntity  -- results in error when opening with Poseidon
+		),
+		m : UML!Multiplicity (
+			range <- r
+		),
+		r : UML!MultiplicityRange (
+			multiplicity <- m,
+			lower <- a.getLowerBound(),
+			upper <- a.getUpperBound()
+		)
+}
+
+-- single or aggregate, NOT invertible EXPLICIT attribute of NamedType or AggregationType -> ASSOCIATION between corresp. classes with corresp. multiplicities
+-- !!! there should be PROBLEMS when an explicit attribute is of GeneralizedType, because this base type does not have a UML representation yet !!!
+-- doesn't distinguish between different AggregationTypes (LIST, SET, BAG, ARRAY)
+rule ExplicitAttributeOfNamedType {
+	from
+		a : EXP!ExplicitAttribute ( if a.oclIsTypeOf(EXP!ExplicitAttribute) then not a.isOfSimpleType() else false endif)
+	using { 
+		owningEntity : EXP!EntityType = a.getOwningEntity();
+		namespace : EXP!Scope = if owningEntity."defined-in"->asSet()->notEmpty() 
+			then owningEntity."defined-in" else owningEntity."local-scope" endif;
+		isNestedAggr : Boolean = if a."attribute-type".oclIsKindOf(EXP!AggregationType) 
+			then a."attribute-type"."member-type".oclIsKindOf(EXP!AggregationType) else false endif; }
+	to
+		property : UML!Association (
+			name <- '',  -- only AssociationEnds are named
+			visibility <- #vk_public,
+			namespace <- namespace, -- namespace of the class which owns the attribute
+			connection <- Set{owner, attribute},
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false
+		),
+		owner : UML!AssociationEnd ( -- source
+			name <- '',
+			isNavigable <- false,
+			association <- property,
+			participant <- owningEntity,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_owner
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_owner : UML!Multiplicity (
+			range <- r_owner
+		),
+		r_owner : UML!MultiplicityRange (
+			multiplicity <- m_owner,
+			lower <- if isNestedAggr then 1 else 0 endif,     -- default = 0 (Part 25)
+			upper <- if isNestedAggr then 1 else (0-1) endif  -- default = ? (Part 25)
+		),
+		attribute : UML!AssociationEnd ( -- target
+			name <- a.id.localName.debug('ExplicitAttribute of \''+ owningEntity.id.localName +'\' -> Association'),  -- name of the attribute
+			isNavigable <- true,
+			association <- property,
+			participant <- if not isNestedAggr then a.getAttributeType()  -- no nested aggregation types
+				else thisModule.createAggrType(a."attribute-type", namespace) endif,  -- create aggregation type
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_attribute
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_attribute : UML!Multiplicity (
+			range <- r_attribute
+		),
+		r_attribute : UML!MultiplicityRange (
+			multiplicity <- m_attribute,
+			lower <- if not isNestedAggr then a.getLowerBound() else 1 endif,  -- nested => 1 (Part 25)
+			upper <- if not isNestedAggr then a.getUpperBound() else 1 endif   -- nested => 1 (Part 25)
+		)
+}
+
+
+-- single or aggregate INVERTIBLE EXPLICIT attribute of NamedType or AggregationType -> ASSOCIATION between corresp. classes with corresp. multiplicities
+-- !!! there should be PROBLEMS when an explicit attribute is of GeneralizedType, because this base type does not have a UML representation yet !!!
+-- doesn't distinguish between different AggregationTypes (LIST, SET, BAG, ARRAY)
+rule InvertibleAttributeOfNamedType {
+	from
+		a : EXP!InvertibleAttribute (not a.isOfSimpleType())
+	using { 
+		owningEntity : EXP!EntityType = a.getOwningEntity();
+		namespace : EXP!Scope = if owningEntity."defined-in"->asSet()->notEmpty() 
+			then owningEntity."defined-in" else owningEntity."local-scope" endif;
+		hasInverse : Boolean = a.inverse->notEmpty();
+		inverse : EXP!InverseAttribute = a.inverse->select(i | i.explicit = a)->first();
+		isNestedAggr : Boolean = if a."attribute-type".oclIsKindOf(EXP!AggregationType) 
+			then a."attribute-type"."member-type".oclIsKindOf(EXP!AggregationType) else false endif; }
+	to
+		property : UML!Association (
+			name <- '',  -- only AssociationEnds are named
+			visibility <- #vk_public,
+			namespace <- namespace, -- namespace of the class which owns the attribute
+			connection <- Set{owner, attribute},
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false
+		),
+		owner : UML!AssociationEnd ( -- source
+			name <- if hasInverse then inverse.id.localName else '' endif,
+			isNavigable <- hasInverse,  -- correct ???
+			association <- property,
+			participant <- owningEntity,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_owner
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_owner : UML!Multiplicity (
+			range <- r_owner
+		),
+		r_owner : UML!MultiplicityRange (
+			multiplicity <- m_owner,
+			lower <- if hasInverse then inverse.getLowerBound() 
+				else if isNestedAggr then 1 else 0 endif endif,     -- default = 0 (Part 25)
+			upper <- if hasInverse then inverse.getUpperBound() 
+				else if isNestedAggr then 1 else (0-1) endif endif  -- default = ? (Part 25)
+		),
+		attribute : UML!AssociationEnd ( -- target
+			name <- a.id.localName.debug('ExplicitAttribute of \''+ owningEntity.id.localName +'\' -> Association'),  -- name of the attribute
+			isNavigable <- true,
+			association <- property,
+			participant <- if not isNestedAggr then a.getAttributeType()  -- no nested aggregation types
+				else thisModule.createAggrType(a."attribute-type", namespace) endif,  -- create aggregation type
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_attribute
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_attribute : UML!Multiplicity (
+			range <- r_attribute
+		),
+		r_attribute : UML!MultiplicityRange (
+			multiplicity <- m_attribute,
+			lower <- if not isNestedAggr then a.getLowerBound() else 1 endif,  -- nested => 1 (Part 25)
+			upper <- if not isNestedAggr then a.getUpperBound() else 1 endif   -- nested => 1 (Part 25)
+		)
+}
+
+
+-- DERIVED ATTRIBUTES
+-- NOTE: instead of prefixing the attribute name with '/' one should create the UML TaggedValue 'derived', 
+--       but this is interpreted differently by UML tools (Poseidon: TaggedValue.dataValue = true, Enterprise Architect: TaggedValue.dataValue = 1)
+--       and there is no common representation of this TaggedValue 
+
+-- DERIVED attribute of SimpleType -> same as ExplicitAttributeOfSimpleType except "/name" and no attribute 'isOptional', i.e. different helper getLowerBound()
+rule DerivedAttributeOfSimpleType {
+	from
+		a : EXP!DerivedAttribute ( a.isOfSimpleType() )
+	using { 
+		owningEntity : EXP!EntityType = a.getOwningEntity(); }
+	to
+		property : UML!Attribute (
+			name <- '/' + a.id.localName.debug('DerivedAttribute of \''+ owningEntity.id.localName +'\' -> Attribute'),
+			owner <- owningEntity,
+			type <- a.getAttributeType(),
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m
+			--namespace[0-1] <- owningEntity  -- results in error when opening with Poseidon
+		),
+		m : UML!Multiplicity (
+			range <- r
+		),
+		r : UML!MultiplicityRange (
+			multiplicity <- m,
+			lower <- a.getLowerBound(),
+			upper <- a.getUpperBound()
+		)
+}
+
+
+-- DERIVED attribute of NamedType -> same as ExplicitAttributeOfNamedType except "/name" and no attributes 'isOptional' and 'inverse'
+rule DerivedAttributeOfNamedType {
+	from
+		a : EXP!DerivedAttribute ( not a.isOfSimpleType() )
+	using { 
+		owningEntity : EXP!EntityType = a.getOwningEntity();
+		namespace : EXP!Scope = if owningEntity."defined-in"->asSet()->notEmpty() 
+			then owningEntity."defined-in" else owningEntity."local-scope" endif;
+		isNestedAggr : Boolean = if a."attribute-type".oclIsKindOf(EXP!AggregationType) 
+			then a."attribute-type"."member-type".oclIsKindOf(EXP!AggregationType) else false endif; }
+	to
+		property : UML!Association (
+			name <- '',  -- only AssociationEnds are named
+			visibility <- #vk_public,
+			namespace <- namespace, -- namespace of the class which owns the attribute
+			connection <- Set{owner, attribute},
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false
+		),
+		owner : UML!AssociationEnd ( -- source
+			name <- '',  -- derived attributes don't have an inverse in EXPRESS
+			isNavigable <- false,
+			association <- property,
+			participant <- owningEntity,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_owner
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_owner : UML!Multiplicity (
+			range <- r_owner
+		),
+		r_owner : UML!MultiplicityRange (
+			multiplicity <- m_owner,
+			lower <- if isNestedAggr then 1 else 0 endif,     -- default = 0 (Part 25)
+			upper <- if isNestedAggr then 1 else (0-1) endif  -- default = ? (Part 25)
+		),
+		attribute : UML!AssociationEnd ( -- target
+			name <- '/' + a.id.localName.debug('DerivedAttribute of \''+ owningEntity.id.localName +'\' -> Attribute'),  -- name of the attribute prefixed with '/'
+			isNavigable <- true,
+			association <- property,
+			participant <- if not isNestedAggr then a.getAttributeType()  -- no nested aggregation types
+				else thisModule.createAggrType(a."attribute-type", namespace) endif,  -- create aggregation type
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_attribute
+			--namespace[0-1] <- namespace  -- results in errors
+		),
+		m_attribute : UML!Multiplicity (
+			range <- r_attribute
+		),
+		r_attribute : UML!MultiplicityRange (
+			multiplicity <- m_attribute,
+			lower <- if not isNestedAggr then a.getLowerBound() else 1 endif,  -- nested => 1 (Part 25)
+			upper <- if not isNestedAggr then a.getUpperBound() else 1 endif   -- nested => 1 (Part 25)
+		)
+}
+
+
+
+-- DEFINED TYPES --------------------------------------------------------------
+
+-- SelectType of NamedTypes -> abstract class, generalization of all classes for SelectType items
+rule SelectType {
+	from
+		s : EXP!SelectType ( s."defined-in"->asSet()->notEmpty() ) --not defined in an AlgorithmScope
+	to
+		"super" : UML!Class (  --abstract superclass
+			namespace <- s."defined-in",  -- redundant (Schema-rule: package.ownedElement)
+			name <- let specializedType : EXP!SpecializedType = EXP!SpecializedType.allInstances()->select(x | x."underlying-type" = s)->first() in
+					specializedType.id.localName.firstToUpper().debug('SelectType -> Class'),  -- the SelectType itself doesn't need to have an ID
+			isAbstract <- true,
+			isLeaf <- false,
+			isRoot <- not s.isExtensible,  -- root iff s is not extensible
+			isActive <- false,
+			isSpecification <- false,
+			visibility <- #vk_public,
+			stereotype <- thisModule.getStereotype('select'),  -- add Stereotype
+			--generalize all SelectType items:
+			generalization <- items --which is a (possibly empty) sequence
+		),
+		--create generalization associations
+		items : distinct UML!Generalization foreach (item in s."select-list") (
+			parent <- s,
+			child <- if (if item.oclIsTypeOf(EXP!SpecializedType) then 
+					(if item.isSelectOrEnum() then true else item."defined-in"->asSet()->isEmpty() endif) 
+					else false endif)  -- if rule SpecializedType is not applied
+				then item."underlying-type"  -- use underlying type of specialized type
+				else item endif,
+			-- child <- item,
+			namespace <- s."defined-in",
+			stereotype <- thisModule.getStereotype('select_item'),  -- add Stereotype
+			visibility <- #vk_public,
+			isSpecification <- false,
+			discriminator <- ''
+		)
+}
+		
+--      ALTERNATIVELY ---------------------------------------------------------
+--		shared aggregation instead of generalizations (not tested yet)
+--		--create shared aggregation for each select item
+--		selectionOf : distinct UML!Association foreach (item in s."select-list") (
+--			name <- 'selection_of',
+--			visibility <- #vk_public,
+--			namespace <- s."defined-in",
+--			connection <- Set{owner, attribute},
+--			isAbstract <- false,
+--			isLeaf <- false,
+--			isRoot <- false,
+--			isSpecification <- false
+--		),
+--		owner : distinct UML!AssociationEnd foreach (item in s."select-list") ( -- source
+--			aggregation <- 'aggregate',  -- shared aggregation
+--			isNavigable <- false,
+--			--name[0-1] <- '',
+--			association <- selectionOf,
+--			participant <- super,
+--			visibility <- #vk_public,
+--			isSpecification <- false,
+--			multiplicity <- m_owner
+--		),
+--		m_owner : distinct UML!Multiplicity foreach (item in s."select-list") (
+--			range <- r_owner
+--		),
+--		r_owner : distinct UML!MultiplicityRange foreach (item in s."select-list") (
+--			multiplicity <- m_owner,
+--			lower <- 1,
+--			upper <- 1
+--		),
+--		attribute : distinct UML!AssociationEnd foreach (item in s."select-list") ( -- target
+--			isNavigable <- true,
+--			--name[0-1] <- '',
+--			association <- selectionOf,
+--			participant <- item,
+--			visibility <- #vk_public,
+--			isSpecification <- false,
+--			multiplicity <- m_attribute
+--		),
+--		m_attribute : distinct UML!Multiplicity foreach (item in s."select-list") (
+--			range <- r_attribute
+--		),
+--		r_attribute : distinct UML!MultiplicityRange foreach (item in s."select-list") (
+--			multiplicity <- m_attribute,
+--			lower <- 1,
+--			upper <- 1
+--		)		
+-- end SelectType
+		
+
+-- EnumerationType -> abstract class with stereotype <<enumeration>>
+-- enumeration items -> attributes with stereotype <<enumeration_item>> and unspecified type
+rule EnumerationType {
+	from
+		e : EXP!EnumerationType ( e."defined-in"->asSet()->notEmpty() ) --not defined in an AlgorithmScope
+	to
+		class : UML!Class (
+			namespace <- e."defined-in",  -- redundant (Schema-rule: package.ownedElement)
+			name <- let specializedType : EXP!SpecializedType = EXP!SpecializedType.allInstances()->select(x | x."underlying-type" = e)->first() in
+					specializedType.id.localName.firstToUpper().debug('EnumerationType -> Class'),  --the EnumerationType itself doesn't need to have an ID
+			isAbstract <- true,
+			isLeaf <- false,
+			isRoot <- not e.isExtensible,  -- root iff e is not extensible
+			isSpecification <- false,
+			isActive <- false,
+			visibility <- #vk_public,
+			stereotype <- thisModule.getStereotype('enumeration')  -- add Stereotype
+		),
+		items : distinct UML!Attribute foreach (item in e.values) (
+			name <- item.id.localName.debug('EnumerationItem -> Attribute'),
+			owner <- class,
+			--type unspecified,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m,
+			stereotype <- thisModule.getStereotype('enumeration_item')  -- add Stereotype
+			-- namespace[0-1] <- class ?
+		),
+		m : distinct UML!Multiplicity foreach (item in e.values)(
+			range <- r
+		),
+		r : distinct UML!MultiplicityRange foreach (item in e.values)(
+			multiplicity <- m,
+			lower <- 1,
+			upper <- 1
+		)
+}
+		
+
+-- TYPE of ConcreteType -> UML Class which specializes the underlying ConcreteType
+-- here ONLY MAPPED IF underlying-type is not of SelectType or EnumerationType
+-- i.e. TYPE t = SELECT | ENUMERATION => SpecializedType is not mapped
+-- SELECT and ENUMERATION are mapped in corresp. rules above
+rule SpecializedType {
+	from
+		s : EXP!SpecializedType ( if not s.isSelectOrEnum() then s."defined-in"->asSet()->notEmpty() else false endif )
+		-- not s."underlying-type" = SelectType | EnumerationType
+		-- and not defined in an AlgorithmScope
+	to
+		class : UML!Class (
+			namespace <- s."defined-in",
+			name <- s.id.localName.firstToUpper().debug('SpecializedType -> Class'),
+			isAbstract <- false,  --true?
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false,
+			isActive <- false,
+			visibility <- #vk_public,
+			generalization <- specializes
+		),
+		--create generalization association
+		specializes : UML!Generalization(
+			parent <-  -- implies that the underlying type has a corresponding UML representation
+				if not s."underlying-type".oclIsKindOf(EXP!AggregationType) then   -- no aggregation type
+					if s."underlying-type".isSelectOrEnum() then s."underlying-type"."underlying-type"
+					-- i.e. s."underlying-type"."underlying-type" = SelectType | EnumerationType (specialized SELECT | ENUM)
+					else s."underlying-type" endif
+				else
+					if s."underlying-type"."member-type".oclIsKindOf(EXP!SimpleType)
+					then thisModule.createSimpleAggrType(s."underlying-type", s."defined-in")  -- create aggregation type with attribute
+					else thisModule.createAggrType(s."underlying-type", s."defined-in") endif  -- create aggregation type with aggregate association
+				endif,
+			child <- s,
+			namespace <- s."defined-in",
+			visibility <- #vk_public,
+			isSpecification <- false,
+			discriminator <- ''
+		)
+}
+
+
+
+rule createAggrType(a : EXP!AggregationType, namespace : EXP!Scope) {
+	to
+		class : UML!Class (
+			namespace <- namespace,
+			name <- a.getAggrTypeId().debug('AggregationType -> Class'),
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false,
+			isActive <- false,
+			visibility <- #vk_public
+		),
+		aggregation : UML!Association (
+			name <- 'aggregation_of',  -- (Part 25)
+			visibility <- #vk_public,
+			namespace <- namespace,
+			connection <- Set{source, target},
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false
+		),
+		source : UML!AssociationEnd (
+			name <- '',
+			isNavigable <- false,
+			association <- aggregation,
+			participant <- class,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_source,
+			aggregation <- #ak_aggregate
+			--namespace[0-1] <- ??  -- results in errors
+		),
+		m_source : UML!Multiplicity (
+			range <- r_source
+		),
+		r_source : UML!MultiplicityRange (
+			multiplicity <- m_source,
+			lower <- 1,  -- not specified in Part 25
+			upper <- 1  -- not specified in Part 25
+		),
+		target : UML!AssociationEnd ( -- target
+			name <- '',
+			isNavigable <- true,
+			association <- aggregation,
+			participant <- 
+				if a."member-type".oclIsKindOf(EXP!AggregationType) 
+					then if a."member-type"."member-type".oclIsKindOf(EXP!SimpleType)
+					then thisModule.createSimpleAggrType(a."member-type", namespace)  -- create aggregation type with attribute
+					else thisModule.createAggrType(a."member-type", namespace) endif  -- create aggregation type with aggregate association
+				else 
+					if a."member-type".isSelectOrEnum()
+					then a."member-type"."underlying-type"
+					else a."member-type" endif 
+				endif,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m_target
+			--namespace[0-1] <- ??  -- results in errors
+		),
+		m_target : UML!Multiplicity (
+			range <- r_target
+		),
+		r_target : UML!MultiplicityRange (
+			multiplicity <- m_target,
+			lower <- a.getLowerBound(),
+			upper <- a.getUpperBound()
+		)
+	do {
+		class;
+	}
+}
+
+
+rule createSimpleAggrType(a : EXP!AggregationType, namespace : EXP!Scope) {
+-- a."member-type".oclIsKindOf(EXP!SimpleType)
+	to
+		class : UML!Class (
+			namespace <- namespace,
+			name <- a.getAggrTypeId().debug('AggregationType -> Class'),
+			isAbstract <- false,
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false,
+			isActive <- false,
+			visibility <- #vk_public
+		),
+		property : UML!Attribute (
+			name <- 'baseType',
+			owner <- class,
+			type <- thisModule.getFirstSimpleType(a."member-type".id),  -- first instance of this SimpleType
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m
+			--namespace[0-1] <- ??  -- results in errors
+		),
+		m : UML!Multiplicity (
+			range <- r
+		),
+		r : UML!MultiplicityRange (
+			multiplicity <- m,
+			lower <- a.getLowerBound(),
+			upper <- a.getUpperBound()
+		)
+	do {
+		class;
+	}
+}
+
+
+
+
+-- SIMPLE TYPES ---------------------------------------------------------------
+-- map only the first instance of each SimpleType in input model
+
+rule STRING {
+	from e : EXP!StringType ( e = thisModule.getFirstSimpleType('STRING') )
+	to type : UML!DataType (
+		name <- 'String'.debug('DataType'),
+		visibility <- #vk_public,
+		isAbstract <- false,
+		isLeaf <- false,
+		isRoot <- false,
+		isSpecification <- false,
+		namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+	)
+}
+
+rule LOGICAL {
+	from e : EXP!LogicType ( e = thisModule.getFirstSimpleType('LOGICAL') )  -- LOGICAL and BOOLEAN are instances of LOGICALType
+	to
+		enum : UML!DataType (
+			name <- 'Logical'.debug('DataType'),
+			visibility <- #vk_public,
+			isAbstract <- false,  --true?
+			isLeaf <- false,
+			isRoot <- false,
+			isSpecification <- false,
+			stereotype <- thisModule.getStereotype('enumeration'),  -- add Stereotype
+			namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+		),
+		items : distinct UML!Attribute foreach (item in Set{'false', 'true', 'unknown'}) (
+			name <- item,
+			owner <- enum,
+			--type unspecified,
+			visibility <- #vk_public,
+			isSpecification <- false,
+			multiplicity <- m,
+			stereotype <- thisModule.getStereotype('enumeration_item')  -- add Stereotype
+		),
+		m : distinct UML!Multiplicity foreach (item in Set{'false', 'true', 'unknown'})(
+			range <- r
+		),
+		r : distinct UML!MultiplicityRange foreach (item in Set{'false', 'true', 'unknown'})(
+			multiplicity <- m,
+			lower <- 1,
+			upper <- 1
+		)
+		
+--	MOF 2 approach:
+--	to 
+--	enum : UML!Enumeration (  -- Enumeration extends DataType
+--		name <- 'Logical'.debug('DataType'),
+--		visibility <- #vk_public,
+--		isAbstract <- false,
+--		isLeaf <- false,
+--		isRoot <- false,
+--		isSpecification <- false,
+--		literal <- literals,
+--		stereotype <- thisModule.getStereotype('enumeration'),  -- add Stereotype
+--		namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+--	),
+--	literals : distinct UML!EnumerationLiteral foreach (name in Set{'false', 'true', 'unknown'}) (
+--		name <- name,
+--		visibility <- #vk_public,
+--		isSpecification <- false,
+--		--namespace <- thisModule.umlModel
+--		enumeration <- enum
+--	)
+}
+
+
+rule BOOLEAN {
+	from e : EXP!LogicType ( e = thisModule.getFirstSimpleType('BOOLEAN') )  -- LOGICAL and BOOLEAN are instances of LOGICALType
+	to type : UML!DataType (
+		name <- 'Boolean'.debug('DataType'),
+		visibility <- #vk_public,
+		isAbstract <- false,
+		isLeaf <- false,
+		isRoot <- false,
+		isSpecification <- false,
+		namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+	)
+}
+
+
+-- NUMBER and INTEGER are instances of NumericType, REALType specializes NumericType
+-- The EXPRESS NUMBER and EXPRESS REAL datatypes shall be mapped into a UML DataType whose name shall be "Double"
+-- if there is a NUMBER datatype, a REAL datatype is turned into a NUMBER datatype in helper getAttributeType() and not mapped with this rule
+rule NUMERIC {
+	from e : EXP!NumericType (if e.oclIsTypeOf(EXP!RealType) then 
+								(if EXP!NumericType.allInstances()->select(n | n.id = 'NUMBER')->isEmpty() then e = thisModule.getFirstSimpleType('REAL') else false endif) 
+							  else e = thisModule.getFirstSimpleType(e.id) endif)  -- first instance of NUMBER or INTEGER
+	to type : UML!DataType (
+		name <- if e.id = 'INTEGER' then 'Integer'.debug('DataType') 
+				else 'Double'.debug('DataType') endif,  -- e.id = 'NUMBER' or 'REAL'
+		visibility <- #vk_public,
+		isAbstract <- false,
+		isLeaf <- false,
+		isRoot <- false,
+		isSpecification <- false,
+		namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+	)
+}
+
+
+rule BINARY {
+	from e : EXP!BinaryType ( e = thisModule.getFirstSimpleType('BINARY') )
+	to type : UML!DataType (
+		name <- 'Binary'.debug('DataType'),
+		visibility <- #vk_public,
+		isAbstract <- false,
+		isLeaf <- false,
+		isRoot <- false,
+		isSpecification <- false,
+		namespace <- thisModule.umlModel  -- redundant (rule UMLModel: model.ownedElement)
+	)
+}

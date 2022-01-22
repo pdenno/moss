@@ -1,0 +1,443 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  DMSTAT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : DMSTAT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG16 Entry Point
+
+
+
+                               CONTENTS
+
+             Data maintenance status report/query message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Data
+       maintenance status report/query message (DMSTAT) to be used in
+       Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The Data maintenance status report/query message (DMSTAT)
+       permits the transfer of status for any Data Maintenance Request
+       (DMR) action among parties involved in the preparation,
+       processing, assessment, resolution and directory production
+       processes. The message may also be used to inquire as to the
+       current status of a DMR.
+
+1.2    Field of application
+
+       The Data maintenance status report/query message may be used
+       for both national and international applications. It is based
+       on universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The message permits the submission of a request for status and
+       the transmission of status(es) for any DMR action.
+       
+       The message uses a hierarchical level structure to permit
+       flexibility in expanding the description opportunities for
+       status report or query types and data content. 
+       
+       One occurrence of a DMSTAT message may contain:
+       
+       - status(es) for one or more DMRs,
+       - or request the status(es) for a DMR(s),
+       - or assign cross-reference numbers for individual DMRs,
+       - or send a secretarial status report.
+       
+       However, only one function (e.g., either a status report, or a
+       query, or a notification of log numbers) shall be contained
+       within a single message occurrence.
+       
+       The message may be exchanged at the regional or national level
+       between the DMR submitter and the secretariat that acts as the
+       entry point for DMR submissions to the submitter's technical
+       assessment group. It may also be exchanged at an international
+       level among the secretariats for the assessment function as
+       well as those participating in the production of the
+       directories.
+       
+       On a regional or national level the first status sent for a
+       given DMR will be from the entry point secretariat to the
+       submitter providing the entry point secretariats log number
+       assigned to an individual DMR. On an international level the
+       first status sent for a given DMR will be from the central
+       secretariat to the submitting region providing the UN Log
+       Number assigned for an entry point log number.
+       
+       Where entry point assessment groups review DMRs submitted
+       outside their region or nation, the assessment groups will send
+       a status report to the central secretariat indicating the
+       status assigned to those DMRs. As an entry point assessment
+       group or international assessment group reports its status for
+       a DMR, the secretariat will include the reference of the
+       assessment group status report from which the status is being
+       reported. Each time the central secretariat receives a status
+       report from a DMR entry point they assign a central secretariat
+       cross-reference to the report and send the central secretariat
+       report number back to the entry point's secretariat. The
+       central secretariat will assign the report number for
+       international assessment group status reports as well as
+       consolidated reports for international assessment and directory
+       production.
+       
+       Prior to an international technical assessment or directory
+       production meeting the central secretariat will compile the
+       received statuses and generate a summary report of DMRs (using
+       the report function of DMSTAT) for inclusion in those meetings.
+       The entry point secretariats are to confirm the inclusion or
+       removal of DMRs from that entry point and, where necessary,
+       confirm the status attributed to their assessment group for
+       DMRs issued from other entry points, back to the central
+       secretariat (using the status function of DMSTAT).
+       
+       Use of the default service characters is required and the
+       Interchange header shall specify character set level C.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "dmstat_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Data maintenance status
+       report/query message is DMSTAT.
+
+       Note: Data maintenance status report/query messages conforming
+       to this document must contain the following data in segment
+       UNH, composite S009:
+
+       Data element  0065 DMSTAT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "dmstat_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of the message and to
+       transmit type, number and function (report or query) of the
+       message.
+
+<A NAME = "0030"></A><A HREF = "dmstat_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the effective date of the status report or
+       query provided for all DMRs reported in the detail section.
+       Date information is to be provided in CCYYMMDD format.
+
+
+<A NAME = "0040"></A><A HREF = "dmstat_c.htm#0040_X">0040</A>   Segment group 1:  PNA-COM
+       A group of segments providing information about the sender of
+       the report or query.
+
+<A NAME = "0050"></A><A HREF = "dmstat_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying the originator of the message, e.g.,
+          the DMR submitter, entry point secretariat, central
+          secretariat, etc. One iteration must identify the sender's
+          organization name and assessment group identification.
+
+<A NAME = "0060"></A><A HREF = "dmstat_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment identifying the communication number associated
+          with the party, e.g., email address, phone number, etc.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0070"></A><A HREF = "dmstat_c.htm#0070_X">0070</A>   Segment group 2:  HYN-RFF-SG3-SG4
+       A group of segments identifying the type of report or query
+       being conveyed, applicable log numbers, applicable cross
+       referencing log numbers, actual DMR status, and text comments
+       associated with the DMR status.
+
+<A NAME = "0080"></A><A HREF = "dmstat_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdhyn.htm">HYN</A>, Hierarchy information
+          A segment used to relate individual iterations of the detail
+          section to a particular level in the status report or query.
+          
+          A query type may either be an entry point query (e.g., an
+          inquiry from a submitter to the entry point secretariat) or
+          a DMR query (e.g., an inquiry initiated at any other point
+          in the activity model).
+          
+          A report type may either be an entry point status (e.g.,
+          provided as status from the entry point) or a DMR status
+          (e.g., DMR status provided at any point in the DMR process).
+          
+          The notification of log number assignments is sent by entry
+          point and central secretariats to respond to the receipt of
+          DMRs or regional status reports.
+
+<A NAME = "0090"></A><A HREF = "dmstat_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the type of and specific log numbers
+          associated with the DMR or status report.
+          
+          For each DMR status one occurrence of the segment shall be
+          used for the status log number associated with the DMR,
+          within a particular status report. This number will uniquely
+          identify the status provided at each point in the DMR life
+          cycle.
+          
+          Another occurrence, if required, may be used for the latest
+          log number assigned. The sequence of log number assignments
+          shall be the originator's internal control log number, entry
+          point assigned log number, central secretariat assigned log
+          number, and international assessment assigned log number.
+          
+          One occurrence, if required, may be used to identify the
+          number to which the latest log number should be cross-
+          referenced. For example, the entry point log number will be
+          cross-referenced to the originator's internal control log
+          number, the central secretariat assigned log number will be
+          cross-referenced to the entry point log number, the central
+          secretariat report number will be cross-referenced to the
+          entry point report number, etc.
+
+
+<A NAME = "0100"></A><A HREF = "dmstat_c.htm#0100_X">0100</A>      Segment group 3:  STS-PNA-DTM-RFF-FTX
+          A group of segments providing status information for a DMR
+          as well as identifying who assigned the status, relevant
+          date and text comments when provided.
+
+<A NAME = "0110"></A><A HREF = "dmstat_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+             A segment identifying the status event and status code,
+             as required.
+             
+             The status event may represent:
+             
+             Entry point assessment of DMR feedback
+             Log number assignment
+             Entry point review
+             Consolidated DMR reporting
+             Confirmed DMR reporting
+             International assessment group reporting
+             Directory production report
+             Data structure tag assignment
+             
+             The status code may represent regional or international
+             status associated with the DMR, to include:
+             
+             Approved
+             Withdrawn
+             Rejected
+             Approval pending
+             Postponed
+             Replaced
+             
+             The actual status provided shall be the highest or latest
+             status associated with the logical sequential progression
+             of the DMR through the approval process.
+
+<A NAME = "0120"></A><A HREF = "dmstat_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the party assigning the status
+             associated with the DMR, e.g., the entry point
+             secretariat, central secretariat, an international
+             assessment group, etc. Identify the name of the
+             organization that assigned the status and/or region code.
+
+<A NAME = "0130"></A><A HREF = "dmstat_c.htm#0130_X">0130</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the effective date of the assignment
+             of a status log number to a specific DMR. Date
+             information is to be provided in CCYYMMDD format.
+
+<A NAME = "0140"></A><A HREF = "dmstat_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the actual structure tag assigned
+             to a structure when it is placed in the directory.
+
+<A NAME = "0150"></A><A HREF = "dmstat_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment specifying text information associated with the
+             DMR status. Specific information related to entry point
+             comments, international assessment comments, directory
+             production comments, augmented descriptions associated
+             with the status, etc., may be provided.
+
+
+<A NAME = "0160"></A><A HREF = "dmstat_c.htm#0160_X">0160</A>      Segment group 4:  IRQ-RFF-PNA-DTM
+          A group of segments providing criteria for querying a DMR
+          tracking database for status information such as what type
+          of information is requested, who's status information, and a
+          date to begin including information.
+
+<A NAME = "0170"></A><A HREF = "dmstat_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdirq.htm">IRQ</A>, Information required
+             A segment to specify the status information being
+             requested as part of a query.
+
+<A NAME = "0180"></A><A HREF = "dmstat_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying a DMR or report log number,
+             specific to a query, as a limiting factor.
+
+<A NAME = "0190"></A><A HREF = "dmstat_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the name of the organization that
+             the requestor wishes to limit the query criteria to
+             include. The criteria may be for a single organization's
+             DMRs and/or one of the organizations that assign status
+             to DMRs.
+
+<A NAME = "0200"></A><A HREF = "dmstat_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the effective date that the query
+             should begin searching for the requested status
+             information. Date information is to be provided in
+             CCYYMMDD format.
+
+<A NAME = "0210"></A><A HREF = "dmstat_c.htm#0210_X">0210</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information
+          <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "dmstat_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "dmstat_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "dmstat_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1     
+
+<A NAME = "0040_X"></A><A HREF = "dmstat_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0050_X"></A><A HREF = "dmstat_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0060_X"></A><A HREF = "dmstat_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0070_X"></A><A HREF = "dmstat_c.htm#0070">0070</A>       ----- Segment group 2  ------------------ M   999999------+
+<A NAME = "0080_X"></A><A HREF = "dmstat_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information                     M   1           |
+<A NAME = "0090_X"></A><A HREF = "dmstat_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "dmstat_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "dmstat_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    M   1          ||
+<A NAME = "0120_X"></A><A HREF = "dmstat_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   1          ||
+<A NAME = "0130_X"></A><A HREF = "dmstat_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0140_X"></A><A HREF = "dmstat_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1          ||
+<A NAME = "0150_X"></A><A HREF = "dmstat_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   999--------+|
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "dmstat_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   9999-------+|
+<A NAME = "0170_X"></A><A HREF = "dmstat_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required                      M   1          ||
+<A NAME = "0180_X"></A><A HREF = "dmstat_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1          ||
+<A NAME = "0190_X"></A><A HREF = "dmstat_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   2          ||
+<A NAME = "0200_X"></A><A HREF = "dmstat_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------++
+<A NAME = "0210_X"></A><A HREF = "dmstat_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

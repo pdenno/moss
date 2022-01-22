@@ -1,0 +1,315 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  TANSTA Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : TANSTA
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 1
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+                      Tank status report message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Tank status
+       report message (TANSTA) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message from a vessel to the shipplanning department of a
+       shipping line and vice versa (e.g. via satellite), giving
+       details about the contents of ballast tanks, fuel tanks, water
+       tanks and other figures necessary for the calculation of the
+       stability of the vessel.
+
+1.2    Field of application
+
+       The Tank status report message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       This message serves to transmit information about all non-cargo
+       deadweight items on board a vessel. This includes all ballast
+       and service tanks, stores, crew and effects and other
+       miscellaneous items including deadweight constants.
+       
+       The message can be used for transmission of either current or
+       forecast status of tank and deadweight items. For example, the
+       message may be used to transmit information relating to an
+       actual departure condition from one port but can also be used
+       to transmit data relating to a forecast arrival condition at
+       another port.
+       
+       In general, the message will be generated on board by the
+       ship's operator and transmitted to other parties interested in
+       the vessel's stability and safety. This is normally the
+       operations or tonnage centre but may also be a third party such
+       as a terminal operator.
+       
+       In certain circumstances the message can also be transmitted to
+       the vessel. In this case the contents of the message may be
+       used to advise the ship's master of a desirable arrival
+       condition.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "tansta_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Tank status report message is
+       TANSTA.
+
+       Note: Tank status report messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 TANSTA
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "tansta_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit identifying number.
+
+<A NAME = "0030"></A><A HREF = "tansta_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate a date and time applying to the whole
+       message, such as:
+       - document or message date and or time
+
+<A NAME = "0040"></A><A HREF = "tansta_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+       A segment to identify a party's name, address, and function,
+       such as:
+       - message recipient
+       - message sender
+
+
+<A NAME = "0050"></A><A HREF = "tansta_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify a reference (and its related
+       date and or time) which applies to the whole message.
+
+<A NAME = "0060"></A><A HREF = "tansta_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference, such as:
+          - reference to previous message
+
+<A NAME = "0070"></A><A HREF = "tansta_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate a date and or time related to the
+          reference.
+
+
+<A NAME = "0080"></A><A HREF = "tansta_c.htm#0080_X">0080</A>   Segment group 2:  TDT-LOC-DTM-RFF-FTX
+       A group of segments to provide details of the main carriage
+       transport, including related locations and date and times.
+
+<A NAME = "0090"></A><A HREF = "tansta_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment to specify transport details for the main
+          carriage, such as:
+          - discharge voyage number
+          - radio call sign of the vessel
+          - nationality of the vessel
+
+<A NAME = "0100"></A><A HREF = "tansta_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify either the place of departure or the
+          place of arrival for the main carriage.
+
+<A NAME = "0110"></A><A HREF = "tansta_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to specify a date and or time related to the main
+          carriage transport, such as:
+          - estimated date/time of departure
+          - estimated date/time of arrival
+
+<A NAME = "0120"></A><A HREF = "tansta_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to specify a reference related to the transport
+          details, such as:
+          - loading voyage number (if different from the voyage number
+          assigned by the carrier or his agent in the TDT-segment).
+
+<A NAME = "0130"></A><A HREF = "tansta_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify supplementary information related to
+          the main carriage transport.
+
+
+<A NAME = "0140"></A><A HREF = "tansta_c.htm#0140_X">0140</A>   Segment group 3:  LOC-MEA-DIM-FTX
+       A group of segments to identify a tank or deadweight item by
+       its place on or in the means of transport.
+
+<A NAME = "0150"></A><A HREF = "tansta_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to specify the location of a tank or deadweight
+          item on the means of transport, such as:
+          - fore peak tank
+
+<A NAME = "0160"></A><A HREF = "tansta_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to provide a measurement related to the tank or
+          deadweight item, such as:
+          - gross weight of tank contents
+          - volume of liquid in the tank
+          - specific gravity
+          - percentage full
+
+<A NAME = "0170"></A><A HREF = "tansta_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify dimensions of the deadweight item, such
+          as:
+          - length expressed in 'longitudinal centre of gravity'
+          - width expressed in 'transverse centre of gravity (from
+          centerline)'
+          - height expressed in 'vertical centre of gravity (from
+          keel)'
+
+<A NAME = "0180"></A><A HREF = "tansta_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to describe the actual contents of tanks, such as
+          lubricating oil, marine fuel oil, fresh water.
+
+<A NAME = "0190"></A><A HREF = "tansta_c.htm#0190_X">0190</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "tansta_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "tansta_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "tansta_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1     
+<A NAME = "0040_X"></A><A HREF = "tansta_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9     
+
+<A NAME = "0050_X"></A><A HREF = "tansta_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0060_X"></A><A HREF = "tansta_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "tansta_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0080_X"></A><A HREF = "tansta_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ M   9-----------+
+<A NAME = "0090_X"></A><A HREF = "tansta_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0100_X"></A><A HREF = "tansta_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME = "0110_X"></A><A HREF = "tansta_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9           |
+<A NAME = "0120_X"></A><A HREF = "tansta_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1           |
+<A NAME = "0130_X"></A><A HREF = "tansta_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+
+<A NAME = "0140_X"></A><A HREF = "tansta_c.htm#0140">0140</A>       ----- Segment group 3  ------------------ C   999---------+
+<A NAME = "0150_X"></A><A HREF = "tansta_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1           |
+<A NAME = "0160_X"></A><A HREF = "tansta_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   9           |
+<A NAME = "0170_X"></A><A HREF = "tansta_c.htm#0170">0170</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME = "0180_X"></A><A HREF = "tansta_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+<A NAME = "0190_X"></A><A HREF = "tansta_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

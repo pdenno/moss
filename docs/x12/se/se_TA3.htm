@@ -1,0 +1,160 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>TA3 </font><font size=+1>Interchange Delivery Notice Segment</font><blockquote>To provide a notice from the receiving service request handler to the sending service request handler that an interchange was delivered or not delivered to the interchange receiver's mailbox, or some other ancillary service was performed, and that the interchange receiver retrieved, refused, or purged the interchange; TA3 is exchanged only between service request handlers; use of the TA3 segment is optional</blockquote>
+<blockquote><b>CONTROL SEGMENT</b></blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td><font size=-1>None</font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/I38.htm">I38</a></td>
+<td width=300><a href="../de/I38.htm">Service Request Handler ID Qualifier</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/I39.htm">I39</a></td>
+<td width=300><a href="../de/I39.htm">Service Request Handler ID</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/I43.htm">I43</a></td>
+<td width=300><a href="../de/I43.htm">Error Reason Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/I44.htm">I44</a></td>
+<td width=300><a href="../de/I44.htm">Reported Start Segment ID</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>2/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/I45.htm">I45</a></td>
+<td width=300><a href="../de/I45.htm">Reported Control Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/14</td></tr>
+<tr><td>06</td>
+<td><a href="../de/I46.htm">I46</a></td>
+<td width=300><a href="../de/I46.htm">Reported Date</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/I47.htm">I47</a></td>
+<td width=300><a href="../de/I47.htm">Reported Time</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/8</td></tr>
+<tr><td>08</td>
+<td><a href="../de/I48.htm">I48</a></td>
+<td width=300><a href="../de/I48.htm">Reported Interchange Sender ID Qualifier</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/4</td></tr>
+<tr><td>09</td>
+<td><a href="../de/I49.htm">I49</a></td>
+<td width=300><a href="../de/I49.htm">Reported Sender ID</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/35</td></tr>
+<tr><td>10</td>
+<td><a href="../de/I50.htm">I50</a></td>
+<td width=300><a href="../de/I50.htm">Reported Interchange Receiver ID Qualifier</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/4</td></tr>
+<tr><td>11</td>
+<td><a href="../de/I51.htm">I51</a></td>
+<td width=300><a href="../de/I51.htm">Reported Receiver ID</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/35</td></tr>
+<tr><td>12</td>
+<td><a href="../de/I40.htm">I40</a></td>
+<td width=300><a href="../de/I40.htm">Interchange Action Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/I41.htm">I41</a></td>
+<td width=300><a href="../de/I41.htm">Interchange Action Date</a></td>
+<td></td>
+<td>M</td><td>DT</td><td>6/6</td></tr>
+<tr><td>14</td>
+<td><a href="../de/I42.htm">I42</a></td>
+<td width=300><a href="../de/I42.htm">Interchange Action Time</a></td>
+<td></td>
+<td>M</td><td>TM</td><td>4/6</td></tr>
+<tr><td>15</td>
+<td><a href="../de/I40.htm">I40</a></td>
+<td width=300><a href="../de/I40.htm">Interchange Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>16</td>
+<td><a href="../de/I41.htm">I41</a></td>
+<td width=300><a href="../de/I41.htm">Interchange Action Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>6/6</td></tr>
+<tr><td>17</td>
+<td><a href="../de/I42.htm">I42</a></td>
+<td width=300><a href="../de/I42.htm">Interchange Action Time</a></td>
+<td></td>
+<td>O</td><td>TM</td><td>4/6</td></tr>
+<tr><td>18</td>
+<td><a href="../de/I52.htm">I52</a></td>
+<td width=300><a href="../de/I52.htm">First Reference ID Qualifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/4</td></tr>
+<tr><td>19</td>
+<td><a href="../de/I53.htm">I53</a></td>
+<td width=300><a href="../de/I53.htm">First Reference ID</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/14</td></tr>
+<tr><td>20</td>
+<td><a href="../de/I54.htm">I54</a></td>
+<td width=300><a href="../de/I54.htm">Second Reference ID Qualifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/4</td></tr>
+<tr><td>21</td>
+<td><a href="../de/I55.htm">I55</a></td>
+<td width=300><a href="../de/I55.htm">Second Reference ID</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/14</td></tr>
+<tr><td>22</td>
+<td><a href="../de/I56.htm">I56</a></td>
+<td width=300><a href="../de/I56.htm">Reference Code Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>23</td>
+<td><a href="../de/I57.htm">I57</a></td>
+<td width=300><a href="../de/I57.htm">Reference Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+<tr><td>24</td>
+<td><a href="../de/I56.htm">I56</a></td>
+<td width=300><a href="../de/I56.htm">Reference Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>25</td>
+<td><a href="../de/I57.htm">I57</a></td>
+<td width=300><a href="../de/I57.htm">Reference Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+<tr><td>26</td>
+<td><a href="../de/I56.htm">I56</a></td>
+<td width=300><a href="../de/I56.htm">Reference Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>27</td>
+<td><a href="../de/I57.htm">I57</a></td>
+<td width=300><a href="../de/I57.htm">Reference Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/35</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>22</font></td><td><font size=-2>P2223 - If either TA322 or TA323 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>24</font></td><td><font size=-2>P2425 - If either TA324 or TA325 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>26</font></td><td><font size=-2>P2627 - If either TA326 or TA327 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>TA301 and TA302 identify the service request handlers processing the interchange being reported.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>TA304 through TA311 and TA318 through TA321 are used to identify the interchange whose status is being reported.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>TA312 through TA314 identify the action being reported and the date and time that action was performed. TA315 through TA317 provide a second set of interchange action code, date and time that can be included if a given TA3 is reporting on more than one event.</font></td></tr>
+<tr><td valign=top><font size=-2>22</font></td><td><font size=-2>TA322 through TA327 contain optional information exchanged by service request handlers to supply additional information concerning actions taken upon the interchange being reported.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

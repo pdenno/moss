@@ -1,0 +1,167 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>ckr</TITLE>
+</HEAD>
+<BODY>
+
+<B><FONT FACE="Helvetica" SIZE=2><P>Part III:  EXAMPLES</P>
+</B></FONT><FONT FACE="Helvetica" SIZE=1><P>One or more examples are used to test the merit of the proposed transaction and to explain it to users.  At least one example is mandatory.  The figure must have a number, title, business scenario and 2 columns of formatted data as shown below.  No recognizable proper names may be used in any example.  <B>ZZ or 999</B> codes are not permitted, since their usefulness in an explanatory example is nil.</P>
+
+<U><P>&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;</P>
+</U></FONT><B><FONT FACE="Helvetica" SIZE=2><P>FIGURE 1:  Request for Tax Jurisdiction Sourcing</P>
+</B></FONT><FONT FACE="Helvetica" SIZE=1>
+</FONT><B><FONT FACE="Helvetica" SIZE=2><P>BUSINESS SCENARIO:</B></FONT><FONT FACE="Helvetica" SIZE=1>  </P>
+</FONT><FONT FACE="Helvetica" SIZE=2><P>A wireless telecommunications vendor needs to know all taxing jurisdictions having governance over the addresses of the &quot;Place of Primary Use&quot; of three new customers.  Information is requested for the month of September and for the fourth quarter of the year.  The vendor transmits the addresses to the state taxing authority.</P>
+</FONT><FONT FACE="Helvetica" SIZE=1>
+</FONT><B><U><FONT FACE="Helvetica" SIZE=2><P>EDI TRANSMISSION DATA &#9;&#9;EXPLANATION OF DATA&#9;&#9;&#9;&#9;&#9;&#9;</P>
+</B></U><P>ST*158*0005 N/L&#9;&#9;&#9;Begin Transaction Set 158; Control No. 0005</P>
+<P>BGN*28*79800*20010910 N/L&#9;&#9;Inquiry Transmission; Ref. No. 79800; sent September 10, 2001</P>
+<P>N1*FR*ABC Wireless Inc N/L&#9;&#9;Sender is ABC Wireless, Inc.</P>
+<P>N1*TO*SCDOR N/L&#9;&#9;&#9;Receiver is the South Carolina Department of Revenue</P>
+<P>DTP*007*RD8*20010901-20010930 N/L&#9;Information is requested effective during September, 2001</P>
+<P>LX*1 N/L&#9;&#9;&#9;&#9;First address for which sourcing is requested</P>
+<P>NX2*01*2501 N/L&#9;&#9;&#9;Street number is &quot;2501&quot;</P>
+<P>NX2*02*Cardington N/L&#9;&#9;&#9;Street name is &quot;Cardington&quot;</P>
+<P>NX2*40*Drive N/L&#9;&#9;&#9;Street suffix is &quot;Drive&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29209 N/L&#9;&#9;&#9;Zip Code is &quot;29209&quot;</P>
+<P>NX2*11*3213 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;3213&quot;</P>
+<P>LX*2 N/L&#9;&#9;&#9;&#9;Second address for which sourcing is requested</P>
+<P>NX2*01*1401 N/L&#9;&#9;&#9;Street number is &quot;1401&quot;</P>
+<P>NX2*03*N N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;North&quot;</P>
+<P>NX2*02*Main N/L&#9;&#9;&#9;Street Name is &quot;Main&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*14*307 N/L&#9;&#9;&#9;Suite Number is &quot;307&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29201 N/L&#9;&#9;&#9;Zip Code is &quot;29201&quot;</P>
+<P>NX2*11*1005 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;1005&quot;</P>
+<P>LX*3 N/L&#9;&#9;&#9;&#9;Third address for which sourcing is requested</P>
+<P>NX2*01*817 N/L&#9;&#9;&#9;Street number is &quot;817&quot;</P>
+<P>NX2*03*E N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;East&quot;</P>
+<P>NX2*02*Helena N/L&#9;&#9;&#9;Street Name is &quot;Helena&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*West Columbia N/L&#9;&#9;City name is &quot;West Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29169 N/L&#9;&#9;&#9;Zip Code is &quot;29169&quot;</P>
+<P>DTP*007*RD8*20011001-20011231 N/L&#9;Information is requested effective during the fourth quarter of 2001</P>
+<P>LX*1 N/L&#9;&#9;&#9;&#9;First address for which sourcing is requested</P>
+<P>NX2*01*2501 N/L&#9;&#9;&#9;Street number is &quot;2501&quot;</P>
+<P>NX2*02*Cardington N/L&#9;&#9;&#9;Street name is &quot;Cardington&quot;</P>
+<P>NX2*40*Drive N/L&#9;&#9;&#9;Street suffix is &quot;Drive&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29209 N/L&#9;&#9;&#9;Zip Code is &quot;29209&quot;</P>
+<P>NX2*11*3213 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;3213&quot;</P>
+<P>LX*2 N/L&#9;&#9;&#9;&#9;Second address for which sourcing is requested</P>
+<P>NX2*01*1401 N/L&#9;&#9;&#9;Street number is &quot;1401&quot;</P>
+<P>NX2*03*N N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;North&quot;</P>
+<P>NX2*02*Main N/L&#9;&#9;&#9;Street Name is &quot;Main&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*14*307 N/L&#9;&#9;&#9;Suite Number is &quot;307&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29201 N/L&#9;&#9;&#9;Zip Code is &quot;29201&quot;</P>
+<P>NX2*11*1005 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;1005&quot;</P>
+<P>LX*3 N/L&#9;&#9;&#9;&#9;Third address for which sourcing is requested</P>
+<P>NX2*01*817 N/L&#9;&#9;&#9;Street number is &quot;817&quot;</P>
+<P>NX2*03*E N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;East&quot;</P>
+<P>NX2*02*Helena N/L&#9;&#9;&#9;Street Name is &quot;Helena&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*West Columbia N/L&#9;&#9;City name is &quot;West Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29169 N/L&#9;&#9;&#9;Zip Code is &quot;29169&quot;</P>
+<P>SE*59*0005 N/L&#9;&#9;&#9;59 Segments Transmitted; Control No. 0005</P>
+</FONT><U><FONT FACE="Helvetica" SIZE=1><P>&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;</P>
+</U></FONT><FONT SIZE=2><P></P>
+</FONT><B><FONT FACE="Helvetica" SIZE=2><P>FIGURE 2:  Tax Jurisdiction Sourcing Response</P>
+</B></FONT><FONT FACE="Helvetica" SIZE=1>
+</FONT><B><FONT FACE="Helvetica" SIZE=2><P>BUSINESS SCENARIO:</B></FONT><FONT FACE="Helvetica" SIZE=1>  </P>
+</FONT><FONT FACE="Helvetica" SIZE=2><P>A wireless telecommunications vendor needs to know all taxing jurisdictions having governance over the addresses of the &quot;Place of Primary Use&quot; of three new customers.  Information has been requested for the month of September and for the fourth quarter of the year.  The following is the response sent to the vendor by the state taxing authority.  Note that information for the third address could not be provided.</P>
+</FONT><FONT FACE="Helvetica" SIZE=1>
+</FONT><B><U><FONT FACE="Helvetica" SIZE=2><P>EDI TRANSMISSION DATA &#9;&#9;EXPLANATION OF DATA&#9;&#9;&#9;&#9;&#9;&#9;</P>
+</B></U><P>ST*158*0009 N/L&#9;&#9;&#9;Begin Transaction Set 158; Control No. 0009</P>
+<P>BGN*11*79800*20010910 N/L&#9;&#9;Response Transmission; Ref. No. 79800; sent September 10, 2001</P>
+<P>N1*FR*SCDOR N/L&#9;&#9;&#9;Sender is the South Carolina Department of Revenue</P>
+<P>N1*TO*ABC Wireless Inc N/L&#9;&#9;Receiver is ABC Wireless, Inc.</P>
+<P>DTP*007*RD8*20010901-20010930 N/L&#9;Information is effective during September, 2001</P>
+<P>LX*1 N/L&#9;&#9;&#9;&#9;Sourcing of first address</P>
+<P>NX2*59*2300**60*2620 N/L&#9;&#9;Street Number Low of range containing requested address is &quot;2300&quot; and</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;street Number High of range containing requested address is &quot;2620&quot;</P>
+<P>NX2*02*Cardington N/L&#9;&#9;&#9;Street name is &quot;Cardington&quot;</P>
+<P>NX2*40*Drive N/L&#9;&#9;&#9;Street suffix is &quot;Drive&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29209 N/L&#9;&#9;&#9;Zip Code is &quot;29209&quot;</P>
+<P>NX2*11*3213 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;3213&quot;</P>
+<P>PPA*FI*112220000033 N/L&#9;&#9;Address has FIPS-55 code &quot;112220000033&quot; indicating state &quot;11,&quot; county </P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;&quot;222,&quot; no incorporated city, class of place &quot;33&quot;&#9;&#9;</P>
+<P>TA*ST*11-222-5701*Water*23 N/L&#9;Address is in water district &quot;11-222-5701&quot; per external code source</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;provided by the state.</P>
+<P>LX*2 N/L&#9;&#9;&#9;&#9;Sourcing of second address</P>
+<P>NX2*59*1100**60*2400 N/L&#9;&#9;Street Number Low of range containing requested address is &quot;1100&quot; and</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;street Number High of range containing requested address is &quot;2400&quot;</P>
+<P>NX2*03*N N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;North&quot;</P>
+<P>NX2*02*Main N/L&#9;&#9;&#9;Street Name is &quot;Main&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29201 N/L&#9;&#9;&#9;Zip Code is &quot;29201&quot;</P>
+<P>NX2*11*1005 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;1005&quot;</P>
+<P>PPA*FI*112223333344 N/L&#9;&#9;Address has FIPS code &quot;112223333344&quot; indicating state &quot;11,&quot; county</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;&quot;222,&quot; city &quot;33333,&quot; class of place &quot;44&quot;</P>
+<P>TA*ST*11-222-5701*Water*23 N/L&#9;Address is in water district &quot;11-222-5701&quot; external code source</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;provided by the state.</P>
+<P>LX*3 N/L&#9;&#9;&#9;&#9;Third address for which sourcing is requested</P>
+<P>NX2*01*817 N/L&#9;&#9;&#9;Street number is &quot;817&quot;</P>
+<P>NX2*03*E N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;East&quot;</P>
+<P>NX2*02*Helena N/L&#9;&#9;&#9;Street Name is &quot;Helena&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*West Columbia N/L&#9;&#9;City name is &quot;West Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29169 N/L&#9;&#9;&#9;Zip Code is &quot;29169&quot;</P>
+<P>ASI*U*009 N/L&#9;&#9;&#9;&#9;Address was rejected; information could not be verified.</P>
+<P>DTP*007*RD8*20011001-20011231 N/L&#9;Information is effective during the fourth quarter of 2001</P>
+<P>LX*1 N/L&#9;&#9;&#9;&#9;Sourcing of first address</P>
+<P>NX2*59*2300**60*2620 N/L&#9;&#9;Street Number Low of range containing requested address is &quot;2300&quot; and</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;street Number High of range containing requested address is &quot;2620&quot;</P>
+<P>NX2*02*Cardington N/L&#9;&#9;&#9;Street name is &quot;Cardington&quot;</P>
+<P>NX2*40*Drive N/L&#9;&#9;&#9;Street suffix is &quot;Drive&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29209 N/L&#9;&#9;&#9;Zip Code is &quot;29209&quot;</P>
+<P>NX2*11*3213 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;3213&quot;</P>
+<P>PPA*FI*112220000033 N/L&#9;&#9;Address has FIPS-55 code &quot;112220000033&quot; indicating state &quot;11,&quot; county </P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;&quot;222,&quot; no incorporated city, class of place &quot;33&quot;&#9;&#9;</P>
+<P>TA*ST*11-222-5701*Water*23 N/L&#9;Address is in water district &quot;11-222-5701&quot; per external code source</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;provided by the state.</P>
+<P>LX*2 N/L&#9;&#9;&#9;&#9;Sourcing of second address</P>
+<P>NX2*59*1100**60*2400 N/L&#9;&#9;Street Number Low of range containing requested address is &quot;1100&quot; and</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;street Number High of range containing requested address is &quot;2400&quot;</P>
+<P>NX2*03*N N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;North&quot;</P>
+<P>NX2*02*Main N/L&#9;&#9;&#9;Street Name is &quot;Main&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*Columbia N/L&#9;&#9;&#9;City name is &quot;Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29201 N/L&#9;&#9;&#9;Zip Code is &quot;29201&quot;</P>
+<P>NX2*11*1005 N/L&#9;&#9;&#9;Zip Code Addendum is &quot;1005&quot;</P>
+<P>PPA*FI*112223333344 N/L&#9;&#9;Address has FIPS code &quot;112223333344&quot; indicating state &quot;11,&quot; county</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;&quot;222,&quot; city &quot;33333,&quot; class of place &quot;44&quot;</P>
+<P>TA*ST*11-222-5701*Water*23 N/L&#9;Address is in water district &quot;11-222-5701&quot; per state external code source</P>
+<P>TA*ST*11-222-8432*Special*63 N/L&#9;Address is also in special taxing district &quot;11-222-8432&quot; external code source</P>
+<P>&#9;&#9;&#9;&#9;&#9;&#9;provided by the state.</P>
+<P>LX*3 N/L&#9;&#9;&#9;&#9;Third address for which sourcing is requested</P>
+<P>NX2*01*817 N/L&#9;&#9;&#9;Street number is &quot;817&quot;</P>
+<P>NX2*03*E N/L&#9;&#9;&#9;&#9;Prefix Direction is &quot;East&quot;</P>
+<P>NX2*02*Helena N/L&#9;&#9;&#9;Street Name is &quot;Helena&quot;</P>
+<P>NX2*40*Street N/L&#9;&#9;&#9;Street Suffix is &quot;Street&quot;</P>
+<P>NX2*07*West Columbia N/L&#9;&#9;City name is &quot;West Columbia&quot;</P>
+<P>NX2*09*SC N/L&#9;&#9;&#9;&#9;State postal code is &quot;SC&quot;</P>
+<P>NX2*10*29169 N/L&#9;&#9;&#9;Zip Code is &quot;29169&quot;</P>
+<P>ASI*U*009 N/L&#9;&#9;&#9;&#9;Address was rejected; information could not be verified.</P>
+<P>SE*68*0009 N/L&#9;&#9;&#9;68 Segments Transmitted; Control No. 0009</P>
+</FONT></BODY>
+</HTML>

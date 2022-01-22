@@ -1,0 +1,702 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  INVRPT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : INVRPT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 9
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                       Inventory report message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Inventory
+       report message (INVRPT) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+       This paper provides the definition of the United Nations
+       Standard Inventory Report Message to be used in Electronic Data
+       Interchange between trading partners.
+
+1.1    Functional definition
+
+       A message specifying information relating to held inventories.
+       The Inventory report message is intended to be used in either
+       direction between trading partners.
+
+1.2    Field of application
+
+       The Inventory report message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       The exchanged information will relate to inventories of raw
+       materials, manufactured articles, or other stockable items, and
+       can be exchanged between a manufacturer and distributor
+       (wholesaler), or manufacturer and consignment holder, etc.
+       
+       The message includes functionality to differentiate classes of
+       inventory, and to permit financial valuation of inventories
+       facilitating price protection claims, auditing, statutory
+       declarations, planning of production and deliveries, etc.
+       
+       The specified quantities relating to a product can indicate
+       opening stock, closing stock, and goods movement (receipts or
+       withdrawals) of held inventory, for a given time frame.
+       
+       The specified quantities can relate directly to a product or
+       package, and may be sub-detailed within different groups or
+       classes, e.g., batch, age, valuation, location, etc.
+       
+       For every specified quantity it is possible to indicate the
+       relative package identifications of the physical units
+       involved.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guide-lines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates/times should be in the format 'ccyymmdd'/
+       'hhmm' unless all the parties involved in the transaction agree
+       that there is a functional requirement for an alternative form.
+       Periods should be specified as whole numbers representing the
+       required period as indicated to the format qualifier (weeks,
+       months, etc.).
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of the group.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "invrpt_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Inventory report message is
+       INVRPT.
+
+       Note: Inventory report messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 INVRPT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "invrpt_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Inventory Report
+       document, name and its number.
+
+<A NAME = "0030"></A><A HREF = "invrpt_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment enabling the specification of coded information or
+       free text information relevant to the whole message. In
+       computer to computer exchange such text will normally require
+       the receiver to process this segment manually.
+
+<A NAME = "0040"></A><A HREF = "invrpt_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       Date/time/period related to the whole message. The segment must
+       be specified at least once to identify the date at which the
+       inventory report was issued.
+
+
+<A NAME = "0050"></A><A HREF = "invrpt_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments giving references and where necessary,
+       their dates relating to the whole message, e.g., a contract,
+       dispatch advice number, etc.
+
+<A NAME = "0060"></A><A HREF = "invrpt_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for referencing documents relating to the whole
+          inventory report message, e.g., a contract, dispatch advice
+          number, etc.
+
+<A NAME = "0070"></A><A HREF = "invrpt_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date/time/period as applied to the referred document.
+
+
+<A NAME = "0080"></A><A HREF = "invrpt_c.htm#0080_X">0080</A>   Segment group 2:  NAD-LOC-SG3-SG4
+       A group of segments identifying names, addresses and locations
+       relevant to the whole message.
+
+<A NAME = "0090"></A><A HREF = "invrpt_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment for identifying names and addresses and their
+          functions relevant for the whole Inventory Report.
+          Indications of the parties involved is recommended for the
+          Inventory Report message. They are to be given in the NAD
+          segment. It is recommended that where possible only the
+          coded form of the party ID should be specified.
+
+<A NAME = "0100"></A><A HREF = "invrpt_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific location information in
+          addition to the address specified in the NAD segment.
+
+
+<A NAME = "0110"></A><A HREF = "invrpt_c.htm#0110_X">0110</A>      Segment group 3:  RFF-DTM
+          A group of segments giving references only relating to the
+          specified party, rather than the whole message.
+
+<A NAME = "0120"></A><A HREF = "invrpt_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for referencing documents and other numbers
+             pertinent to the party identified in the NAD segment.
+
+<A NAME = "0130"></A><A HREF = "invrpt_c.htm#0130_X">0130</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             Date/time/period as applied to the referred document.
+
+
+<A NAME = "0140"></A><A HREF = "invrpt_c.htm#0140_X">0140</A>      Segment group 4:  CTA-COM
+          A group of segments to identify person, function,
+          department, and where appropriate numbers to which the
+          communications should be directed.
+
+<A NAME = "0150"></A><A HREF = "invrpt_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify person, function, department, to
+             whom communications should be directed.
+
+<A NAME = "0160"></A><A HREF = "invrpt_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             Identifying communication types and numbers for the
+             entities specified in CTA, e.g., FAX, TELEX, telephone,
+             etc.
+
+
+<A NAME = "0170"></A><A HREF = "invrpt_c.htm#0170_X">0170</A>   Segment group 5:  CUX-DTM
+       A group of segments to indicate currencies used for financial
+       evaluation.
+
+<A NAME = "0180"></A><A HREF = "invrpt_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment specifying currencies, and, if required, rates of
+          exchange for the whole message, e.g., evaluation currency.
+
+<A NAME = "0190"></A><A HREF = "invrpt_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date/time/period as applied to the currencies.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0200"></A><A HREF = "invrpt_c.htm#0200_X">0200</A>   Segment group 6:  CPS-SG7
+       A group of segments providing details of all package levels of
+       the inventory report. This segment group provides the
+       capability to give the hierarchical relationship. The group
+       defines a local top-down packaging structure.
+
+<A NAME = "0210"></A><A HREF = "invrpt_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdcps.htm">CPS</A>, Consignment packing sequence
+          A segment identifying the sequence in which packing has been
+          done, e.g. handling unit (pallet), package (box).
+
+
+<A NAME = "0220"></A><A HREF = "invrpt_c.htm#0220_X">0220</A>      Segment group 7:  PAC-PCI-SG8
+          A group of segments identifying packaging, marks and
+          numbers, date and time information.
+
+<A NAME = "0230"></A><A HREF = "invrpt_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment specifying the number and type of packages.
+             DE7224, number of packages must not be used.
+
+<A NAME = "0240"></A><A HREF = "invrpt_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+             A segment specifying markings and labels used on
+             individual physical units (packages) described in the PAC
+             Segment.
+
+
+<A NAME = "0250"></A><A HREF = "invrpt_c.htm#0250_X">0250</A>         Segment group 8:  QTY-GIN-DTM
+             A group of segments providing package quantities with
+             package identification and relevant date/time
+             information.
+
+<A NAME = "0260"></A><A HREF = "invrpt_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to provide quantity information suitably
+                qualified for the packages referred to in the PAC
+                Segment, e.g., opening quantity, closing quantity,
+                adjustment quantity. This quantity segment may contain
+                any number of packages.
+
+<A NAME = "0270"></A><A HREF = "invrpt_c.htm#0270_X">0270</A>            <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                A segment to provide serial-, batch-, label- or
+                packaging number. These may be simple numbers or
+                ranges of numbers.
+
+<A NAME = "0280"></A><A HREF = "invrpt_c.htm#0280_X">0280</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time period relevant to the package, e.g.
+                production date, expiration date, etc.
+
+
+<A NAME = "0290"></A><A HREF = "invrpt_c.htm#0290_X">0290</A>   Segment group 9:  LIN-PIA-IMD-NAD-MEA-ALI-LOC-DTM-FTX-SG10-
+                         SG11-SG12
+       A group of segments providing detailed information on each line
+       of the inventory report.
+
+<A NAME = "0300"></A><A HREF = "invrpt_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying a specific line item in the inventory
+          report. All other segments in the detail section refer to
+          the line item.
+
+<A NAME = "0310"></A><A HREF = "invrpt_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment to allow the transmission of additional product
+          identification.
+
+<A NAME = "0320"></A><A HREF = "invrpt_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment for describing the item.
+
+<A NAME = "0330"></A><A HREF = "invrpt_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment enabling the specification of the manufacturer of
+          a line item.
+
+<A NAME = "0340"></A><A HREF = "invrpt_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment specifying physical measurements of the inventory
+          item, either in original or packaged form.
+
+<A NAME = "0350"></A><A HREF = "invrpt_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+          A segment indicating that the line item is subject to
+          special conditions due to origin custom preference or
+          commercial factors.
+
+<A NAME = "0360"></A><A HREF = "invrpt_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment indicating details regarding specific place or
+          location of the specified line item.
+
+<A NAME = "0370"></A><A HREF = "invrpt_c.htm#0370_X">0370</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date/time/period as applied to the line item.
+
+<A NAME = "0380"></A><A HREF = "invrpt_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment enabling the specification coded or free text
+          information relevant to a line item. In computer to computer
+          exchanges such text will normally require the receiver to
+          process this segment manually.
+
+
+<A NAME = "0390"></A><A HREF = "invrpt_c.htm#0390_X">0390</A>      Segment group 10: RFF-DTM
+          A group of segments giving references only relating to the
+          specified line item.
+
+<A NAME = "0400"></A><A HREF = "invrpt_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for referencing documents and other numbers
+             pertinent to the line item.
+
+<A NAME = "0410"></A><A HREF = "invrpt_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             Date/time/period as applied to the referred document.
+
+
+<A NAME = "0420"></A><A HREF = "invrpt_c.htm#0420_X">0420</A> +    Segment group 11: CTA-COM
+          A group of segments to identify person, function,
+          department, and where appropriate numbers to which the
+          communications should be directed. It may be used to
+          denominate specific contact information related to an
+          individual product item referred to by the LIN segment and
+          subject to an inventory report.
+
+<A NAME = "0430"></A><A HREF = "invrpt_c.htm#0430_X">0430</A> +       <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify person, function, department, to
+             whom communications should be directed.
+
+<A NAME = "0440"></A><A HREF = "invrpt_c.htm#0440_X">0440</A> +       <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             Identifying communication types and numbers for the
+             entities specified in CTA, e.g., FAX, TELEX, telephone,
+             etc.
+
+
+<A NAME = "0450"></A><A HREF = "invrpt_c.htm#0450_X">0450</A>      Segment group 12: INV-QTY-GIN-LOC-DTM-STS-FTX-SG13-SG14-
+                            SG15-SG16
+          A group of segments providing a quantity with all inventory
+          management related information and optionally package
+          details, line item currencies and references.
+
+<A NAME = "0460"></A><A HREF = "invrpt_c.htm#0460_X">0460</A>         <A HREF = "../trsd/trsdinv.htm">INV</A>, Inventory management related details
+             A segment to provide all the parameters required for an
+             inventory activity report, e.g. the reason for an
+             inventory movement, the direction of an inventory
+             movement, etc.
+
+<A NAME = "0470"></A><A HREF = "invrpt_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to provide a quantity information suitably
+             qualified, for the product referred to by the LIN
+             segment, e.g. opening balance quantity, closing balance
+             quantity, inventory movement quantity, etc.
+
+<A NAME = "0480"></A><A HREF = "invrpt_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+             A segment to provide specific serial, batch or packaging
+             numbers to which the specific quantity relates. These may
+             be single numbers or ranges of numbers.
+
+<A NAME = "0490"></A><A HREF = "invrpt_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating details regarding specific place or
+             location of the quantity referred to in QTY.
+
+<A NAME = "0500"></A><A HREF = "invrpt_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             Date/time/period as applied to the quantity.
+
+<A NAME = "0510"></A><A HREF = "invrpt_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+             A segment giving transport status report, e.g., damaged,
+             customs refusal and totally missing.
+
+<A NAME = "0520"></A><A HREF = "invrpt_c.htm#0520_X">0520</A> +       <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment enabling the specification of coded or free
+             text information relevant to a specific inventory
+             movement. In computer to computer exchanges such text
+             will normally require the receiver to process this
+             segment manually.
+
+
+<A NAME = "0530"></A><A HREF = "invrpt_c.htm#0530_X">0530</A>         Segment group 13: NAD-LOC
+             A segment group to identify the owner of the inventory.
+
+<A NAME = "0540"></A><A HREF = "invrpt_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment to identify the owner of the stock.
+
+<A NAME = "0550"></A><A HREF = "invrpt_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                To identify a country/place/location/related location
+                one/related location two.
+
+
+<A NAME = "0560"></A><A HREF = "invrpt_c.htm#0560_X">0560</A>         Segment group 14: PRI-CUX-DTM
+             A group of segments to provide price/cost/value
+             information.
+
+<A NAME = "0570"></A><A HREF = "invrpt_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to provide the price/cost/value, suitable
+                qualified.
+
+<A NAME = "0580"></A><A HREF = "invrpt_c.htm#0580_X">0580</A>            <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+                A segment specifying currencies, and if required,
+                rates of exchange, e.g., evaluation currency.
+
+<A NAME = "0590"></A><A HREF = "invrpt_c.htm#0590_X">0590</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period as applied to the currencies.
+
+
+<A NAME = "0600"></A><A HREF = "invrpt_c.htm#0600_X">0600</A>         Segment group 15: RFF-DTM
+             A group of segments giving references only relating to
+             the specified quantity.
+
+<A NAME = "0610"></A><A HREF = "invrpt_c.htm#0610_X">0610</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for referencing documents and other numbers
+                pertinent to the quantity.
+
+<A NAME = "0620"></A><A HREF = "invrpt_c.htm#0620_X">0620</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                Date/time/period as applied to the referred document.
+
+
+<A NAME = "0630"></A><A HREF = "invrpt_c.htm#0630_X">0630</A>         Segment group 16: CPS-SG17
+             A group of segments providing details of all package
+             levels item or quantity. This segment group provides the
+             capability to give the hierarchical relationship. The
+             group defines a logical top-down packaging structure.
+
+<A NAME = "0640"></A><A HREF = "invrpt_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdcps.htm">CPS</A>, Consignment packing sequence
+                A segment identifying the sequence in which packing
+                has been done, e.g., handling unit (pallet), package
+                (box).
+
+
+<A NAME = "0650"></A><A HREF = "invrpt_c.htm#0650_X">0650</A>            Segment group 17: PAC-MEA-QTY-SG18
+                A group of segments specifying the number and type of
+                packages, identification of the packages and date/time
+                information.
+
+<A NAME = "0660"></A><A HREF = "invrpt_c.htm#0660_X">0660</A>               <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+                   A segment specifying the number and type of
+                   packages (physical units and the physical type of
+                   packaging).
+
+<A NAME = "0670"></A><A HREF = "invrpt_c.htm#0670_X">0670</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment specifying physical measurement of
+                   packages / physical units described in the PAC
+                   segment.
+
+<A NAME = "0680"></A><A HREF = "invrpt_c.htm#0680_X">0680</A>               <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment to specify the quantity per package
+                   described in the PAC segment.
+
+
+<A NAME = "0690"></A><A HREF = "invrpt_c.htm#0690_X">0690</A>               Segment group 18: PCI-RFF-DTM-GIN-SG19
+                   A segment group specifying markings, labels and
+                   packing.
+
+<A NAME = "0700"></A><A HREF = "invrpt_c.htm#0700_X">0700</A>                  <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+                      A segment specifying markings and / or labels
+                      used on individual physical units (packages)
+                      described in the PAC segment.
+
+<A NAME = "0710"></A><A HREF = "invrpt_c.htm#0710_X">0710</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment for referencing the package
+                      identification e.g. master label number.
+
+<A NAME = "0720"></A><A HREF = "invrpt_c.htm#0720_X">0720</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      Date/time/period relevant to the package, e.g.,
+                      production date, expiration date, etc.
+
+<A NAME = "0730"></A><A HREF = "invrpt_c.htm#0730_X">0730</A>                  <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                      A segment to provide serial, batch, label or
+                      packaging number. These may be simple numbers or
+                      ranges of numbers.
+
+
+<A NAME = "0740"></A><A HREF = "invrpt_c.htm#0740_X">0740</A>                  Segment group 19: GIR-DTM
+                      A group of segments to give specific package
+                      related identification numbers and dates.
+
+<A NAME = "0750"></A><A HREF = "invrpt_c.htm#0750_X">0750</A>                     <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+                         A segment to specify a set of related
+                         identifications specific to a package.
+
+<A NAME = "0760"></A><A HREF = "invrpt_c.htm#0760_X">0760</A>                     <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                         A segment to give specific dates for the
+                         package, e.g. production date, etc.
+
+<A NAME = "0770"></A><A HREF = "invrpt_c.htm#0770_X">0770</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcps.htm">CPS</A> Consignment packing sequence
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdinv.htm">INV</A> Inventory management related details
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "invrpt_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "invrpt_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "invrpt_c.htm#0030">0030</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME = "0040_X"></A><A HREF = "invrpt_c.htm#0040">0040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   10    
+
+<A NAME = "0050_X"></A><A HREF = "invrpt_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   10----------+
+<A NAME = "0060_X"></A><A HREF = "invrpt_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "invrpt_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME = "0080_X"></A><A HREF = "invrpt_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ C   20----------+
+<A NAME = "0090_X"></A><A HREF = "invrpt_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0100_X"></A><A HREF = "invrpt_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+                                                                     |
+<A NAME = "0110_X"></A><A HREF = "invrpt_c.htm#0110">0110</A>       ----- Segment group 3  ------------------ C   99---------+|
+<A NAME = "0120_X"></A><A HREF = "invrpt_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0130_X"></A><A HREF = "invrpt_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0140_X"></A><A HREF = "invrpt_c.htm#0140">0140</A>       ----- Segment group 4  ------------------ C   10---------+|
+<A NAME = "0150_X"></A><A HREF = "invrpt_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0160_X"></A><A HREF = "invrpt_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0170_X"></A><A HREF = "invrpt_c.htm#0170">0170</A>       ----- Segment group 5  ------------------ C   5-----------+
+<A NAME = "0180_X"></A><A HREF = "invrpt_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                M   1           |
+<A NAME = "0190_X"></A><A HREF = "invrpt_c.htm#0190">0190</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0200_X"></A><A HREF = "invrpt_c.htm#0200">0200</A>       ----- Segment group 6  ------------------ C   9999--------+
+<A NAME = "0210_X"></A><A HREF = "invrpt_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcps.htm">CPS</A> Consignment packing sequence              M   1           |
+                                                                     |
+<A NAME = "0220_X"></A><A HREF = "invrpt_c.htm#0220">0220</A>       ----- Segment group 7  ------------------ C   999--------+|
+<A NAME = "0230_X"></A><A HREF = "invrpt_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+<A NAME = "0240_X"></A><A HREF = "invrpt_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   1000       ||
+                                                                    ||
+<A NAME = "0250_X"></A><A HREF = "invrpt_c.htm#0250">0250</A>       ----- Segment group 8  ------------------ C   9999------+||
+<A NAME = "0260_X"></A><A HREF = "invrpt_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1         |||
+<A NAME = "0270_X"></A><A HREF = "invrpt_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9999      |||
+<A NAME = "0280_X"></A><A HREF = "invrpt_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+++
+
+<A NAME = "0290_X"></A><A HREF = "invrpt_c.htm#0290">0290</A>       ----- Segment group 9  ------------------ C   9999999-----+
+<A NAME = "0300_X"></A><A HREF = "invrpt_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0310_X"></A><A HREF = "invrpt_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10          |
+<A NAME = "0320_X"></A><A HREF = "invrpt_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10          |
+<A NAME = "0330_X"></A><A HREF = "invrpt_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   1           |
+<A NAME = "0340_X"></A><A HREF = "invrpt_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10          |
+<A NAME = "0350_X"></A><A HREF = "invrpt_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   10          |
+<A NAME = "0360_X"></A><A HREF = "invrpt_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+<A NAME = "0370_X"></A><A HREF = "invrpt_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+<A NAME = "0380_X"></A><A HREF = "invrpt_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "0390_X"></A><A HREF = "invrpt_c.htm#0390">0390</A>       ----- Segment group 10 ------------------ C   10---------+|
+<A NAME = "0400_X"></A><A HREF = "invrpt_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0410_X"></A><A HREF = "invrpt_c.htm#0410">0410</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0420_X"></A><A HREF = "invrpt_c.htm#0420">0420</A> +     ----- Segment group 11 ------------------ C   1----------+|
+<A NAME = "0430_X"></A><A HREF = "invrpt_c.htm#0430">0430</A> + <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0440_X"></A><A HREF = "invrpt_c.htm#0440">0440</A> + <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------+|
+                                                                     |
+<A NAME = "0450_X"></A><A HREF = "invrpt_c.htm#0450">0450</A>       ----- Segment group 12 ------------------ C   9999-------+|
+<A NAME = "0460_X"></A><A HREF = "invrpt_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdinv.htm">INV</A> Inventory management related details      M   1          ||
+<A NAME = "0470_X"></A><A HREF = "invrpt_c.htm#0470">0470</A> * <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   9          ||
+<A NAME = "0480_X"></A><A HREF = "invrpt_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9999       ||
+<A NAME = "0490_X"></A><A HREF = "invrpt_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5          ||
+<A NAME = "0500_X"></A><A HREF = "invrpt_c.htm#0500">0500</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0510_X"></A><A HREF = "invrpt_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   9          ||
+<A NAME = "0520_X"></A><A HREF = "invrpt_c.htm#0520">0520</A> + <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME = "0530_X"></A><A HREF = "invrpt_c.htm#0530">0530</A>       ----- Segment group 13 ------------------ C   5---------+||
+<A NAME = "0540_X"></A><A HREF = "invrpt_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME = "0550_X"></A><A HREF = "invrpt_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1---------+||
+                                                                    ||
+<A NAME = "0560_X"></A><A HREF = "invrpt_c.htm#0560">0560</A>       ----- Segment group 14 ------------------ C   5---------+||
+<A NAME = "0570_X"></A><A HREF = "invrpt_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             M   1         |||
+<A NAME = "0580_X"></A><A HREF = "invrpt_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1         |||
+<A NAME = "0590_X"></A><A HREF = "invrpt_c.htm#0590">0590</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME = "0600_X"></A><A HREF = "invrpt_c.htm#0600">0600</A>       ----- Segment group 15 ------------------ C   10--------+||
+<A NAME = "0610_X"></A><A HREF = "invrpt_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0620_X"></A><A HREF = "invrpt_c.htm#0620">0620</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1---------+||
+                                                                    ||
+<A NAME = "0630_X"></A><A HREF = "invrpt_c.htm#0630">0630</A>       ----- Segment group 16 ------------------ C   9999------+||
+<A NAME = "0640_X"></A><A HREF = "invrpt_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdcps.htm">CPS</A> Consignment packing sequence              M   1         |||
+                                                                   |||
+<A NAME = "0650_X"></A><A HREF = "invrpt_c.htm#0650">0650</A>       ----- Segment group 17 ------------------ C   9999-----+|||
+<A NAME = "0660_X"></A><A HREF = "invrpt_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1        ||||
+<A NAME = "0670_X"></A><A HREF = "invrpt_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10       ||||
+<A NAME = "0680_X"></A><A HREF = "invrpt_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   10       ||||
+                                                                  ||||
+<A NAME = "0690_X"></A><A HREF = "invrpt_c.htm#0690">0690</A>       ----- Segment group 18 ------------------ C   9999----+||||
+<A NAME = "0700_X"></A><A HREF = "invrpt_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    M   1       |||||
+<A NAME = "0710_X"></A><A HREF = "invrpt_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1       |||||
+<A NAME = "0720_X"></A><A HREF = "invrpt_c.htm#0720">0720</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5       |||||
+<A NAME = "0730_X"></A><A HREF = "invrpt_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9999    |||||
+                                                                 |||||
+<A NAME = "0740_X"></A><A HREF = "invrpt_c.htm#0740">0740</A>       ----- Segment group 19 ------------------ C   99-----+|||||
+<A NAME = "0750_X"></A><A HREF = "invrpt_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            M   1      ||||||
+<A NAME = "0760_X"></A><A HREF = "invrpt_c.htm#0760">0760</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5------++++++
+<A NAME = "0770_X"></A><A HREF = "invrpt_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

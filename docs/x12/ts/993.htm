@@ -1,0 +1,86 @@
+<html><head><title>X12 Workbook: Transaction Set Tables</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>993 </font><font size=+1>Secured Receipt or Acknowledgment</font><br>
+<font size=-2>FUNCTIONAL GROUP=</font><font size=+1>NR</font><blockquote>This X12 Transaction Set contains the format and establishes the data contents of the Secured Receipt or Acknowledgment Transaction Set (993) for use within the context of an Electronic Data Interchange (EDI) environment.  The transaction set provides three distinct security services:  the 993 provides security protocol error reporting, non-repudiation of receipt for X12.58 authenticated transaction sets or functional groups, and transmission of authentication independent of the document for which the authentication is rendered.  When the 993 is used to pass a dis-embodied signature (non-repudiation of origin), both the transaction set and the 993 with the assurance for the transaction set may be transmitted completely independent of each other.  A 993 may be generated as a 'trusted receipt' for a 993 that contained a dis-embodied signature.</blockquote>
+<table border=0 cellpadding=0 cellspacing=0>
+<tr><th colstart=1 colspan=2 align="left">Table 1</th></tr>
+<th><font size=-2></font></th><th><font size=-2>pos.no</font></th><th><font size=-2>seg.id</font></th>
+<th><font size=-2>name</font></th><th><font size=-2>req.des</font></th><th><font size=-2>max</font></th>
+<th><font size=-2>loop.rep</font></th><th></th></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0100</font></td>
+<td><font size=-1><a href="../se/se_ST.htm">ST</a></font></td>
+<td><font size=-2><a href="../se/se_ST.htm">Transaction Set Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0200</font></td>
+<td><font size=-1><a href="../se/se_AK1.htm">AK1</a></font></td>
+<td><font size=-2><a href="../se/se_AK1.htm">Functional Group Response Header</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0300</font></td>
+<td><font size=-1><a href="../se/se_AK2.htm">AK2</a></font></td>
+<td><font size=-2><a href="../se/se_AK2.htm">Transaction Set Response Header</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0400</font></td>
+<td><font size=-1><a href="../se/se_SPE.htm">SPE</a></font></td>
+<td><font size=-2><a href="../se/se_SPE.htm">Security Protocol Error</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0500</font></td>
+<td><font size=-1><a href="../se/se_APE.htm">APE</a></font></td>
+<td><font size=-2><a href="../se/se_APE.htm">Assurance Protocol Error</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+<tr><td></td><td colstart=2 colspan=2><font size=-2><b>LOOP ID - S4A</b></font></td>
+<td colspan=3><img src="linetop.gif"></td><td align=center><font size=-1><b>2</b></font></td>
+<td><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="hot.gif"><img src="ur.gif"></td></tr>
+<tr><td><font size=-1>N</font></td>
+<td align=center><font size=-1>0600</font></td>
+<td><font size=-1><a href="../se/se_S4A.htm">S4A</a></font></td>
+<td><font size=-2><a href="../se/se_S4A.htm">Assurance Header Level 2</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td>
+<td align=center><font size=-1>0700</font></td>
+<td><font size=-1><a href="../se/se_SVA.htm">SVA</a></font></td>
+<td><font size=-2><a href="../se/se_SVA.htm">Security Value</a></font></td>
+<td align=center><font size=-1>O</font></td>
+<td align=center><font size=-1>1</font></td>
+<td></td><td><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="blank.gif"><img src="ve.gif"></td>
+</tr>
+<tr><td></td><td></td><td></td><td colspan=3><img src="linebot.gif"></td><td><img src="slinbot.gif"></td>
+<td><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="hob.gif"><img src="ll.gif"></td></tr>
+<tr><td></td>
+<td align=center><font size=-1>0800</font></td>
+<td><font size=-1><a href="../se/se_SE.htm">SE</a></font></td>
+<td><font size=-2><a href="../se/se_SE.htm">Transaction Set Trailer</a></font></td>
+<td align=center><font size=-1>M</font></td>
+<td align=center><font size=-1>1</font></td>
+</tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Notes</b></td></tr>
+<tr><td valign=top><font size=-2>1/0100</font></td><td><font size=-2>A 993 used to report a security protocol or assurance protocol error shall not be acknowledged, thereby preventing an endless cycle of acknowledgments of acknowledgments.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0400</font></td><td><font size=-2>A single 993 can report only security protocol or assurance protocol errors; therefore only one SPE or APE segment can occur per transaction.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0400</font></td><td><font size=-2>At least one occurrence of the SPE, APE, or S4A loop must be used.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0500</font></td><td><font size=-2>A single 993 can report only security protocol or assurance protocol errors; therefore only one SPE or APE segment can occur per transaction.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0500</font></td><td><font size=-2>At least one occurrence of the SPE, APE, or S4A loop must be used.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0600</font></td><td><font size=-2>When two iterations of the S4A loop are used, the first iteration shall contain the assurance (digital signature) and the second iteration shall be used for a trusted time stamp.</font></td></tr>
+<tr><td valign=top><font size=-2>1/0600</font></td><td><font size=-2>At least one occurrence of the SPE, APE, or S4A loop must be used.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

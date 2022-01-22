@@ -1,0 +1,70 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>SS </font><font size=+1>Docket Control Status</font><blockquote>To specify information about rate level and rate docket independence</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/460.htm">460</a></font></td><td width=30><font size=-1><a href="../ts/494.htm">494</a></font></td><td width=30><font size=-1><a href="../ts/602.htm">602</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>02</td>
+<td><a href="../de/500.htm"> 500</a></td>
+<td width=300><a href="../de/500.htm">Rate Level</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/5</td></tr>
+<tr><td>03</td>
+<td><a href="../de/698.htm"> 698</a></td>
+<td width=300><a href="../de/698.htm">Rate Distribution Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/695.htm"> 695</a></td>
+<td width=300><a href="../de/695.htm">Independence Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/616.htm"> 616</a></td>
+<td width=300><a href="../de/616.htm">Number of Periods</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>09</td>
+<td><a href="../de/437.htm"> 437</a></td>
+<td width=300><a href="../de/437.htm">Rate Maintenance Authority Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P0102 - If either SS01 or SS02 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>SS01 is the effective date of specific rate level.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>SS02 is the level to which adjustment, if any, will be applied.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>If SS04 is "G" or "H", then SS07 is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>SS05 is the independence trigger date.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>SS06 is the date on or after which applicable RCCR increases shall be applied.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>SS08 is the date on or after which selective increases can be applied.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

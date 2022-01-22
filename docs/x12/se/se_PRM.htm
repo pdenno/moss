@@ -1,0 +1,91 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PRM </font><font size=+1>Basic Trace Parameters</font><blockquote>To provide basic trace parameters</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/455.htm">455</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/301.htm"> 301</a></td>
+<td width=300><a href="../de/301.htm">Car Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/322.htm"> 322</a></td>
+<td width=300><a href="../de/322.htm">Load/Empty Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>04</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>6/9</td></tr>
+<tr><td>05</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>6/9</td></tr>
+<tr><td>06</td>
+<td><a href="../de/22.htm">  22</a></td>
+<td width=300><a href="../de/22.htm">Commodity Code</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>08</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>09</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>6/9</td></tr>
+<tr><td>10</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1494.htm">1494</a></td>
+<td width=300><a href="../de/1494.htm">Transportation Condition Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1490.htm">1490</a></td>
+<td width=300><a href="../de/1490.htm">Association of American Railroads Car Grade Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>13</td>
+<td><a href="../de/177.htm"> 177</a></td>
+<td width=300><a href="../de/177.htm">Intermodal Service Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C090708 - If PRM09 is present, then PRM07 and PRM08 are required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PRM03 is the waybilling carrier.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PRM04 is the origin.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PRM05 is the destination.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PRM06 contains a Standard Transportation Commodity Code.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>PRM07 will contain a Standard Carrier Alpha Code which must appear in the Waybill route.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>PRM08 will contain a Standard Carrier Alpha Code which must appear in the Waybill route.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>PRM09 is the junction between the carriers in PRM07 and PRM08.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>PRM10 is the destination carrier.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

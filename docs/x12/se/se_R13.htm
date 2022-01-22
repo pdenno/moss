@@ -1,0 +1,87 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>R13 </font><font size=+1>Line Item Repair</font><blockquote>To provide line item details of the equipment repair</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/412.htm">412</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/350.htm"> 350</a></td>
+<td width=300><a href="../de/350.htm">Assigned Identification</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/20</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td width=300><a href="../de/1271.htm">Industry Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>10</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>11</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/80</td></tr>
+<tr><td>12</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either R1307 or R1308 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>R1302 is the trailer repair job code (See Code Source 711).</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>R1303 is the trailer repair condition code (See Code Source 711).</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>R1304 is the trailer repair why made code (See Code Source 711).</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>R1305 is the trailer repair responsibility code (See Code Source 711).</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>R1306 is the repair location on trailer (See Code Source 711).</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>R1308 is the quantity of repair items.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>R1309 is used to indicate if the product is railroad material. If "Y", then it is railroad material. If "N", then it is not railroad material.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>R1310 and R1311 further describe material used for line item repair.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>R1312 is the total labor hours.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

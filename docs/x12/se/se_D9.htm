@@ -1,0 +1,86 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>D9 </font><font size=+1>Destination Station</font><blockquote>To identify the rail destination of the shipment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/410.htm">410</a></font></td><td width=30><font size=-1><a href="../ts/417.htm">417</a></font></td><td width=30><font size=-1><a href="../ts/421.htm">421</a></font></td><td width=30><font size=-1><a href="../ts/422.htm">422</a></font></td><td width=30><font size=-1><a href="../ts/423.htm">423</a></font></td><td width=30><font size=-1><a href="../ts/424.htm">424</a></font></td><td width=30><font size=-1><a href="../ts/425.htm">425</a></font></td><td width=30><font size=-1><a href="../ts/426.htm">426</a></font></td><td width=30><font size=-1><a href="../ts/455.htm">455</a></font></td><td width=30><font size=-1><a href="../ts/456.htm">456</a></font></td><td width=30><font size=-1><a href="../ts/470.htm">470</a></font></td><td width=30><font size=-1><a href="../ts/858.htm">858</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/573.htm"> 573</a></td>
+<td width=300><a href="../de/573.htm">Freight Station Accounting Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/5</td></tr>
+<tr><td>02</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>2/30</td></tr>
+<tr><td>03</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/573.htm"> 573</a></td>
+<td width=300><a href="../de/573.htm">Freight Station Accounting Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/5</td></tr>
+<tr><td>06</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>6/9</td></tr>
+<tr><td>09</td>
+<td><a href="../de/116.htm"> 116</a></td>
+<td width=300><a href="../de/116.htm">Postal Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>3/15</td></tr>
+<tr><td>10</td>
+<td><a href="../de/154.htm"> 154</a></td>
+<td width=300><a href="../de/154.htm">Standard Point Location Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>6/9</td></tr>
+<tr><td>11</td>
+<td><a href="../de/116.htm"> 116</a></td>
+<td width=300><a href="../de/116.htm">Postal Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>3/15</td></tr>
+<tr><td>12</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>D902 is the destination station of movement.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>D904 is the country code for the city named in the D902.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>D905 is the freight station accounting code of the destination junction settlement carrier.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>D908 is the Standard Point Location Code (SPLC) for the city named in the D902.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>D909 is the postal code for the city names in the D902.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>D910 is the Standard Point Location Code (SPLC) for the city named in the D906.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>D911 is the postal code for the city named in the D906.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>D912 is the country code for the city named in the D906.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>D905 is the freight station accounting code of the city name in D906.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

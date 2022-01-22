@@ -1,0 +1,91 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>B3 </font><font size=+1>Beginning Segment for Carrier's Invoice</font><blockquote>To transmit basic data relating to the carrier's invoice</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/110.htm">110</a></font></td><td width=30><font size=-1><a href="../ts/210.htm">210</a></font></td><td width=30><font size=-1><a href="../ts/310.htm">310</a></font></td><td width=30><font size=-1><a href="../ts/312.htm">312</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/147.htm"> 147</a></td>
+<td width=300><a href="../de/147.htm">Shipment Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/76.htm">  76</a></td>
+<td width=300><a href="../de/76.htm">Invoice Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/22</td></tr>
+<tr><td>03</td>
+<td><a href="../de/145.htm"> 145</a></td>
+<td width=300><a href="../de/145.htm">Shipment Identification Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/30</td></tr>
+<tr><td>04</td>
+<td><a href="../de/146.htm"> 146</a></td>
+<td width=300><a href="../de/146.htm">Shipment Method of Payment</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/188.htm"> 188</a></td>
+<td width=300><a href="../de/188.htm">Weight Unit Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/193.htm"> 193</a></td>
+<td width=300><a href="../de/193.htm">Net Amount Due</a></td>
+<td></td>
+<td>M</td><td>N2</td><td>1/12</td></tr>
+<tr><td>08</td>
+<td><a href="../de/202.htm"> 202</a></td>
+<td width=300><a href="../de/202.htm">Correction Indicator</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/32.htm">  32</a></td>
+<td width=300><a href="../de/32.htm">Delivery Date</a></td>
+<td></td>
+<td>X/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>10</td>
+<td><a href="../de/374.htm"> 374</a></td>
+<td width=300><a href="../de/374.htm">Date/Time Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>11</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/4</td></tr>
+<tr><td>12</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>13</td>
+<td><a href="../de/375.htm"> 375</a></td>
+<td width=300><a href="../de/375.htm">Tariff Service Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>14</td>
+<td><a href="../de/335.htm"> 335</a></td>
+<td width=300><a href="../de/335.htm">Transportation Terms Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>3/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either B309 or B310 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>B306 is the billing date.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>On collect freight bills the data in B309 will be the actual delivery date. For the shipments invoiced prior to delivery, the B309 will be the estimated date of delivery.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>If B314 is used, B304 will indicate the party or parties responsible for payment of the transportation terms identified in B314.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

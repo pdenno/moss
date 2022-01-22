@@ -1,0 +1,32 @@
+
+2008-12-20 Modifications:
+
+* Added Order Number, Delivery Order Number and Contract Number at message-level to several messages. 
+
+* DELJIT: Moved Order Issue Date into message position 70 (so associates with Order Number RFF).
+
+* Added 'pre-carriage' and 'on-carriage' legs (multiple instances of the TDT segment group)  in messages: DESADV
+
+* Export Declaration Number, Export Permit Number, Export License Number RFFs are now associated with the Seller NAD. (Similar in IFTMCS and ADDED to IFTMIN.
+
+* Unique Consignment Reference Number is no longer associated with a party. (Was associated with ShipFrom in INVOIC but that can't be done consistently). 
+
+
+;;;===================== Paper Note ==============================
+
+DESADV
+  
+* Seller - add address NAD
+
+* Delivery Party - delete (blue out, remove elems?) but add expeditor contact to ST and put it in the DELJIT.
+
+* Add NAD info for FF
+
+* Add VAT for Buyer and Seller. 
+
+* UCN = UCR
+  CRN = Conveyance Reference Number
+  SRN = Shipment Reference Number
+
+* Create On-carriage, Pre-carriage TDTs. 
+  

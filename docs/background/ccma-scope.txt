@@ -1,0 +1,194 @@
+
+;;;=======================
+;;; Joe Zhou's original:
+;;;=======================
+*  Defining a message structure architecture; (hierarchical, flat, hybrid, linkages between ABIEs etc.)
+*  How context links into the content within that structure and how it affects the structure;
+*  How context drives the restrictions of ABIEs from message structure perspective and associations between ABIEs. 
+*  How to model CCMA structure and its restrictions and associated business rules, 
+   especially when they go across ABIE/BBIE.
+*  And how to transform the CCMA model into other forms such as XSD, etc. 
+
+;;;=======================
+;;; Mark Crawford Comments:
+;;;=======================
+*  Defining a message structure architecture; (hierarchical, flat, hybrid, linkages between ABIEs etc.)
+ [Agree this is the primary focus of CCMA]
+
+*  How context links into the content within that structure and how it affects the structure;
+ [grey area between CCMA and UCM.]
+
+*  How context drives the restrictions of ABIEs from message structure perspective and associations between ABIEs. 
+ [Once again, this is context.  However, we can't just focus on the message.  
+  We have to first solve how context impacts the structure of the ABIEs themselves.]
+  
+*  How to model CCMA structure and its restrictions and associated business rules, 
+   especially when they go across ABIE/BBIE.
+ [?] 
+
+*  And how to transform the CCMA model into other forms such as XSD, etc. 
+ [Out of scope]
+
+;;;=======================
+;;; David Webber comments
+;;;=======================
+
+
+
+
+;;;=======================
+;;; My Result
+;;;=======================
+
+(1) DOMAIN REQUIREMENTS ON ABSTRACT MESSAGE CONTENT:
+
+  --> This is an abstract expression of the information content that needs to be communicated 
+      for the joint activity to succeed. The abstraction leaves only the basic conceptual notions 
+      of BIE, relationship and "verbs" ("verbs" are actions requested of the recipient, described
+      in by a general terms). This is a JAM description of the message and process. 
+
+  --> This abstraction of message content is built "bottom-up" from BIEs and "verbs." BIEs and 
+      verbs are defined with this purpose in mind. That BIEs are built from core components is 
+      of no interest to me. (CCs don't provide anything that can't better be provided by more 
+      rigorous formalisms). 
+
+  --> The purposes of expressing this abstraction is to:
+       (a) determine whether message addresses the needs of the business process
+       (b) elaborate the business process model
+       (c) determine whether the message content that would be supplied is compatible
+           with the functions of the backend systems involved in the business process.
+       (d) serve as input to the message assembly process
+
+(2) CONTEXTUAL REQUIREMENTS ON MESSAGE STRUCTURE:
+
+  --> This is the refinement, restriction or elaboration of ABIEs to satisfy constraints 
+      (defined in the note to "context"). 
+
+(3) Assembly Model Mapping: 
+  --> 
+
+
+Hi,
+
+OK, here is a strawman scope statement and some definitions I offer for inclusion in the glossary.
+
+The Core Component Message Assembly Technical Specification defines:
+
+  - an assembly model that describes the general organization of a message,
+
+  - a means to express contextual constraints that provide refinement, restriction or elaboration of ABIEs in an assembly structure (instance of the assembly model).  Note that expression of the context itself is provided by the UCM [reference]. 
+
+Out of scope for this specification are:
+ 
+ - definition of a model of context;
+ - mapping of an assembly model to implementational forms such as XSD. 
+
+
+DEFINITIONS:
+
+CONTEXT - properties of the domain that have bearing on the details of what is communicated in messages
+
+NOTE: The general form of the message identifies its BIEs and actions requested of the recipient ("verbs"). The general form is invariant with respect to the domain model. The "details" (as used above) reflect information about the business environment that was not captured in the business domain model. Thus context demarcates the boundary between (1) what was anticipated, and described in business domain model, and reflected in the BIEs; and, (2) what was left for elaboration by other means. 
+
+DOMAIN - the environment in which business is conducted
+
+MODEL - a conceptualization that supports a particular interpretation of data
+
+BUSINESS DOMAIN MODEL - (also DOMAIN MODEl) a model of the environment in which business is conducted
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;;;=======================================================================
+
+
+The minimal unit of work that is reasonable is to describe a model and 
+the purpose that the model serves. Describing a model without showing how 
+it is to be used frees us from any constraints on what that model might be. 
+Thus garbage will be produced.
+
+
+    and the specification of constraints that reference element of business context
+    and govern the 
+
+e CCMA model which defines the organisation of 
+    [information elements] into message structure
+
+
+  - how the expressed context is used to select or restrict the set of structures 
+
+  - the association of the expressed context to a selection of information structures
+
+  - how a model conforming ot the CCMA specification is transformed into XSD 
+    and other forms [we need to specify them]
+
+  - the CCMA model is related to 
+
+descriptions linking domain context a
+
+However the semantic linkage is something I see as important to show.  
+So that items in the structure can be identified exactly to their definition 
+in a registry.  This is not tough - simple linkage mechanism - but I do feel it 
+greatly simplifies the production mechanisms - and allows people to use "nicknames" 
+in their implementations to reference to formal CCTS longnames - easily and freely.   
+It also allows runtime systems to directly reference registry definitions - and 
+holds out the development of crosswalk tools with automation - simplifying the 
+actual deployment on the ground - as Sue was saying - helping reduce the despersion 
+effect in practice.
+
+
+9/2005 Plenary slides say "CCMA will develop UMM/CC model assuming message = ABIE" ...and
+now I think they are arguing this message = ABIE part (but who cares). 
+
+
+
+
+
+
+David Webber - just storing CCTS in a registry RIM doesn't help
+hoping for evolved mechanisms. Tried this in CAM, XSD and other requirements,
+but being able to track back to CCTS/UMM didn't happend.
+
+Mark: What we list is requirements. Any registry spec can show how it fulfills the 
+requirements, (CCTS, others)... There seems to be a rough consensus that there
+will be requirements that go beyond what is required by various registries, UMM etc.
+....and there isn't much we can do about it (now)... Good.
+
+
+;;;============================
+;;; Junk
+;;;============================
+
+  - a means to relate the context of a message, expressed by means of the UCM, 
+    to the assembly structure (instance of the assembly model) to which it 
+    corresponds. 
+
+
+
+specify or govern details of an instance 
+    of an assembly model. These constraints reference aspects of context.
+
+  - means to relate the context of a message, expressed by means of the UCM, 
+    to the assembly structure to which it corresponds;
+
+  [Regarding "actions requested of the recipient" this community is starting to use the term "verb." 
+   I hope that usage disappears.]
+
+
+

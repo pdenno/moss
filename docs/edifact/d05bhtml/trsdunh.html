@@ -1,0 +1,1592 @@
+<html>
+
+<head>
+<title>Service segment UNH</title>
+<style type="text/css">
+  #f0 { font: 8pt "Arial"; }
+  #f1 { font: 14pt "Arial"; }
+  #f2 { font: bold 10pt "Arial"; }
+  #f3 { font: 10pt "Arial"; }
+</style>
+</head>
+
+<body BGCOLOR="#FFFFFF">
+
+
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%" BGCOLOR="#0000FF"><table WIDTH="100%" CELLSPACING="0"
+    CELLPADDING="0">
+      <tr>
+        <td WIDTH="39%" NOWRAP ID="f1"><font COLOR="#FFFFFF">Service segment specifications</font></td>
+        <td WIDTH="12%" NOWRAP ID="f1"><font COLOR="#FFFFFF">UNH</font></td>
+        <td WIDTH="24%" ALIGN="RIGHT" NOWRAP ID="f1"><font COLOR="#FFFFFF">EDIFACT&nbsp; </font></td>
+        <td WIDTH="17%" NOWRAP ID="f1"><font COLOR="#FFFFFF">Syntax Version 4</font></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%">&nbsp;The latest version of UN/EDIFACT Service
+      segments is available from <a href="http://www.gefeg.com/jswg/">JSWG
+      website</a> 
+      <p>&nbsp;</p>
+ </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="13%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="32%" NOWRAP ID="f2"></td>
+        <td WIDTH="68%" NOWRAP ID="f2"><font COLOR="#0000FF">UNH</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="70%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">MESSAGE HEADER</font></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="13%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="87%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3">To head, identify and specify a message.<br>
+        <br>
+        Notes:<br>
+        <br>
+        1. Data element S009/0057 is retained for upward compatibility. The use of S016 and/or
+        S017 is encouraged in preference.<br>
+        2. The combination of the values carried in data elements 0062 and S009 shall be used to
+        identify uniquely the message within its group (if used) or if not used, within its
+        interchange, for the purpose of acknowledgement.</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#0000FF">&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;&#151;</font></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%">&nbsp; </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">Pos&nbsp; </td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">Tag</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">Name&nbsp; </td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">S</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">R</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">Repr</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2">Notes</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">010</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2">0062</td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message reference number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Unique message reference assigned by the sender.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..14</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3">2</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">020</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">S009</font></td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message identifier</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Identification of the type, version, etc. of the message being
+        interchanged.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3">1, 2</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0065</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message type</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a type of message and assigned by its
+        controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..6</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0052</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message version number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Version number of a message type.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0054</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message release number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Release number within the current message version number.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0051</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Controlling agency, coded</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0057</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Association assigned code</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code, assigned by the association responsible for the design and
+        maintenance of the message type concerned, which further identifies the message.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..6</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0110</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Code list directory version number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Version number of the code list directory.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..6</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0113</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message type sub-function identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a sub-function of a message type.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..6</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">030</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2">0068</td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Common access reference</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Reference serving as a key to relate all subsequent transfers of
+        data to the same business case or file.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..35</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">040</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">S010</font></td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Status of the transfer</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Statement that the message is one in a sequence of transfers
+        relating to the same topic.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0070</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Sequence of transfers</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Number assigned by the sender indicating the transfer sequence of
+        a message related to the same topic. The message could be an addition or a change to an
+        earlier transfer related to the same topic.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">n..2</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0073</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">First and last transfer</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Indication used for the first and last message in a sequence of
+        messages related to the same topic.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">a1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">050</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">S016</font></td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message subset identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Identification of a message subset by its identifier, version,
+        release and source.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3">1</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0115</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message subset identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Coded identification of a message subset, assigned by its
+        controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..14</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0116</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message subset version number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Version number of the message subset.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0118</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message subset release number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Release number within the message subset version number.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0051</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Controlling agency, coded</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">060</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">S017</font></td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message implementation guideline
+        identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Identification of a message implementation guideline by its
+        identifier, version, release and source.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3">1</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0121</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message implementation guideline
+        identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Coded identification of the message implementation guideline,
+        assigned by its controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..14</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0122</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message implementation guideline version
+        number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Version number of the message implementation guideline.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0124</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Message implementation guideline release
+        number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Release number within the message implementation guideline
+        version number.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0051</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Controlling agency, coded</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"><font COLOR="#000080">070</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">S018</font></td>
+        <td WIDTH="29%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Scenario identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Identification of a scenario.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0127</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Scenario identification</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying scenario.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">M</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..14</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0128</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Scenario version number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Version number of a scenario.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2">0130</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Scenario release number</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Release number within the scenario version number.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td VALIGN="TOP" WIDTH="5%">&nbsp; </td>
+    <td VALIGN="TOP" WIDTH="4%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="99%" NOWRAP ID="f2"><font COLOR="#0000FF">&nbsp;&nbsp; </font></td>
+        <td WIDTH="1%"></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="29%"></td>
+        <td WIDTH="70%" NOWRAP ID="f2"><font COLOR="#000080">0051</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="56%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" ID="f3"><font COLOR="#000080">Controlling agency, coded</font></td>
+      </tr>
+      <tr>
+        <td WIDTH="100%" ID="f3">Code identifying a controlling agency.</td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="3%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">C</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="7%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">1</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="8%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f2"><font COLOR="#000080">an..3</font></td>
+      </tr>
+    </table>
+    </td>
+    <td VALIGN="TOP" WIDTH="9%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="100%" NOWRAP ID="f3"></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%">&nbsp; </td>
+  </tr>
+</table>
+
+<table WIDTH="100%">
+  <tr>
+    <td VALIGN="TOP" WIDTH="100%"><table WIDTH="100%" CELLSPACING="0" CELLPADDING="0">
+      <tr>
+        <td WIDTH="3%"></td>
+        <td WIDTH="85%"></td>
+        <td WIDTH="4%" ALIGN="RIGHT" NOWRAP ID="f0">Date&nbsp; </td>
+        <td WIDTH="7%" ALIGN="RIGHT" NOWRAP ID="f0">2000-06-28</td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

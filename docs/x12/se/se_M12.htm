@@ -1,0 +1,82 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>M12 </font><font size=+1>In-bond Identifying Information</font><blockquote>To transmit in-bond information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/309.htm">309</a></font></td><td width=30><font size=-1><a href="../ts/355.htm">355</a></font></td><td width=30><font size=-1><a href="../ts/357.htm">357</a></font></td><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/410.htm">410</a></font></td><td width=30><font size=-1><a href="../ts/417.htm">417</a></font></td><td width=30><font size=-1><a href="../ts/601.htm">601</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/581.htm"> 581</a></td>
+<td width=300><a href="../de/581.htm">Customs Entry Type Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/601.htm"> 601</a></td>
+<td width=300><a href="../de/601.htm">Customs Entry Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>04</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>05</td>
+<td><a href="../de/602.htm"> 602</a></td>
+<td width=300><a href="../de/602.htm">Customs Shipment Value</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/603.htm"> 603</a></td>
+<td width=300><a href="../de/603.htm">In-bond Control Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/25</td></tr>
+<tr><td>07</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>08</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>09</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+<tr><td>10</td>
+<td><a href="../de/91.htm">  91</a></td>
+<td width=300><a href="../de/91.htm">Transportation Method/Type Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/182.htm"> 182</a></td>
+<td width=300><a href="../de/182.htm">Vessel Name</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/28</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>E0206 - Only one of M1202 or M1206 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0608 - If M1206 is present, then M1208 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either M1208 or M1209 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>P1011 - If either M1210 or M1211 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>M1203 is a four-digit numeric census schedule D when identifying a U.S. port, and a three-digit numeric memorandum D when identifying a Canadian port. It is the port of destination if M1201 is "61". It is the port of export if M1201 is "62" or "63".</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>M1204 is five-digit numeric census schedule K. It is the foreign port of destination if M1201 is "62" or "63".</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>M1207 identifies the carrier to whom liability is transferred.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>If M1202 does not contain the paperless entry number, then M1206 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>M1205 is the value in whole dollars of the in-bond movement. Use twenty dollars per kilo if value is unknown.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

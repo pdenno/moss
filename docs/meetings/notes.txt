@@ -1,0 +1,44 @@
+
+
+Is against a Purchase Order --
+ShipAuthorization instead of JIT Schedule -- specifies quantity, time, ship date, a legal document.
+
+UCR
+Chrysler/GM use a SID - but in ocean carriage this gets lost. The BOL, railroad uses.
+
+Use the DUNS as part of the SID ?
+
+Ford has a unique supplier ID that isn't built off DUNS. 
+
+3 primary keys: SID  - PO# ... just two of these. 
+
+
+PURPOSE: 
+
+The MOSS project has an immediate need to define an identification scheme for the identification of shipments throughout the supply chain. The identification scheme will become an important part of our recommended best practice, and will be reflected in our message definitions and models. We'd like to have a 4 hour meeting at AIAG sometime in the next few weeks to define this identification scheme. If you or someone in your organization has expertise in this area, this is your invitation to join us. 
+
+We have in mind meeting August 2 8:30AM - 12:30PM. If you want to participate, but this date doesn't work for you, let us know. 
+
+DETAILS:
+
+There are a number of  requirements on the identication scheme we would devise together at this meeting: 
+
+(1) The identifier needs to be globally unique. 
+
+(2) The identifier needs to be traceable through all steps in the supply chain. The current situation in many automotive supply chains is that one identifier (e.g. the SID) is used for some steps in the trade line, and another identifier (e.g. BOL ID) used in other steps. MOSS work suggests that the use of a single identifier should reduce errors and improve visibility. It is quite possible that Customs authorities may require such a thing. There is ongoing discussion and publications from the World Customs Organization describing a "Unique Consignment Reference (UCR). (See http://wco... )
+
+(3) The identifier can be used in conjunction with transport-level IDs to uniquely identify steps in the transport (e.g. for billing purposes). 
+
+There are two paths that stakeholders might take toward using this "new" identifier:
+
+ 1) They might use some collection of identifiers that are part of their existing business process (e.g. DUNS, or SIDs or whatever as components) to serve the very same role. 
+
+ 2) They might adopt the components of the ID that we identify in the meeting.  
+
+If time remains in our four hours, we'd like to get a sanity check on other aspect of the MOSS conceptual model, in particular the area of identifying purchase orders and transport-level identifiers.
+
+Hope you can make it!
+
+;;;====================================
+;;; Draft 2
+;;;====================================

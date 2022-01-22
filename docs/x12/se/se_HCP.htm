@@ -1,0 +1,108 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>HCP </font><font size=+1>Health Care Pricing</font><blockquote>To specify pricing or repricing information about a health care claim or line item</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/837.htm">837</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1473.htm">1473</a></td>
+<td width=300><a href="../de/1473.htm">Pricing Methodology</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>03</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>04</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>05</td>
+<td><a href="../de/118.htm"> 118</a></td>
+<td width=300><a href="../de/118.htm">Rate</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/9</td></tr>
+<tr><td>06</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>07</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>08</td>
+<td><a href="../de/234.htm"> 234</a></td>
+<td width=300><a href="../de/234.htm">Product/Service ID</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/48</td></tr>
+<tr><td>09</td>
+<td><a href="../de/235.htm"> 235</a></td>
+<td width=300><a href="../de/235.htm">Product/Service ID Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/234.htm"> 234</a></td>
+<td width=300><a href="../de/234.htm">Product/Service ID</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/48</td></tr>
+<tr><td>11</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>13</td>
+<td><a href="../de/901.htm"> 901</a></td>
+<td width=300><a href="../de/901.htm">Reject Reason Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>14</td>
+<td><a href="../de/1526.htm">1526</a></td>
+<td width=300><a href="../de/1526.htm">Policy Compliance Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>15</td>
+<td><a href="../de/1527.htm">1527</a></td>
+<td width=300><a href="../de/1527.htm">Exception Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R0113 - At least one of HCP01 or HCP13 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either HCP09 or HCP10 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>P1112 - If either HCP11 or HCP12 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>HCP02 is the allowed amount.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>HCP03 is the savings amount.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>HCP04 is the repricing organization identification number.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>HCP05 is the pricing rate associated with per diem or flat rate repricing.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>HCP06 is the approved DRG code.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>HCP07 is the approved DRG amount.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>HCP08 is the approved revenue code.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>HCP10 is the approved procedure code.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>HCP12 is the approved service units or inpatient days.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>HCP13 is the rejection message returned from the third party organization.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>HCP15 is the exception reason generated by a third party organization.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>HCP06, HCP07, HCP08, HCP10, and HCP12 are fields that will contain different values from the original submitted values.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

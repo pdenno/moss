@@ -1,0 +1,75 @@
+
+This is a copy of my paper notes (remember, no laptops on foreign travel).
+
+3PL functionality:
+* quote for broad sense of cost.
+* fulfilment & vendor mgmt
+* end-to-end real-time visibility
+* performance reports
+
+TM software: 
+* Shipping plan is designed as selection among ontology of trade logisitics
+* Can define what events can occur at a role and who performs tat (not necessarily role you are looking at).
+* Hierarchical planning on any leg.
+* alerts can start tasks
+* "alert" = event
+* "situation" rasise task or alert
+* Have rules that will select shipping plan from conditions such as shipto and incoterms.
+* Task - recipient must make visible response.
+* alert - no action required from recipient.
+* low level plans with visibility bubble up.
+* Uses IBM Business Monitor
+* Adobe plug-in for web UI
+
+PO: ready / shipped - intransit / created / ack (reject, w amendments) / delivered
+
+MESSAGES 'IN' : ORDERS, DELJIT, DESADV, INVOIC, RECADV, IFTMBP, IFTMBF, IFTMBC, IFTMIN, IFTMCS, IFTMAN
+                CAMIR response, CATIR response, 309, 315.
+
+MESSAGES 'OUT' : CUSCAR=AMS manifest, CUSDEC, CUSRES
+CAMIR output message from CBP would be useful for milestones.
+CATAIR - ABI, its own, TM will be 2nd notify party.
+204 = load tender - instructions to pick up
+214 = is response from trucking (may be out)
+214/ASN serves the purpose of this milestone.
+315s from OC and RR. 
+
+SUPPLIER
+ Sends legacy ASN, 
+ VLU # = idea that logistics provider makes 1-1 correspondence w/ number he gets and adds number
+   Phone call to FF to do booking some wil be recorded in TM.
+
+3PL
+  Generate DELJIT, Notify Party
+
+OC 
+  Get MBF, IFT conform IFTMCS IFTANS
+
+CB 
+ Recieves ASN, INVOICE, IFTMCS, IFTMAN, ocean manifies
+ house bill = ship manifiest, consolidated manifest (created by FF 325??? LCL) 
+
+PAS - FROM ASN
+
+multicontainer - the ASN isn't sufficient for PAS ask Daewoo, KL-net is 214 back in
+   HEC, CEC, APD (Form OC 315) DOS (315), APA(IFTMAN) OPA(315) HIC/CIC = Camir catir out.
+
+CIC - before outgate, import.
+Port of Discharge = goods/happens once
+Port of Arrival = Ship/many times in US. 
+See CBP guide for definitions.
+
+PCP -picked up by carrier at port (for RR use, 315).
+DTD - RECADV if warehouse, 214 otherwise
+
+BAPLI = load plan
+
+Problem w my multi-NAD approac - what do the LOCs mean? Some might be misleading.
+We need business rules for parties. 
+We can't distinguis ST and DP (We decide in to "ShipTo / Delivery" as name). 
+We consider using "consignee/consignor" rather than ST/SF
+
+
+
+
+

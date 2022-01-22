@@ -1,0 +1,411 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  TIQREQ Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : TIQREQ
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG9 Travel, Tourism and Leisure
+
+
+
+                               CONTENTS
+
+Travel, tourism and leisure information inquiry request - interactive
+                                message
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Travel,
+       tourism and leisure information inquiry request - interactive
+       message (TIQREQ) to be used in Electronic Data Interchange
+       (EDI) between trading partners involved in administration,
+       commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       An interactive Travel, Tourism and Leisure Information Inquiry
+       Request is sent by a customer or his agent, to a service
+       provider to request information about Travel, Tourism and
+       Leisure services, products and facilities.
+
+1.2    Field of application
+
+       The Travel, tourism and leisure information inquiry request -
+       interactive message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       TIQREQ may be used for the following functions within the
+       Interactive Scenario for Travel, Tourism and Leisure (TT&L):
+       
+       (1) to request information for a travel product or service in a
+       specific city or geographical region. The request may include
+       selection criteria, such as, the hotel is on the ocean or the
+       rooms have a fireplace.
+       
+       (2) to request detailed information for a specific travel
+       product, such as a hotel property, a train trip, or a tour
+       package.
+       
+       (3) to request a specific type of information for a particular
+       travel product, such as rules, check-in policy, insurance
+       coverage on a car rental, a description of a room type, or
+       facilities at a train station.
+       
+       (4) to request corporate information for the supplier of a
+       product or service, such as promotions for a hotel chain or
+       corporate membership levels.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "tiqreq_c.htm#0010_X">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A>, Interactive message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Travel, tourism and leisure
+       information inquiry request - interactive message is TIQREQ.
+
+       Note: Travel, tourism and leisure information inquiry request -
+       interactive messages conforming to this document must contain
+       the following data in segment UIH, composite S306:
+
+       Data element  0065 TIQREQ
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "tiqreq_c.htm#0020_X">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A>, Message action details
+       A segment identifying the industry type (i.e. air, car, train,
+       accommodations, etc.) and business function of the message.
+
+<A NAME = "0030"></A><A HREF = "tiqreq_c.htm#0030_X">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A>, Originator of request details
+       A segment providing data pertaining to the originator of the
+       interactive request (i.e., travel agent identity and location
+       and the commercial computer reservations system delivering the
+       message).
+
+<A NAME = "0040"></A><A HREF = "tiqreq_c.htm#0040_X">0040</A>   <A HREF = "../tisd/tisdpli.htm">PLI</A>, Product location information
+       A segment to specify the location by geographic area, reference
+       point, or direction for which product information is requested.
+
+<A NAME = "0050"></A><A HREF = "tiqreq_c.htm#0050_X">0050</A>   <A HREF = "../tisd/tisdprd.htm">PRD</A>, Product identification
+       The identification of a specific product or service for which
+       information is requested.
+
+<A NAME = "0060"></A><A HREF = "tiqreq_c.htm#0060_X">0060</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+       A segment to indicate the special condition, equipment, or
+       amenity for which information is requested.
+
+<A NAME = "0070"></A><A HREF = "tiqreq_c.htm#0070_X">0070</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A>, Tariff information
+       A segment to specify a price range of the products or services
+       requested.
+
+<A NAME = "0080"></A><A HREF = "tiqreq_c.htm#0080_X">0080</A>   <A HREF = "../tisd/tisdods.htm">ODS</A>, Additional product details
+       A segment to indicate other types of information, such as
+       services, policies, and facilities, required in the product
+       information.
+
+<A NAME = "0090"></A><A HREF = "tiqreq_c.htm#0090_X">0090</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A>, Payment information
+       A segment to specify form of payment and credit card club
+       membership information.
+
+<A NAME = "0100"></A><A HREF = "tiqreq_c.htm#0100_X">0100</A>   <A HREF = "../tisd/tisditd.htm">ITD</A>, Information type data
+       A segment to specify the type of information requested, the
+       language the information should be returned in, and the format
+       of the information.
+
+<A NAME = "0110"></A><A HREF = "tiqreq_c.htm#0110_X">0110</A>   <A HREF = "../tisd/tisdatr.htm">ATR</A>, Attribute
+       A segment to indicate the attribute related to the product or
+       service requested.
+
+<A NAME = "0120"></A><A HREF = "tiqreq_c.htm#0120_X">0120</A>   <A HREF = "../tisd/tisdrti.htm">RTI</A>, Rate details
+       A segment to indicate the rate category for which product or
+       service information is requested.
+
+<A NAME = "0130"></A><A HREF = "tiqreq_c.htm#0130_X">0130</A>   <A HREF = "../tisd/tisdrtc.htm">RTC</A>, Rate types
+       A segment to indicate the rate types for which product or
+       service information is requested.
+
+<A NAME = "0140"></A><A HREF = "tiqreq_c.htm#0140_X">0140</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A>, Number of units
+       A segment to specify the number and type of travellers who will
+       be using the product or service.
+
+<A NAME = "0150"></A><A HREF = "tiqreq_c.htm#0150_X">0150</A>   <A HREF = "../tisd/tisdrul.htm">RUL</A>, Rule information
+       A segment to specify a rule or rule type for which information
+       is requested.
+
+<A NAME = "0160"></A><A HREF = "tiqreq_c.htm#0160_X">0160</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A>, Traveller document information
+       A segment to identify traveller documents, such as passports or
+       visas, for which information is requested.
+
+<A NAME = "0170"></A><A HREF = "tiqreq_c.htm#0170_X">0170</A>   <A HREF = "../tisd/tisdads.htm">ADS</A>, Address
+       A segment to identify a person's postal code for the purpose of
+       filtering what information is returned.
+
+<A NAME = "0180"></A><A HREF = "tiqreq_c.htm#0180_X">0180</A>   <A HREF = "../tisd/tisdcon.htm">CON</A>, Contact information
+       A segment to identify what type of contact information, such as
+       fax or phone number, is requested for a property or location.
+
+<A NAME = "0190"></A><A HREF = "tiqreq_c.htm#0190_X">0190</A>   <A HREF = "../tisd/tisdhdi.htm">HDI</A>, Hardware device information
+       A segment to identify the type of hardware device that is being
+       used to make the request and the device line number.
+
+
+<A NAME = "0200"></A><A HREF = "tiqreq_c.htm#0200_X">0200</A>   Segment group 1:  ALS-ODS
+       A group of segments to indicate terminals and stations and the
+       services and facilities requested at those locations.
+
+<A NAME = "0210"></A><A HREF = "tiqreq_c.htm#0210_X">0210</A>      <A HREF = "../tisd/tisdals.htm">ALS</A>, Additional location information
+          A segment to identify a station or terminal location.
+
+<A NAME = "0220"></A><A HREF = "tiqreq_c.htm#0220_X">0220</A>      <A HREF = "../tisd/tisdods.htm">ODS</A>, Additional product details
+          A segment to identify the services and facilities for a
+          specific location.
+
+
+<A NAME = "0230"></A><A HREF = "tiqreq_c.htm#0230_X">0230</A>   Segment group 2:  TVL-ITM-SG3-PRD-ODS-SSR-ASD
+       A group of segments to identify a particular product or service
+       and the related station, services and facilities, special
+       conditions and equipment for which information is requested.
+
+<A NAME = "0240"></A><A HREF = "tiqreq_c.htm#0240_X">0240</A>      <A HREF = "../tisd/tisdtvl.htm">TVL</A>, Travel product information
+          Information identifying the TT&L product or service (service
+          provider, service location, date of service, service
+          description, etc.).
+
+<A NAME = "0250"></A><A HREF = "tiqreq_c.htm#0250_X">0250</A>      <A HREF = "../tisd/tisditm.htm">ITM</A>, Item number
+          A segment to reference a previously displayed schedule.
+
+
+<A NAME = "0260"></A><A HREF = "tiqreq_c.htm#0260_X">0260</A>      Segment group 3:  ALS-DTI
+          A segment group to specify break or via locations and the
+          duration needed at those locations
+
+<A NAME = "0270"></A><A HREF = "tiqreq_c.htm#0270_X">0270</A>         <A HREF = "../tisd/tisdals.htm">ALS</A>, Additional location information
+             A segment to identify a station or terminal location.
+
+<A NAME = "0280"></A><A HREF = "tiqreq_c.htm#0280_X">0280</A>         <A HREF = "../tisd/tisddti.htm">DTI</A>, Date and time information
+             A segment to specify any time information
+
+<A NAME = "0290"></A><A HREF = "tiqreq_c.htm#0290_X">0290</A>      <A HREF = "../tisd/tisdprd.htm">PRD</A>, Product identification
+          The identification of a specific product or service for
+          which information is requested.
+
+<A NAME = "0300"></A><A HREF = "tiqreq_c.htm#0300_X">0300</A>      <A HREF = "../tisd/tisdods.htm">ODS</A>, Additional product details
+          A segment to identify the services and facilities for a
+          specific location.
+
+<A NAME = "0310"></A><A HREF = "tiqreq_c.htm#0310_X">0310</A>      <A HREF = "../tisd/tisdssr.htm">SSR</A>, Special requirement details
+          A segment to indicate the special condition, equipment, or
+          amenity for a specific product or service.
+
+<A NAME = "0320"></A><A HREF = "tiqreq_c.htm#0320_X">0320</A>      <A HREF = "../tisd/tisdasd.htm">ASD</A>, Service details
+          The identification of a specific additional service for
+          which information is requested.
+
+
+<A NAME = "0330"></A><A HREF = "tiqreq_c.htm#0330_X">0330</A>   Segment group 4:  CRI-DIS-NUN-TIF
+       A group of segments to specify corporate affiliation and
+       membership numbers or the names and ages of the travellers and
+       the associated discounts.
+
+<A NAME = "0340"></A><A HREF = "tiqreq_c.htm#0340_X">0340</A>      <A HREF = "../tisd/tisdcri.htm">CRI</A>, Consumer reference information
+          A segment to identify the corporate affiliation and the
+          membership number of a traveller.
+
+<A NAME = "0350"></A><A HREF = "tiqreq_c.htm#0350_X">0350</A>      <A HREF = "../tisd/tisddis.htm">DIS</A>, Discount information
+          A segment to specify discounts associated with a corporate
+          affiliation.
+
+<A NAME = "0360"></A><A HREF = "tiqreq_c.htm#0360_X">0360</A>      <A HREF = "../tisd/tisdnun.htm">NUN</A>, Number of units
+          A segment to specify the number of travellers and the ages
+          related to the corporate affiliation.
+
+<A NAME = "0370"></A><A HREF = "tiqreq_c.htm#0370_X">0370</A>      <A HREF = "../tisd/tisdtif.htm">TIF</A>, Traveller information
+          A segment to identify the name of the traveller.
+
+<A NAME = "0380"></A><A HREF = "tiqreq_c.htm#0380_X">0380</A>   <A HREF = "../tisd/tisduit.htm">UIT</A>, Interactive message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UIH & UIT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../tisd/tisdads.htm">ADS</A> Address
+          <A HREF = "../tisd/tisdals.htm">ALS</A> Additional location information
+          <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details
+          <A HREF = "../tisd/tisdatr.htm">ATR</A> Attribute
+          <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information
+          <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information
+          <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information
+          <A HREF = "../tisd/tisddti.htm">DTI</A> Date and time information
+          <A HREF = "../tisd/tisdhdi.htm">HDI</A> Hardware device information
+          <A HREF = "../tisd/tisditd.htm">ITD</A> Information type data
+          <A HREF = "../tisd/tisditm.htm">ITM</A> Item number
+          <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details
+          <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units
+          <A HREF = "../tisd/tisdods.htm">ODS</A> Additional product details
+          <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details
+          <A HREF = "../tisd/tisdpli.htm">PLI</A> Product location information
+          <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information
+          <A HREF = "../tisd/tisdprd.htm">PRD</A> Product identification
+          <A HREF = "../tisd/tisdrtc.htm">RTC</A> Rate types
+          <A HREF = "../tisd/tisdrti.htm">RTI</A> Rate details
+          <A HREF = "../tisd/tisdrul.htm">RUL</A> Rule information
+          <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details
+          <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information
+          <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information
+          <A HREF = "../tisd/tisdtif.htm">TIF</A> Traveller information
+          <A HREF = "../tisd/tisdtvl.htm">TVL</A> Travel product information
+          <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header
+          <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "tiqreq_c.htm#0010">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header                M   1     
+<A NAME = "0020_X"></A><A HREF = "tiqreq_c.htm#0020">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details                    C   1     
+<A NAME = "0030_X"></A><A HREF = "tiqreq_c.htm#0030">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details             C   1     
+<A NAME = "0040_X"></A><A HREF = "tiqreq_c.htm#0040">0040</A>   <A HREF = "../tisd/tisdpli.htm">PLI</A> Product location information              C   1     
+<A NAME = "0050_X"></A><A HREF = "tiqreq_c.htm#0050">0050</A>   <A HREF = "../tisd/tisdprd.htm">PRD</A> Product identification                    C   1     
+<A NAME = "0060_X"></A><A HREF = "tiqreq_c.htm#0060">0060</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               C   1     
+<A NAME = "0070_X"></A><A HREF = "tiqreq_c.htm#0070">0070</A>   <A HREF = "../tisd/tisdtff.htm">TFF</A> Tariff information                        C   1     
+<A NAME = "0080_X"></A><A HREF = "tiqreq_c.htm#0080">0080</A>   <A HREF = "../tisd/tisdods.htm">ODS</A> Additional product details                C   1     
+<A NAME = "0090_X"></A><A HREF = "tiqreq_c.htm#0090">0090</A>   <A HREF = "../tisd/tisdpmt.htm">PMT</A> Payment information                       C   1     
+<A NAME = "0100_X"></A><A HREF = "tiqreq_c.htm#0100">0100</A>   <A HREF = "../tisd/tisditd.htm">ITD</A> Information type data                     C   1     
+<A NAME = "0110_X"></A><A HREF = "tiqreq_c.htm#0110">0110</A>   <A HREF = "../tisd/tisdatr.htm">ATR</A> Attribute                                 C   1     
+<A NAME = "0120_X"></A><A HREF = "tiqreq_c.htm#0120">0120</A>   <A HREF = "../tisd/tisdrti.htm">RTI</A> Rate details                              C   1     
+<A NAME = "0130_X"></A><A HREF = "tiqreq_c.htm#0130">0130</A>   <A HREF = "../tisd/tisdrtc.htm">RTC</A> Rate types                                C   1     
+<A NAME = "0140_X"></A><A HREF = "tiqreq_c.htm#0140">0140</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units                           C   1     
+<A NAME = "0150_X"></A><A HREF = "tiqreq_c.htm#0150">0150</A>   <A HREF = "../tisd/tisdrul.htm">RUL</A> Rule information                          C   1     
+<A NAME = "0160_X"></A><A HREF = "tiqreq_c.htm#0160">0160</A>   <A HREF = "../tisd/tisdtdi.htm">TDI</A> Traveller document information            C   1     
+<A NAME = "0170_X"></A><A HREF = "tiqreq_c.htm#0170">0170</A>   <A HREF = "../tisd/tisdads.htm">ADS</A> Address                                   C   1     
+<A NAME = "0180_X"></A><A HREF = "tiqreq_c.htm#0180">0180</A>   <A HREF = "../tisd/tisdcon.htm">CON</A> Contact information                       C   1     
+<A NAME = "0190_X"></A><A HREF = "tiqreq_c.htm#0190">0190</A>   <A HREF = "../tisd/tisdhdi.htm">HDI</A> Hardware device information               C   1     
+
+<A NAME = "0200_X"></A><A HREF = "tiqreq_c.htm#0200">0200</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0210_X"></A><A HREF = "tiqreq_c.htm#0210">0210</A>   <A HREF = "../tisd/tisdals.htm">ALS</A> Additional location information           M   1           |
+<A NAME = "0220_X"></A><A HREF = "tiqreq_c.htm#0220">0220</A>   <A HREF = "../tisd/tisdods.htm">ODS</A> Additional product details                C   1-----------+
+
+<A NAME = "0230_X"></A><A HREF = "tiqreq_c.htm#0230">0230</A>       ----- Segment group 2  ------------------ C   2-----------+
+<A NAME = "0240_X"></A><A HREF = "tiqreq_c.htm#0240">0240</A>   <A HREF = "../tisd/tisdtvl.htm">TVL</A> Travel product information                M   1           |
+<A NAME = "0250_X"></A><A HREF = "tiqreq_c.htm#0250">0250</A>   <A HREF = "../tisd/tisditm.htm">ITM</A> Item number                               C   1           |
+                                                                     |
+<A NAME = "0260_X"></A><A HREF = "tiqreq_c.htm#0260">0260</A>       ----- Segment group 3  ------------------ C   99---------+|
+<A NAME = "0270_X"></A><A HREF = "tiqreq_c.htm#0270">0270</A>   <A HREF = "../tisd/tisdals.htm">ALS</A> Additional location information           M   1          ||
+<A NAME = "0280_X"></A><A HREF = "tiqreq_c.htm#0280">0280</A>   <A HREF = "../tisd/tisddti.htm">DTI</A> Date and time information                 C   1----------+|
+<A NAME = "0290_X"></A><A HREF = "tiqreq_c.htm#0290">0290</A>   <A HREF = "../tisd/tisdprd.htm">PRD</A> Product identification                    C   1           |
+<A NAME = "0300_X"></A><A HREF = "tiqreq_c.htm#0300">0300</A>   <A HREF = "../tisd/tisdods.htm">ODS</A> Additional product details                C   1           |
+<A NAME = "0310_X"></A><A HREF = "tiqreq_c.htm#0310">0310</A>   <A HREF = "../tisd/tisdssr.htm">SSR</A> Special requirement details               C   1           |
+<A NAME = "0320_X"></A><A HREF = "tiqreq_c.htm#0320">0320</A>   <A HREF = "../tisd/tisdasd.htm">ASD</A> Service details                           C   1-----------+
+
+<A NAME = "0330_X"></A><A HREF = "tiqreq_c.htm#0330">0330</A>       ----- Segment group 4  ------------------ C   99----------+
+<A NAME = "0340_X"></A><A HREF = "tiqreq_c.htm#0340">0340</A>   <A HREF = "../tisd/tisdcri.htm">CRI</A> Consumer reference information            M   1           |
+<A NAME = "0350_X"></A><A HREF = "tiqreq_c.htm#0350">0350</A>   <A HREF = "../tisd/tisddis.htm">DIS</A> Discount information                      C   1           |
+<A NAME = "0360_X"></A><A HREF = "tiqreq_c.htm#0360">0360</A>   <A HREF = "../tisd/tisdnun.htm">NUN</A> Number of units                           C   1           |
+<A NAME = "0370_X"></A><A HREF = "tiqreq_c.htm#0370">0370</A>   <A HREF = "../tisd/tisdtif.htm">TIF</A> Traveller information                     C   1-----------+
+<A NAME = "0380_X"></A><A HREF = "tiqreq_c.htm#0380">0380</A>   <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer               M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

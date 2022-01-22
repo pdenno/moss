@@ -1,0 +1,74 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BQT </font><font size=+1>Beginning Segment for Request for Quotation</font><blockquote>To indicate the beginning of a Request for Quotation Transaction Set and transmit identifying numbers and dates</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/840.htm">840</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/353.htm"> 353</a></td>
+<td width=300><a href="../de/353.htm">Transaction Set Purpose Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/586.htm"> 586</a></td>
+<td width=300><a href="../de/586.htm">Request for Quote Reference Number</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/45</td></tr>
+<tr><td>03</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/374.htm"> 374</a></td>
+<td width=300><a href="../de/374.htm">Date/Time Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>X</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/92.htm">  92</a></td>
+<td width=300><a href="../de/92.htm">Purchase Order Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/960.htm"> 960</a></td>
+<td width=300><a href="../de/960.htm">Request for Quote Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1166.htm">1166</a></td>
+<td width=300><a href="../de/1166.htm">Contract Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/786.htm"> 786</a></td>
+<td width=300><a href="../de/786.htm">Security Level Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1232.htm">1232</a></td>
+<td width=300><a href="../de/1232.htm">Purchase Category</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/327.htm"> 327</a></td>
+<td width=300><a href="../de/327.htm">Change Order Sequence Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either BQT04 or BQT05 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>BQT03 is the date to be used for reference purposes in an RFQ and a response to RFQ.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

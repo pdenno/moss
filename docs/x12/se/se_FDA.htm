@@ -1,0 +1,74 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>FDA </font><font size=+1>Facility Description</font><blockquote>To specify facility description and ownership rights in regard to facility</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/155.htm">155</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1078.htm">1078</a></td>
+<td width=300><a href="../de/1078.htm">Property Ownership Rights Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1074.htm">1074</a></td>
+<td width=300><a href="../de/1074.htm">Type of Real Estate Asset Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/61.htm">  61</a></td>
+<td width=300><a href="../de/61.htm">Free-form Information</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1429.htm">1429</a></td>
+<td width=300><a href="../de/1429.htm">Construction Type</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1429.htm">1429</a></td>
+<td width=300><a href="../de/1429.htm">Construction Type</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R0102 - At least one of FDA01 or FDA02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0403 - If FDA04 is present, then FDA03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>E0405 - Only one of FDA04 or FDA05 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0503 - If FDA05 is present, then FDA03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C0807 - If FDA08 is present, then FDA07 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>FDA02 provides a free-form description of the ownership and the property.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>FDA04 specifies whether the asset type in FDA03 is plural, singular, or unknown. A "Y" indicates the asset type is plural; an "N" indicates there is only one; and a "U" indicates the quantity is unknown.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>FDA05 specifies an exact quantity relating to the asset type in FDA03.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>FDA06 provides free-form information relating to the building floor.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>FDA07 specifies the primary construction material.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>FDA08 specifies the secondary construction material.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>FDA09 provides a free-form description of the construction material.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

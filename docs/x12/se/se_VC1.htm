@@ -1,0 +1,98 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>VC1 </font><font size=+1>Vehicle Detail</font><blockquote>To define motor vehicle characteristics</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/120.htm">120</a></font></td><td width=30><font size=-1><a href="../ts/285.htm">285</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/397.htm"> 397</a></td>
+<td width=300><a href="../de/397.htm">Color</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/10</td></tr>
+<tr><td>02</td>
+<td><a href="../de/397.htm"> 397</a></td>
+<td width=300><a href="../de/397.htm">Color</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/10</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1110.htm">1110</a></td>
+<td width=300><a href="../de/1110.htm">Vehicle Dimension</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/6</td></tr>
+<tr><td>04</td>
+<td><a href="../de/152.htm"> 152</a></td>
+<td width=300><a href="../de/152.htm">Special Handling Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/100.htm"> 100</a></td>
+<td width=300><a href="../de/100.htm">Currency Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>07</td>
+<td><a href="../de/188.htm"> 188</a></td>
+<td width=300><a href="../de/188.htm">Weight Unit Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/10</td></tr>
+<tr><td>09</td>
+<td><a href="../de/90.htm">  90</a></td>
+<td width=300><a href="../de/90.htm">Measurement Unit Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>10</td>
+<td><a href="../de/65.htm">  65</a></td>
+<td width=300><a href="../de/65.htm">Height</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/8</td></tr>
+<tr><td>11</td>
+<td><a href="../de/82.htm">  82</a></td>
+<td width=300><a href="../de/82.htm">Length</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/8</td></tr>
+<tr><td>12</td>
+<td><a href="../de/189.htm"> 189</a></td>
+<td width=300><a href="../de/189.htm">Width</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/8</td></tr>
+<tr><td>13</td>
+<td><a href="../de/184.htm"> 184</a></td>
+<td width=300><a href="../de/184.htm">Volume Unit Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/183.htm"> 183</a></td>
+<td width=300><a href="../de/183.htm">Volume</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/8</td></tr>
+<tr><td>15</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/30</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If VC106 is present, then VC105 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>P1314 - If either VC113 or VC114 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>VC101 is the primary or upper color of the vehicle.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>VC102 is the lower color of the vehicle.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>VC106 is the vehicle invoice amount to be collected from consignee by carrier upon delivery.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>VC115 indicates the location at which an in-transit vehicle will be tested for emissions.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

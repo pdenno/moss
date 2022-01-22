@@ -1,0 +1,79 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CCI </font><font size=+1>Credit Counseling Information</font><blockquote>To define the applicant's participation in credit counseling</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/200.htm">200</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>2/80</td></tr>
+<tr><td>02</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>03</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>09</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/18</td></tr>
+<tr><td>10</td>
+<td><a href="../de/483.htm"> 483</a></td>
+<td width=300><a href="../de/483.htm">Counseling Status Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>P0304 - If either CCI03 or CCI04 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>L05060708 - If CCI05 is present, then at least one of CCI06, CCI07 or CCI08 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P0510 - If either CCI05 or CCI10 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If CCI06 is present, then CCI05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0705 - If CCI07 is present, then CCI05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C0805 - If CCI08 is present, then CCI05 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>CCI01 identifies the credit repository reporting the credit counseling information.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>CCI02 identifies the credit file identifier or hit level for the particular credit repository.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>CCI04 identifies the credit counseling identification number.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>CCI06 identifies the date counseling was reported.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>CCI07 identifies the date counseling was checked.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>CCI08 identifies the date counseling was settled.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

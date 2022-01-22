@@ -1,0 +1,60 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>W28 </font><font size=+1>Consolidation Information</font><blockquote>To transmit freight consolidation information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/943.htm">943</a></font></td><td width=30><font size=-1><a href="../ts/945.htm">945</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/604.htm"> 604</a></td>
+<td width=300><a href="../de/604.htm">Consolidation Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>03</td>
+<td><a href="../de/187.htm"> 187</a></td>
+<td width=300><a href="../de/187.htm">Weight Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/188.htm"> 188</a></td>
+<td width=300><a href="../de/188.htm">Weight Unit Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/466.htm"> 466</a></td>
+<td width=300><a href="../de/466.htm">Total Stop-offs</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/598.htm"> 598</a></td>
+<td width=300><a href="../de/598.htm">Bill of Lading/Waybill Number</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/25</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>P020304 - If either W2802, W2803 or W2804 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P0607 - If either W2806 or W2807 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>W2808 is the master bill of lading number, the identification number assigned to a consolidated shipment of orders by the consolidator.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

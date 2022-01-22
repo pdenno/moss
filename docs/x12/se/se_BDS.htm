@@ -1,0 +1,32 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BDS </font><font size=+1>Binary Data Structure</font><blockquote>To transfer binary data in a single data segment, convey a critical filter for transmission and allow identification of the end of the data segment through a count; there is no identification of the internal structure of the binary data in this segment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/102.htm">102</a></font></td><td width=30><font size=-1><a href="../ts/179.htm">179</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1570.htm">1570</a></td>
+<td width=300><a href="../de/1570.htm">Filter ID Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/784.htm"> 784</a></td>
+<td width=300><a href="../de/784.htm">Length of Binary Data</a></td>
+<td></td>
+<td>M/Z</td><td>N0</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/785.htm"> 785</a></td>
+<td width=300><a href="../de/785.htm">Binary Data</a></td>
+<td></td>
+<td>M</td><td>B</td><td>1/1E+16</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>BDS02 is the length of the data in BDS03 after application of the filter indicated by BDS01.  For example; a 1000 byte binary file that has been filtered using Base 64 encoding (value 'B64' in BDS01) will have a value of 1336 in the BDS02.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,99 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PS </font><font size=+1>Protective Service Instructions</font><blockquote>To specify mechanical protective service and ventilation instructions</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/410.htm">410</a></font></td><td width=30><font size=-1><a href="../ts/417.htm">417</a></font></td><td width=30><font size=-1><a href="../ts/418.htm">418</a></font></td><td width=30><font size=-1><a href="../ts/421.htm">421</a></font></td><td width=30><font size=-1><a href="../ts/426.htm">426</a></font></td><td width=30><font size=-1><a href="../ts/858.htm">858</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/746.htm"> 746</a></td>
+<td width=300><a href="../de/746.htm">Protective Service Rule Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/9</td></tr>
+<tr><td>02</td>
+<td><a href="../de/241.htm"> 241</a></td>
+<td width=300><a href="../de/241.htm">Protective Service Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/4</td></tr>
+<tr><td>03</td>
+<td><a href="../de/355.htm"> 355</a></td>
+<td width=300><a href="../de/355.htm">Unit or Basis for Measurement Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/408.htm"> 408</a></td>
+<td width=300><a href="../de/408.htm">Temperature</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/4</td></tr>
+<tr><td>05</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/4</td></tr>
+<tr><td>06</td>
+<td><a href="../de/573.htm"> 573</a></td>
+<td width=300><a href="../de/573.htm">Freight Station Accounting Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/5</td></tr>
+<tr><td>07</td>
+<td><a href="../de/19.htm">  19</a></td>
+<td width=300><a href="../de/19.htm">City Name</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/30</td></tr>
+<tr><td>08</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/10</td></tr>
+<tr><td>10</td>
+<td><a href="../de/745.htm"> 745</a></td>
+<td width=300><a href="../de/745.htm">Pre-Cooled (Rule 710) Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/408.htm"> 408</a></td>
+<td width=300><a href="../de/408.htm">Temperature</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/4</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>L030414 - If PS03 is present, then at least one of PS04 or PS14 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0403 - If PS04 is present, then PS03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>C1403 - If PS14 is present, then PS03 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PS03 qualifies the temperature in PS04 and PS14.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PS04 is the optimum allowable temperature condition for shipment.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>PS11 identifies the location of the heater. A "Y" indicates the heater is ceiling-mounted; an "N" indicates the heater is in the body.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>PS12 identifies whether or not the commodity is a food product. A "Y" indicates the commodity is a food product; an "N" indicates it is a non-food product.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>PS13 indicates the amount of doorway space for the full width of the car. A "Y" indicates the doorway space is not less than 30 inches for the full width of the car; an "N" indicates it is less than 30 inches.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>PS14 is the set temperature at service origin.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PS05 through PS08 are used to specify the station to which the temperature applies. PS05 and PS06 are preferred over PS07 and PS08.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>PS09 is the weight of body ice in hundreds.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

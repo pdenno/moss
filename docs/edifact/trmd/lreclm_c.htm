@@ -1,0 +1,485 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  LRECLM Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : LRECLM
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG8 Insurance
+
+
+
+                               CONTENTS
+
+                    Life reinsurance claims message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Life
+       reinsurance claims message (LRECLM) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The LRECLM message is used by companies to exchange information
+       regarding a claim or claims on a policy or policies which have
+       been reinsured. The message will be used for both ceded and
+       assumed reinsurance.
+       
+       The trading partners utilizing the Life reinsurance claims
+       message will be direct companies, reinsurance companies,
+       reinsurance intermediaries and retrocessionaires. The message
+       will be used to transmit data required by ceding and assuming
+       companies to communicate information for the orderly settlement
+       of claims. It also facilitates the reconciliation of the
+       reinsurance records in order to maintain the integrity of the
+       data between the trading partners.
+
+1.2    Field of application
+
+       The Life reinsurance claims message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       - The Life reinsurance claims message contains information
+       about reinsured individual life insurance policies, reinsured
+       disability insurance policies and reinsured annuity contracts
+       administered under the terms and conditions of a reinsurance
+       treaty.
+       
+       - This message contains specific reinsurance information about
+       the base policy, the person on claim and the reinsured
+       coverages associated with the claim.
+       
+       - The message is used to confirm the details of a claim and the
+       person on claim under a specific reinsurance treaty and to
+       communicate information regarding the status of the claim and
+       the settlement of the claim.
+       
+       The following guidelines apply to the whole message and are
+       intended to facilitate the understanding and implementation of
+       the message:
+       
+       - All specified dates should include the century unless all
+       parties involved in the transaction agree that there is a
+       functional requirement for an alternative format.
+       
+       - Where a choice of code or text is given, only the code
+       element should be used wherever possible.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "lreclm_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Life reinsurance claims message
+       is LRECLM.
+
+       Note: Life reinsurance claims messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 LRECLM
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "lreclm_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment specifying the type of message contained in the
+       transmission.
+
+<A NAME = "0030"></A><A HREF = "lreclm_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the reporting period ending date.
+
+<A NAME = "0040"></A><A HREF = "lreclm_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment identifying the default currency and its scaling
+       factor for monetary amounts in this message.
+
+<A NAME = "0050"></A><A HREF = "lreclm_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+       A segment identifying a person(s) or department(s), and their
+       function(s), to whom communications should be directed.
+
+<A NAME = "0060"></A><A HREF = "lreclm_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used when additional information is needed but cannot be
+       accommodated within other segments.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0070"></A><A HREF = "lreclm_c.htm#0070_X">0070</A>   Segment group 1:  IMD-ATT-DTM-LOC-PCD-RFF-CUX-FTX-SG2-SG3-SG5
+       A group of segments in which is detailed claim information.
+
+<A NAME = "0080"></A><A HREF = "lreclm_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment defining the type of claim.
+
+<A NAME = "0090"></A><A HREF = "lreclm_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment providing attributes of the claim.
+
+<A NAME = "0100"></A><A HREF = "lreclm_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying general dates or durations related to
+          the claim.
+
+<A NAME = "0110"></A><A HREF = "lreclm_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving location information for the place of death
+          or location where the onset of the disability occurred.
+
+<A NAME = "0120"></A><A HREF = "lreclm_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+          A segment specifying the extent of loss and the interest
+          rate to be used in calculating the claim payment.
+
+<A NAME = "0130"></A><A HREF = "lreclm_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment specifying the claim numbers as assigned by the
+          ceding company and the reinsurer.
+
+<A NAME = "0140"></A><A HREF = "lreclm_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+          A segment identifying the default currency and its scaling
+          factor for monetary amounts for the claim.
+
+<A NAME = "0150"></A><A HREF = "lreclm_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed regarding
+          the claim.
+
+
+<A NAME = "0160"></A><A HREF = "lreclm_c.htm#0160_X">0160</A>      Segment group 2:  MOA-ARD
+          A group of segments in which is detailed monetary amounts
+          and their purpose for the claim.
+
+<A NAME = "0170"></A><A HREF = "lreclm_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+             A segment specifying a monetary amount.
+
+<A NAME = "0180"></A><A HREF = "lreclm_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+             A segment specifying the purpose of the monetary amount.
+
+
+<A NAME = "0190"></A><A HREF = "lreclm_c.htm#0190_X">0190</A>      Segment group 3:  PNA-DTM-LOC-EMP-SG4
+          A group of segments in which is detailed information
+          regarding the person for which this claim is being
+          submitted.
+
+<A NAME = "0200"></A><A HREF = "lreclm_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the name of the person on claim.
+
+<A NAME = "0210"></A><A HREF = "lreclm_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying general date and durations
+             associated with the person on claim.
+
+<A NAME = "0220"></A><A HREF = "lreclm_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment giving location information for the place of
+             residence of the person on claim at the time of loss.
+
+<A NAME = "0230"></A><A HREF = "lreclm_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+             A segment providing the occupation class of the person on
+             claim at time of loss for purposes of this claim as
+             defined by the issuing company.
+
+
+<A NAME = "0240"></A><A HREF = "lreclm_c.htm#0240_X">0240</A>         Segment group 4:  MOA-ARD
+             A group of segments in which is detailed monetary amounts
+             and their purpose for this person on claim.
+
+<A NAME = "0250"></A><A HREF = "lreclm_c.htm#0250_X">0250</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment specifying a monetary amount.
+
+<A NAME = "0260"></A><A HREF = "lreclm_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                A segment specifying the purpose of the monetary
+                amount.
+
+
+<A NAME = "0270"></A><A HREF = "lreclm_c.htm#0270_X">0270</A>      Segment group 5:  GEI-RFF-PNA-DTM-SG6-SG7
+          A group of segments in which is detailed information
+          regarding the policy on claim and other policies related to
+          the claim.
+
+<A NAME = "0280"></A><A HREF = "lreclm_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             An indicator specifying whether this policy is the policy
+             on claim or an associated policy.
+
+<A NAME = "0290"></A><A HREF = "lreclm_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment specifying the policy number as assigned by the
+             ceding company.
+
+<A NAME = "0300"></A><A HREF = "lreclm_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the original issuer of the policy,
+             in coded or clear form.
+
+<A NAME = "0310"></A><A HREF = "lreclm_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying general dates and durations
+             associated with the policy on claim or related policy.
+
+
+<A NAME = "0320"></A><A HREF = "lreclm_c.htm#0320_X">0320</A>         Segment group 6:  MOA-ARD
+             A group of segments in which is detailed monetary amounts
+             and their purpose for this policy.
+
+<A NAME = "0330"></A><A HREF = "lreclm_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment specifying a monetary amount.
+
+<A NAME = "0340"></A><A HREF = "lreclm_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                A segment specifying the purpose of the monetary
+                amount.
+
+
+<A NAME = "0350"></A><A HREF = "lreclm_c.htm#0350_X">0350</A>         Segment group 7:  IDE-PNA-DTM-SG8
+             A group of segments in which is detailed information
+             regarding the insureds on this policy.
+
+<A NAME = "0360"></A><A HREF = "lreclm_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdide.htm">IDE</A>, Identity
+                A segment identifying the party as the insured of
+                record.
+
+<A NAME = "0370"></A><A HREF = "lreclm_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                A segment identifying the insured's name and universal
+                identifier.
+
+<A NAME = "0380"></A><A HREF = "lreclm_c.htm#0380_X">0380</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date of birth of the insured.
+
+
+<A NAME = "0390"></A><A HREF = "lreclm_c.htm#0390_X">0390</A>            Segment group 8:  ICD-DTM-RFF-ATT-PCD-AGR-SG9
+                A group of segments in which is detailed coverage
+                information regarding the insured.
+
+<A NAME = "0400"></A><A HREF = "lreclm_c.htm#0400_X">0400</A>               <A HREF = "../trsd/trsdicd.htm">ICD</A>, Insurance cover description
+                   A segment giving the insurance cover type
+                   associated with this coverage.
+
+<A NAME = "0410"></A><A HREF = "lreclm_c.htm#0410_X">0410</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying general dates or durations
+                   related to this coverage.
+
+<A NAME = "0420"></A><A HREF = "lreclm_c.htm#0420_X">0420</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment specifying general references for this
+                   coverage.
+
+<A NAME = "0430"></A><A HREF = "lreclm_c.htm#0430_X">0430</A>               <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                   A segment providing attributes of the coverage.
+
+<A NAME = "0440"></A><A HREF = "lreclm_c.htm#0440_X">0440</A>               <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                   A segment specifying the percentages associated
+                   with the claim.
+
+<A NAME = "0450"></A><A HREF = "lreclm_c.htm#0450_X">0450</A>               <A HREF = "../trsd/trsdagr.htm">AGR</A>, Agreement identification
+                   A segment identifying the treaty as assigned by the
+                   ceding company.
+
+
+<A NAME = "0460"></A><A HREF = "lreclm_c.htm#0460_X">0460</A>               Segment group 9:  MOA-ARD
+                   A group of segments in which is detailed monetary
+                   amounts and their purpose for the coverage.
+
+<A NAME = "0470"></A><A HREF = "lreclm_c.htm#0470_X">0470</A>                  <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                      A segment specifying a monetary amount.
+
+<A NAME = "0480"></A><A HREF = "lreclm_c.htm#0480_X">0480</A>                  <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                      A segment specifying the purpose of the monetary
+                      amount.
+
+<A NAME = "0490"></A><A HREF = "lreclm_c.htm#0490_X">0490</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification
+          <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description
+          <A HREF = "../trsd/trsdide.htm">IDE</A> Identity
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "lreclm_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "lreclm_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "lreclm_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1     
+<A NAME = "0040_X"></A><A HREF = "lreclm_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1     
+<A NAME = "0050_X"></A><A HREF = "lreclm_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       C   9     
+<A NAME = "0060_X"></A><A HREF = "lreclm_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1     
+
+           DETAIL SECTION
+
+<A NAME = "0070_X"></A><A HREF = "lreclm_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ M   999999------+
+<A NAME = "0080_X"></A><A HREF = "lreclm_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   1           |
+<A NAME = "0090_X"></A><A HREF = "lreclm_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   99          |
+<A NAME = "0100_X"></A><A HREF = "lreclm_c.htm#0100">0100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0110_X"></A><A HREF = "lreclm_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1           |
+<A NAME = "0120_X"></A><A HREF = "lreclm_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9           |
+<A NAME = "0130_X"></A><A HREF = "lreclm_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0140_X"></A><A HREF = "lreclm_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1           |
+<A NAME = "0150_X"></A><A HREF = "lreclm_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1           |
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "lreclm_c.htm#0160">0160</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0170_X"></A><A HREF = "lreclm_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1          ||
+<A NAME = "0180_X"></A><A HREF = "lreclm_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1----------+|
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "lreclm_c.htm#0190">0190</A>       ----- Segment group 3  ------------------ M   1----------+|
+<A NAME = "0200_X"></A><A HREF = "lreclm_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0210_X"></A><A HREF = "lreclm_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9          ||
+<A NAME = "0220_X"></A><A HREF = "lreclm_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+<A NAME = "0230_X"></A><A HREF = "lreclm_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        C   1          ||
+                                                                    ||
+<A NAME = "0240_X"></A><A HREF = "lreclm_c.htm#0240">0240</A>       ----- Segment group 4  ------------------ C   9---------+||
+<A NAME = "0250_X"></A><A HREF = "lreclm_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0260_X"></A><A HREF = "lreclm_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1---------++|
+                                                                     |
+<A NAME = "0270_X"></A><A HREF = "lreclm_c.htm#0270">0270</A>       ----- Segment group 5  ------------------ M   99---------+|
+<A NAME = "0280_X"></A><A HREF = "lreclm_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0290_X"></A><A HREF = "lreclm_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   9          ||
+<A NAME = "0300_X"></A><A HREF = "lreclm_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   1          ||
+<A NAME = "0310_X"></A><A HREF = "lreclm_c.htm#0310">0310</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99         ||
+                                                                    ||
+<A NAME = "0320_X"></A><A HREF = "lreclm_c.htm#0320">0320</A>       ----- Segment group 6  ------------------ C   9---------+||
+<A NAME = "0330_X"></A><A HREF = "lreclm_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0340_X"></A><A HREF = "lreclm_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1---------+||
+                                                                    ||
+<A NAME = "0350_X"></A><A HREF = "lreclm_c.htm#0350">0350</A>       ----- Segment group 7  ------------------ C   99--------+||
+<A NAME = "0360_X"></A><A HREF = "lreclm_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdide.htm">IDE</A> Identity                                  M   1         |||
+<A NAME = "0370_X"></A><A HREF = "lreclm_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1         |||
+<A NAME = "0380_X"></A><A HREF = "lreclm_c.htm#0380">0380</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1         |||
+                                                                   |||
+<A NAME = "0390_X"></A><A HREF = "lreclm_c.htm#0390">0390</A>       ----- Segment group 8  ------------------ C   99-------+|||
+<A NAME = "0400_X"></A><A HREF = "lreclm_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdicd.htm">ICD</A> Insurance cover description               M   1        ||||
+<A NAME = "0410_X"></A><A HREF = "lreclm_c.htm#0410">0410</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99       ||||
+<A NAME = "0420_X"></A><A HREF = "lreclm_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9        ||||
+<A NAME = "0430_X"></A><A HREF = "lreclm_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9        ||||
+<A NAME = "0440_X"></A><A HREF = "lreclm_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1        ||||
+<A NAME = "0450_X"></A><A HREF = "lreclm_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification                  C   1        ||||
+                                                                  ||||
+<A NAME = "0460_X"></A><A HREF = "lreclm_c.htm#0460">0460</A>       ----- Segment group 9  ------------------ C   9-------+||||
+<A NAME = "0470_X"></A><A HREF = "lreclm_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1       |||||
+<A NAME = "0480_X"></A><A HREF = "lreclm_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1-------+++++
+<A NAME = "0490_X"></A><A HREF = "lreclm_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

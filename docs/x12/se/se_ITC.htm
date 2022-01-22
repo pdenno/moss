@@ -1,0 +1,91 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>ITC </font><font size=+1>Information Type and Comment Results</font><blockquote>To specify the results of a general request for information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/155.htm">155</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1629.htm">1629</a></td>
+<td width=300><a href="../de/1629.htm">Information Request Result Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/701.htm"> 701</a></td>
+<td width=300><a href="../de/701.htm">Information Type</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1201.htm">1201</a></td>
+<td width=300><a href="../de/1201.htm">Information Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/703.htm"> 703</a></td>
+<td width=300><a href="../de/703.htm">Financial Information Type Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/604.htm"> 604</a></td>
+<td width=300><a href="../de/604.htm">Consolidation Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1321.htm">1321</a></td>
+<td width=300><a href="../de/1321.htm">Condition Indicator</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1633.htm">1633</a></td>
+<td width=300><a href="../de/1633.htm">Financial Statement Format Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/61.htm">  61</a></td>
+<td width=300><a href="../de/61.htm">Free-form Information</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>10</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td width=300><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>12</td>
+<td><a href="../de/261.htm"> 261</a></td>
+<td width=300><a href="../de/261.htm">Source of Disclosure Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If ITC03 is present, then ITC02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0402 - If ITC04 is present, then ITC02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>E0509 - Only one of ITC05 or ITC09 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If ITC06 is present, then ITC05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0705 - If ITC07 is present, then ITC05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C0805 - If ITC08 is present, then ITC05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>E1011 - Only one of ITC10 or ITC11 may be present.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>L100509 - If ITC10 is present, then at least one of ITC05 or ITC09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>L110509 - If ITC11 is present, then at least one of ITC05 or ITC09 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>ITC07 specifies the condition of the financial information.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>ITC08 specifies the original format of the financial information.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>ITC09 provides a free-form description of the financial information.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>The ITC10 defines the time frame period relating to the financial information type identified in ITC05 or ITC09.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>ITC11 provides a free-form description of the period covered by the financial information in ITC05 or ITC09.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!-- =====  Qualified Data Type Schema Module                         ===== -->
+<!-- ====================================================================== -->
+<!--
+Schema agency: UN/CEFACT
+Schema version: 1.0
+Schema date:      29 March 2007
+
+Copyright (C) UN/CEFACT (2007). All Rights Reserved.
+
+This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way, such as by removing the copyright notice or references to UN/CEFACT, except as needed for the purpose of developing UN/CEFACT	specifications, in which case the procedures for copyrights defined in the UN/CEFACT Intellectual Property Rights document must be followed, or as required to translate it into languages other than English.
+
+The limited permissions granted above are perpetual and will not be revoked by UN/CEFACT or its successors or assigns.
+
+This document and the information contained herein is provided on an "AS IS" basis and UN/CEFACT DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR 	FITNESS FOR A PARTICULAR PURPOSE.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:qdt="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" xmlns:ccts="urn:un:unece:uncefact:documentation:standard:CoreComponentsTechnicalSpecification:2" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" xmlns:clm53166="urn:un:unece:uncefact:codelist:standard:5:3166:2006-09-26" xmlns:clm54217="urn:un:unece:uncefact:codelist:standard:5:4217:2007-03-08" xmlns:clm61001="urn:un:unece:uncefact:codelist:draft:6:1001:D06B" xmlns:clm61001Billing="urn:un:unece:uncefact:codelist:draft:6:1001Billing:D06B" xmlns:clm62475="urn:un:unece:uncefact:codelist:draft:6:2475:D06B" xmlns:clm63055="urn:un:unece:uncefact:codelist:standard:6:3055:D06B" xmlns:clm64053="urn:un:unece:uncefact:codelist:draft:6:4053:D06B" xmlns:clm64431="urn:un:unece:uncefact:codelist:draft:6:4431:D06B" xmlns:clm64439="urn:un:unece:uncefact:codelist:draft:6:4439:D06B" xmlns:clm64461="urn:un:unece:uncefact:codelist:draft:6:4461:D06B" xmlns:clm64465="urn:un:unece:uncefact:codelist:draft:6:4465:D06B" xmlns:clm65153="urn:un:unece:uncefact:codelist:draft:6:5153:D06B" xmlns:clm65305="urn:un:unece:uncefact:codelist:draft:6:5305:D06B" xmlns:clm65375="urn:un:unece:uncefact:codelist:draft:6:5375:D06B" xmlns:clm6Recommendation19="urn:un:unece:uncefact:codelist:draft:6:Recommendation19:2001" xmlns:clm6Recommendation28="urn:un:unece:uncefact:codelist:draft:6:Recommendation28:2002" xmlns:ids6Recommendation17="urn:un:unece:uncefact:identifierlist:draft:6:4277:D06B" xmlns:ns1="urn:un:unece:uncefact:codelist:draft:5375:D06B" targetNamespace="urn:un:unece:uncefact:data:draft:QualifiedDataType:1" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0">
+	<!-- =================================================================== -->
+	<!-- ===== Imports                                                 ===== -->
+	<!-- =================================================================== -->
+	<!-- ===== Imports of Code Lists                                   ===== -->
+	<!-- =================================================================== -->
+	<xsd:import namespace="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:3" schemaLocation="c:/www.unece.org/uncefact/data/standard/UnqualifiedDataType_3p0.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:standard:5:3166:2006-09-26" schemaLocation="c:/www.unece.org/uncefact/codelist/standard/ISO_CountryCode_20060926.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:standard:5:4217:2007-03-08" schemaLocation="c:/www.unece.org/uncefact/codelist/standard/ISO_CurrencyCode_20070308.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:1001:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_DocumentNameCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:1001Billing:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_Billing_DocumentNameCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:2475:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PaymentTermsEventTimeReferenceCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:standard:6:3055:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/standard/UNECE_AgencyIdentificationCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:4053:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_DeliveryOrTransportTermsDescriptionCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:4431:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PaymentGuaranteeMeansCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:4439:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PaymentConditionsCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:4461:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PaymentMeansCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:4465:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_AdjustmentReasonDescriptionCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:5153:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_DutyOrTaxOrFeeTypeNameCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:5305:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_DutyOrTaxOrFeeCategoryCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:5375:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PriceTypeCode_D06B.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:Recommendation19:2001" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_TransportModeNameCode_2001.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:codelist:draft:6:Recommendation28:2002" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_TransportMeansDescriptionCode_2002.xsd"/>
+	<xsd:import namespace="urn:un:unece:uncefact:identifierlist:draft:6:4277:D06B" schemaLocation="c:/www.unece.org/uncefact/codelist/draft/UNECE_PaymentTermsDescriptionIdentifier_D06B.xsd"/>
+	<!-- =================================================================== -->
+	<!-- ===== Type Definitions                                        ===== -->
+	<!-- =================================================================== -->
+	<!-- ===== Adjustment Reason_ Code. Type                           ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="AdjustmentReasonCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000001</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Adjustment Reason_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent an adjustment reason.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Adjustment Reason</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm64465:AdjustmentReasonCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Billing_ Document_ Code. Type                           ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="BillingDocumentCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000002</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Billing_ Document_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a type of billing document</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Billing_ Document</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm61001Billing:BillingDocumentCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Country_ Identifier. Type                               ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="CountryIDType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000003</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Country_ Identifier. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string to identify and distinguish uniquely, one instance of a country in an identification scheme from all other objects within the same scheme.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Country</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Identifier</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm53166:CountryCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Curreny_ Code. Type                                     ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="CurrencyCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000004</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Currency_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a currency.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Currency</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm54217:CurrencyCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Date Mandatory_ Date Time. Type                         ===== -->
+	<!-- =================================================================== -->
+	<xsd:simpleType name="DateMandatoryDateTimeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000019</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Date Mandatory_ Date Time. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A particular point in the progression of time defined by a mandatory date and an optional time component.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Date Mandatory</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Date Time</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:dateTime">
+			<xsd:pattern value="(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}:\d{2})?"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!-- =================================================================== -->
+	<!-- ===== Delivery Terms_ Code. Type                              ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="DeliveryTermsCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000005</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Delivery Terms_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent delivery terms.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Delivery Terms</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm64053:DeliveryTermsCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Document_ Code. Type                                    ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="DocumentCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000006</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Document_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string denoting the type of a document. [Reference United Nations Code List (UNCL) 1001]</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Document</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm61001:DocumentCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== IBAN_ Identifier. Type                                  ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="IBANIDType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000007</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>IBAN_ Identifier. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent the International Bank Account Number Type</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>IBAN</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Identifier</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:token">
+				<xsd:attribute name="schemeID" type="xsd:token" use="optional" fixed="13616">
+					<xsd:annotation>
+						<xsd:documentation xml:lang="en">
+							<ccts:Acronym>SC</ccts:Acronym>
+							<ccts:Name>Identification Scheme. Identifier</ccts:Name>
+							<ccts:Definition>The identification of the identification scheme.</ccts:Definition>
+							<ccts:Cardinality>0..1</ccts:Cardinality>
+							<ccts:DataTypeTerm>Identifier</ccts:DataTypeTerm>
+							<ccts:PropertyTerm>Identification Scheme</ccts:PropertyTerm>
+							<ccts:RepresentationTerm>Identifier</ccts:RepresentationTerm>
+							<ccts:PrimitiveType>string</ccts:PrimitiveType>
+						</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="schemeAgencyID" type="clm63055:AgencyIdentificationCodeContentType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation xml:lang="en">
+							<ccts:Acronym>SC</ccts:Acronym>
+							<ccts:Name>Identification Scheme Agency. Identifier</ccts:Name>
+							<ccts:Definition>The agency that maintains the identifier list</ccts:Definition>
+							<ccts:Cardinality>0..1</ccts:Cardinality>
+							<ccts:DataTypeTerm>Identifier</ccts:DataTypeTerm>
+							<ccts:PropertyTerm>Scheme Agency</ccts:PropertyTerm>
+							<ccts:RepresentationTerm>Identifier</ccts:RepresentationTerm>
+							<ccts:PrimitiveType>string</ccts:PrimitiveType>
+						</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="schemeVersionID" type="xsd:token" use="optional">
+					<xsd:annotation>
+						<xsd:documentation xml:lang="en">
+							<ccts:Acronym>SC</ccts:Acronym>
+							<ccts:Name>Identification Scheme. Version. Identifier</ccts:Name>
+							<ccts:Definition>The version of the identification scheme</ccts:Definition>
+							<ccts:Cardinality>0..1</ccts:Cardinality>
+							<ccts:DataTypeTerm>Identifier</ccts:DataTypeTerm>
+							<ccts:PropertyTerm>Scheme Version</ccts:PropertyTerm>
+							<ccts:RepresentationTerm>Identifier</ccts:RepresentationTerm>
+							<ccts:PrimitiveType>string</ccts:PrimitiveType>
+						</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Payment Guarantee Means_ Code. Type                     ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PaymentGuaranteeMeansCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000009</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Payment Guarantee Means_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a payment guarantee means.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Payment Guarantee Means</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm64431:PaymentGuaranteeMeansCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Payment Means_ Code. Type                               ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PaymentMeansCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000010</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Payment Means_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a payment means.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Payment Means</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm64461:PaymentMeansCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Payment Method_ Code. Type                              ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PaymentMethodCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000011</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Payment Method_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a payment method.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Payment Method</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm64439:PaymentMethodCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Payment Terms Event_ Time Reference_ Code. Type         ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PaymentTermsEventTimeReferenceCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000008</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Payment Terms Event_ Time Reference_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a time reference for a payment terms event.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Payment Terms Event_ Time Reference</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm62475:PaymentTermsEventTimeReferenceCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Payment Terms_ Identifier. Type                         ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PaymentTermsIDType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000012</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Payment Terms_ Identifier. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a payment terms.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Payment Terms</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Identifier</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="ids6Recommendation17:PaymentTermsIDContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Price Type_ Code. Type                                  ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="PriceTypeCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000013</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Price Type_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent or replace a type of price.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Price Type</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm65375:PriceTypeCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Tax Category_ Code. Type                                ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="TaxCategoryCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000014</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Tax Category_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a duty or tax category.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Tax Category</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm65305:TaxCategoryCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Tax Type_ Code. Type                                    ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="TaxTypeCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000015</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Tax Type_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent or replace a tax type.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Tax Type</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm65153:TaxTypeCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Time Reference_ Code. Type                              ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="TimeReferenceCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000016</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Time Reference_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a time reference</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Time Reference</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm62475:PaymentTermsEventTimeReferenceCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Transport Means_ Code. Type                             ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="TransportMeansCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000017</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Transport Means_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a transport means.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Transport Means</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm6Recommendation28:TransportMeansCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!-- =================================================================== -->
+	<!-- ===== Transport Mode_ Code. Type                              ===== -->
+	<!-- =================================================================== -->
+	<xsd:complexType name="TransportModeCodeType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				<ccts:UniqueID>UN02000018</ccts:UniqueID>
+				<ccts:Acronym>DT</ccts:Acronym>
+				<ccts:DictionaryEntryName>Transport Mode_ Code. Type</ccts:DictionaryEntryName>
+				<ccts:Version>D06B</ccts:Version>
+				<ccts:Definition>A character string used to represent a transport mode.</ccts:Definition>
+				<ccts:DataTypeQualifierTerm>Transport Mode</ccts:DataTypeQualifierTerm>
+				<ccts:PrimaryRepresentationTerm>Code</ccts:PrimaryRepresentationTerm>
+				<ccts:PrimitiveType>string</ccts:PrimitiveType>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="clm6Recommendation19:TransportModeCodeContentType"/>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,534 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  VATDEC Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : VATDEC
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 3
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG4 Customs
+
+
+
+                               CONTENTS
+
+                        Value added tax message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Value added
+       tax message (VATDEC) to be used in Electronic Data Interchange
+       (EDI) between trading partners involved in administration,
+       commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       This VAT Declaration Message (VATDEC) permits the transfer of
+       data from a declarant to a national VAT collecting authority
+       for the purpose of meeting legislative and/or operational
+       requirements in respect of the declarations of VAT.
+       
+       The declarant may be a taxpayer who is obliged to send VAT
+       returns the authorities, or an accountant or others who on
+       behalf of one several taxpayers send VAT returns to the
+       authorities and who is mandated to do so by the authorities and
+       the taxpayer.
+       
+       The declaration may contain one or several returns.
+       
+       The message may also be used, for example:
+       
+       - within the European Union, to transmit VAT summary
+       information for the Value Added Tax Information Exchange System
+       (VIES) from a declarant to the relevant national VIES
+       collecting authorities.
+       
+       - to transmit other related or comparable VAT information from
+       a declarant to the relevant authorities.
+
+1.2    Field of application
+
+       The Value added tax message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       This message is designed to be as flexible as possible, taking
+       into consideration the different needs and practices for the
+       transmission of VAT data.
+       
+       It is expected that most administrations who wish to use this
+       message will not require the full structure (i.e. subsets will
+       be used).
+       Segments which are conditional may be omitted at the discretion
+       of the implementor.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "vatdec_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Value added tax message is
+       VATDEC.
+
+       Note: Value added tax messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 VATDEC
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "vatdec_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of the message, identify
+       the declaration type and to transmit a unique message
+       identifying number.
+
+<A NAME = "0030"></A><A HREF = "vatdec_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment identifying dates, times or periods relevant to the
+       whole message, e.g. time of preparation of the declaration.
+
+<A NAME = "0040"></A><A HREF = "vatdec_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+       A segment identifying a place or location relevant to the
+       entire message, e.g. place of preparation of the declaration.
+
+
+<A NAME = "0050"></A><A HREF = "vatdec_c.htm#0050_X">0050</A>   Segment group 1:  NAD-SG2-SG3-FII-PAI-GEI-LOC-SG4
+       A group of segments identifying the declarant with
+       communication numbers, contacts, related references, and
+       financial institution information. Furthermore, the group of
+       segments identifies the individual taxpayer(s) with
+       communication numbers, contacts, related references, and
+       financial institution information. And the group of segments
+       identifies detailed pieces of information about the individual
+       taxpayer's returns within the declaration such as tax scheme,
+       period in question, type of return, amounts of transactions,
+       deductions, calculation of VAT to be paid, related or
+       comparable VAT amounts, payment of VAT, etc.
+
+<A NAME = "0060"></A><A HREF = "vatdec_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying the declarant and or the taxpayer(s).
+
+
+<A NAME = "0070"></A><A HREF = "vatdec_c.htm#0070_X">0070</A>      Segment group 2:  CTA-COM
+          A group of segments identifying communication and contact
+          information related to the party of the declarant and or the
+          taxpayer(s).
+
+<A NAME = "0080"></A><A HREF = "vatdec_c.htm#0080_X">0080</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment identifying contact person(s) or department(s)
+             related to the declarant and or the taxpayer(s).
+
+<A NAME = "0090"></A><A HREF = "vatdec_c.htm#0090_X">0090</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment identifying the phone number, fax number or
+             other communications numbers of the declarant and or the
+             taxpayer(s).
+
+
+<A NAME = "0100"></A><A HREF = "vatdec_c.htm#0100_X">0100</A>      Segment group 3:  RFF-FTX
+          A group of segments identifying references related to the
+          party of the declarant and or the taxpayer(s).
+
+<A NAME = "0110"></A><A HREF = "vatdec_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying references related to the declarant
+             and or the taxpayer(s), e.g. additional identification
+             numbers, registration number in traders association, etc.
+
+<A NAME = "0120"></A><A HREF = "vatdec_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment describing in narrative form the references
+             identified in above RFF segment.
+
+<A NAME = "0130"></A><A HREF = "vatdec_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+          A segment identifying an account and a related financial
+          institution relevant to the party of the declarant and or
+          the taxpayer(s).
+
+<A NAME = "0140"></A><A HREF = "vatdec_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+          A segment specifying the conditions, method and channel of
+          payment.
+
+<A NAME = "0150"></A><A HREF = "vatdec_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment identifying the scheme under which the return is
+          transmitted, e.g. VAT return, VIES return, etc.
+
+<A NAME = "0160"></A><A HREF = "vatdec_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying a place or location relevant to the
+          entry, e.g. place of presentation (local or regional tax
+          office).
+
+
+<A NAME = "0170"></A><A HREF = "vatdec_c.htm#0170_X">0170</A>      Segment group 4:  DTM-GEI-MEA-SG5-SG6-SG11
+          A group of segments identifying VAT period, type and status
+          of return, details of a related document and return line
+          details.
+
+<A NAME = "0180"></A><A HREF = "vatdec_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying dates, times and or periods
+             relevant to the return, e.g. VAT period.
+
+<A NAME = "0190"></A><A HREF = "vatdec_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment identifying the type and status of the return,
+             e.g. normal return, correction, nil return, etc. The
+             segment may also be used to give required indications of
+             business relationships.
+
+<A NAME = "0200"></A><A HREF = "vatdec_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment specifying measurements in related document(s),
+             e.g. agriculture area.
+
+
+<A NAME = "0210"></A><A HREF = "vatdec_c.htm#0210_X">0210</A>         Segment group 5:  DMS-MOA-MEA-PCD-GEI
+             A group of segments identifying details of related
+             document(s).
+
+<A NAME = "0220"></A><A HREF = "vatdec_c.htm#0220_X">0220</A>            <A HREF = "../trsd/trsddms.htm">DMS</A>, Document/message summary
+                A segment identifying the related document(s).
+
+<A NAME = "0230"></A><A HREF = "vatdec_c.htm#0230_X">0230</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment specifying monetary amount(s) of related
+                document(s).
+
+<A NAME = "0240"></A><A HREF = "vatdec_c.htm#0240_X">0240</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment specifying measurements in related
+                document(s) e.g. agriculture area.
+
+<A NAME = "0250"></A><A HREF = "vatdec_c.htm#0250_X">0250</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment identifying percentage details of related
+                documents(s).
+
+<A NAME = "0260"></A><A HREF = "vatdec_c.htm#0260_X">0260</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment identifying special indications of the
+                monetary amount(s) of the related document(s).
+
+
+<A NAME = "0270"></A><A HREF = "vatdec_c.htm#0270_X">0270</A>         Segment group 6:  LIN-SG7-GEI-SG9
+             A group of segments identifying line item details of the
+             return.
+
+<A NAME = "0280"></A><A HREF = "vatdec_c.htm#0280_X">0280</A>            <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+                A trigger segment separating and identifying line
+                numbers within the return.
+
+
+<A NAME = "0290"></A><A HREF = "vatdec_c.htm#0290_X">0290</A>            Segment group 7:  NAD-SG8-RFF-FII
+                A group of segments specifying and identifying details
+                about parties relevant to a return with their related
+                references, contacts, communication line item within a
+                return with their related references, contacts,
+                communication numbers and financial institution
+                information, e.g. required details about business
+                relationships.
+
+<A NAME = "0300"></A><A HREF = "vatdec_c.htm#0300_X">0300</A>               <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                   A segment specifying and identifying a party
+                   relevant to a line item within a return.
+
+
+<A NAME = "0310"></A><A HREF = "vatdec_c.htm#0310_X">0310</A>               Segment group 8:  CTA-COM
+                   A group of segments identifying the contact and
+                   communication details of the party specified above.
+
+<A NAME = "0320"></A><A HREF = "vatdec_c.htm#0320_X">0320</A>                  <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                      A segment identifying a person or a department
+                      in the party specified above and to whom
+                      communication should be directed.
+
+<A NAME = "0330"></A><A HREF = "vatdec_c.htm#0330_X">0330</A>                  <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                      A segment providing a communication details for
+                      the party identified above and optionally for
+                      the contact identified in the associated CTA
+                      segment.
+
+<A NAME = "0340"></A><A HREF = "vatdec_c.htm#0340_X">0340</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying references related to the
+                   party specified above.
+
+<A NAME = "0350"></A><A HREF = "vatdec_c.htm#0350_X">0350</A>               <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+                   A segment identifying an account and a related
+                   financial institution relating to the party
+                   specified above.
+
+<A NAME = "0360"></A><A HREF = "vatdec_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment providing indications in relation to a line
+                item, e.g. if goods covered by the actual line were
+                sent for processing or for in the VIES system, to
+                indicate if goods covered by the actual line were sent
+                for processing or for normal sale.
+
+
+<A NAME = "0370"></A><A HREF = "vatdec_c.htm#0370_X">0370</A>            Segment group 9:  MOA-ARD-PCD-GEI-SG10
+                A group of segments specifying the monetary amounts
+                and the related details for a line item.
+
+<A NAME = "0380"></A><A HREF = "vatdec_c.htm#0380_X">0380</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   A segment identifying and giving monetary amounts.
+
+<A NAME = "0390"></A><A HREF = "vatdec_c.htm#0390_X">0390</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   A segment to provide details of the function of the
+                   monetary amount.
+
+<A NAME = "0400"></A><A HREF = "vatdec_c.htm#0400_X">0400</A>               <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                   A segment specifying percentage details related to
+                   the monetary amount.
+
+<A NAME = "0410"></A><A HREF = "vatdec_c.htm#0410_X">0410</A>               <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                   A segment giving special indications related to the
+                   monetary amount.
+
+
+<A NAME = "0420"></A><A HREF = "vatdec_c.htm#0420_X">0420</A>               Segment group 10: DMS-MOA-MEA-PCD-GEI
+                   A group of segments identifying required details of
+                   a related document to the line item in question.
+
+<A NAME = "0430"></A><A HREF = "vatdec_c.htm#0430_X">0430</A>                  <A HREF = "../trsd/trsddms.htm">DMS</A>, Document/message summary
+                      A segment identifying related document(s).
+
+<A NAME = "0440"></A><A HREF = "vatdec_c.htm#0440_X">0440</A>                  <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                      A segment identifying a monetary amount(s) of
+                      related document(s).
+
+<A NAME = "0450"></A><A HREF = "vatdec_c.htm#0450_X">0450</A>                  <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                      A segment specifying measurements in the related
+                      document(s), e.g. agriculture area.
+
+<A NAME = "0460"></A><A HREF = "vatdec_c.htm#0460_X">0460</A>                  <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                      A segment identifying percentage details of
+                      related document(s).
+
+<A NAME = "0470"></A><A HREF = "vatdec_c.htm#0470_X">0470</A>                  <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                      A segment identifying special indications of the
+                      monetary amount(s) of the related document(s).
+
+
+<A NAME = "0480"></A><A HREF = "vatdec_c.htm#0480_X">0480</A>         Segment group 11: CNT-MOA
+             A group of segments specifying amount totals relative to
+             the VIES declaration corresponding to the period.
+
+<A NAME = "0490"></A><A HREF = "vatdec_c.htm#0490_X">0490</A>            <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+                A segment to specify a total number of items relative
+                to the VIES period.
+
+<A NAME = "0500"></A><A HREF = "vatdec_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment to identify the total value of supplies
+                relative to the VIES period.
+
+
+<A NAME = "0510"></A><A HREF = "vatdec_c.htm#0510_X">0510</A>   Segment group 12: AUT-DTM-RFF
+       A group of segments permitting the verification of the
+       authenticity of the sender and the integrity of the data.
+
+<A NAME = "0520"></A><A HREF = "vatdec_c.htm#0520_X">0520</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment containing the result of the algorithm permitting
+          the verification of the authenticity of the sender and the
+          integrity of the data.
+
+<A NAME = "0530"></A><A HREF = "vatdec_c.htm#0530_X">0530</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date associated with the preceding
+          AUT.
+
+<A NAME = "0540"></A><A HREF = "vatdec_c.htm#0540_X">0540</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying references associated with the
+          preceding AUT.
+
+<A NAME = "0550"></A><A HREF = "vatdec_c.htm#0550_X">0550</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddms.htm">DMS</A> Document/message summary
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "vatdec_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "vatdec_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "vatdec_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1     
+<A NAME = "0040_X"></A><A HREF = "vatdec_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1     
+
+<A NAME = "0050_X"></A><A HREF = "vatdec_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ M   9999--------+
+<A NAME = "0060_X"></A><A HREF = "vatdec_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0070_X"></A><A HREF = "vatdec_c.htm#0070">0070</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0080_X"></A><A HREF = "vatdec_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0090_X"></A><A HREF = "vatdec_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------+|
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "vatdec_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "vatdec_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0120_X"></A><A HREF = "vatdec_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+<A NAME = "0130_X"></A><A HREF = "vatdec_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   9           |
+<A NAME = "0140_X"></A><A HREF = "vatdec_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      C   9           |
+<A NAME = "0150_X"></A><A HREF = "vatdec_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9           |
+<A NAME = "0160_X"></A><A HREF = "vatdec_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+                                                                     |
+<A NAME = "0170_X"></A><A HREF = "vatdec_c.htm#0170">0170</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0180_X"></A><A HREF = "vatdec_c.htm#0180">0180</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1          ||
+<A NAME = "0190_X"></A><A HREF = "vatdec_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9          ||
+<A NAME = "0200_X"></A><A HREF = "vatdec_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+                                                                    ||
+<A NAME = "0210_X"></A><A HREF = "vatdec_c.htm#0210">0210</A>       ----- Segment group 5  ------------------ C   9---------+||
+<A NAME = "0220_X"></A><A HREF = "vatdec_c.htm#0220">0220</A>   <A HREF = "../trsd/trsddms.htm">DMS</A> Document/message summary                  M   1         |||
+<A NAME = "0230_X"></A><A HREF = "vatdec_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1         |||
+<A NAME = "0240_X"></A><A HREF = "vatdec_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1         |||
+<A NAME = "0250_X"></A><A HREF = "vatdec_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME = "0260_X"></A><A HREF = "vatdec_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1---------+||
+                                                                    ||
+<A NAME = "0270_X"></A><A HREF = "vatdec_c.htm#0270">0270</A>       ----- Segment group 6  ------------------ M   9999------+||
+<A NAME = "0280_X"></A><A HREF = "vatdec_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1         |||
+                                                                   |||
+<A NAME = "0290_X"></A><A HREF = "vatdec_c.htm#0290">0290</A>       ----- Segment group 7  ------------------ C   9999-----+|||
+<A NAME = "0300_X"></A><A HREF = "vatdec_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1        ||||
+                                                                  ||||
+<A NAME = "0310_X"></A><A HREF = "vatdec_c.htm#0310">0310</A>       ----- Segment group 8  ------------------ C   9999----+||||
+<A NAME = "0320_X"></A><A HREF = "vatdec_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1       |||||
+<A NAME = "0330_X"></A><A HREF = "vatdec_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9-------+||||
+<A NAME = "0340_X"></A><A HREF = "vatdec_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9        ||||
+<A NAME = "0350_X"></A><A HREF = "vatdec_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   1--------+|||
+<A NAME = "0360_X"></A><A HREF = "vatdec_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9         |||
+                                                                   |||
+<A NAME = "0370_X"></A><A HREF = "vatdec_c.htm#0370">0370</A>       ----- Segment group 9  ------------------ M   9999-----+|||
+<A NAME = "0380_X"></A><A HREF = "vatdec_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1        ||||
+<A NAME = "0390_X"></A><A HREF = "vatdec_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  C   1        ||||
+<A NAME = "0400_X"></A><A HREF = "vatdec_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1        ||||
+<A NAME = "0410_X"></A><A HREF = "vatdec_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   9        ||||
+                                                                  ||||
+<A NAME = "0420_X"></A><A HREF = "vatdec_c.htm#0420">0420</A>       ----- Segment group 10 ------------------ C   9-------+||||
+<A NAME = "0430_X"></A><A HREF = "vatdec_c.htm#0430">0430</A>   <A HREF = "../trsd/trsddms.htm">DMS</A> Document/message summary                  M   1       |||||
+<A NAME = "0440_X"></A><A HREF = "vatdec_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   1       |||||
+<A NAME = "0450_X"></A><A HREF = "vatdec_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1       |||||
+<A NAME = "0460_X"></A><A HREF = "vatdec_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1       |||||
+<A NAME = "0470_X"></A><A HREF = "vatdec_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1-------+++||
+                                                                    ||
+<A NAME = "0480_X"></A><A HREF = "vatdec_c.htm#0480">0480</A>       ----- Segment group 11 ------------------ C   1---------+||
+<A NAME = "0490_X"></A><A HREF = "vatdec_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             M   1         |||
+<A NAME = "0500_X"></A><A HREF = "vatdec_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1---------+++
+
+<A NAME = "0510_X"></A><A HREF = "vatdec_c.htm#0510">0510</A>       ----- Segment group 12 ------------------ C   1-----------+
+<A NAME = "0520_X"></A><A HREF = "vatdec_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "0530_X"></A><A HREF = "vatdec_c.htm#0530">0530</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME = "0540_X"></A><A HREF = "vatdec_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1-----------+
+<A NAME = "0550_X"></A><A HREF = "vatdec_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

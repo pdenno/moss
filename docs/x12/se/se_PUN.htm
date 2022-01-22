@@ -1,0 +1,46 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PUN </font><font size=+1>Beginning Segment for Motor Carrier Pickup Notification</font><blockquote>To transmit identifying numbers and other basic data relating to the Motor Carrier Pickup Notification transaction set</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/216.htm">216</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>M/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O/Z</td><td>TM</td><td>4/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>05</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O/Z</td><td>TM</td><td>4/8</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>PUN01 is the Standard Carrier Alpha Code (SCAC) of the carrier that is the intended recipient of this transaction set.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PUN02 is the date the freight will be available for pickup by the motor carrier identified in PUN01.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PUN03 is the time that the freight will be available on the date specified in PUN02.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PUN04 is the pickup authorization or reference number. If provided, it is the reference number that the carrier is required to provide in order to pickup the shipment.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PUN05 is the time that the pickup location will close on the date specified in the PUN02.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

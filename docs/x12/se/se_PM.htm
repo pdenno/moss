@@ -1,0 +1,52 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PM </font><font size=+1>Electronic Funds Transfer Information</font><blockquote>To supply information on the electronic funds transfer (EFT) method of payment</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/814.htm">814</a></font></td><td width=30><font size=-1><a href="../ts/834.htm">834</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/507.htm"> 507</a></td>
+<td width=300><a href="../de/507.htm">(DFI) Identification Number</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>3/12</td></tr>
+<tr><td>02</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/569.htm"> 569</a></td>
+<td width=300><a href="../de/569.htm">Account Number Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/506.htm"> 506</a></td>
+<td width=300><a href="../de/506.htm">(DFI) ID Number Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>PM01 is the transit routing number of the receiving financial institution.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PM02 is the electronic fund transfer recipient's account number.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PM03 is the authorization for electronic funds transfer indicator. A "Y" value indicates authorization has been granted to allow electronic funds transfer; an "N" value indicates no authorization has been granted for electronic funds transfer.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PM04 is the authorization signature for electronic funds transfer on file indicator. A "Y" value indicates that a signature has been obtained and is on file; an "N" value indicates a signature has not been obtained.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PM05 qualifies the account number indicated in PM02.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PM06 qualifies the Depository Financial Institution (DFI) Identification Number indicated in PM01.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

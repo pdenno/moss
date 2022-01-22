@@ -1,0 +1,533 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  COEDOR Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : COEDOR
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 10
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG3 Transport
+
+
+
+                               CONTENTS
+
+        Transport equipment stock and profile report  message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Transport
+       equipment stock and profile report  message (COEDOR) to be used
+       in Electronic Data Interchange (EDI) between trading partners
+       involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to report transport equipment that is either in stock
+       by the sending party (i.e. a terminal, depot or container
+       freight station) or is part of the fleet of transport equipment
+       being operated by a shipping line. It is also used to report
+       the profiles of newly acquired transport equipment.
+       This message is part of a total set of container-related
+       messages. These messages serve to facilitate the intermodal
+       handling of containers and other transport equipment by
+       streamlining the information exchange. The business scenario
+       for the container messages is clarified in a separate document,
+       called 'Guide to the scenario of EDIFACT container messages'.
+
+1.2    Field of application
+
+       The Transport equipment stock and profile report  message may
+       be used for both national and international applications. It is
+       based on universal practice related to administration, commerce
+       and transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       Business area:
+       Pre- and on-carriage transport of transport equipment.
+       
+       Sending functions include:
+       Container terminal (seaside), inland terminal (landside),
+       container freight station, container depot, container repair
+       facility, shipping line or shipping line agent.
+       
+       Receiving functions include:
+       Shipping line or shipping line agent, tonnage centre, logistics
+       centre, freight forwarder, container terminal, inland terminal,
+       container freight station, container depot.
+       
+       In the context of the 'Guide to the scenario of EDIFACT
+       messages' (as referred to at the start of section 1) the
+       following guidelines, rules and functionality apply to this
+       Transport equipment stock and profile report message:
+       
+       *   The message contents of the Transport equipment stock
+       report can be uniquely identified by a combination of the
+       following data elements:
+         -  message sender, coded (NAD)
+         -  stock check date/time (DTM)
+       
+       The Transport equipment profile report can be identified by the
+       following data element:
+       - message sender, coded (NAD)
+       
+       A combination of the following data elements can be used to
+       relate the business data contained in the Container acceptance
+       order:
+       - ordering customer coded (NAD) 
+       - ordering customer agent, coded (NAD)
+       
+       *   One message may contain several containers identified by
+       their prefix and serial number.
+       
+       *   For each container its stack position can be given,
+       including the date and time of its checking by the stock
+       reporter, and the date/time on which the container was
+       delivered at the stock keeper's place.
+       
+       *   Also the transport status (= export, import, transhipment
+       or continental), full/empty indication and the condition
+       (damage) of the container can be specified.
+       
+       *   Depending on the transport status of the container
+       additional information on the container can be given, such as
+       carrier agent's reference, (seagoing) vessel, (sea) voyage
+       number/indication and port of discharge.
+       
+       *   Goods item details cannot be completed.
+       
+       The transport sub-working group (D4) has developed
+       recommendations for a harmonised implementation of this message
+       through its subgroup ITIGG (International Transport
+       Implementation Guidelines Group).
+       Users implementing the message are strongly advised to apply
+       these recommendations, which may be obtained from the D4
+       secretariat.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "coedor_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Transport equipment stock and
+       profile report  message is COEDOR.
+
+       Note: Transport equipment stock and profile report  messages
+       conforming to this document must contain the following data in
+       segment UNH, composite S009:
+
+       Data element  0065 COEDOR
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "coedor_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment to indicate the beginning of a message and to
+       transmit the identifying number.
+
+<A NAME = "0030"></A><A HREF = "coedor_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment to indicate the date and time on which the particular
+       container has been ascertained as being in stock (stock check
+       date/time).
+
+<A NAME = "0040"></A><A HREF = "coedor_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment to specify free form or processable supplementary
+       information, such as:
+       -   change information
+
+
+<A NAME = "0050"></A><A HREF = "coedor_c.htm#0050_X">0050</A>   Segment group 1:  RFF-DTM
+       A group of segments to specify a reference relating to the
+       whole message, and its date and/or time.
+
+<A NAME = "0060"></A><A HREF = "coedor_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the entire
+          message, such as:
+          -   reference to previous message
+
+<A NAME = "0070"></A><A HREF = "coedor_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate date and/or time related to the
+          reference.
+
+
+<A NAME = "0080"></A><A HREF = "coedor_c.htm#0080_X">0080</A>   Segment group 2:  NAD-SG3
+       A group of segments to identify a party and/or addresses and
+       related contacts.
+
+<A NAME = "0090"></A><A HREF = "coedor_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify the party's name and address, and
+          function, such as:
+          -   message recipient 
+          -   message sender 
+          -   ordering customer 
+          -   ordering customer agent
+
+
+<A NAME = "0100"></A><A HREF = "coedor_c.htm#0100_X">0100</A>      Segment group 3:  CTA-COM
+          A group of segments to identify a contact and its
+          communications related to the party.
+
+<A NAME = "0110"></A><A HREF = "coedor_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department of a message
+             sender and/or message recipient, such as: 
+             -   information contact
+
+<A NAME = "0120"></A><A HREF = "coedor_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication number of a person
+             or department to whom communication should be directed.
+
+
+<A NAME = "0130"></A><A HREF = "coedor_c.htm#0130_X">0130</A>   Segment group 4:  EQD-RFF-DTM-LOC-COD-MEA-DIM-RNG-FTX-EQA-HAN-
+                         NAD-EQN-SG5-SG6-SG8-SG10
+       A group of segments to specify containers in stock of the
+       sending party, including relevant details by individual
+       container number or grouped and total by type and size.
+
+<A NAME = "0140"></A><A HREF = "coedor_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify the prefix and number of the container,
+          its status and a full/empty indication.
+
+<A NAME = "0150"></A><A HREF = "coedor_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to express a reference which applies to the
+          particular container, such as:
+          -   container announcement reference number
+          -   acceptance order reference
+
+<A NAME = "0160"></A><A HREF = "coedor_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment to indicate the date and time on which the
+          particular container has been ascertained as being in stock
+          (stock check date/time), and to indicate when the container
+          has been delivered at the stock keeper (actual equipment
+          positioning date/time).
+
+<A NAME = "0170"></A><A HREF = "coedor_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to indicate a port/place according to the
+          corresponding container, such as:
+          -   stack position
+
+<A NAME = "0180"></A><A HREF = "coedor_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdcod.htm">COD</A>, Component details
+          A segment to specify the details of the components of
+          transport equipment.
+
+<A NAME = "0190"></A><A HREF = "coedor_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify measurements, other than dimensions,
+          associated with the transport equipment, such as:
+          - tare weight
+          - maximum payload
+          - maximum capacity
+
+<A NAME = "0200"></A><A HREF = "coedor_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+          A segment to specify external dimensions of non-ISO
+          (International Standards Organization) equipment.
+
+<A NAME = "0210"></A><A HREF = "coedor_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+          A segment to provide an equipment number range when
+          transmitting a Transport equipment profile report.
+
+<A NAME = "0220"></A><A HREF = "coedor_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to provide processable supplementary information
+          associated with the equipment, such as special equipment
+          usage.
+
+<A NAME = "0230"></A><A HREF = "coedor_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdeqa.htm">EQA</A>, Attached equipment
+          A segment to identify attached or related transport
+          equipment.
+
+<A NAME = "0240"></A><A HREF = "coedor_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment to specify handling instructions related to the
+          container equipment.
+
+<A NAME = "0250"></A><A HREF = "coedor_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify name and address, and function, such
+          as:
+          - equipment owner
+          - equipment operator
+          - equipment manufacturer.
+
+<A NAME = "0260"></A><A HREF = "coedor_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdeqn.htm">EQN</A>, Number of units
+          To specify the number of units of a particular type and size
+          of equipment.
+
+
+<A NAME = "0270"></A><A HREF = "coedor_c.htm#0270_X">0270</A>      Segment group 5:  DAM-COD
+          A group of segments to specify damage details related to the
+          equipment.
+
+<A NAME = "0280"></A><A HREF = "coedor_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsddam.htm">DAM</A>, Damage
+             A segment to specify equipment damages, such as the point
+             of the damage on the equipment, and the type of damage.
+
+<A NAME = "0290"></A><A HREF = "coedor_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsdcod.htm">COD</A>, Component details
+             A segment to specify component details of the damaged
+             equipment.
+
+
+<A NAME = "0300"></A><A HREF = "coedor_c.htm#0300_X">0300</A>      Segment group 6:  TDT-RFF-SG7
+          A group of segments to specify transport details related to
+          the container.
+
+<A NAME = "0310"></A><A HREF = "coedor_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment to indicate information about sea transport
+             related to the container (main carriage transport), such
+             as voyage number/indication sea transport, vessel and
+             carrier/liner service.
+
+<A NAME = "0320"></A><A HREF = "coedor_c.htm#0320_X">0320</A> +       <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment to specify an additional reference related to
+             transport details.
+
+
+<A NAME = "0330"></A><A HREF = "coedor_c.htm#0330_X">0330</A>         Segment group 7:  LOC-DTM
+             A group of segments to specify locations related to the
+             main carriage of the container equipment.
+
+<A NAME = "0340"></A><A HREF = "coedor_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment to specify a location related to the main
+                carriage of the container such as port of discharge.
+
+<A NAME = "0350"></A><A HREF = "coedor_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment to specify date(s) and time(s) related to a
+                location.
+
+
+<A NAME = "0360"></A><A HREF = "coedor_c.htm#0360_X">0360</A>      Segment group 8:  DGS-FTX-MEA-SG9
+          A segment group to identify dangerous goods.
+
+<A NAME = "0370"></A><A HREF = "coedor_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to specify dangerous goods.
+
+<A NAME = "0380"></A><A HREF = "coedor_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify supplementary details regarding the
+             dangerous goods such as the technical name of the
+             dangerous goods etc.
+
+<A NAME = "0390"></A><A HREF = "coedor_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements of the dangerous goods,
+             such as: - net net weight.
+
+
+<A NAME = "0400"></A><A HREF = "coedor_c.htm#0400_X">0400</A>         Segment group 9:  CTA-COM
+             A segment group to specify contact information including
+             communication details regarding the dangerous goods.
+
+<A NAME = "0410"></A><A HREF = "coedor_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department to be
+                contacted regarding the dangerous goods.
+
+<A NAME = "0420"></A><A HREF = "coedor_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to specify communication details of the
+                contact specified in the CTA segment.
+
+
+<A NAME = "0430"></A><A HREF = "coedor_c.htm#0430_X">0430</A>      Segment group 10: TMP-RNG
+          A segment group to identify transport related temperature
+          settings.
+
+<A NAME = "0440"></A><A HREF = "coedor_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to specify the type of transport related
+             temperature such as storage, transport or operating
+             temperature and also to optionally specify a single value
+             temperature setting.
+
+<A NAME = "0450"></A><A HREF = "coedor_c.htm#0450_X">0450</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to optionally specify the transport related
+             temperature such as a range of values.
+
+<A NAME = "0460"></A><A HREF = "coedor_c.htm#0460_X">0460</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to specify the number of containers in the message,
+       explicitly given by the sender.
+
+<A NAME = "0470"></A><A HREF = "coedor_c.htm#0470_X">0470</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcod.htm">COD</A> Component details
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddam.htm">DAM</A> Damage
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqa.htm">EQA</A> Attached equipment
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "coedor_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "coedor_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "coedor_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   1     
+<A NAME = "0040_X"></A><A HREF = "coedor_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+
+<A NAME = "0050_X"></A><A HREF = "coedor_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0060_X"></A><A HREF = "coedor_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0070_X"></A><A HREF = "coedor_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0080_X"></A><A HREF = "coedor_c.htm#0080">0080</A>       ----- Segment group 2  ------------------ M   9-----------+
+<A NAME = "0090_X"></A><A HREF = "coedor_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "coedor_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "coedor_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0120_X"></A><A HREF = "coedor_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0130_X"></A><A HREF = "coedor_c.htm#0130">0130</A>       ----- Segment group 4  ------------------ M   999999------+
+<A NAME = "0140_X"></A><A HREF = "coedor_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0150_X"></A><A HREF = "coedor_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0160_X"></A><A HREF = "coedor_c.htm#0160">0160</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0170_X"></A><A HREF = "coedor_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0180_X"></A><A HREF = "coedor_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcod.htm">COD</A> Component details                         C   1           |
+<A NAME = "0190_X"></A><A HREF = "coedor_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0200_X"></A><A HREF = "coedor_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   9           |
+<A NAME = "0210_X"></A><A HREF = "coedor_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   9           |
+<A NAME = "0220_X"></A><A HREF = "coedor_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0230_X"></A><A HREF = "coedor_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdeqa.htm">EQA</A> Attached equipment                        C   9           |
+<A NAME = "0240_X"></A><A HREF = "coedor_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9           |
+<A NAME = "0250_X"></A><A HREF = "coedor_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   9           |
+<A NAME = "0260_X"></A><A HREF = "coedor_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdeqn.htm">EQN</A> Number of units                           C   1           |
+                                                                     |
+<A NAME = "0270_X"></A><A HREF = "coedor_c.htm#0270">0270</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0280_X"></A><A HREF = "coedor_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddam.htm">DAM</A> Damage                                    M   1          ||
+<A NAME = "0290_X"></A><A HREF = "coedor_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdcod.htm">COD</A> Component details                         C   1----------+|
+                                                                     |
+<A NAME = "0300_X"></A><A HREF = "coedor_c.htm#0300">0300</A>       ----- Segment group 6  ------------------ C   1----------+|
+<A NAME = "0310_X"></A><A HREF = "coedor_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+<A NAME = "0320_X"></A><A HREF = "coedor_c.htm#0320">0320</A> + <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+                                                                    ||
+<A NAME = "0330_X"></A><A HREF = "coedor_c.htm#0330">0330</A>       ----- Segment group 7  ------------------ C   9---------+||
+<A NAME = "0340_X"></A><A HREF = "coedor_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1         |||
+<A NAME = "0350_X"></A><A HREF = "coedor_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+                                                                     |
+<A NAME = "0360_X"></A><A HREF = "coedor_c.htm#0360">0360</A>       ----- Segment group 8  ------------------ C   99---------+|
+<A NAME = "0370_X"></A><A HREF = "coedor_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME = "0380_X"></A><A HREF = "coedor_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME = "0390_X"></A><A HREF = "coedor_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+                                                                    ||
+<A NAME = "0400_X"></A><A HREF = "coedor_c.htm#0400">0400</A>       ----- Segment group 9  ------------------ C   9---------+||
+<A NAME = "0410_X"></A><A HREF = "coedor_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0420_X"></A><A HREF = "coedor_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------++|
+                                                                     |
+<A NAME = "0430_X"></A><A HREF = "coedor_c.htm#0430">0430</A>       ----- Segment group 10 ------------------ C   9----------+|
+<A NAME = "0440_X"></A><A HREF = "coedor_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               M   1          ||
+<A NAME = "0450_X"></A><A HREF = "coedor_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------++
+<A NAME = "0460_X"></A><A HREF = "coedor_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   1     
+<A NAME = "0470_X"></A><A HREF = "coedor_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

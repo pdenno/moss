@@ -1,0 +1,93 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CLP </font><font size=+1>Claim Level Data</font><blockquote>To supply information common to all services of a claim</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/269.htm">269</a></font></td><td width=30><font size=-1><a href="../ts/835.htm">835</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1028.htm">1028</a></td>
+<td width=300><a href="../de/1028.htm">Claim Submitter's Identifier</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/38</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1029.htm">1029</a></td>
+<td width=300><a href="../de/1029.htm">Claim Status Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>M/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>04</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>M/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>05</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1032.htm">1032</a></td>
+<td width=300><a href="../de/1032.htm">Claim Filing Indicator Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1331.htm">1331</a></td>
+<td width=300><a href="../de/1331.htm">Facility Code Value</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1325.htm">1325</a></td>
+<td width=300><a href="../de/1325.htm">Claim Frequency Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1352.htm">1352</a></td>
+<td width=300><a href="../de/1352.htm">Patient Status Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1354.htm">1354</a></td>
+<td width=300><a href="../de/1354.htm">Diagnosis Related Group (DRG) Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/4</td></tr>
+<tr><td>12</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>13</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/10</td></tr>
+<tr><td>14</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>CLP03 is the amount of submitted charges this claim.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>CLP04 is the amount paid this claim.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>CLP05 is the patient responsibility amount.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>CLP07 is the payer's internal control number.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>CLP12 is the diagnosis-related group (DRG) weight.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>CLP13 is the discharge fraction.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>CLP14 is the patient authorization to coordinate benefits.  A "Y" indicates that the authorization exists; an "N" indicates that the authorization does not exist.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

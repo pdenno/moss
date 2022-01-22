@@ -1,0 +1,259 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  SKDREQ Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : SKDREQ
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 1
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG9 Travel, Tourism and Leisure
+
+
+
+                               CONTENTS
+
+                Schedule request - interactive message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+       3.2   Message terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Schedule
+       request - interactive message (SKDREQ) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The message is used to request travel service schedule update
+       information aimed to update the schedule data base of the
+       requester. It allows to the specification of selection criteria
+       for the requested information.
+
+1.2    Field of application
+
+       The Schedule request - interactive message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       - A schedule request is sent to a travel service provider by an
+       other service provider or by an agency in order to obtain
+       travel schedule information for the update of the senders'
+       schedule database. The sender can add selection criteria to
+       specify the scope of requested data.
+       
+       - The interactive message SKDUPD (Schedule update - interactive
+       message) and / or TSDUPD (Timetable static data update -
+       interactive message) are utilised to provide a response to the
+       schedule request.
+       
+       - A schedule request may also be used to formulate a request
+       for re-transmission of the data in case of error.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+3.2    Message terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.6 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "skdreq_c.htm#0010_X">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A>, Interactive message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Schedule request - interactive
+       message is SKDREQ.
+
+       Note: Schedule request - interactive messages conforming to
+       this document must contain the following data in segment UIH,
+       composite S306:
+
+       Data element  0065 SKDREQ
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "skdreq_c.htm#0020_X">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A>, Message action details
+       A segment to specify the type and business function of the
+       message.
+
+<A NAME = "0030"></A><A HREF = "skdreq_c.htm#0030_X">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A>, Originator of request details
+       A segment to specify details related to the originator of the
+       schedule update
+
+<A NAME = "0040"></A><A HREF = "skdreq_c.htm#0040_X">0040</A>   <A HREF = "../tisd/tisdhdr.htm">HDR</A>, Header information
+       A segment to specify information applicable to the entire
+       message.
+
+<A NAME = "0050"></A><A HREF = "skdreq_c.htm#0050_X">0050</A>   <A HREF = "../tisd/tisdpop.htm">POP</A>, Period of operation
+       A segment to specify a period of operation of the service.
+
+<A NAME = "0060"></A><A HREF = "skdreq_c.htm#0060_X">0060</A>   <A HREF = "../tisd/tisdodi.htm">ODI</A>, Origin and destination details
+       A segment to specify the origin and destination locations of a
+       service leg or segment.
+
+
+<A NAME = "0070"></A><A HREF = "skdreq_c.htm#0070_X">0070</A>   Segment group 1:  RFR-LKP
+       A group of segments to specify selection criteria.
+
+<A NAME = "0080"></A><A HREF = "skdreq_c.htm#0080_X">0080</A>      <A HREF = "../tisd/tisdrfr.htm">RFR</A>, Reference
+          A segment to specify a reference to one of the elements of
+          the selection criteria.
+
+<A NAME = "0090"></A><A HREF = "skdreq_c.htm#0090_X">0090</A>      <A HREF = "../tisd/tisdlkp.htm">LKP</A>, Level indication
+          A segment to specify the hierarchical order of the
+          occurrence of the segment group.
+
+
+<A NAME = "0100"></A><A HREF = "skdreq_c.htm#0100_X">0100</A>   Segment group 2:  ERI-RFR-IFT
+       A group of segments to specify an error condition
+
+<A NAME = "0110"></A><A HREF = "skdreq_c.htm#0110_X">0110</A>      <A HREF = "../tisd/tisderi.htm">ERI</A>, Application error information
+          A segment to specify the type of application error
+
+<A NAME = "0120"></A><A HREF = "skdreq_c.htm#0120_X">0120</A>      <A HREF = "../tisd/tisdrfr.htm">RFR</A>, Reference
+          A segment to reference the erroneous element.
+
+<A NAME = "0130"></A><A HREF = "skdreq_c.htm#0130_X">0130</A>      <A HREF = "../tisd/tisdift.htm">IFT</A>, Interactive free text
+          A segment to provide text related to the error.
+
+<A NAME = "0140"></A><A HREF = "skdreq_c.htm#0140_X">0140</A>   <A HREF = "../tisd/tisduit.htm">UIT</A>, Interactive message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UIH & UIT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information
+          <A HREF = "../tisd/tisdhdr.htm">HDR</A> Header information
+          <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text
+          <A HREF = "../tisd/tisdlkp.htm">LKP</A> Level indication
+          <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details
+          <A HREF = "../tisd/tisdodi.htm">ODI</A> Origin and destination details
+          <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details
+          <A HREF = "../tisd/tisdpop.htm">POP</A> Period of operation
+          <A HREF = "../tisd/tisdrfr.htm">RFR</A> Reference
+          <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header
+          <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "skdreq_c.htm#0010">0010</A>   <A HREF = "../tisd/tisduih.htm">UIH</A> Interactive message header                M   1     
+<A NAME = "0020_X"></A><A HREF = "skdreq_c.htm#0020">0020</A>   <A HREF = "../tisd/tisdmsd.htm">MSD</A> Message action details                    M   1     
+<A NAME = "0030_X"></A><A HREF = "skdreq_c.htm#0030">0030</A>   <A HREF = "../tisd/tisdorg.htm">ORG</A> Originator of request details             M   1     
+<A NAME = "0040_X"></A><A HREF = "skdreq_c.htm#0040">0040</A>   <A HREF = "../tisd/tisdhdr.htm">HDR</A> Header information                        C   1     
+<A NAME = "0050_X"></A><A HREF = "skdreq_c.htm#0050">0050</A>   <A HREF = "../tisd/tisdpop.htm">POP</A> Period of operation                       C   1     
+<A NAME = "0060_X"></A><A HREF = "skdreq_c.htm#0060">0060</A>   <A HREF = "../tisd/tisdodi.htm">ODI</A> Origin and destination details            C   99    
+
+<A NAME = "0070_X"></A><A HREF = "skdreq_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0080_X"></A><A HREF = "skdreq_c.htm#0080">0080</A>   <A HREF = "../tisd/tisdrfr.htm">RFR</A> Reference                                 M   1           |
+<A NAME = "0090_X"></A><A HREF = "skdreq_c.htm#0090">0090</A>   <A HREF = "../tisd/tisdlkp.htm">LKP</A> Level indication                          C   1-----------+
+
+<A NAME = "0100_X"></A><A HREF = "skdreq_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0110_X"></A><A HREF = "skdreq_c.htm#0110">0110</A>   <A HREF = "../tisd/tisderi.htm">ERI</A> Application error information             M   1           |
+<A NAME = "0120_X"></A><A HREF = "skdreq_c.htm#0120">0120</A>   <A HREF = "../tisd/tisdrfr.htm">RFR</A> Reference                                 C   1           |
+<A NAME = "0130_X"></A><A HREF = "skdreq_c.htm#0130">0130</A>   <A HREF = "../tisd/tisdift.htm">IFT</A> Interactive free text                     C   1-----------+
+<A NAME = "0140_X"></A><A HREF = "skdreq_c.htm#0140">0140</A>   <A HREF = "../tisd/tisduit.htm">UIT</A> Interactive message trailer               M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CSH </font><font size=+1>Sales Requirements</font><blockquote>To specify general conditions or requirements of the sale</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/830.htm">830</a></font></td><td width=30><font size=-1><a href="../ts/840.htm">840</a></font></td><td width=30><font size=-1><a href="../ts/843.htm">843</a></font></td><td width=30><font size=-1><a href="../ts/850.htm">850</a></font></td><td width=30><font size=-1><a href="../ts/855.htm">855</a></font></td><td width=30><font size=-1><a href="../ts/860.htm">860</a></font></td><td width=30><font size=-1><a href="../ts/865.htm">865</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/563.htm"> 563</a></td>
+<td width=300><a href="../de/563.htm">Sales Requirement Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/610.htm"> 610</a></td>
+<td width=300><a href="../de/610.htm">Amount</a></td>
+<td></td>
+<td>X/Z</td><td>N2</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/508.htm"> 508</a></td>
+<td width=300><a href="../de/508.htm">Account Number</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/560.htm"> 560</a></td>
+<td width=300><a href="../de/560.htm">Special Services Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/10</td></tr>
+<tr><td>08</td>
+<td><a href="../de/566.htm"> 566</a></td>
+<td width=300><a href="../de/566.htm">Product/Service Substitution Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/954.htm"> 954</a></td>
+<td width=300><a href="../de/954.htm">Percentage as Decimal</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1004.htm">1004</a></td>
+<td width=300><a href="../de/1004.htm">Percent Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>C0203 - If CSH02 is present, then CSH03 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P0607 - If either CSH06 or CSH07 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either CSH09 or CSH10 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>CSH03 is the maximum monetary amount value which the order must not exceed.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>CSH04 is the account number to which the purchase amount is charged.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>CSH05 is the date specified by the sender to be shown on the invoice.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>CSH06 identifies the source of the code value in CSH07.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

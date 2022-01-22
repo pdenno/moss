@@ -1,0 +1,1021 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  MEDREQ Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : MEDREQ
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG10 Healthcare
+
+
+
+                               CONTENTS
+
+                    Medical service request message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Medical
+       service request message (MEDREQ) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A Medical Service Request message is sent from a service
+       requester to the service provider to order investigations, to
+       modify a previous order or ordered investigation or to cancel a
+       previous order.
+
+1.2    Field of application
+
+       The Medical service request message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The message fulfills the requirements of the European pre-
+       standard concerning messages for exchange of laboratory
+       information within clinical chemistry, clinical biochemistry,
+       toxicology, clinical immunology, immunohaematology, haematology
+       and clinical microbiology. The message may, however, also be
+       used for other purposes as long as the user requirements are
+       meet.
+       
+       The CEN prENV New Laboratory Service Order message and the CEN
+       prENV Laboratory Service Order Cancellation message may be
+       considered as special cases of the CEN prENV Laboratory Service
+       Order Modification message. The Laboratory Service Order
+       Modification message may contain a mixture of new, change,
+       cancel and other service types for the order itself and for the
+       various requested investigations whereas the New Laboratory
+       Service Order message only contains the new service type for
+       the order itself and the various requested investigations and
+       the Laboratory Service Order Cancellation message only contains
+       the cancel service type for a complete order.
+       
+       The overall structure of the message is:
+       - One message may include one or more service orders. 
+       - The service order is connected to one service provider, one
+       service requester and optionally one or more parties to receive
+       copies of the order and/or subsequent result message(s).
+       - Every service order is related to one main subject of
+       investigation (patient, animal or material), but may also
+       include information about several related subjects of
+       investigation.
+       - Every service order may request services concerning one or
+       more samples (from the same subject of investigation) or the
+       subject of investigation itself.
+       - Every sample may have one collection site.
+       - A requested investigation may be connected to one or more
+       samples or to the subject of investigation itself.
+       
+       With the exception of information in FTX segments, all
+       information should primarily be expressed as codes.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "medreq_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Medical service request message
+       is MEDREQ.
+
+       Note: Medical service request messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 MEDREQ
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "medreq_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the message and
+       specification of its function.
+
+<A NAME = "0030"></A><A HREF = "medreq_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment identifying the date and/or time of message
+       generation and/or other dates and/or times concerning the whole
+       message.
+
+<A NAME = "0040"></A><A HREF = "medreq_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment giving free text information, in coded or clear form,
+       for specifying information concerning the whole message.
+
+
+<A NAME = "0050"></A><A HREF = "medreq_c.htm#0050_X">0050</A>   Segment group 1:  PNA-ADR-COM-FTX-RFF-SEQ-LAN-SPR-QUA-EMP
+       A group of segments giving information about involved
+       healthcare parties like the service requester, the service
+       provider, parties to get copies of the request and/or the
+       results, related service providers, origin of clinical
+       information, supervising healthcare party, healthcare
+       administrative information, sample collector, sample collector
+       location and/or other parties related to the message.
+
+<A NAME = "0060"></A><A HREF = "medreq_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment for specifying the identification, name and
+          address of involved healthcare organisations or
+          professionals.
+
+<A NAME = "0070"></A><A HREF = "medreq_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment for specifying the address of the actual
+          healthcare party.
+
+<A NAME = "0080"></A><A HREF = "medreq_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          A segment giving communication numbers for the actual
+          healthcare party.
+
+<A NAME = "0090"></A><A HREF = "medreq_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, for specifying unstructured telecommunication numbers
+          of the actual healthcare party including electronic mail
+          address.
+
+<A NAME = "0100"></A><A HREF = "medreq_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for specifying alternative identification numbers
+          of the actual healthcare party assigned by the involved
+          healthcare parties.
+          
+          This segment also keeps a reference to another party if the
+          current party is related to another party such as department
+          in a hospital, a physician in a department, etc.
+
+<A NAME = "0110"></A><A HREF = "medreq_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdseq.htm">SEQ</A>, Sequence details
+          A segment for allocating a sequence number to the individual
+          healthcare party allowing each healthcare party to be
+          referenced from within the message.
+
+<A NAME = "0120"></A><A HREF = "medreq_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+          A segment for specifying the language used by the actual
+          healthcare party.
+
+<A NAME = "0130"></A><A HREF = "medreq_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdspr.htm">SPR</A>, Organisation classification details
+          A segment for specifying the type and medical speciality of
+          a healthcare organisation.
+
+<A NAME = "0140"></A><A HREF = "medreq_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdqua.htm">QUA</A>, Qualification
+          A segment for specifying the professional medical
+          qualifications of a person.
+
+<A NAME = "0150"></A><A HREF = "medreq_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+          A segment for specifying the type, medical speciality and
+          the position or military rank of a healthcare professional.
+
+
+<A NAME = "0160"></A><A HREF = "medreq_c.htm#0160_X">0160</A>   Segment group 2:  FCA-GEI-RFF-DTM-PTY-CIN-FTX-LAN-PAC-IRQ-TEM-
+                         HAN-SG3-SG4-SG5
+       A group of segments for specifying a service order.
+
+<A NAME = "0170"></A><A HREF = "medreq_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdfca.htm">FCA</A>, Financial charges allocation
+          A segment giving information concerning payment category for
+          this order.
+
+<A NAME = "0180"></A><A HREF = "medreq_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to provide the service type of the service order,
+          i.e. new order, order modification etc.
+
+<A NAME = "0190"></A><A HREF = "medreq_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for specifying the identification number of the
+          order allocated by various healthcare parties, such as
+          service requester, etc.
+          
+          The segment is also used for referencing a related
+          healthcare party specified in segment group 1.
+
+<A NAME = "0200"></A><A HREF = "medreq_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment for specifying the date and/or time concerning the
+          order such as issue date of order, due date of report, etc.
+
+<A NAME = "0210"></A><A HREF = "medreq_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdpty.htm">PTY</A>, Priority
+          A segment for specifying the requested reporting priority
+          for the whole order.
+
+<A NAME = "0220"></A><A HREF = "medreq_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdcin.htm">CIN</A>, Clinical information
+          A segment for specifying the reason for request as well as
+          comments from the requester as a diagnosis concerning this
+          order.
+
+<A NAME = "0230"></A><A HREF = "medreq_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, for specifying the reason for request as well as
+          comments from the requester concerning this order.
+
+<A NAME = "0240"></A><A HREF = "medreq_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+          A segment for specifying the language of the service order
+          and the requested reporting language.
+
+<A NAME = "0250"></A><A HREF = "medreq_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+          A segment for specifying the number of sample containers
+          accompanying a service order.
+
+<A NAME = "0260"></A><A HREF = "medreq_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdirq.htm">IRQ</A>, Information required
+          A segment for specifying the requirements concerning
+          acknowledgment of the service order.
+
+<A NAME = "0270"></A><A HREF = "medreq_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+          A segment for specifying the reason for the request.
+
+<A NAME = "0280"></A><A HREF = "medreq_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment for specifying the requested commenting level of
+          detail of the service report.
+
+
+<A NAME = "0290"></A><A HREF = "medreq_c.htm#0290_X">0290</A>      Segment group 3:  SCC-QTY-DTM-FTX
+          A group of segments for specifying a standing service order.
+
+<A NAME = "0300"></A><A HREF = "medreq_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+             A segment for specifying the delivery plan.
+
+<A NAME = "0310"></A><A HREF = "medreq_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment for specifying the number of times per time
+             interval a standing order should be performed.
+
+<A NAME = "0320"></A><A HREF = "medreq_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment for specifying the start and end date and time
+             for set of ordered investigations and the time interval
+             between each repetition.
+
+<A NAME = "0330"></A><A HREF = "medreq_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, for specifying the end condition and additional
+             execution instruction of a standing service order.
+
+
+<A NAME = "0340"></A><A HREF = "medreq_c.htm#0340_X">0340</A>      Segment group 4:  DOC-RFF-DTM
+          A group of segments for specifying a reference to another
+          service order.
+
+<A NAME = "0350"></A><A HREF = "medreq_c.htm#0350_X">0350</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment for specifying the document name.
+
+<A NAME = "0360"></A><A HREF = "medreq_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for specifying the identification number of the
+             referenced order.
+
+<A NAME = "0370"></A><A HREF = "medreq_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment for specifying the issue date and/or time of
+             the referenced order.
+
+
+<A NAME = "0380"></A><A HREF = "medreq_c.htm#0380_X">0380</A>      Segment group 5:  ATT-RFF-ADR-COM-HAN-REL-IMD-FTX-PNA-DTM-
+                            PDI-NAT-LAN-CCI-SG6-SG7-SG13-SG15
+          A group of segments specifying the subject of investigation.
+
+<A NAME = "0390"></A><A HREF = "medreq_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             A segment for specifying the type of the subject of
+             investigation.
+
+<A NAME = "0400"></A><A HREF = "medreq_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for specifying the identification numbers of
+             the actual subject of investigation.
+             
+             This segment is also used for a reference to a healthcare
+             party in segment group 1 specifying a supervising
+             healthcare party.
+
+<A NAME = "0410"></A><A HREF = "medreq_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment for specifying the address details of the
+             subject of investigation.
+
+<A NAME = "0420"></A><A HREF = "medreq_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment providing a telecommunication number for the
+             subject of investigation.
+
+<A NAME = "0430"></A><A HREF = "medreq_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment for specifying a collection warning concerning
+             the subject of investigation.
+
+<A NAME = "0440"></A><A HREF = "medreq_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+             A segment for specifying the association between subjects
+             of investigation such as donor, foetus, etc. as well as
+             the relationship of a related person to the patient.
+
+<A NAME = "0450"></A><A HREF = "medreq_c.htm#0450_X">0450</A>         <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment for specifying the description of the material
+             being investigated if the subject of investigation is a
+             material.
+
+<A NAME = "0460"></A><A HREF = "medreq_c.htm#0460_X">0460</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, for specifying additional information about the
+             material as well as an unstructured telecommunication
+             number of the subject of investigation.
+
+<A NAME = "0470"></A><A HREF = "medreq_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment for identifying the patient and related person
+             or name by specifying various patient name details and
+             official patient ID.
+
+<A NAME = "0480"></A><A HREF = "medreq_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment for specifying relevant dates and/or times for
+             the patient such as date of birth, date of death, etc.
+
+<A NAME = "0490"></A><A HREF = "medreq_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+             A segment for specifying demographic information such as
+             sex, marital status and religion.
+
+<A NAME = "0500"></A><A HREF = "medreq_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+             A segment for specifying the nationality of a person.
+
+<A NAME = "0510"></A><A HREF = "medreq_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+             A segment for specifying the language used by the person.
+
+<A NAME = "0520"></A><A HREF = "medreq_c.htm#0520_X">0520</A>         <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+             A segment for specifying the species or breed of an
+             animal.
+
+
+<A NAME = "0530"></A><A HREF = "medreq_c.htm#0530_X">0530</A>         Segment group 6:  PAS-LOC-DTM-RFF
+             A group of segments for specifying healthcare
+             administrative information concerning the actual subject
+             of investigation.
+
+<A NAME = "0540"></A><A HREF = "medreq_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdpas.htm">PAS</A>, Attendance
+                A segment for specifying patient administrative
+                information such as administrative status concerning
+                actual hospital stay or out-patient visit or ward stay
+                related to the subject of investigation.
+
+<A NAME = "0550"></A><A HREF = "medreq_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment for specifying the physical patient care
+                location in terms of ward, room, bed, etc.
+
+<A NAME = "0560"></A><A HREF = "medreq_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment for specifying admission and/or discharge
+                date and time or start and/or end date and time of a
+                ward stay.
+
+<A NAME = "0570"></A><A HREF = "medreq_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                This segment keeps a reference to a healthcare party
+                for specifying healthcare administrative information
+                such as hospital, department, etc. where patient is
+                admitted, located, etc.
+
+
+<A NAME = "0580"></A><A HREF = "medreq_c.htm#0580_X">0580</A>         Segment group 7:  CAV-CIN-LAN-DTM-FTX-RFF-SG8-SG11
+             A group of segments giving information about a clinical
+             observation including the origin of the clinical
+             information. The clinical information may be a symptom,
+             physical sign, anamnesis (medical history), clinical
+             observation, diagnosis, etc.
+
+<A NAME = "0590"></A><A HREF = "medreq_c.htm#0590_X">0590</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment for specifying the type of clinical
+                information.
+
+<A NAME = "0600"></A><A HREF = "medreq_c.htm#0600_X">0600</A>            <A HREF = "../trsd/trsdcin.htm">CIN</A>, Clinical information
+                A segment for specifying the type of clinical
+                observation, description of the clinical observation
+                itself as well as the degree of certainty concerning
+                the clinical observation.
+
+<A NAME = "0610"></A><A HREF = "medreq_c.htm#0610_X">0610</A>            <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+                A segment for specifying the language related to the
+                clinical observation.
+
+<A NAME = "0620"></A><A HREF = "medreq_c.htm#0620_X">0620</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment for specifying date and times related to the
+                clinical information, the clinical observation itself
+                and the origin of clinical information.
+
+<A NAME = "0630"></A><A HREF = "medreq_c.htm#0630_X">0630</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, for description of the clinical
+                information.
+
+<A NAME = "0640"></A><A HREF = "medreq_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                This segment keeps a reference to a healthcare party
+                for specifying origin of clinical information.
+
+
+<A NAME = "0650"></A><A HREF = "medreq_c.htm#0650_X">0650</A>            Segment group 8:  STS-SEQ-GEI-RSL-CCI-CIN-DTM-FTX-RFF-
+                                  SG9-SG10
+                A group of segments for specifying a clinical
+                investigation result item and the clinical
+                investigation itself.
+
+<A NAME = "0660"></A><A HREF = "medreq_c.htm#0660_X">0660</A>               <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+                   A segment for specifying the status of the clinical
+                   investigation, e.g. preliminary results, final
+                   results, etc.
+
+<A NAME = "0670"></A><A HREF = "medreq_c.htm#0670_X">0670</A>               <A HREF = "../trsd/trsdseq.htm">SEQ</A>, Sequence details
+                   A segment for allocating a sequence number to a
+                   clinical investigation result item to allow
+                   referencing from within this message to a specific
+                   clinical investigation result item.
+
+<A NAME = "0680"></A><A HREF = "medreq_c.htm#0680_X">0680</A>               <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                   A segment for specifying the service type of the
+                   clinical investigation result item, e.g. new result
+                   item.
+
+<A NAME = "0690"></A><A HREF = "medreq_c.htm#0690_X">0690</A>               <A HREF = "../trsd/trsdrsl.htm">RSL</A>, Result
+                   A segment for specifying the numerical value or a
+                   coded text value of a clinical investigation result
+                   item including unit of measurement, arithmetic
+                   comparator and the deviating result indicator.
+
+<A NAME = "0700"></A><A HREF = "medreq_c.htm#0700_X">0700</A>               <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                   A segment for identifying the clinical
+                   investigation and to describe specifications to the
+                   clinical investigation.
+
+<A NAME = "0710"></A><A HREF = "medreq_c.htm#0710_X">0710</A>               <A HREF = "../trsd/trsdcin.htm">CIN</A>, Clinical information
+                   A segment giving a text value of a clinical
+                   investigation result item as well as a comment to
+                   the clinical investigation result item as a
+                   diagnosis.
+
+<A NAME = "0720"></A><A HREF = "medreq_c.htm#0720_X">0720</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment for specifying relevant date and times
+                   concerning the investigation such as date and time
+                   for investigation performed, last status change and
+                   a date value of a clinical observation.
+
+<A NAME = "0730"></A><A HREF = "medreq_c.htm#0730_X">0730</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment with free text information, in coded or
+                   clear form, for specifying the text value of a
+                   clinical investigation as well as comments to the
+                   clinical investigation and the investigation result
+                   item.
+
+<A NAME = "0740"></A><A HREF = "medreq_c.htm#0740_X">0740</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   This segment keeps a reference to the 'parent'
+                   clinical investigation result item if needed.
+
+
+<A NAME = "0750"></A><A HREF = "medreq_c.htm#0750_X">0750</A>               Segment group 9:  RSL-FTX-CCI
+                   A group of segments giving the reference limits of
+                   a clinical investigation result item.
+
+<A NAME = "0760"></A><A HREF = "medreq_c.htm#0760_X">0760</A>                  <A HREF = "../trsd/trsdrsl.htm">RSL</A>, Result
+                      A segment for specifying the numerical reference
+                      interval of an investigation result item and the
+                      type of reference interval.
+
+<A NAME = "0770"></A><A HREF = "medreq_c.htm#0770_X">0770</A>                  <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                      A segment with free text information, in coded
+                      or clear form, for specifying the textual
+                      reference limits of an investigation result
+                      item.
+
+<A NAME = "0780"></A><A HREF = "medreq_c.htm#0780_X">0780</A>                  <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                      A segment for specifying a reference population,
+                      e.g. age, sex, smokers, etc.
+
+
+<A NAME = "0790"></A><A HREF = "medreq_c.htm#0790_X">0790</A>               Segment group 10: REL-RFF
+                   A group of segments for identifying the persons
+                   and/or organisations involved in producing an
+                   investigation result item.
+
+<A NAME = "0800"></A><A HREF = "medreq_c.htm#0800_X">0800</A>                  <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                      A segment for specifying the type of
+                      relationship of a related healthcare service
+                      provider to the clinical investigation result
+                      item.
+
+<A NAME = "0810"></A><A HREF = "medreq_c.htm#0810_X">0810</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment for specifying a reference to
+                      healthcare parties in segment group 1 where the
+                      related healthcare professional or organisation
+                      is identified.
+
+
+<A NAME = "0820"></A><A HREF = "medreq_c.htm#0820_X">0820</A>            Segment group 11: CLI-SG12
+                A group of segments for specifying a clinical
+                intervention.
+
+<A NAME = "0830"></A><A HREF = "medreq_c.htm#0830_X">0830</A>               <A HREF = "../trsd/trsdcli.htm">CLI</A>, Clinical intervention
+                   A segment for specifying the type of intervention
+                   and the intervention itself.
+
+
+<A NAME = "0840"></A><A HREF = "medreq_c.htm#0840_X">0840</A>               Segment group 12: IMD-DSG-FTX-INP
+                   A group of segments to describe interventions
+                   involving drugs.
+
+<A NAME = "0850"></A><A HREF = "medreq_c.htm#0850_X">0850</A>                  <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                      A segment for identifying a drug.
+
+<A NAME = "0860"></A><A HREF = "medreq_c.htm#0860_X">0860</A>                  <A HREF = "../trsd/trsddsg.htm">DSG</A>, Dosage administration
+                      A segment for specifying the dosage and
+                      administration specifications of a drug.
+
+<A NAME = "0870"></A><A HREF = "medreq_c.htm#0870_X">0870</A>                  <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                      A segment with free text information, in coded
+                      or clear form, for specifying dosage and
+                      administration specification of a drug.
+
+<A NAME = "0880"></A><A HREF = "medreq_c.htm#0880_X">0880</A>                  <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+                      A segment for specifying the dosage regime.
+
+
+<A NAME = "0890"></A><A HREF = "medreq_c.htm#0890_X">0890</A>         Segment group 13: SEQ-IMD-PRC-RFF-QTY-DTM-PAC-PTY-FTX-
+                               TDT-HAN-LOC-ADR-SG14
+             A group of segments containing information about the
+             samples collected or to be collected concerning the
+             requested investigation.
+
+<A NAME = "0900"></A><A HREF = "medreq_c.htm#0900_X">0900</A>            <A HREF = "../trsd/trsdseq.htm">SEQ</A>, Sequence details
+                A segment for allocating a sequence number to the
+                sample to allow referencing from within this message
+                to a specific sample.
+
+<A NAME = "0910"></A><A HREF = "medreq_c.htm#0910_X">0910</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                A segment for specifying the characteristics of a
+                sample like type of sample, anatomical origin and
+                sample preservation material.
+
+<A NAME = "0920"></A><A HREF = "medreq_c.htm#0920_X">0920</A>            <A HREF = "../trsd/trsdprc.htm">PRC</A>, Process identification
+                A segment for specifying information about type of
+                collection procedure and subsequent handling of the
+                sample.
+
+<A NAME = "0930"></A><A HREF = "medreq_c.htm#0930_X">0930</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for specifying the identification numbers of
+                the actual sample allocated by service requester.
+                
+                This segment also keeps a reference to healthcare
+                parties related to this actual sample such as the
+                sample collector and sample collection location.
+                
+                This segment in addition keeps a reference to the
+                "parent" sample if this sample is part of or derived
+                from another sample.
+
+<A NAME = "0940"></A><A HREF = "medreq_c.htm#0940_X">0940</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment for specifying information about sample
+                volume or weight.
+
+<A NAME = "0950"></A><A HREF = "medreq_c.htm#0950_X">0950</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment for specifying relevant dates and times
+                concerning the sample such as start and/or end date
+                and time or period for sample collection, etc.
+
+<A NAME = "0960"></A><A HREF = "medreq_c.htm#0960_X">0960</A>            <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+                A segment specifying the number of sample containers
+                this sample consists of.
+
+<A NAME = "0970"></A><A HREF = "medreq_c.htm#0970_X">0970</A>            <A HREF = "../trsd/trsdpty.htm">PTY</A>, Priority
+                A segment for specifying the sampling priority.
+
+<A NAME = "0980"></A><A HREF = "medreq_c.htm#0980_X">0980</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, expressing the comments of the sample
+                collector, the comments of the requester to the
+                sample, anatomical origin of sample, sample location
+                description, etc.
+
+<A NAME = "0990"></A><A HREF = "medreq_c.htm#0990_X">0990</A>            <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+                A segment for specifying the transport logistics of
+                the collected sample.
+
+<A NAME = "1000"></A><A HREF = "medreq_c.htm#1000_X">1000</A>            <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+                A segment for specifying sample handling warning.
+
+<A NAME = "1010"></A><A HREF = "medreq_c.htm#1010_X">1010</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment for specifying the location for sample
+                collection in terms of hospital ward, room and bed
+                number.
+
+<A NAME = "1020"></A><A HREF = "medreq_c.htm#1020_X">1020</A>            <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                A segment for specifying the address for the sample
+                collection.
+
+
+<A NAME = "1030"></A><A HREF = "medreq_c.htm#1030_X">1030</A>            Segment group 14: CLI-IMD-DSG-DTM-FTX-QTY-INP
+                A group of segments for specifying the pre-treatment
+                performed relating to a sample.
+
+<A NAME = "1040"></A><A HREF = "medreq_c.htm#1040_X">1040</A>               <A HREF = "../trsd/trsdcli.htm">CLI</A>, Clinical intervention
+                   A segment for describing the pre-treatment
+                   administered.
+
+<A NAME = "1050"></A><A HREF = "medreq_c.htm#1050_X">1050</A>               <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                   A segment for specifying the substance administered
+                   for pre-treatment.
+
+<A NAME = "1060"></A><A HREF = "medreq_c.htm#1060_X">1060</A>               <A HREF = "../trsd/trsddsg.htm">DSG</A>, Dosage administration
+                   A segment for specifying the route of
+                   administration of the pre-treatment.
+
+<A NAME = "1070"></A><A HREF = "medreq_c.htm#1070_X">1070</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment for specifying relevant date and times
+                   for the pre-treatment like start, end or duration
+                   of administration.
+
+<A NAME = "1080"></A><A HREF = "medreq_c.htm#1080_X">1080</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment with free text information, in coded or
+                   clear form, for describing the pre-treatment.
+
+<A NAME = "1090"></A><A HREF = "medreq_c.htm#1090_X">1090</A>               <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment for specifying amount of substance
+                   administered.
+
+<A NAME = "1100"></A><A HREF = "medreq_c.htm#1100_X">1100</A>               <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+                   A segment for specifying dosage regime.
+
+
+<A NAME = "1110"></A><A HREF = "medreq_c.htm#1110_X">1110</A>         Segment group 15: GEI-CCI-PTY-QTY-CIN-DTM-FTX-TEM-MOA-
+                               RFF-HAN-SG16
+             A group of segments for specifying a requested
+             investigation.
+
+<A NAME = "1120"></A><A HREF = "medreq_c.htm#1120_X">1120</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment for specifying the service type of the
+                requested investigation, e.g. new investigation,
+                changes to a previous requested investigation, etc.
+
+<A NAME = "1130"></A><A HREF = "medreq_c.htm#1130_X">1130</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                A segment for specifying the characteristics of the
+                investigation. The characteristics may concern system,
+                component or property examined, etc.
+
+<A NAME = "1140"></A><A HREF = "medreq_c.htm#1140_X">1140</A>            <A HREF = "../trsd/trsdpty.htm">PTY</A>, Priority
+                A segment for specifying the performing and reporting
+                priority of the requested investigation.
+
+<A NAME = "1150"></A><A HREF = "medreq_c.htm#1150_X">1150</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment for specifying the number of times to
+                perform a requested investigation.
+
+<A NAME = "1160"></A><A HREF = "medreq_c.htm#1160_X">1160</A>            <A HREF = "../trsd/trsdcin.htm">CIN</A>, Clinical information
+                A segment for specifying the reason for request as a
+                diagnosis.
+
+<A NAME = "1170"></A><A HREF = "medreq_c.htm#1170_X">1170</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment for specifying date and times relevant for
+                this requested investigation such as date and time of
+                investigation request issued, investigation result due
+                date and time, etc.
+
+<A NAME = "1180"></A><A HREF = "medreq_c.htm#1180_X">1180</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, for specifying the reason for request,
+                requester's comments as well as comments to the
+                investigation itself.
+
+<A NAME = "1190"></A><A HREF = "medreq_c.htm#1190_X">1190</A>            <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+                A segment for specifying the reason for the requested
+                investigation.
+
+<A NAME = "1200"></A><A HREF = "medreq_c.htm#1200_X">1200</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment for specifying the type of cost, the amount
+                of cost and possibly currency unit used concerning the
+                investigation.
+
+<A NAME = "1210"></A><A HREF = "medreq_c.htm#1210_X">1210</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                This segment keeps a reference to one or more samples
+                related to this requested investigation such as the
+                sample(s) involved in this investigation.
+
+<A NAME = "1220"></A><A HREF = "medreq_c.htm#1220_X">1220</A>            <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+                A segment specifying the requested commenting level of
+                detail concerning the requested investigation.
+
+
+<A NAME = "1230"></A><A HREF = "medreq_c.htm#1230_X">1230</A>            Segment group 16: SCC-QTY-DTM-FTX
+                A group of segments for specifying a standing
+                requested investigation.
+
+<A NAME = "1240"></A><A HREF = "medreq_c.htm#1240_X">1240</A>               <A HREF = "../trsd/trsdscc.htm">SCC</A>, Scheduling conditions
+                   A segment for specifying the delivery plan.
+
+<A NAME = "1250"></A><A HREF = "medreq_c.htm#1250_X">1250</A>               <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                   A segment for specifying the number of times per
+                   time interval a requested investigation should be
+                   performed.
+
+<A NAME = "1260"></A><A HREF = "medreq_c.htm#1260_X">1260</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment for specifying the start and end date and
+                   time for a requested investigation and the time
+                   interval between each repetition.
+
+<A NAME = "1270"></A><A HREF = "medreq_c.htm#1270_X">1270</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   A segment with free text information, in coded or
+                   clear form, for specifying the end-condition and
+                   additional execution instructions of a standing
+                   requested investigation.
+
+
+<A NAME = "1280"></A><A HREF = "medreq_c.htm#1280_X">1280</A>   Segment group 17: AUT-DTM
+       A group of segments for specifying authentication details.
+
+<A NAME = "1290"></A><A HREF = "medreq_c.htm#1290_X">1290</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment for specifying results of an authentication
+          procedure.
+
+<A NAME = "1300"></A><A HREF = "medreq_c.htm#1300_X">1300</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment for specifying the date and time for the validity
+          of the authentication.
+
+<A NAME = "1310"></A><A HREF = "medreq_c.htm#1310_X">1310</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcin.htm">CIN</A> Clinical information
+          <A HREF = "../trsd/trsdcli.htm">CLI</A> Clinical intervention
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddsg.htm">DSG</A> Dosage administration
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdfca.htm">FCA</A> Financial charges allocation
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction
+          <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required
+          <A HREF = "../trsd/trsdlan.htm">LAN</A> Language
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpas.htm">PAS</A> Attendance
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification
+          <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdqua.htm">QUA</A> Qualification
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrsl.htm">RSL</A> Result
+          <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions
+          <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details
+          <A HREF = "../trsd/trsdspr.htm">SPR</A> Organisation classification details
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "medreq_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "medreq_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "medreq_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "medreq_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+
+<A NAME = "0050_X"></A><A HREF = "medreq_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ M   99----------+
+<A NAME = "0060_X"></A><A HREF = "medreq_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0070_X"></A><A HREF = "medreq_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9           |
+<A NAME = "0080_X"></A><A HREF = "medreq_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+<A NAME = "0090_X"></A><A HREF = "medreq_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0100_X"></A><A HREF = "medreq_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0110_X"></A><A HREF = "medreq_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details                          C   1           |
+<A NAME = "0120_X"></A><A HREF = "medreq_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   9           |
+<A NAME = "0130_X"></A><A HREF = "medreq_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdspr.htm">SPR</A> Organisation classification details       C   1           |
+<A NAME = "0140_X"></A><A HREF = "medreq_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdqua.htm">QUA</A> Qualification                             C   9           |
+<A NAME = "0150_X"></A><A HREF = "medreq_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        C   9-----------+
+
+<A NAME = "0160_X"></A><A HREF = "medreq_c.htm#0160">0160</A>       ----- Segment group 2  ------------------ M   99----------+
+<A NAME = "0170_X"></A><A HREF = "medreq_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdfca.htm">FCA</A> Financial charges allocation              M   1           |
+<A NAME = "0180_X"></A><A HREF = "medreq_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0190_X"></A><A HREF = "medreq_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   9           |
+<A NAME = "0200_X"></A><A HREF = "medreq_c.htm#0200">0200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9           |
+<A NAME = "0210_X"></A><A HREF = "medreq_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority                                  C   1           |
+<A NAME = "0220_X"></A><A HREF = "medreq_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcin.htm">CIN</A> Clinical information                      C   9           |
+<A NAME = "0230_X"></A><A HREF = "medreq_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0240_X"></A><A HREF = "medreq_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   9           |
+<A NAME = "0250_X"></A><A HREF = "medreq_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   C   1           |
+<A NAME = "0260_X"></A><A HREF = "medreq_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required                      C   1           |
+<A NAME = "0270_X"></A><A HREF = "medreq_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               C   9           |
+<A NAME = "0280_X"></A><A HREF = "medreq_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1           |
+                                                                     |
+<A NAME = "0290_X"></A><A HREF = "medreq_c.htm#0290">0290</A>       ----- Segment group 3  ------------------ C   99---------+|
+<A NAME = "0300_X"></A><A HREF = "medreq_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1          ||
+<A NAME = "0310_X"></A><A HREF = "medreq_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1          ||
+<A NAME = "0320_X"></A><A HREF = "medreq_c.htm#0320">0320</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0330_X"></A><A HREF = "medreq_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME = "0340_X"></A><A HREF = "medreq_c.htm#0340">0340</A>       ----- Segment group 4  ------------------ C   99---------+|
+<A NAME = "0350_X"></A><A HREF = "medreq_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME = "0360_X"></A><A HREF = "medreq_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   9          ||
+<A NAME = "0370_X"></A><A HREF = "medreq_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0380_X"></A><A HREF = "medreq_c.htm#0380">0380</A>       ----- Segment group 5  ------------------ C   99---------+|
+<A NAME = "0390_X"></A><A HREF = "medreq_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1          ||
+<A NAME = "0400_X"></A><A HREF = "medreq_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0410_X"></A><A HREF = "medreq_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9          ||
+<A NAME = "0420_X"></A><A HREF = "medreq_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9          ||
+<A NAME = "0430_X"></A><A HREF = "medreq_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9          ||
+<A NAME = "0440_X"></A><A HREF = "medreq_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              C   1          ||
+<A NAME = "0450_X"></A><A HREF = "medreq_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9          ||
+<A NAME = "0460_X"></A><A HREF = "medreq_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+<A NAME = "0470_X"></A><A HREF = "medreq_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      C   9          ||
+<A NAME = "0480_X"></A><A HREF = "medreq_c.htm#0480">0480</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0490_X"></A><A HREF = "medreq_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1          ||
+<A NAME = "0500_X"></A><A HREF = "medreq_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9          ||
+<A NAME = "0510_X"></A><A HREF = "medreq_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   9          ||
+<A NAME = "0520_X"></A><A HREF = "medreq_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   C   9          ||
+                                                                    ||
+<A NAME = "0530_X"></A><A HREF = "medreq_c.htm#0530">0530</A>       ----- Segment group 6  ------------------ C   9---------+||
+<A NAME = "0540_X"></A><A HREF = "medreq_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdpas.htm">PAS</A> Attendance                                M   1         |||
+<A NAME = "0550_X"></A><A HREF = "medreq_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME = "0560_X"></A><A HREF = "medreq_c.htm#0560">0560</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0570_X"></A><A HREF = "medreq_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1---------+||
+                                                                    ||
+<A NAME = "0580_X"></A><A HREF = "medreq_c.htm#0580">0580</A>       ----- Segment group 7  ------------------ C   999-------+||
+<A NAME = "0590_X"></A><A HREF = "medreq_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      M   1         |||
+<A NAME = "0600_X"></A><A HREF = "medreq_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdcin.htm">CIN</A> Clinical information                      C   9         |||
+<A NAME = "0610_X"></A><A HREF = "medreq_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  C   9         |||
+<A NAME = "0620_X"></A><A HREF = "medreq_c.htm#0620">0620</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0630_X"></A><A HREF = "medreq_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+<A NAME = "0640_X"></A><A HREF = "medreq_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+                                                                   |||
+<A NAME = "0650_X"></A><A HREF = "medreq_c.htm#0650">0650</A>       ----- Segment group 8  ------------------ C   99-------+|||
+<A NAME = "0660_X"></A><A HREF = "medreq_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    M   1        ||||
+<A NAME = "0670_X"></A><A HREF = "medreq_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details                          C   1        ||||
+<A NAME = "0680_X"></A><A HREF = "medreq_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1        ||||
+<A NAME = "0690_X"></A><A HREF = "medreq_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdrsl.htm">RSL</A> Result                                    C   1        ||||
+<A NAME = "0700_X"></A><A HREF = "medreq_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   9        ||||
+<A NAME = "0710_X"></A><A HREF = "medreq_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdcin.htm">CIN</A> Clinical information                      C   9        ||||
+<A NAME = "0720_X"></A><A HREF = "medreq_c.htm#0720">0720</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99       ||||
+<A NAME = "0730_X"></A><A HREF = "medreq_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99       ||||
+<A NAME = "0740_X"></A><A HREF = "medreq_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99       ||||
+                                                                  ||||
+<A NAME = "0750_X"></A><A HREF = "medreq_c.htm#0750">0750</A>       ----- Segment group 9  ------------------ C   99------+||||
+<A NAME = "0760_X"></A><A HREF = "medreq_c.htm#0760">0760</A>   <A HREF = "../trsd/trsdrsl.htm">RSL</A> Result                                    M   1       |||||
+<A NAME = "0770_X"></A><A HREF = "medreq_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9       |||||
+<A NAME = "0780_X"></A><A HREF = "medreq_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   C   9-------+||||
+                                                                  ||||
+<A NAME = "0790_X"></A><A HREF = "medreq_c.htm#0790">0790</A>       ----- Segment group 10 ------------------ C   99------+||||
+<A NAME = "0800_X"></A><A HREF = "medreq_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1       |||||
+<A NAME = "0810_X"></A><A HREF = "medreq_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99------++|||
+                                                                   |||
+<A NAME = "0820_X"></A><A HREF = "medreq_c.htm#0820">0820</A>       ----- Segment group 11 ------------------ C   99-------+|||
+<A NAME = "0830_X"></A><A HREF = "medreq_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdcli.htm">CLI</A> Clinical intervention                     M   1        ||||
+                                                                  ||||
+<A NAME = "0840_X"></A><A HREF = "medreq_c.htm#0840">0840</A>       ----- Segment group 12 ------------------ C   99------+||||
+<A NAME = "0850_X"></A><A HREF = "medreq_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   1       |||||
+<A NAME = "0860_X"></A><A HREF = "medreq_c.htm#0860">0860</A>   <A HREF = "../trsd/trsddsg.htm">DSG</A> Dosage administration                     C   9       |||||
+<A NAME = "0870_X"></A><A HREF = "medreq_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9       |||||
+<A NAME = "0880_X"></A><A HREF = "medreq_c.htm#0880">0880</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   C   9-------+++||
+                                                                    ||
+<A NAME = "0890_X"></A><A HREF = "medreq_c.htm#0890">0890</A>       ----- Segment group 13 ------------------ C   99--------+||
+<A NAME = "0900_X"></A><A HREF = "medreq_c.htm#0900">0900</A>   <A HREF = "../trsd/trsdseq.htm">SEQ</A> Sequence details                          M   1         |||
+<A NAME = "0910_X"></A><A HREF = "medreq_c.htm#0910">0910</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   9         |||
+<A NAME = "0920_X"></A><A HREF = "medreq_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification                    C   9         |||
+<A NAME = "0930_X"></A><A HREF = "medreq_c.htm#0930">0930</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+<A NAME = "0940_X"></A><A HREF = "medreq_c.htm#0940">0940</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1         |||
+<A NAME = "0950_X"></A><A HREF = "medreq_c.htm#0950">0950</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99        |||
+<A NAME = "0960_X"></A><A HREF = "medreq_c.htm#0960">0960</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   C   1         |||
+<A NAME = "0970_X"></A><A HREF = "medreq_c.htm#0970">0970</A>   <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority                                  C   1         |||
+<A NAME = "0980_X"></A><A HREF = "medreq_c.htm#0980">0980</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+<A NAME = "0990_X"></A><A HREF = "medreq_c.htm#0990">0990</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     C   9         |||
+<A NAME = "1000_X"></A><A HREF = "medreq_c.htm#1000">1000</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   9         |||
+<A NAME = "1010_X"></A><A HREF = "medreq_c.htm#1010">1010</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9         |||
+<A NAME = "1020_X"></A><A HREF = "medreq_c.htm#1020">1020</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9         |||
+                                                                   |||
+<A NAME = "1030_X"></A><A HREF = "medreq_c.htm#1030">1030</A>       ----- Segment group 14 ------------------ C   99-------+|||
+<A NAME = "1040_X"></A><A HREF = "medreq_c.htm#1040">1040</A>   <A HREF = "../trsd/trsdcli.htm">CLI</A> Clinical intervention                     M   1        ||||
+<A NAME = "1050_X"></A><A HREF = "medreq_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   1        ||||
+<A NAME = "1060_X"></A><A HREF = "medreq_c.htm#1060">1060</A>   <A HREF = "../trsd/trsddsg.htm">DSG</A> Dosage administration                     C   1        ||||
+<A NAME = "1070_X"></A><A HREF = "medreq_c.htm#1070">1070</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "1080_X"></A><A HREF = "medreq_c.htm#1080">1080</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9        ||||
+<A NAME = "1090_X"></A><A HREF = "medreq_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1        ||||
+<A NAME = "1100_X"></A><A HREF = "medreq_c.htm#1100">1100</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   C   9--------++||
+                                                                    ||
+<A NAME = "1110_X"></A><A HREF = "medreq_c.htm#1110">1110</A>       ----- Segment group 15 ------------------ C   99--------+||
+<A NAME = "1120_X"></A><A HREF = "medreq_c.htm#1120">1120</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1         |||
+<A NAME = "1130_X"></A><A HREF = "medreq_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   99        |||
+<A NAME = "1140_X"></A><A HREF = "medreq_c.htm#1140">1140</A>   <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority                                  C   9         |||
+<A NAME = "1150_X"></A><A HREF = "medreq_c.htm#1150">1150</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1         |||
+<A NAME = "1160_X"></A><A HREF = "medreq_c.htm#1160">1160</A>   <A HREF = "../trsd/trsdcin.htm">CIN</A> Clinical information                      C   9         |||
+<A NAME = "1170_X"></A><A HREF = "medreq_c.htm#1170">1170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "1180_X"></A><A HREF = "medreq_c.htm#1180">1180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+<A NAME = "1190_X"></A><A HREF = "medreq_c.htm#1190">1190</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               C   9         |||
+<A NAME = "1200_X"></A><A HREF = "medreq_c.htm#1200">1200</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+<A NAME = "1210_X"></A><A HREF = "medreq_c.htm#1210">1210</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99        |||
+<A NAME = "1220_X"></A><A HREF = "medreq_c.htm#1220">1220</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   1         |||
+                                                                   |||
+<A NAME = "1230_X"></A><A HREF = "medreq_c.htm#1230">1230</A>       ----- Segment group 16 ------------------ C   99-------+|||
+<A NAME = "1240_X"></A><A HREF = "medreq_c.htm#1240">1240</A>   <A HREF = "../trsd/trsdscc.htm">SCC</A> Scheduling conditions                     M   1        ||||
+<A NAME = "1250_X"></A><A HREF = "medreq_c.htm#1250">1250</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1        ||||
+<A NAME = "1260_X"></A><A HREF = "medreq_c.htm#1260">1260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "1270_X"></A><A HREF = "medreq_c.htm#1270">1270</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9--------++++
+
+<A NAME = "1280_X"></A><A HREF = "medreq_c.htm#1280">1280</A>       ----- Segment group 17 ------------------ C   99----------+
+<A NAME = "1290_X"></A><A HREF = "medreq_c.htm#1290">1290</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "1300_X"></A><A HREF = "medreq_c.htm#1300">1300</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+<A NAME = "1310_X"></A><A HREF = "medreq_c.htm#1310">1310</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

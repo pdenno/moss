@@ -1,0 +1,178 @@
+
+Meeting at AIAG (I'm at physically at the meeting). 
+
+ - Morris Brown (AIAG)
+ - Pat Mariliss (Oracle)
+ - Sheila Manning (Chrysler)
+ - Patsy Sherman, Global Commerce Systems (GCS)
+ - Kevin Wade, Honda
+ - Cindy x, Covisent) - phone
+ - Raj Lakkera, Global Commerce Systems - phone
+ - Eric Molosky,  - phone 
+ - John Hessy, Info Builders - phone
+ - Liz Tramenty, (Trade Team)  - phone
+ - x (y Logistics) - phone 
+ - Charlie McClulin (Trade Team) - phone
+ - Mike Comerford - GCS
+ - Theresa Kraft - GM Powertrain 
+
+AGENDA
+
+AIAG Overview
+ - AIAG Showcase
+ Q: GS1 - Galactic Standards (Keeps trying to get bigger)
+ - AIAG person in Shanghi. Dr. Chen.
+
+;;; 1) Use Case ===========================================
+
+Gil's point: Do we have enough exceptional case handling?
+
+- We make changes to 32 (Mike C will update) 
+- Mike will add activity diagrams 
+
+Things that change:
+ - mode of transporation
+ - invoice changes
+ - dates (people lie so they don't get penalized ... 315 by trucking company)
+ - bill of lading info needing correction
+ - ability to split shipment (may not be enough space) ...create two invoices
+ - bad descriptions (problem in CBP)
+ - items that need licenses.
+
+Do we need to cover express carriers? (TNT,DHL,FedEx) -- everything they do 
+is different. What we build ought to incorporate their needs.
+
+Mike: Confident that what is in there is correct (reviewed by many eyes).
+
+
+2) Discuss 8 Sections of the Data Element Matrix
+
+Bill Nolle:
+ ITDS - US Single window system, 
+ Emphasis: focus on definitions, not terms, Go from known to unknown 
+ (relate to the unknown UNTDED names). 
+
+Example:
+  Port of Unlading
+  Port of Unloading
+  US Port of Unlading
+  US Port of Unloading
+  Foreign Port of Unlading
+  Foreign Port of Unloading
+
+HuH? Where is it taken off the equipment?
+  US took those 6 and put in into "Port of Unlading" ... but that isn't 
+  in the UNTDED....What it is called is "Place of Discharge"
+
+It was in implementation of ITDS that the US unified terminology. 
+
+EXAMPLE:
+Carrier - 3 different ways by which US Gov't knows the Carrier.
+
+EXAMPLE: 
+ 4 ways of identify Port in N. America. .. UNLOCODES. 
+
+Hierarchy for terminology:  UN --> WCO --> US ... in the sense that
+we ought to try to get everything into the UNTDED
+Mary Kay Blanc is the resident expert in this stuff
+
+Meaning to the UID field: elements beginning with 
+1 - documenataion 
+2 - date, time period of time
+3 - parties, addresses, countries
+4 - clauses, constructions
+5 - amounts per
+5 - quantity (not oney)
+6 - group, tarrif, UPC numbers
+7 - 
+8 - transport, means, equipment
+9 - other
+
+"UN layout key for trade documents" 
+eDocs - UN initiative to do electronic version of paper doc (or vise versa?)
+
+- "Bill of Lading" =  "UNTDED transport document reference number"
+- "Port of Arrival" /= "Port of Discharge"
+
+Bill's work is Business to Govt -- ours is not
+CUSCAR (IM), CUSREP (EX) = AMS, ANSI 309,358 ..stuff 
+
+CUSDEC - goods declaration 
+ ABI - CF3461-alt, CF7501 
+
+2 Step  3461 7501
+1 Step = "live entry"
+
+Bill: already have done mapping of 23 agencies terminology to UNTDED (as part of ITDS). 
+But there may be something in (e.g. EDIFACT Invoice (B2B) that wasn't captured because
+it isn't B2G (which is what the 23 agencies). 
+
+Bill: Sounds like eDocs has its own information. 
+
+www.unece.org/cefact
+
+;;; ==== 3) Discuss Future State ====================================
+
+User requirement - 
+Functional requirement - 
+
+Pat Snack - 
+ end-to-end visibility -- alerts, capability enhancements, decrease expedites,
+   cost of tracking down data, data sharing is important, syntax neutral (EDIFACT / X12 / XML)
+   because otherwise tools don't talk.
+
+Liz (Trade Beam) - enhance ability to generate real-time data, 
+
+Shelia - Customs and logistics people want visibility in customs area (want syntax-neutral)
+         reduce expedites
+
+Patsy (Oracle) - 
+
+Leo (contractor for GM?) - getting better information from ports and FF (and getting it easier), 
+    common messages. 
+
+Kevin - visibility and alerts, as early as POD, variance from plans, anticipated revised plan. 
+        revised plan is conveyed through phone calls. Cascade it through future events. 
+        "predictive analysis" like running MRP. When do we need to do expedites, etc. 
+        Honda recommended business practices: "AIAG Material replenishment best-practice"
+        Wants to see what they can get out of steamship companies...automotive hasn't taken 
+        advantage. Our biggest problem is infrastructure in the US (or other place) because
+        Honda uses Honda... they don't deal. 
+
+Bill - 
+
+John - Small companies, hosted solution might work small, 
+
+Me - traceability to standards (so we can bring down the cost of implementation and won't
+     have to do this again in 5 years, know where we need to be industry-specific and
+     where we can use existing work. 
+
+Gil - predictability, close down variability in dates (recall Mike's 20-60 day variability).
+      Non-readable paper process is to blame. Visibility. Flexibility should allow me
+      to pick different transport companies on-the-fly ...and securely. Overlay routing
+      and alternate routings. Should all be web-oriented, so they can do with with desktop. 
+      Be able to do it without installing software. Reporting. Also need analysis tools. 
+      Just knowing the routing, what if you could discharge at an earlier port and get
+      it off the ship and in a plane? "We have outsourced our responsibility" 
+      Kevin: "You have a very, very complicated infrastructure. Can't hold anyone accountable.
+      We measure their performance every year when their contract comes up."
+      Gil is a customs guy. Why are we shipping empty container? Back-haul...we used to
+      do that 30 years ago. It has evaporated."
+
+      Capture dates and times properly. Place to put in notes to explain what happened.
+      "When I shut down a plant, I need to know the whole story."
+       We should, based on the use cases, determine the 3 or 4 ways this could be done
+       and what are the pluses and minuses of each. Need something for small partners 
+       and probably something else for large partners. 
+
+
+Next Meeting 
+  - May 23 - final mapping to WCO, Use cases will have activity flow diagrams. 
+  - June 27 - 
+
+   - Kevin and Mike are still working with K-Line to get their trade-lanes documented.
+
+Note that TNT and other logistics providers are still interested.... we consider 
+a meeting with a collection (like the townhall meeting). 
+ 
+Ford guy (Jeff) was on the call! Alex Kobelecki (who is Ford) was working with us.

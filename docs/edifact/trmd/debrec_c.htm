@@ -1,0 +1,888 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  DEBREC Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : DEBREC
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG11 Social Security, Employment and Education
+
+
+
+                               CONTENTS
+
+                        Debts recovery message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Debts
+       recovery message (DEBREC) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to exchange detailed information relating to debts
+       recovery cases between appropriate parties (principal, enacting
+       party). This message may cover one or more event (e.g.
+       submission, status information) for one or more debts recovery
+       cases.
+
+1.2    Field of application
+
+       The Debts recovery message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       A debts recovery is a process started by a party to recover
+       money from a debtor (e.g. social security contributions not
+       paid by a company).
+       
+       The debts recovery message may be used:
+       a. when issued by the principal, to:
+       - submit new debts recovery cases,
+       - update debts recovery cases,
+       - request processing actions for debts recovery cases,
+       - request status of debts recovery cases
+       b. when issued by the enacting party, to:
+       - acknowledge debts recovery case submissions,
+       - give status information about debts recovery cases,
+       - request information about debts recovery cases,
+       - request instructions for debts recovery cases,
+       - update debts recovery cases.
+       
+       In both cases (issuing party is principal or enacting party)
+       each message relates to one principal and one or more debt
+       recovery cases. Each debts recovery case relates to one debt.
+       Each debt may be split into one or more debt components (set of
+       monetary amounts related to the debts recovery case).
+       
+       The way the content of the message is used depends on and is
+       triggered by the possible events previously described (e.g.
+       submission, update of debts recovery cases).
+       
+       The DEBREC message is not meant to be used for invoicing or
+       payment activities.
+       
+       Note: It could happen that the principal of a debts recovery
+       case is the enacting party of another debts recovery case (e.g.
+       case transmission from one enacting party to another for
+       geographical reasons).
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "debrec_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Debts recovery message is DEBREC.
+
+       Note: Debts recovery messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 DEBREC
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "debrec_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       To identify the function of the message and the type of
+       document it corresponds to.
+
+<A NAME = "0030"></A><A HREF = "debrec_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       To provide document related dates, times or periods such as the
+       creation date of the document.
+
+
+<A NAME = "0040"></A><A HREF = "debrec_c.htm#0040_X">0040</A>   Segment group 1:  PNA-ADR-RFF-EMP-COM-SG2-SG4
+       A group of segments used to provide information related to
+       parties involved at message level (e.g. issuing party,
+       recipient, signing party).
+
+<A NAME = "0050"></A><A HREF = "debrec_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          To identify a party and describe its function at message
+          level.
+
+<A NAME = "0060"></A><A HREF = "debrec_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          To provide the address of the party.
+
+<A NAME = "0070"></A><A HREF = "debrec_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          To provide additional references related to the party. It
+          could be references used by another party (e.g.
+          Identification of a legal person at the Chamber of
+          Commerce).
+
+<A NAME = "0080"></A><A HREF = "debrec_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+          To provide employment details in case the party is a natural
+          person (in opposite to legal person).
+
+<A NAME = "0090"></A><A HREF = "debrec_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          To provide communication information related to the party
+          described in the PNA segment.
+
+
+<A NAME = "0100"></A><A HREF = "debrec_c.htm#0100_X">0100</A>      Segment group 2:  CTA-DTM-SG3
+          A group of segments used to provide contact information and
+          related communication numbers.
+
+<A NAME = "0110"></A><A HREF = "debrec_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             To provide contact information (department or person)
+             within the party.
+
+<A NAME = "0120"></A><A HREF = "debrec_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             To provide contact related dates, times or periods.
+
+
+<A NAME = "0130"></A><A HREF = "debrec_c.htm#0130_X">0130</A>         Segment group 3:  COM-DTM
+             A group of segments used to provide communication
+             information linked to validity periods.
+
+<A NAME = "0140"></A><A HREF = "debrec_c.htm#0140_X">0140</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                To provide communication information related to the
+                contact.
+
+<A NAME = "0150"></A><A HREF = "debrec_c.htm#0150_X">0150</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To provide communication and contact related dates,
+                times or periods such as availability periods.
+
+
+<A NAME = "0160"></A><A HREF = "debrec_c.htm#0160_X">0160</A>      Segment group 4:  AUT-DTM
+          A group of segments used to describe authentication
+          information and dates related to the party.
+
+<A NAME = "0170"></A><A HREF = "debrec_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+             To provide the authentication result related to the
+             Party.
+
+<A NAME = "0180"></A><A HREF = "debrec_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             To provide authentication related dates, times or periods
+             such as the date of authentication.
+
+
+<A NAME = "0190"></A><A HREF = "debrec_c.htm#0190_X">0190</A>   Segment group 5:  GIR-SG6-SG7
+       A group of segments used to describe a debts recovery case and
+       to provide related information.
+
+<A NAME = "0200"></A><A HREF = "debrec_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdgir.htm">GIR</A>, Related identification numbers
+          To identify the debts recovery case (case identification
+          numbers: principal and the enacting party ones).
+          
+          Note: In the submission phase of a debts recovery case the
+          only case identification number known is the one assigned by
+          the principal.
+
+
+<A NAME = "0210"></A><A HREF = "debrec_c.htm#0210_X">0210</A>      Segment group 6:  ATT-DTM
+          A group of segments to provide attributes of the debts
+          recovery case and related dates, times or periods.
+
+<A NAME = "0220"></A><A HREF = "debrec_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+             To provide an attribute related to the debts recovery
+             case such as the type of debt to which the debts recovery
+             case relates.
+
+<A NAME = "0230"></A><A HREF = "debrec_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             To provide attributes related dates, times or periods.
+
+
+<A NAME = "0240"></A><A HREF = "debrec_c.htm#0240_X">0240</A>      Segment group 7:  EVE-DTM-IRQ-FTX-SG8-SG9-SG15-SG17-SG22
+          A group of segments used to describe events related to the
+          debts recovery case processing and to provide related
+          information such as associated reasons and requirements.
+          
+          Note: It could be that more than one event is declared for
+          one case (e.g. information that part of the debt has been
+          paid and that the debtor is allowed to postpone the next
+          payment).
+
+<A NAME = "0250"></A><A HREF = "debrec_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdeve.htm">EVE</A>, Event
+             To identify an event.
+
+<A NAME = "0260"></A><A HREF = "debrec_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             To provide dates related to the event such as the date
+             when the event occurred.
+
+<A NAME = "0270"></A><A HREF = "debrec_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdirq.htm">IRQ</A>, Information required
+             To identify required information in relation with the
+             event.
+
+<A NAME = "0280"></A><A HREF = "debrec_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             To provide additional textual information related to the
+             event.
+
+
+<A NAME = "0290"></A><A HREF = "debrec_c.htm#0290_X">0290</A>         Segment group 8:  ATT-DTM
+             A group of segments used to describe attributes and
+             related dates.
+
+<A NAME = "0300"></A><A HREF = "debrec_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To provide an attribute related to an event such as
+                extra instructions.
+
+<A NAME = "0310"></A><A HREF = "debrec_c.htm#0310_X">0310</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To provide dates, times or periods to the attribute.
+
+
+<A NAME = "0320"></A><A HREF = "debrec_c.htm#0320_X">0320</A>         Segment group 9:  PNA-RFF-ATT-EMP-PDI-FII-DTM-MOA-QTY-
+                               PCD-COM-SG10-SG12-SG14
+             A group of segments to identify all involved parties in
+             debts recovery cases and provide related information.
+
+<A NAME = "0330"></A><A HREF = "debrec_c.htm#0330_X">0330</A>            <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                To identify a party and his function.
+
+<A NAME = "0340"></A><A HREF = "debrec_c.htm#0340_X">0340</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                To provide additional reference numbers used to
+                identify the party.
+
+<A NAME = "0350"></A><A HREF = "debrec_c.htm#0350_X">0350</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To provide attributes related to the party such as the
+                legal form or the legal status of a legal person.
+
+<A NAME = "0360"></A><A HREF = "debrec_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+                To identify the employment or profession of the party.
+
+<A NAME = "0370"></A><A HREF = "debrec_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+                To provide the marital status of the party when it is
+                a natural person.
+
+<A NAME = "0380"></A><A HREF = "debrec_c.htm#0380_X">0380</A>            <A HREF = "../trsd/trsdfii.htm">FII</A>, Financial institution information
+                To provide financial and banking information related
+                to the party.
+
+<A NAME = "0390"></A><A HREF = "debrec_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To provide dates, times or periods related to the
+                party such as the date of birth for a natural person
+                or the creation date for a legal person.
+
+<A NAME = "0400"></A><A HREF = "debrec_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                To provide monetary amounts related to the party such
+                as the registered capital or share holding amount in
+                the case of a legal person.
+
+<A NAME = "0410"></A><A HREF = "debrec_c.htm#0410_X">0410</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                To provide quantities related to the party such as the
+                number of employees for a legal person.
+
+<A NAME = "0420"></A><A HREF = "debrec_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                To provide percentages related to the party such as
+                the percentage of legal aid.
+
+<A NAME = "0430"></A><A HREF = "debrec_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                To provide communication information about the party.
+
+
+<A NAME = "0440"></A><A HREF = "debrec_c.htm#0440_X">0440</A>            Segment group 10: CTA-DTM-FTX-SG11
+                A group of segments to describe contacts and related
+                information of the party.
+
+<A NAME = "0450"></A><A HREF = "debrec_c.htm#0450_X">0450</A>               <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                   To provide contact information (department or
+                   person) of the party.
+
+<A NAME = "0460"></A><A HREF = "debrec_c.htm#0460_X">0460</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide contact related dates, times or periods.
+
+<A NAME = "0470"></A><A HREF = "debrec_c.htm#0470_X">0470</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   To provide additional textual information related
+                   to the contact.
+
+
+<A NAME = "0480"></A><A HREF = "debrec_c.htm#0480_X">0480</A>               Segment group 11: COM-DTM
+                   A group of segments to provide communication
+                   information about the contact.
+
+<A NAME = "0490"></A><A HREF = "debrec_c.htm#0490_X">0490</A>                  <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                      To provide communication information of the
+                      contact.
+
+<A NAME = "0500"></A><A HREF = "debrec_c.htm#0500_X">0500</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      To provide dates related to the communication
+                      information.
+
+
+<A NAME = "0510"></A><A HREF = "debrec_c.htm#0510_X">0510</A>            Segment group 12: ADR-DTM-SG13
+                A group of segments to describe the addresses and
+                related information of the party.
+
+<A NAME = "0520"></A><A HREF = "debrec_c.htm#0520_X">0520</A>               <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                   To provide the address of the party.
+
+<A NAME = "0530"></A><A HREF = "debrec_c.htm#0530_X">0530</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide dates related to the address.
+
+
+<A NAME = "0540"></A><A HREF = "debrec_c.htm#0540_X">0540</A>               Segment group 13: COM-DTM
+                   A group of segments to provide communication
+                   information related to the address of the party.
+
+<A NAME = "0550"></A><A HREF = "debrec_c.htm#0550_X">0550</A>                  <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                      To provide communication information related to
+                      the address of the party.
+
+<A NAME = "0560"></A><A HREF = "debrec_c.htm#0560_X">0560</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      To provide dates related to the address.
+
+
+<A NAME = "0570"></A><A HREF = "debrec_c.htm#0570_X">0570</A>            Segment group 14: REL-RFF
+                A group of segments to describe the relationship
+                between the party and other parties (also described in
+                the message).
+
+<A NAME = "0580"></A><A HREF = "debrec_c.htm#0580_X">0580</A>               <A HREF = "../trsd/trsdrel.htm">REL</A>, Relationship
+                   To identify the type of relationship which exists
+                   between the currently described party and the party
+                   referenced (e.g. one party is the debtor, another
+                   party is a bank of the debtor).
+
+<A NAME = "0590"></A><A HREF = "debrec_c.htm#0590_X">0590</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   To provide the reference number of the party which
+                   has a relationship with the currently described
+                   party.
+
+
+<A NAME = "0600"></A><A HREF = "debrec_c.htm#0600_X">0600</A>         Segment group 15: DOC-DTM-FTX-ATT-MOA-SG16
+             A group of segments used to provide information about the
+             justifying documents related to the debts recovery case
+             such as titles.
+
+<A NAME = "0610"></A><A HREF = "debrec_c.htm#0610_X">0610</A>            <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                To describe the justifying document by providing its
+                type and number.
+
+<A NAME = "0620"></A><A HREF = "debrec_c.htm#0620_X">0620</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To provide dates, times or periods related to the
+                document.
+
+<A NAME = "0630"></A><A HREF = "debrec_c.htm#0630_X">0630</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                To provide textual information related to the document
+                such as a summary.
+
+<A NAME = "0640"></A><A HREF = "debrec_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To provide attributes related to the document such as
+                scope, legal value or notification channel of the
+                document.
+
+<A NAME = "0650"></A><A HREF = "debrec_c.htm#0650_X">0650</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                To provide monetary amounts involved in the document.
+
+
+<A NAME = "0660"></A><A HREF = "debrec_c.htm#0660_X">0660</A>            Segment group 16: PNA-RFF-ADR
+                A group of segments to identify parties related to the
+                document such as issuing, certifying or third parties.
+
+<A NAME = "0670"></A><A HREF = "debrec_c.htm#0670_X">0670</A>               <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                   To identify a party and his function related to the
+                   document.
+
+<A NAME = "0680"></A><A HREF = "debrec_c.htm#0680_X">0680</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   To provide additional reference numbers used to
+                   identify the party.
+
+<A NAME = "0690"></A><A HREF = "debrec_c.htm#0690_X">0690</A>               <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                   To provide the address of the party.
+
+
+<A NAME = "0700"></A><A HREF = "debrec_c.htm#0700_X">0700</A>         Segment group 17: IMD-STS-FTX-ATT-SG18-SG19-SG21
+             A group of segments to describe goods related to the debt
+             recovery case. A distinction is made between:
+             - real estate goods (e.g. buildings, houses),
+             - other goods that can be described in a structured way
+             (e.g. car, boat),
+             - any good (e.g. computers) described in a textual way.
+             
+             Note: - Goods described in this group of segments are
+             part of the reason of the debts recovery case,
+             - An occurrence of this group of segments relates to one
+             good (e.g. a car, a computer),
+             - An occurrence of this group describes the concerned
+             good item either in a structured way, in a textual way
+             (free text) or by referencing a document which contains
+             the description of the good.
+
+<A NAME = "0710"></A><A HREF = "debrec_c.htm#0710_X">0710</A>            <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+                To provide information related to the goods being
+                described such as their type, reference or short
+                description.
+
+<A NAME = "0720"></A><A HREF = "debrec_c.htm#0720_X">0720</A>            <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+                To provide the status of goods within the debt
+                recovery case such as to mention that the goods have
+                been stolen.
+
+<A NAME = "0730"></A><A HREF = "debrec_c.htm#0730_X">0730</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                To provide a textual description of the goods.
+
+<A NAME = "0740"></A><A HREF = "debrec_c.htm#0740_X">0740</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                To provide an attribute related to the goods being
+                described such as a complement to its type.
+
+
+<A NAME = "0750"></A><A HREF = "debrec_c.htm#0750_X">0750</A>            Segment group 18: RFF-PIA-LOC-DTM-MEA-ATT-FTX
+                A group of segments to give a structured description
+                of any good except real estate goods which are
+                described in a dedicated group of segments.
+
+<A NAME = "0760"></A><A HREF = "debrec_c.htm#0760_X">0760</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   To provide the reference of the goods being
+                   described such as the registration/license number
+                   for a car.
+
+<A NAME = "0770"></A><A HREF = "debrec_c.htm#0770_X">0770</A>               <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+                   To provide additional identification numbers of the
+                   goods such as the serial number for a car.
+
+<A NAME = "0780"></A><A HREF = "debrec_c.htm#0780_X">0780</A>               <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                   To provide location information of the goods.
+
+<A NAME = "0790"></A><A HREF = "debrec_c.htm#0790_X">0790</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide dates, times or periods related to the
+                   goods such as the year for a car.
+
+<A NAME = "0800"></A><A HREF = "debrec_c.htm#0800_X">0800</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   To provide measures related to the goods such as
+                   the power of an engine in kW.
+
+<A NAME = "0810"></A><A HREF = "debrec_c.htm#0810_X">0810</A>               <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                   To provide attributes of the goods such the color
+                   or the type (private, commercial) of a car.
+
+<A NAME = "0820"></A><A HREF = "debrec_c.htm#0820_X">0820</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   To provide additional textual information about the
+                   Goods.
+
+
+<A NAME = "0830"></A><A HREF = "debrec_c.htm#0830_X">0830</A>            Segment group 19: ADR-SG20
+                A group of segments to give a structured description
+                of real estate goods.
+
+<A NAME = "0840"></A><A HREF = "debrec_c.htm#0840_X">0840</A>               <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                   To provide the address of a real estate good.
+
+
+<A NAME = "0850"></A><A HREF = "debrec_c.htm#0850_X">0850</A>               Segment group 20: RFF-FTX-MEA
+                   A group of segments to provide detailed information
+                   about a real estate good.
+
+<A NAME = "0860"></A><A HREF = "debrec_c.htm#0860_X">0860</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      To provide a reference of the real estate good
+                      such as section numbers.
+
+<A NAME = "0870"></A><A HREF = "debrec_c.htm#0870_X">0870</A>                  <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                      To provide additional textual information such
+                      as the nature, designation of the real estate
+                      good.
+
+<A NAME = "0880"></A><A HREF = "debrec_c.htm#0880_X">0880</A>                  <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                      To provide measures of the real estate good such
+                      as the size of a section.
+
+
+<A NAME = "0890"></A><A HREF = "debrec_c.htm#0890_X">0890</A>            Segment group 21: DOC-DTM-FTX
+                A group of segments to refer to a document that
+                contains a detailed description of the goods.
+
+<A NAME = "0900"></A><A HREF = "debrec_c.htm#0900_X">0900</A>               <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                   To provide the reference and type of the document
+                   which details the goods.
+
+<A NAME = "0910"></A><A HREF = "debrec_c.htm#0910_X">0910</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide dates, times or periods related to the
+                   document such as the issuing date.
+
+<A NAME = "0920"></A><A HREF = "debrec_c.htm#0920_X">0920</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   To provide textual information related to the
+                   document such as a summary.
+
+
+<A NAME = "0930"></A><A HREF = "debrec_c.htm#0930_X">0930</A>         Segment group 22: GEI-DTM-FTX-SG23-SG24
+             A group of segments to describe all debt components (sets
+             of monetary amounts) related to the debts recovery case.
+             
+             Note: - Each occurrence of this group of segments
+             corresponds to one monetary component.
+             - When using this group of segments one of its sub-groups
+             is mandatory.
+
+<A NAME = "0940"></A><A HREF = "debrec_c.htm#0940_X">0940</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                To provide the type of structure used for describing
+                the debt component in the following sub-groups:
+                - reference to a document which contains all relevant
+                information,
+                - all amounts are detailed in the message,
+                - reference to a document and detailed amounts are
+                both given in the message.
+
+<A NAME = "0950"></A><A HREF = "debrec_c.htm#0950_X">0950</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                To provide dates, times or periods related to the debt
+                component such as the beginning or end of a debt
+                component period.
+
+<A NAME = "0960"></A><A HREF = "debrec_c.htm#0960_X">0960</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                To provide textual information about the debt
+                component.
+
+
+<A NAME = "0970"></A><A HREF = "debrec_c.htm#0970_X">0970</A>            Segment group 23: DOC-DTM-FTX
+                A group of segments used to provide information
+                related to the document describing the debt component.
+
+<A NAME = "0980"></A><A HREF = "debrec_c.htm#0980_X">0980</A>               <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+                   To provide information about the document by
+                   providing its type and number.
+
+<A NAME = "0990"></A><A HREF = "debrec_c.htm#0990_X">0990</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide dates, times or periods related to the
+                   document such as the issuing date.
+
+<A NAME = "1000"></A><A HREF = "debrec_c.htm#1000_X">1000</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   To provide textual information about the document
+                   such as a summary.
+
+
+<A NAME = "1010"></A><A HREF = "debrec_c.htm#1010_X">1010</A>            Segment group 24: ARD-MOA-DTM-TAX-FTX-ATT-SG25-SG26
+                A group of segments to provide a detailed description
+                of all monetary amounts that are part of the debt
+                component.
+
+<A NAME = "1020"></A><A HREF = "debrec_c.htm#1020_X">1020</A>               <A HREF = "../trsd/trsdard.htm">ARD</A>, Monetary amount function
+                   To qualify the monetary amount within the debt
+                   component.
+
+<A NAME = "1030"></A><A HREF = "debrec_c.htm#1030_X">1030</A>               <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                   To identify the purpose of the monetary amount such
+                   as amount paid or revised amount.
+
+<A NAME = "1040"></A><A HREF = "debrec_c.htm#1040_X">1040</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   To provide amount related dates, times or periods.
+
+<A NAME = "1050"></A><A HREF = "debrec_c.htm#1050_X">1050</A>               <A HREF = "../trsd/trsdtax.htm">TAX</A>, Duty/tax/fee details
+                   To provide tax information related to the amount.
+
+<A NAME = "1060"></A><A HREF = "debrec_c.htm#1060_X">1060</A>               <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                   To provide textual information related to the
+                   amounts.
+
+<A NAME = "1070"></A><A HREF = "debrec_c.htm#1070_X">1070</A>               <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                   To provide attributes related to the amounts.
+
+
+<A NAME = "1080"></A><A HREF = "debrec_c.htm#1080_X">1080</A>               Segment group 25: PCD-DTM
+                   A group of segment to describe percentages related
+                   to the monetary amount.
+
+<A NAME = "1090"></A><A HREF = "debrec_c.htm#1090_X">1090</A>                  <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                      To provide percentage information related to the
+                      amount.
+
+<A NAME = "1100"></A><A HREF = "debrec_c.htm#1100_X">1100</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      To provide a date, a time or a period related to
+                      the percentage.
+
+
+<A NAME = "1110"></A><A HREF = "debrec_c.htm#1110_X">1110</A>               Segment group 26: PAI-RFF
+                   To provide payment information related to the
+                   amounts.
+
+<A NAME = "1120"></A><A HREF = "debrec_c.htm#1120_X">1120</A>                  <A HREF = "../trsd/trsdpai.htm">PAI</A>, Payment instructions
+                      To provide payment details such as payment
+                      conditions, means or channel.
+
+<A NAME = "1130"></A><A HREF = "debrec_c.htm#1130_X">1130</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      To provide references related to payment
+                      instructions such as credit transfer reference
+                      number.
+
+<A NAME = "1140"></A><A HREF = "debrec_c.htm#1140_X">1140</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       To provide message control totals such as the total of all due
+       amounts in all debts recovery cases mentioned in the message.
+
+<A NAME = "1150"></A><A HREF = "debrec_c.htm#1150_X">1150</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdeve.htm">EVE</A> Event
+          <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "debrec_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "debrec_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "debrec_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5     
+
+<A NAME = "0040_X"></A><A HREF = "debrec_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0050_X"></A><A HREF = "debrec_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0060_X"></A><A HREF = "debrec_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+<A NAME = "0070_X"></A><A HREF = "debrec_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5           |
+<A NAME = "0080_X"></A><A HREF = "debrec_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        C   1           |
+<A NAME = "0090_X"></A><A HREF = "debrec_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "debrec_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0110_X"></A><A HREF = "debrec_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0120_X"></A><A HREF = "debrec_c.htm#0120">0120</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+                                                                    ||
+<A NAME = "0130_X"></A><A HREF = "debrec_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   5---------+||
+<A NAME = "0140_X"></A><A HREF = "debrec_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     M   1         |||
+<A NAME = "0150_X"></A><A HREF = "debrec_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "debrec_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   1----------+|
+<A NAME = "0170_X"></A><A HREF = "debrec_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1          ||
+<A NAME = "0180_X"></A><A HREF = "debrec_c.htm#0180">0180</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------++
+
+<A NAME = "0190_X"></A><A HREF = "debrec_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ C   9999--------+
+<A NAME = "0200_X"></A><A HREF = "debrec_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdgir.htm">GIR</A> Related identification numbers            M   1           |
+                                                                     |
+<A NAME = "0210_X"></A><A HREF = "debrec_c.htm#0210">0210</A>       ----- Segment group 6  ------------------ C   1----------+|
+<A NAME = "0220_X"></A><A HREF = "debrec_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1          ||
+<A NAME = "0230_X"></A><A HREF = "debrec_c.htm#0230">0230</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   3----------+|
+                                                                     |
+<A NAME = "0240_X"></A><A HREF = "debrec_c.htm#0240">0240</A>       ----- Segment group 7  ------------------ C   999--------+|
+<A NAME = "0250_X"></A><A HREF = "debrec_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdeve.htm">EVE</A> Event                                     M   1          ||
+<A NAME = "0260_X"></A><A HREF = "debrec_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0270_X"></A><A HREF = "debrec_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required                      C   99         ||
+<A NAME = "0280_X"></A><A HREF = "debrec_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "0290_X"></A><A HREF = "debrec_c.htm#0290">0290</A>       ----- Segment group 8  ------------------ C   9---------+||
+<A NAME = "0300_X"></A><A HREF = "debrec_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0310_X"></A><A HREF = "debrec_c.htm#0310">0310</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   3---------+||
+                                                                    ||
+<A NAME = "0320_X"></A><A HREF = "debrec_c.htm#0320">0320</A>       ----- Segment group 9  ------------------ C   99--------+||
+<A NAME = "0330_X"></A><A HREF = "debrec_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1         |||
+<A NAME = "0340_X"></A><A HREF = "debrec_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9         |||
+<A NAME = "0350_X"></A><A HREF = "debrec_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9         |||
+<A NAME = "0360_X"></A><A HREF = "debrec_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        C   1         |||
+<A NAME = "0370_X"></A><A HREF = "debrec_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1         |||
+<A NAME = "0380_X"></A><A HREF = "debrec_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdfii.htm">FII</A> Financial institution information         C   9         |||
+<A NAME = "0390_X"></A><A HREF = "debrec_c.htm#0390">0390</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0400_X"></A><A HREF = "debrec_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   5         |||
+<A NAME = "0410_X"></A><A HREF = "debrec_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9         |||
+<A NAME = "0420_X"></A><A HREF = "debrec_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   1         |||
+<A NAME = "0430_X"></A><A HREF = "debrec_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   1         |||
+                                                                   |||
+<A NAME = "0440_X"></A><A HREF = "debrec_c.htm#0440">0440</A>       ----- Segment group 10 ------------------ C   9--------+|||
+<A NAME = "0450_X"></A><A HREF = "debrec_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME = "0460_X"></A><A HREF = "debrec_c.htm#0460">0460</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1        ||||
+<A NAME = "0470_X"></A><A HREF = "debrec_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9        ||||
+                                                                  ||||
+<A NAME = "0480_X"></A><A HREF = "debrec_c.htm#0480">0480</A>       ----- Segment group 11 ------------------ C   5-------+||||
+<A NAME = "0490_X"></A><A HREF = "debrec_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     M   1       |||||
+<A NAME = "0500_X"></A><A HREF = "debrec_c.htm#0500">0500</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-------++|||
+                                                                   |||
+<A NAME = "0510_X"></A><A HREF = "debrec_c.htm#0510">0510</A>       ----- Segment group 12 ------------------ C   5--------+|||
+<A NAME = "0520_X"></A><A HREF = "debrec_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   M   1        ||||
+<A NAME = "0530_X"></A><A HREF = "debrec_c.htm#0530">0530</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1        ||||
+                                                                  ||||
+<A NAME = "0540_X"></A><A HREF = "debrec_c.htm#0540">0540</A>       ----- Segment group 13 ------------------ C   1-------+||||
+<A NAME = "0550_X"></A><A HREF = "debrec_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     M   1       |||||
+<A NAME = "0560_X"></A><A HREF = "debrec_c.htm#0560">0560</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-------++|||
+                                                                   |||
+<A NAME = "0570_X"></A><A HREF = "debrec_c.htm#0570">0570</A>       ----- Segment group 14 ------------------ C   1--------+|||
+<A NAME = "0580_X"></A><A HREF = "debrec_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdrel.htm">REL</A> Relationship                              M   1        ||||
+<A NAME = "0590_X"></A><A HREF = "debrec_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1--------++||
+                                                                    ||
+<A NAME = "0600_X"></A><A HREF = "debrec_c.htm#0600">0600</A>       ----- Segment group 15 ------------------ C   99--------+||
+<A NAME = "0610_X"></A><A HREF = "debrec_c.htm#0610">0610</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1         |||
+<A NAME = "0620_X"></A><A HREF = "debrec_c.htm#0620">0620</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0630_X"></A><A HREF = "debrec_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99        |||
+<A NAME = "0640_X"></A><A HREF = "debrec_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9         |||
+<A NAME = "0650_X"></A><A HREF = "debrec_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9         |||
+                                                                   |||
+<A NAME = "0660_X"></A><A HREF = "debrec_c.htm#0660">0660</A>       ----- Segment group 16 ------------------ C   9--------+|||
+<A NAME = "0670_X"></A><A HREF = "debrec_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1        ||||
+<A NAME = "0680_X"></A><A HREF = "debrec_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9        ||||
+<A NAME = "0690_X"></A><A HREF = "debrec_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   5--------++||
+                                                                    ||
+<A NAME = "0700_X"></A><A HREF = "debrec_c.htm#0700">0700</A>       ----- Segment group 17 ------------------ C   999-------+||
+<A NAME = "0710_X"></A><A HREF = "debrec_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   1         |||
+<A NAME = "0720_X"></A><A HREF = "debrec_c.htm#0720">0720</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   1         |||
+<A NAME = "0730_X"></A><A HREF = "debrec_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+<A NAME = "0740_X"></A><A HREF = "debrec_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   1         |||
+                                                                   |||
+<A NAME = "0750_X"></A><A HREF = "debrec_c.htm#0750">0750</A>       ----- Segment group 18 ------------------ C   1--------+|||
+<A NAME = "0760_X"></A><A HREF = "debrec_c.htm#0760">0760</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0770_X"></A><A HREF = "debrec_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   1        ||||
+<A NAME = "0780_X"></A><A HREF = "debrec_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2        ||||
+<A NAME = "0790_X"></A><A HREF = "debrec_c.htm#0790">0790</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "0800_X"></A><A HREF = "debrec_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9        ||||
+<A NAME = "0810_X"></A><A HREF = "debrec_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   99       ||||
+<A NAME = "0820_X"></A><A HREF = "debrec_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1--------+|||
+                                                                   |||
+<A NAME = "0830_X"></A><A HREF = "debrec_c.htm#0830">0830</A>       ----- Segment group 19 ------------------ C   1--------+|||
+<A NAME = "0840_X"></A><A HREF = "debrec_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   M   1        ||||
+                                                                  ||||
+<A NAME = "0850_X"></A><A HREF = "debrec_c.htm#0850">0850</A>       ----- Segment group 20 ------------------ C   9-------+||||
+<A NAME = "0860_X"></A><A HREF = "debrec_c.htm#0860">0860</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "0870_X"></A><A HREF = "debrec_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9       |||||
+<A NAME = "0880_X"></A><A HREF = "debrec_c.htm#0880">0880</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1-------++|||
+                                                                   |||
+<A NAME = "0890_X"></A><A HREF = "debrec_c.htm#0890">0890</A>       ----- Segment group 21 ------------------ C   1--------+|||
+<A NAME = "0900_X"></A><A HREF = "debrec_c.htm#0900">0900</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1        ||||
+<A NAME = "0910_X"></A><A HREF = "debrec_c.htm#0910">0910</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "0920_X"></A><A HREF = "debrec_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9--------++||
+                                                                    ||
+<A NAME = "0930_X"></A><A HREF = "debrec_c.htm#0930">0930</A>       ----- Segment group 22 ------------------ C   99--------+||
+<A NAME = "0940_X"></A><A HREF = "debrec_c.htm#0940">0940</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1         |||
+<A NAME = "0950_X"></A><A HREF = "debrec_c.htm#0950">0950</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   3         |||
+<A NAME = "0960_X"></A><A HREF = "debrec_c.htm#0960">0960</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9         |||
+                                                                   |||
+<A NAME = "0970_X"></A><A HREF = "debrec_c.htm#0970">0970</A>       ----- Segment group 23 ------------------ C   1--------+|||
+<A NAME = "0980_X"></A><A HREF = "debrec_c.htm#0980">0980</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1        ||||
+<A NAME = "0990_X"></A><A HREF = "debrec_c.htm#0990">0990</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9        ||||
+<A NAME = "1000_X"></A><A HREF = "debrec_c.htm#1000">1000</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9--------+|||
+                                                                   |||
+<A NAME = "1010_X"></A><A HREF = "debrec_c.htm#1010">1010</A>       ----- Segment group 24 ------------------ C   99-------+|||
+<A NAME = "1020_X"></A><A HREF = "debrec_c.htm#1020">1020</A>   <A HREF = "../trsd/trsdard.htm">ARD</A> Monetary amount function                  M   1        ||||
+<A NAME = "1030_X"></A><A HREF = "debrec_c.htm#1030">1030</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   2        ||||
+<A NAME = "1040_X"></A><A HREF = "debrec_c.htm#1040">1040</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5        ||||
+<A NAME = "1050_X"></A><A HREF = "debrec_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdtax.htm">TAX</A> Duty/tax/fee details                      C   9        ||||
+<A NAME = "1060_X"></A><A HREF = "debrec_c.htm#1060">1060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9        ||||
+<A NAME = "1070_X"></A><A HREF = "debrec_c.htm#1070">1070</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9        ||||
+                                                                  ||||
+<A NAME = "1080_X"></A><A HREF = "debrec_c.htm#1080">1080</A>       ----- Segment group 25 ------------------ C   9-------+||||
+<A NAME = "1090_X"></A><A HREF = "debrec_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        M   1       |||||
+<A NAME = "1100_X"></A><A HREF = "debrec_c.htm#1100">1100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-------+||||
+                                                                  ||||
+<A NAME = "1110_X"></A><A HREF = "debrec_c.htm#1110">1110</A>       ----- Segment group 26 ------------------ C   9-------+||||
+<A NAME = "1120_X"></A><A HREF = "debrec_c.htm#1120">1120</A>   <A HREF = "../trsd/trsdpai.htm">PAI</A> Payment instructions                      M   1       |||||
+<A NAME = "1130_X"></A><A HREF = "debrec_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-------+++++
+<A NAME = "1140_X"></A><A HREF = "debrec_c.htm#1140">1140</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   99    
+<A NAME = "1150_X"></A><A HREF = "debrec_c.htm#1150">1150</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

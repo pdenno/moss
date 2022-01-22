@@ -1,0 +1,162 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.72 [en] (Win98; I) [Netscape]">
+   <title>X12 Workbook: Data Maintenance Summary</title>
+</head>
+<body>
+
+<center>
+<h2>
+NOT FOR IMPLEMENTATION</h2></center>
+
+<hr>
+<table CELLSPACING=3 >
+<tr>
+<th ALIGN=RIGHT VALIGN=BOTTOM>DM#</th>
+
+<th ALIGN=LEFT><font size=+2>045102&nbsp;</font></th>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Status:</td>
+
+<td>Recommended for Ballot by X12J</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Submitter:</td>
+
+<td>TERRY GARBER</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Company:</td>
+
+<td>SOUTH CAROLINA DEPARTMENT OF REVENUE</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Subcommittees:</td>
+
+<td>G&nbsp;</td>
+</tr>
+</table>
+
+<hr><b>Reason For Change</b>
+<blockquote>If a businessman headquartered in Philadelphia, Pennsylvania,
+is driving through the Washington, DC area, and drives through Virginia,
+DC, and Maryland while making a wireless phone call to California, which
+jurisdiction(s) tax the call? The Mobile Telecommunications Sourcing Act
+(MTSA) was passed by Congress in August, 2000, in order to provide the
+telecommunications industry with a method and means of determining the
+correct taxing jurisdictions(s) for wireless service. Briefly, the MTSA
+provides for wireless service to be taxed at the customer's "Place of Primary
+Use" - the home or business location - regardless of where any given wireless
+phone call originates, is transmitted, or terminates.
+<p>The wireless telecommunications vendor then needs to know all taxes
+for which this "Place of Primary Use" is liable. The Tax Jurisdiction Sourcing
+transaction set has been developed for use by a wireless telecommunications
+service provider to transmit an address, in US Postal Service standard
+components, to the holder of a sourcing database for a given state, and
+to receive in return the set of taxing jurisdictions having governance
+over that address.
+<p>In order to accommodate any address, and any taxing jurisdiction, several
+new codes are needed for Data Elements 955, Tax Jurisdiction Code Qualifier,
+1106, Address Component Qualifier, and 1721, Type of Taxing Authority Code.
+A change is requested to the description of Segment TA, Tax Authority,
+to make it applicable to any tax type, and a change is requested to a semantic
+note. A change is also requested to Segment NX2, Location ID Component,
+to add data elements to allow the segment to convey a range of address
+components.</blockquote>
+
+<hr><b>Action Summary</b>
+<blockquote><font size=-1><b>Transaction Sets
+<hr noshade></b>Creates transaction set 158.&nbsp;&nbsp;<a href="../DM 045102_EXAMPLES.htm">
+SEE EXAMPLE</a></font>
+<p><font size=-1><b>Data Segments
+<hr noshade></b>Changes purpose of segment TA. Adds data element(s) to
+segment NX2. Adds note(s) to segment NX2. Changes note(s) in segment TA.</font>
+<p><font size=-1><b>Simple Data Elements
+<hr noshade></b>Adds code(s) to simple data elements 143, 479, 955, 1106
+and 1721. Changes code(s) in simple data element 1721.</font>
+<br>&nbsp;</blockquote>
+
+<hr><b>Impact Summary</b>
+<blockquote><b><font size=-1>Transaction Sets:</font></b>
+<hr noshade width=100% align=left>
+<table>
+<tr>
+<td WIDTH="30"><font size=-1><a href="../ts/158.htm">158</a></font></td>
+</tr>
+</table>
+<b><font size=-1>Data Segments:</font></b>
+<hr noshade width=100% align=left>
+<table>
+<tr>
+<td WIDTH="30"><font size=-1><a href="../se/se_NX2.htm">NX2</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../se/se_TA.htm">TA</a></font></td>
+</tr>
+</table>
+<b><font size=-1>Simple Data Elements:</font></b>
+<hr noshade width=100% align=left>
+<table>
+<tr>
+<td WIDTH="30"><font size=-1><a href="../de/143.htm">143</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/479.htm">479</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/955.htm">955</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/1106.htm">1106</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/1721.htm">1721</a></font></td>
+</tr>
+</table>
+</blockquote>
+<b>Development History</b>
+<blockquote><font size=-1><b>DECEMBER 2001
+<hr noshade></b>TAS COMMENTS</font>
+<p><font size=-1>1. Specify in the TS notes that the PPA and TA segments
+will be used explicitly in the response (not in the inquiry).</font>
+<p><font size=-1>2. Correct semantic note 01 in the TA segment to include
+the other reference.</font>
+<p><font size=-1>3. In the example, correct the DTP segment.</font>
+<p><font size=-1>4. Consider the addition of another segment (possibly
+ASI) that could be used to indicate the specific address data that is either
+missing or not known.</font>
+<p><font size=-1>5. What is being proposed to be passed in the NX2 is not
+an actual component of the address, so consider adding eight additional
+codes to qualify the high and low, even and odd for both the address and
+secondary address.</font>
+<p><font size=-1>6. Consider adding DEs to the NX2 in order to express
+range (in other words, there would be two occurrences of DE 166) depending
+on other uses of the NX2.</font>
+<br>&nbsp;
+<p><font size=-1>DM 045102 has been referred to X12G.</font>
+<p><font size=-1><b>FEBRUARY 2002
+<hr noshade></b>SUBCOMMITTEE RESPONSE</font>
+<p><font size=-1>1. Done.</font>
+<p><font size=-1>2. Done.</font>
+<p><font size=-1>3. Done.</font>
+<p><font size=-1>4. Done.</font>
+<p><font size=-1>5. Done.</font>
+<p><font size=-1>6. Done.</font>
+<p><font size=-1>DM 045102 has been approved as modified for February 30-day
+ballot.</font>
+<br>&nbsp;</blockquote>
+
+<hr><font size=-1><a href="dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction
+Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a>-- <a href="../cm/cindex.htm">Composite
+Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code
+Source Index -- </a><a href="../DM 045102_EXAMPLES.htm">TS 158 Example</a></font>
+<hr>
+<center>
+<h2>
+<font size=-1>NOT FOR IMPLEMENTATION</font></h2></center>
+
+</body>
+</html>

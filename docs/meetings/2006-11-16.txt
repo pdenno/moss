@@ -1,0 +1,143 @@
+
+TNT - 
+Vector - 
+GM - Gil, 2 guys
+DHL
+Packard/Peterbuilt -
+QAD
+Ken Horn - DaimlerChrysler
+K-Line Sean Sanderson
+IBM - Larry Carvallo
+AIAG - Morris Brown
+Patsy S. - GCS (GM)
+
+Mike suggests that the deliverable is a recommended practices document
+
+5? lanes we will describe:
+  - Japan - Takoma - Ohio
+  - EU - Canada - US
+  - EU - US direct
+  - China - US
+
+Data Table - 39x5 pages
+
+Drill Down Table - AIAG TC-1 recommendations for Invoice/INVOIC/CUSDEC/eDocs Invoice/Actual Invoice
+                   /Customs recommended invoice / ASN
+ 
+AIAG Standardized BOL document. Daimler $2M outsourcing just to process BOL (was that per month?)
+
+Ken Horn describe DC approach whereby ASNs are updated by ASC (ASC - carrier ASN) 
+ASC is another 856 (like a C-DESADV, Consolidated ASN). 
+AIAG has a global DESADV / 856 recommended practice. 
+
+There is no "ASN number, it is SID (shipment ID number). 
+
+eDocs isn't B2G as far as we are concerned: SAD - Single Administrative Document 
+ - So in this respect eDocs isn't going to help US B2G. 
+
+Check out the Cross Border Data Reference Model (CEFACT) which Bill described. It
+is B2B and B2G and has relation to eDocs and WCO-DM. 
+
+10+2 - "24-Hour rule plus" - government adds 10 data elements plus 2 from carrier to 
+the 27 that are already provided by the 24-hour rule. (Gil: Wants to know every
+party that touched the goods, by some identifier). Bill: already in the WCO-DM.
+
+UNLK - where it appears in the message, how long it is, what UNTDED elem it is, 
+printing instructions...
+
+SITPRO - SImplified Trade Procedures (UK pseudo-govt thing) 
+
+Gil: ITDS is about 10 years old. Initial charter was to standardize data elements within US
+What's new: DUNS, ... bunch of stuff, use of LOCODES, for carrier (Lloyds or 'SCAT').
+
+;;;====================== Lunch ==========================
+
+Gil. Presents a need for a publish/subscribe system, 
+Ken talks about how it is already used with supplier but
+they can't get that to work with port authority -- port authority
+talks to the vessel operator with that information however, ...
+so can't the vessel operator convey that information to you. 
+
+Ken maintains that when 3 containers of 100 not put on ship degrades to 
+a manual and phone operation because the information from the ocean
+carrier (e.g. from the 24-hour rule) isn't shared with FF or 3PL.
+
+Ocean carrier says that it isn't their problem because the port operator
+is the one loading the vessel. They get the information from port operator.
+
+Bill asks whether the same data being sent to the government for 24-hour rule
+can't be sent to customer. 
+
+Solution: when ocean carrier sends the 309 to Customs, send it to the customer too.
+
+Weirdness here: 24-hour rule says what's on ship way before, so is the information 
+from the port operator different? Sean: pretty rare. 
+
+Gil: about 50 times more expensive by air. 
+
+Bill remarks that it might also be viewed as a "single window" system. 
+
+Exceptional circumstances are a stress test on a peer-to-peer / choreography-based
+architecture. 
+
+Gil: There is a AIAG agreed upon ASN.
+Pat Snack: GM uses about 19 different ASNs. 
+
+Sometimes Chrysler doesn't even use a invoice. They pay based on the ASN.
+The Customs Broker will have to generate a Pro-forma Invoice.
+(Note: A Pro Forma Invoice doesn't have the legal/financial authority of a Commercial Invoice,
+but it can be used for Customs purposes where a Commercial Invoice does not exist.)
+
+EXCEL person: Though we recommend that the Supplier create the EX1, it is actually the law that
+they do it (yet the FF has been allowed to create it in some situations).
+
+Question of whether there is re-keying happening (by EXCEL etc) to produce 
+
+EXCEL: CC (me) creates consolidated manifest of some sort. Most can't take a 304,
+(K-Line can) they want it re-typed into a web application. 
+
+Gil points out that the FF doesn't send out the SID to the Ocean Carrier and
+it is getting lost. (Christy says they provide the SID). Gil says there's a
+3rd party involved that can't do it. 
+
+K-line suggest that they just get BOL (& 304), behind that is a detailed 
+Consolidated Container Manifest (309). K-Line would much prefer the 304 because
+it need not be rekeyed. (K-line receives 304s from some, problem with getting
+things from N. China in that way - there they use a paper BOL instructions.)
+K-Line charges $25 bucks per BOL to re-key BOL instructions to 304
+
+EXCEL person points out need to know low-level boxes in containers for Customs Manifest.
+Question of whether 304 can do this. 
+
+Mike proposes meeting with Customs Brokers from GM/DaimlerChrysler etc. --- enthusiasm
+for this. APL, Mersk, 
+
+Ocean Carrier usually contracts for the drayage carrier and nobody else involved. 
+
+Gil: Sometimes the container (on a barge?) is stuffed in a milk run, yet 10+2 requires
+identification of who stuffed it. 
+
+Question of whether OC can reliably send a 309 back to customer. OC doesn't get the information in time???
+Question of feeder vessel (China to Japan) 309 ... is a way to get information to customer.
+Sean: It may contain errors...something about feeder vessels. 
+
+315 from vessel sure, ..if that vessel does a milk run (HK, Kobe...), and there are delays,
+there is currently no way of conveying that new ETA to the person who got his stuff picked 
+up first. K-Line is developing a ETA notification system. Customs has a way to send them 
+a new ETA on the 309. 
+
+CATIR - entry summary
+CAMAIR - manifest
+Not likely that there will be consolidation on these because different functions,
+but at least the error messages can be consolidated (even that doesn't always make sense).
+
+Mike suggests that we need to add reject messages all over in the sequence diagrams
+(they are not in the activity diagrams). 
+
+
+
+
+
+
+
+

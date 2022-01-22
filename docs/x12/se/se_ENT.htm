@@ -1,0 +1,71 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>ENT </font><font size=+1>Entity</font><blockquote>To designate the entities which are parties to a transaction and specify a reference meaningful to those entities</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/135.htm">135</a></font></td><td width=30><font size=-1><a href="../ts/139.htm">139</a></font></td><td width=30><font size=-1><a href="../ts/144.htm">144</a></font></td><td width=30><font size=-1><a href="../ts/190.htm">190</a></font></td><td width=30><font size=-1><a href="../ts/191.htm">191</a></font></td><td width=30><font size=-1><a href="../ts/252.htm">252</a></font></td><td width=30><font size=-1><a href="../ts/256.htm">256</a></font></td><td width=30><font size=-1><a href="../ts/267.htm">267</a></font></td><td width=30><font size=-1><a href="../ts/273.htm">273</a></font></td><td width=30><font size=-1><a href="../ts/540.htm">540</a></font></td><td width=30><font size=-1><a href="../ts/820.htm">820</a></font></td><td width=30><font size=-1><a href="../ts/821.htm">821</a></font></td><td width=30><font size=-1><a href="../ts/822.htm">822</a></font></td><td width=30><font size=-1><a href="../ts/834.htm">834</a></font></td><td width=30><font size=-1><a href="../ts/877.htm">877</a></font></td><td width=30><font size=-1><a href="../ts/880.htm">880</a></font></td><td width=30><font size=-1><a href="../ts/885.htm">885</a></font></td><td width=30><font size=-1><a href="../ts/886.htm">886</a></font></td><td width=30><font size=-1><a href="../ts/891.htm">891</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/554.htm"> 554</a></td>
+<td width=300><a href="../de/554.htm">Assigned Number</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/6</td></tr>
+<tr><td>02</td>
+<td><a href="../de/98.htm">  98</a></td>
+<td width=300><a href="../de/98.htm">Entity Identifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+<tr><td>05</td>
+<td><a href="../de/98.htm">  98</a></td>
+<td width=300><a href="../de/98.htm">Entity Identifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>06</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>07</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>2/80</td></tr>
+<tr><td>08</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>09</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/50</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>P020304 - If either ENT02, ENT03 or ENT04 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>P050607 - If either ENT05, ENT06 or ENT07 are present, then the others are required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either ENT08 or ENT09 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>This segment allows for the grouping of data by entity/entities at or within a master/masters. A master (e.g., an organization) can be comprised of numerous subgroups (e.g., entities). This master may send grouped data to another master (e.g., an organization) which is comprised of one or more entities. Groupings are as follows:</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>(1) Single/Single: Only ENT01 is necessary, because there is a single entity (the sending master) communicating with a single entity (the receiving master).</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>(2) Single/Multiple: ENT05, ENT06, and ENT07 would be used to identify the entities within the receiving master. The sending master is a single entity, so no other data elements need be used.</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>(3) Multiple/Single: ENT02, ENT03, and ENT04 would be used to identify the entities within the sending master. The receiving master is a single entity, so no other data elements need be used.</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>(4) Multiple/Multiple: ENT02, ENT03, and ENT04 would be used to identify the entities within the sending master. ENT05, ENT06, and ENT07 would be used to identify the entities within the receiving master.</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>This segment also allows for the transmission of a unique reference number that is meaningful between the entities.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

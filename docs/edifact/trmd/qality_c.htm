@@ -1,0 +1,1221 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  QALITY Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : QALITY
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 5
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                         Quality data message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Quality data
+       message (QALITY) to be used in Electronic Data Interchange
+       (EDI) between trading partners involved in administration,
+       commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to enable the transmission of the results of tests
+       performed to satisfy a specified product or process
+       requirement. The content includes, but is not limited to, test
+       data and measurements, statistical information, and the testing
+       methods employed.
+
+1.2    Field of application
+
+       The Quality data message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       - A Quality Data Message detail line may refer to either goods
+       items or services.
+       
+       - The values within a Quality Data Message may refer to: 
+       
+       . a product/service, 
+       . a product via batch references,
+       . process type information of a product.
+       
+       - A Quality Data Message may contain discrete or statistical
+       values as well as product specification values.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates/times should be in the format
+       'ccyymmdd'/'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format. Periods should be specified as whole
+       numbers representing the required period as indicated in the
+       format qualifier (weeks, months, etc.) 
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "qality_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Quality data message is QALITY.
+
+       Note: Quality data messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 QALITY
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "qality_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender uniquely identifies the Quality
+       Data Message by means of its type and number.
+
+<A NAME = "0030"></A><A HREF = "qality_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The segment must be specified at
+       least once to identify the quality data message date.
+       
+       Example of the use of this DTM-segment is : date/time frame of
+       reported data that apply to the whole quality data message.
+       
+       The Date/time/period segment within other segment groups should
+       be used whenever the date/time/period requires to be logically
+       related to another specified data item; e.g. date of
+       measurement must be specified within the measurement segment
+       group.
+
+<A NAME = "0040"></A><A HREF = "qality_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+       A segment for describing the product involved.
+
+<A NAME = "0050"></A><A HREF = "qality_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+       A segment to allow physical measurements and dimensions to be
+       stated, where this is required for identification of the
+       product.
+
+<A NAME = "0060"></A><A HREF = "qality_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       to give further clarification, when required, to the whole
+       message. In computer to computer exchanges such text will
+       normally require the receiver to handle this segment manually.
+
+
+<A NAME = "0070"></A><A HREF = "qality_c.htm#0070_X">0070</A>   Segment group 1:  RFF-DTM
+       A segment group for referencing documents and where necessary,
+       their dates, relating to the whole message, e.g. purchase
+       order, shipment/consignment number.
+
+<A NAME = "0080"></A><A HREF = "qality_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the referenced document by its number
+          and where appropriate, a line number within that document.
+
+<A NAME = "0090"></A><A HREF = "qality_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date/time of the referenced
+          document.
+
+
+<A NAME = "0100"></A><A HREF = "qality_c.htm#0100_X">0100</A>   Segment group 2:  NAD-LOC-SG3-SG4
+       A group of segments identifying the parties relevant to the
+       whole Quality Data Message, with associated information.
+
+<A NAME = "0110"></A><A HREF = "qality_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying names and addresses of parties, in
+          coded or clear form, and their function relevant for the
+          whole Quality Data Message. Identification of the Sender and
+          Receiver party is mandatory for the Quality Data Message.
+          They are to be given in the NAD segment.
+
+<A NAME = "0120"></A><A HREF = "qality_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment indicating more details regarding specific
+          locations related to the party specified in the NAD-
+          segment, e.g. internal site/building number.
+
+
+<A NAME = "0130"></A><A HREF = "qality_c.htm#0130_X">0130</A>      Segment group 3:  RFF-DTM
+          A segment group giving references and where necessary, date
+          information only relevant to the specified party.
+
+<A NAME = "0140"></A><A HREF = "qality_c.htm#0140_X">0140</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the reference by its number and
+             where appropriate a line number within a document.
+
+<A NAME = "0150"></A><A HREF = "qality_c.htm#0150_X">0150</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date/time of the reference.
+
+
+<A NAME = "0160"></A><A HREF = "qality_c.htm#0160_X">0160</A>      Segment group 4:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the NAD
+          segment.
+
+<A NAME = "0170"></A><A HREF = "qality_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department, and their
+             function, to whom communications should be directed.
+
+<A NAME = "0180"></A><A HREF = "qality_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication type and number for
+             the contact specified in the CTA segment.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0190"></A><A HREF = "qality_c.htm#0190_X">0190</A>   Segment group 5:  LIN-PIA-IMD-MEA-PSD-SPS-DTM-QTY-FTX-SG6-SG7-
+                         SG10-SG12-SG20-SG30
+       A group of segments providing the relevant quality data for the
+       specified product.
+
+<A NAME = "0200"></A><A HREF = "qality_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying the line item by its number and
+          additionally, identifying the product involved by a product
+          identification number.
+          Other product identification numbers are specified in the
+          following PIA segment, e.g. Customer part number, etc.
+
+<A NAME = "0210"></A><A HREF = "qality_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment providing additional product identification to
+          that specified in the LIN segment, e.g. Buyer part number.
+
+<A NAME = "0220"></A><A HREF = "qality_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment for describing the product involved. This segment
+          should be used for products that cannot be identified by a
+          product code or article number.
+
+<A NAME = "0230"></A><A HREF = "qality_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to allow physical measurements and dimensions to
+          be stated, where this is required for identification of the
+          product.
+
+<A NAME = "0240"></A><A HREF = "qality_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsdpsd.htm">PSD</A>, Physical sample description
+          A segment to define the physical sample parameters,
+          associated with a test, resulting in discrete measurements.
+          If used in this position, the values apply to all following
+          values of product properties.
+
+<A NAME = "0250"></A><A HREF = "qality_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdsps.htm">SPS</A>, Sampling parameters for summary statistics
+          A segment to define the sampling parameters associated with
+          summary statistics reported. If used in this position, the
+          values apply to all following values of product properties.
+
+<A NAME = "0260"></A><A HREF = "qality_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date/time/period details to the line
+          item only.
+
+<A NAME = "0270"></A><A HREF = "qality_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment to enable quantity information to be specified.
+
+<A NAME = "0280"></A><A HREF = "qality_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text in coded or clear form, to give
+          further clarification, when required, for the line item. In
+          computer to computer exchanges such text will normally
+          require the receiver to handle this segment manually.
+
+
+<A NAME = "0290"></A><A HREF = "qality_c.htm#0290_X">0290</A>      Segment group 6:  RFF-DTM
+          A segment group for referencing documents relating to the
+          line item and where necessary, their dates.
+
+<A NAME = "0300"></A><A HREF = "qality_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the referenced document by its
+             number and where appropriate, a line number within that
+             document.
+
+<A NAME = "0310"></A><A HREF = "qality_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date/time of the referenced
+             document.
+
+
+<A NAME = "0320"></A><A HREF = "qality_c.htm#0320_X">0320</A>      Segment group 7:  NAD-LOC-SG8-SG9
+          A group of segments identifying the parties with associated
+          information, relevant to the line item only.
+
+<A NAME = "0330"></A><A HREF = "qality_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying names and addresses of parties, in
+             coded or clear form, and their function relevant for the
+             line item.
+
+<A NAME = "0340"></A><A HREF = "qality_c.htm#0340_X">0340</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating more details regarding specific
+             locations related to the party specified in the NAD-
+             segment, e.g. internal site/building number.
+
+
+<A NAME = "0350"></A><A HREF = "qality_c.htm#0350_X">0350</A>         Segment group 8:  RFF-DTM
+             A segment group giving references and where necessary,
+             date information only relevant to the specified party.
+
+<A NAME = "0360"></A><A HREF = "qality_c.htm#0360_X">0360</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the reference by its number and
+                where appropriate a line number within a document.
+
+<A NAME = "0370"></A><A HREF = "qality_c.htm#0370_X">0370</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and/or time of the
+                reference.
+
+
+<A NAME = "0380"></A><A HREF = "qality_c.htm#0380_X">0380</A>         Segment group 9:  CTA-COM
+             A group of segments giving contact details of the
+             specific person or department within the party identified
+             in the NAD segment.
+
+<A NAME = "0390"></A><A HREF = "qality_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department, and
+                their function, to whom communications should be
+                directed.
+
+<A NAME = "0400"></A><A HREF = "qality_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communication type and number
+                for the contact specified in the CTA segment.
+
+
+<A NAME = "0410"></A><A HREF = "qality_c.htm#0410_X">0410</A>      Segment group 10: TEM-MEA-DTM-SG11
+          A group of segments to provide details of the test methods,
+          employed including any circumstances, test devices,
+          references and dates.
+
+<A NAME = "0420"></A><A HREF = "qality_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+             A segment to describe the nature of the test performed.
+
+<A NAME = "0430"></A><A HREF = "qality_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to provide the necessary values of the various
+             circumstances related to the tests, e.g. temperature
+             reading when test performed.
+
+<A NAME = "0440"></A><A HREF = "qality_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date, and when relevant, the
+             time of an activity identified by the date/time
+             qualifier, e.g. test date/time.
+
+
+<A NAME = "0450"></A><A HREF = "qality_c.htm#0450_X">0450</A>         Segment group 11: RFF-DTM
+             A segment group of referencing documents relating to the
+             test method and where necessary, their dates, e.g. device
+             number.
+
+<A NAME = "0460"></A><A HREF = "qality_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the referenced document by its
+                number and where appropriate, a line number within
+                that document.
+
+<A NAME = "0470"></A><A HREF = "qality_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date/time of the referenced
+                document.
+
+
+<A NAME = "0480"></A><A HREF = "qality_c.htm#0480_X">0480</A>      Segment group 12: CCI-PSD-SPS-DTM-FTX-SG13-SG14-SG16-SG18
+          A group of segments to be used to define a class of
+          properties, the individual properties within that class and
+          the related data (e.g. discrete values, statistical
+          information, test methods). When this segment group is used,
+          the data is directly related to the product specified.
+
+<A NAME = "0490"></A><A HREF = "qality_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+             To specify the general class and/or the individual
+             properties on which the Quality Data is being reported.
+             Note: within the CCI-segment Class type code (7059) or
+             Measured attribute code (6313) or Characteristic
+             description code (7037) must be present.
+             
+             If Class type code (7059) AND Measured attribute code
+             (6313) are present, then Characteristic description code
+             (7037) is not allowed.
+             
+             If only Class type code is used within the CCI-segment,
+             then the individual properties must be specified within
+             the related STA/MEA-segments.
+             
+             The data element Characteristic description (7036) should
+             only be used to enhance the meaning of the code value
+             (e.g. if no specific code available and code value ZZ
+             (mutually defined) is used then Description can be used
+             to further describe the Product Characteristics.
+             
+             NB: The Class identification element in this segment is
+             only used to specify the product characteristic class,
+             e.g. Chemistry or Physical Dimensions.
+
+<A NAME = "0500"></A><A HREF = "qality_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdpsd.htm">PSD</A>, Physical sample description
+             A segment to define the physical sample parameters
+             associated with a test resulting in discrete
+             measurements. If used in this position, the values only
+             apply to data within the same analysis group.
+
+<A NAME = "0510"></A><A HREF = "qality_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdsps.htm">SPS</A>, Sampling parameters for summary statistics
+             A segment to define the sampling parameters associated
+             with summary statistics reported. If used in this
+             position, the values only apply to data within the same
+             analysis group.
+
+<A NAME = "0520"></A><A HREF = "qality_c.htm#0520_X">0520</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date, and when relevant, the
+             time of an activity identified by the date/time
+             qualifier, e.g. date/time, test performed.
+
+<A NAME = "0530"></A><A HREF = "qality_c.htm#0530_X">0530</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information to give further
+             clarification within Segment group 12: the Analysis
+             Group.
+
+
+<A NAME = "0540"></A><A HREF = "qality_c.htm#0540_X">0540</A>         Segment group 13: RFF-DTM
+             A segment group of referencing documents relating to the
+             Analysis Section and where necessary, their dates, e.g.
+             Purchase order, shipment note.
+
+<A NAME = "0550"></A><A HREF = "qality_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the referenced document by its
+                number and where appropriate, a line number within
+                that document.
+
+<A NAME = "0560"></A><A HREF = "qality_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date/time of the referenced
+                document.
+
+
+<A NAME = "0570"></A><A HREF = "qality_c.htm#0570_X">0570</A>         Segment group 14: MEA-DTM-SG15
+             A group of segments to allow measurement values or
+             specification values to be specified along with their
+             associated references and dates. The data element
+             Measurement purpose code qualifier (6311) indicates the
+             type of the values.
+
+<A NAME = "0580"></A><A HREF = "qality_c.htm#0580_X">0580</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to specify discrete values, other
+                measurement results or specification values. These
+                values may be specified as a range and may be
+                qualified by the significance and/or the attribute
+                codes.
+
+<A NAME = "0590"></A><A HREF = "qality_c.htm#0590_X">0590</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date, and when relevant, the
+                time of an activity identified by the date/time
+                qualifier, e.g. test date/time.
+
+
+<A NAME = "0600"></A><A HREF = "qality_c.htm#0600_X">0600</A>            Segment group 15: RFF-DTM
+                A Segment group of referencing documents relating to
+                the specifications and values and where necessary,
+                their dates.
+
+<A NAME = "0610"></A><A HREF = "qality_c.htm#0610_X">0610</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the referenced document by
+                   its number and where appropriate, a line number
+                   within that document.
+
+<A NAME = "0620"></A><A HREF = "qality_c.htm#0620_X">0620</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date/time of the
+                   referenced document.
+
+
+<A NAME = "0630"></A><A HREF = "qality_c.htm#0630_X">0630</A>         Segment group 16: STA-DTM-SG17
+             A group of segments to provide the necessary information
+             for summary statistics with any related references and
+             dates.
+
+<A NAME = "0640"></A><A HREF = "qality_c.htm#0640_X">0640</A>            <A HREF = "../trsd/trsdsta.htm">STA</A>, Statistics
+                A segment to specify the values required for
+                statistics including codes to define the type of
+                statistics and the measure unit employed.
+
+<A NAME = "0650"></A><A HREF = "qality_c.htm#0650_X">0650</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date, and when relevant, the
+                time of an activity identified by the date/time
+                qualifier, e.g. time frame of statistical period.
+
+
+<A NAME = "0660"></A><A HREF = "qality_c.htm#0660_X">0660</A>            Segment group 17: RFF-DTM
+                A Segment group of referencing documents relating to
+                the statistics and where necessary, their dates.
+
+<A NAME = "0670"></A><A HREF = "qality_c.htm#0670_X">0670</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the referenced document by
+                   its number and where appropriate, a line number
+                   within that document.
+
+<A NAME = "0680"></A><A HREF = "qality_c.htm#0680_X">0680</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date/time of the
+                   referenced document.
+
+
+<A NAME = "0690"></A><A HREF = "qality_c.htm#0690_X">0690</A>         Segment group 18: TEM-MEA-DTM-SG19
+             A group of segments to provide details of the test
+             methods, employed including any circumstances, test
+             devices, references and dates.
+
+<A NAME = "0700"></A><A HREF = "qality_c.htm#0700_X">0700</A>            <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+                A segment to describe the nature of the test
+                performed.
+
+<A NAME = "0710"></A><A HREF = "qality_c.htm#0710_X">0710</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to provide the necessary values of the
+                various circumstances related to the tests, e.g.
+                temperature reading when test performed.
+
+<A NAME = "0720"></A><A HREF = "qality_c.htm#0720_X">0720</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date, and when relevant, the
+                time of an activity identified by the date/time
+                qualifier.
+
+
+<A NAME = "0730"></A><A HREF = "qality_c.htm#0730_X">0730</A>            Segment group 19: RFF-DTM
+                A Segment group of referencing documents relating to
+                the test method and where necessary, their dates.
+
+<A NAME = "0740"></A><A HREF = "qality_c.htm#0740_X">0740</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the referenced document by
+                   its number and where appropriate, a line number
+                   within that document.
+
+<A NAME = "0750"></A><A HREF = "qality_c.htm#0750_X">0750</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date/time of the
+                   referenced document.
+
+
+<A NAME = "0760"></A><A HREF = "qality_c.htm#0760_X">0760</A>      Segment group 20: GIN-DTM-SG21-SG22
+          A group of segments to enable batch related information to
+          be specified.
+
+<A NAME = "0770"></A><A HREF = "qality_c.htm#0770_X">0770</A>         <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+             A segment providing specific serial or batch numbers,
+             relating to the specified product. These may be single
+             numbers or ranges of numbers.
+
+<A NAME = "0780"></A><A HREF = "qality_c.htm#0780_X">0780</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date, and when relevant, the
+             time of an activity identified by the date/time
+             qualifier, e.g. batch process date.
+
+
+<A NAME = "0790"></A><A HREF = "qality_c.htm#0790_X">0790</A>         Segment group 21: RFF-DTM
+             A Segment group of referencing documents relating to the
+             batch and where necessary, their dates.
+
+<A NAME = "0800"></A><A HREF = "qality_c.htm#0800_X">0800</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the referenced document by its
+                number and where appropriate, a line number within
+                that document.
+
+<A NAME = "0810"></A><A HREF = "qality_c.htm#0810_X">0810</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date/time of the referenced
+                document.
+
+
+<A NAME = "0820"></A><A HREF = "qality_c.htm#0820_X">0820</A>         Segment group 22: CCI-PSD-SPS-DTM-FTX-SG23-SG24-SG26-SG28
+             A group of segments to be used to define a class of
+             properties, the individual properties within that class
+             and the related data (e.g. discrete values, statistical
+             information, test methods). When this segment group is
+             used, the data is directly related to the product
+             specified.
+
+<A NAME = "0830"></A><A HREF = "qality_c.htm#0830_X">0830</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                To specify the general class and/or the individual
+                properties on which the Quality Data is being
+                reported. Note: within the CCI-segment Class type code
+                (7059) or Measured attribute code (6313) or
+                Characteristic description code (7037) must be
+                present.
+                
+                If Class type code (7059) AND Measured attribute code
+                (6313) are present, then Characteristic description
+                code (7037) is not allowed.
+                
+                If only Class type code is used within the CCI-
+                segment, then the individual properties must be
+                specified within the related STA/MEA-segments.
+                
+                The Characteristic description (data element 7036)
+                should only be used to enhance the meaning of the code
+                value. If no specific code available, use code value
+                ZZ (mutually defined) in DE 7037 and use DE 7036 to
+                describe the Product Characteristics.
+                
+                NB: The Class identification element in this segment
+                is only used to specify the product characteristic
+                class, e.g. Chemistry or Physical Dimensions.
+
+<A NAME = "0840"></A><A HREF = "qality_c.htm#0840_X">0840</A>            <A HREF = "../trsd/trsdpsd.htm">PSD</A>, Physical sample description
+                A segment to define the physical sample parameters
+                associated with a test resulting in discrete
+                measurements. If used in this position, the values
+                only apply to data within the same analysis group.
+
+<A NAME = "0850"></A><A HREF = "qality_c.htm#0850_X">0850</A>            <A HREF = "../trsd/trsdsps.htm">SPS</A>, Sampling parameters for summary statistics
+                A segment to define the sampling parameters associated
+                with summary statistics reported. If used in this
+                position, the values only apply to data within the
+                same analysis group.
+
+<A NAME = "0860"></A><A HREF = "qality_c.htm#0860_X">0860</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date, and when relevant, the
+                time of an activity identified by the date/time
+                qualifier, e.g. date/time, test performed.
+
+<A NAME = "0870"></A><A HREF = "qality_c.htm#0870_X">0870</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information to give further
+                clarification.
+
+
+<A NAME = "0880"></A><A HREF = "qality_c.htm#0880_X">0880</A>            Segment group 23: RFF-DTM
+                A segment group of referencing documents relating to
+                the Analysis section and where necessary, their dates,
+                e.g. Purchase order, shipment note.
+
+<A NAME = "0890"></A><A HREF = "qality_c.htm#0890_X">0890</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the referenced document by
+                   its number and where appropriate, a line number
+                   within that document.
+
+<A NAME = "0900"></A><A HREF = "qality_c.htm#0900_X">0900</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date/time of the
+                   referenced document.
+
+
+<A NAME = "0910"></A><A HREF = "qality_c.htm#0910_X">0910</A>            Segment group 24: MEA-DTM-SG25
+                A group of segments to allow measurement values or
+                specification values to be specified along with their
+                associated references and dates. The data element
+                Measurement purpose code qualifier (6311) indicates
+                the type of the values.
+
+<A NAME = "0920"></A><A HREF = "qality_c.htm#0920_X">0920</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify discrete values, other
+                   measurement results or specification values. These
+                   values may be specified as a range and may be
+                   qualified by the significance and/or the attribute
+                   codes.
+
+<A NAME = "0930"></A><A HREF = "qality_c.htm#0930_X">0930</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier, e.g. test date/time.
+
+
+<A NAME = "0940"></A><A HREF = "qality_c.htm#0940_X">0940</A>               Segment group 25: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the specifications and values and where
+                   necessary, their dates.
+
+<A NAME = "0950"></A><A HREF = "qality_c.htm#0950_X">0950</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "0960"></A><A HREF = "qality_c.htm#0960_X">0960</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+
+<A NAME = "0970"></A><A HREF = "qality_c.htm#0970_X">0970</A>            Segment group 26: STA-DTM-SG27
+                A group of segments to provide the necessary
+                information for summary statistics with any related
+                references and dates.
+
+<A NAME = "0980"></A><A HREF = "qality_c.htm#0980_X">0980</A>               <A HREF = "../trsd/trsdsta.htm">STA</A>, Statistics
+                   A segment to specify the values required for
+                   statistics including codes to define the type of
+                   statistics and the measure unit employed.
+
+<A NAME = "0990"></A><A HREF = "qality_c.htm#0990_X">0990</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier, e.g. time frame of statistical period.
+
+
+<A NAME = "1000"></A><A HREF = "qality_c.htm#1000_X">1000</A>               Segment group 27: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the statistics and where necessary, their dates.
+
+<A NAME = "1010"></A><A HREF = "qality_c.htm#1010_X">1010</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "1020"></A><A HREF = "qality_c.htm#1020_X">1020</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+
+<A NAME = "1030"></A><A HREF = "qality_c.htm#1030_X">1030</A>            Segment group 28: TEM-MEA-DTM-SG29
+                A group of segments to provide details of the test
+                methods, employed including any circumstances, test
+                devices, references and dates.
+
+<A NAME = "1040"></A><A HREF = "qality_c.htm#1040_X">1040</A>               <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+                   A segment to describe the nature of the test
+                   performed.
+
+<A NAME = "1050"></A><A HREF = "qality_c.htm#1050_X">1050</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to provide the necessary values of the
+                   various circumstances related to the tests, e.g.
+                   temperature reading when test performed.
+
+<A NAME = "1060"></A><A HREF = "qality_c.htm#1060_X">1060</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier.
+
+
+<A NAME = "1070"></A><A HREF = "qality_c.htm#1070_X">1070</A>               Segment group 29: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the test method and where necessary, their
+                   dates.
+
+<A NAME = "1080"></A><A HREF = "qality_c.htm#1080_X">1080</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "1090"></A><A HREF = "qality_c.htm#1090_X">1090</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+
+<A NAME = "1100"></A><A HREF = "qality_c.htm#1100_X">1100</A>      Segment group 30: PRC-SG31-SG32
+          A group of segments to allow process related quality data to
+          be specified.
+
+<A NAME = "1110"></A><A HREF = "qality_c.htm#1110_X">1110</A>         <A HREF = "../trsd/trsdprc.htm">PRC</A>, Process identification
+             A segment to specify the process/sub-process type and
+             description to which the data is related.
+
+
+<A NAME = "1120"></A><A HREF = "qality_c.htm#1120_X">1120</A>         Segment group 31: NAD-LOC
+             A group of segments identifying Names, Addresses and
+             Locations relevant to the process.
+
+<A NAME = "1130"></A><A HREF = "qality_c.htm#1130_X">1130</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment identifying names and addresses of parties,
+                in coded or clear form, and their function relevant
+                for the process.
+
+<A NAME = "1140"></A><A HREF = "qality_c.htm#1140_X">1140</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment indicating more details regarding specific
+                locations related to the party specified in the NAD-
+                segment, e.g. internal site/building number.
+
+
+<A NAME = "1150"></A><A HREF = "qality_c.htm#1150_X">1150</A>         Segment group 32: CCI-PSD-SPS-DTM-FTX-SG33-SG34-SG36-SG38
+             A group of segments to be used to define a class of
+             properties, the individual properties within that class
+             and the related data (e.g. discrete values, statistical
+             information, test methods). When this segment group is
+             used, the data is directly related to the product
+             specified.
+
+<A NAME = "1160"></A><A HREF = "qality_c.htm#1160_X">1160</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                To specify the general class and/or the individual
+                properties on which the Quality Data is being
+                reported. Note: within the CCI-segment Class type code
+                (7059) or Measured attribute code (6313) or
+                Characteristic description code (7037) must be
+                present.
+                
+                If Class type code (7059) AND Measured attribute code
+                (6313) are present, then Characteristic description
+                code (7037) is not allowed.
+                
+                If only Class type code is used within the CCI-
+                segment, then the individual properties must be
+                specified within the related STA/MEA-segments.
+                
+                The data element Characteristic description (7036)
+                should only be used to enhance the meaning of the code
+                value (e.g. if no specific code available and code
+                value ZZ (mutually defined) is used then Description
+                can be used to further describe the Product
+                Characteristics.
+                
+                NB: The Class identification element in this segment
+                is only used to specify the product characteristic
+                class, e.g. Chemistry or Physical Dimensions.
+
+<A NAME = "1170"></A><A HREF = "qality_c.htm#1170_X">1170</A>            <A HREF = "../trsd/trsdpsd.htm">PSD</A>, Physical sample description
+                A segment to define the physical sample parameters
+                associated with a test resulting in discrete
+                measurements. If used in this position, the values
+                only apply to data within the same analysis group.
+
+<A NAME = "1180"></A><A HREF = "qality_c.htm#1180_X">1180</A>            <A HREF = "../trsd/trsdsps.htm">SPS</A>, Sampling parameters for summary statistics
+                A segment to define the sampling parameters associated
+                with summary statistics reported. If used in this
+                position, the values only apply to data within the
+                same analysis group.
+
+<A NAME = "1190"></A><A HREF = "qality_c.htm#1190_X">1190</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date, and when relevant, the
+                time of an activity identified by the date/time
+                qualifier, e.g. date/time, test performed.
+
+<A NAME = "1200"></A><A HREF = "qality_c.htm#1200_X">1200</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information to give further
+                clarification within Segment group 32: the Analysis
+                Group.
+
+
+<A NAME = "1210"></A><A HREF = "qality_c.htm#1210_X">1210</A>            Segment group 33: RFF-DTM
+                A segment group of referencing documents relating to
+                the Analysis Section and where necessary, their dates,
+                e.g. Purchase order, shipment note.
+
+<A NAME = "1220"></A><A HREF = "qality_c.htm#1220_X">1220</A>               <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                   A segment identifying the referenced document by
+                   its number and where appropriate, a line number
+                   within that document.
+
+<A NAME = "1230"></A><A HREF = "qality_c.htm#1230_X">1230</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date/time of the
+                   referenced document.
+
+
+<A NAME = "1240"></A><A HREF = "qality_c.htm#1240_X">1240</A>            Segment group 34: MEA-DTM-SG35
+                A group of segments to allow measurement values or
+                specification values to be specified along with their
+                associated references and dates. The data element
+                Measurement purpose code qualifier (6311) indicates
+                the type of the values.
+
+<A NAME = "1250"></A><A HREF = "qality_c.htm#1250_X">1250</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to specify discrete values, other
+                   measurement results or specification values. These
+                   values may be specified as a range and may be
+                   qualified by the significance and/or the attribute
+                   codes.
+
+<A NAME = "1260"></A><A HREF = "qality_c.htm#1260_X">1260</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier, e.g. test date/time.
+
+
+<A NAME = "1270"></A><A HREF = "qality_c.htm#1270_X">1270</A>               Segment group 35: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the specifications and values and where
+                   necessary, their dates.
+
+<A NAME = "1280"></A><A HREF = "qality_c.htm#1280_X">1280</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "1290"></A><A HREF = "qality_c.htm#1290_X">1290</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+
+<A NAME = "1300"></A><A HREF = "qality_c.htm#1300_X">1300</A>            Segment group 36: STA-DTM-SG37
+                A group of segments to provide the necessary
+                information for summary statistics with any related
+                references and dates.
+
+<A NAME = "1310"></A><A HREF = "qality_c.htm#1310_X">1310</A>               <A HREF = "../trsd/trsdsta.htm">STA</A>, Statistics
+                   A segment to specify the values required for
+                   statistics including codes to define the type of
+                   statistics and the measure unit employed.
+
+<A NAME = "1320"></A><A HREF = "qality_c.htm#1320_X">1320</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier, e.g. time frame of statistical period.
+
+
+<A NAME = "1330"></A><A HREF = "qality_c.htm#1330_X">1330</A>               Segment group 37: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the statistics and where necessary, their dates.
+
+<A NAME = "1340"></A><A HREF = "qality_c.htm#1340_X">1340</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "1350"></A><A HREF = "qality_c.htm#1350_X">1350</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+
+<A NAME = "1360"></A><A HREF = "qality_c.htm#1360_X">1360</A>            Segment group 38: TEM-MEA-DTM-SG39
+                A group of segments to provide details of the test
+                methods, employed including any circumstances, test
+                devices, references and dates.
+
+<A NAME = "1370"></A><A HREF = "qality_c.htm#1370_X">1370</A>               <A HREF = "../trsd/trsdtem.htm">TEM</A>, Test method
+                   A segment to describe the nature of the test
+                   performed.
+
+<A NAME = "1380"></A><A HREF = "qality_c.htm#1380_X">1380</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment to provide the necessary values of the
+                   various circumstances related to the tests, e.g.
+                   temperature reading when test performed.
+
+<A NAME = "1390"></A><A HREF = "qality_c.htm#1390_X">1390</A>               <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                   A segment specifying the date, and when relevant,
+                   the time of an activity identified by the date/time
+                   qualifier.
+
+
+<A NAME = "1400"></A><A HREF = "qality_c.htm#1400_X">1400</A>               Segment group 39: RFF-DTM
+                   A Segment group of referencing documents relating
+                   to the test method and where necessary, their
+                   dates.
+
+<A NAME = "1410"></A><A HREF = "qality_c.htm#1410_X">1410</A>                  <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                      A segment identifying the referenced document by
+                      its number and where appropriate, a line number
+                      within that document.
+
+<A NAME = "1420"></A><A HREF = "qality_c.htm#1420_X">1420</A>                  <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                      A segment specifying the date/time of the
+                      referenced document.
+
+<A NAME = "1430"></A><A HREF = "qality_c.htm#1430_X">1430</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification
+          <A HREF = "../trsd/trsdpsd.htm">PSD</A> Physical sample description
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsps.htm">SPS</A> Sampling parameters for summary statistics
+          <A HREF = "../trsd/trsdsta.htm">STA</A> Statistics
+          <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "qality_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "qality_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "qality_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   10    
+<A NAME = "0040_X"></A><A HREF = "qality_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10    
+<A NAME = "0050_X"></A><A HREF = "qality_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10    
+<A NAME = "0060_X"></A><A HREF = "qality_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+
+<A NAME = "0070_X"></A><A HREF = "qality_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ C   10----------+
+<A NAME = "0080_X"></A><A HREF = "qality_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0090_X"></A><A HREF = "qality_c.htm#0090">0090</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-----------+
+
+<A NAME = "0100_X"></A><A HREF = "qality_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   10----------+
+<A NAME = "0110_X"></A><A HREF = "qality_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0120_X"></A><A HREF = "qality_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+                                                                     |
+<A NAME = "0130_X"></A><A HREF = "qality_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   10---------+|
+<A NAME = "0140_X"></A><A HREF = "qality_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0150_X"></A><A HREF = "qality_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2----------+|
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "qality_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   5----------+|
+<A NAME = "0170_X"></A><A HREF = "qality_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0180_X"></A><A HREF = "qality_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+           DETAIL SECTION
+
+<A NAME = "0190_X"></A><A HREF = "qality_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ C   200---------+
+<A NAME = "0200_X"></A><A HREF = "qality_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0210_X"></A><A HREF = "qality_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10          |
+<A NAME = "0220_X"></A><A HREF = "qality_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10          |
+<A NAME = "0230_X"></A><A HREF = "qality_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10          |
+<A NAME = "0240_X"></A><A HREF = "qality_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdpsd.htm">PSD</A> Physical sample description               C   1           |
+<A NAME = "0250_X"></A><A HREF = "qality_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdsps.htm">SPS</A> Sampling parameters for summary                           |
+              statistics                             C   1           |
+<A NAME = "0260_X"></A><A HREF = "qality_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10          |
+<A NAME = "0270_X"></A><A HREF = "qality_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   99          |
+<A NAME = "0280_X"></A><A HREF = "qality_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5           |
+                                                                     |
+<A NAME = "0290_X"></A><A HREF = "qality_c.htm#0290">0290</A>       ----- Segment group 6  ------------------ C   10---------+|
+<A NAME = "0300_X"></A><A HREF = "qality_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0310_X"></A><A HREF = "qality_c.htm#0310">0310</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2----------+|
+                                                                     |
+<A NAME = "0320_X"></A><A HREF = "qality_c.htm#0320">0320</A>       ----- Segment group 7  ------------------ C   10---------+|
+<A NAME = "0330_X"></A><A HREF = "qality_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "0340_X"></A><A HREF = "qality_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5          ||
+                                                                    ||
+<A NAME = "0350_X"></A><A HREF = "qality_c.htm#0350">0350</A>       ----- Segment group 8  ------------------ C   10--------+||
+<A NAME = "0360_X"></A><A HREF = "qality_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0370_X"></A><A HREF = "qality_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2---------+||
+                                                                    ||
+<A NAME = "0380_X"></A><A HREF = "qality_c.htm#0380">0380</A>       ----- Segment group 9  ------------------ C   5---------+||
+<A NAME = "0390_X"></A><A HREF = "qality_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0400_X"></A><A HREF = "qality_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------++|
+                                                                     |
+<A NAME = "0410_X"></A><A HREF = "qality_c.htm#0410">0410</A>       ----- Segment group 10 ------------------ C   100--------+|
+<A NAME = "0420_X"></A><A HREF = "qality_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               M   1          ||
+<A NAME = "0430_X"></A><A HREF = "qality_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   100        ||
+<A NAME = "0440_X"></A><A HREF = "qality_c.htm#0440">0440</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10         ||
+                                                                    ||
+<A NAME = "0450_X"></A><A HREF = "qality_c.htm#0450">0450</A>       ----- Segment group 11 ------------------ C   10--------+||
+<A NAME = "0460_X"></A><A HREF = "qality_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0470_X"></A><A HREF = "qality_c.htm#0470">0470</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2---------++|
+                                                                     |
+<A NAME = "0480_X"></A><A HREF = "qality_c.htm#0480">0480</A>       ----- Segment group 12 ------------------ C   200--------+|
+<A NAME = "0490_X"></A><A HREF = "qality_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1          ||
+<A NAME = "0500_X"></A><A HREF = "qality_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdpsd.htm">PSD</A> Physical sample description               C   10         ||
+<A NAME = "0510_X"></A><A HREF = "qality_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdsps.htm">SPS</A> Sampling parameters for summary                          ||
+              statistics                             C   10         ||
+<A NAME = "0520_X"></A><A HREF = "qality_c.htm#0520">0520</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10         ||
+<A NAME = "0530_X"></A><A HREF = "qality_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10         ||
+                                                                    ||
+<A NAME = "0540_X"></A><A HREF = "qality_c.htm#0540">0540</A>       ----- Segment group 13 ------------------ C   10--------+||
+<A NAME = "0550_X"></A><A HREF = "qality_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0560_X"></A><A HREF = "qality_c.htm#0560">0560</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2---------+||
+                                                                    ||
+<A NAME = "0570_X"></A><A HREF = "qality_c.htm#0570">0570</A>       ----- Segment group 14 ------------------ C   999-------+||
+<A NAME = "0580_X"></A><A HREF = "qality_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   1         |||
+<A NAME = "0590_X"></A><A HREF = "qality_c.htm#0590">0590</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10        |||
+                                                                   |||
+<A NAME = "0600_X"></A><A HREF = "qality_c.htm#0600">0600</A>       ----- Segment group 15 ------------------ C   10-------+|||
+<A NAME = "0610_X"></A><A HREF = "qality_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0620_X"></A><A HREF = "qality_c.htm#0620">0620</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2--------++||
+                                                                    ||
+<A NAME = "0630_X"></A><A HREF = "qality_c.htm#0630">0630</A>       ----- Segment group 16 ------------------ C   100-------+||
+<A NAME = "0640_X"></A><A HREF = "qality_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdsta.htm">STA</A> Statistics                                M   1         |||
+<A NAME = "0650_X"></A><A HREF = "qality_c.htm#0650">0650</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10        |||
+                                                                   |||
+<A NAME = "0660_X"></A><A HREF = "qality_c.htm#0660">0660</A>       ----- Segment group 17 ------------------ C   10-------+|||
+<A NAME = "0670_X"></A><A HREF = "qality_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0680_X"></A><A HREF = "qality_c.htm#0680">0680</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2--------++||
+                                                                    ||
+<A NAME = "0690_X"></A><A HREF = "qality_c.htm#0690">0690</A>       ----- Segment group 18 ------------------ C   100-------+||
+<A NAME = "0700_X"></A><A HREF = "qality_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               M   1         |||
+<A NAME = "0710_X"></A><A HREF = "qality_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   100       |||
+<A NAME = "0720_X"></A><A HREF = "qality_c.htm#0720">0720</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10        |||
+                                                                   |||
+<A NAME = "0730_X"></A><A HREF = "qality_c.htm#0730">0730</A>       ----- Segment group 19 ------------------ C   10-------+|||
+<A NAME = "0740_X"></A><A HREF = "qality_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0750_X"></A><A HREF = "qality_c.htm#0750">0750</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2--------+++|
+                                                                     |
+<A NAME = "0760_X"></A><A HREF = "qality_c.htm#0760">0760</A>       ----- Segment group 20 ------------------ C   100--------+|
+<A NAME = "0770_X"></A><A HREF = "qality_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     M   1          ||
+<A NAME = "0780_X"></A><A HREF = "qality_c.htm#0780">0780</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10         ||
+                                                                    ||
+<A NAME = "0790_X"></A><A HREF = "qality_c.htm#0790">0790</A>       ----- Segment group 21 ------------------ C   10--------+||
+<A NAME = "0800_X"></A><A HREF = "qality_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0810_X"></A><A HREF = "qality_c.htm#0810">0810</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2---------+||
+                                                                    ||
+<A NAME = "0820_X"></A><A HREF = "qality_c.htm#0820">0820</A>       ----- Segment group 22 ------------------ C   200-------+||
+<A NAME = "0830_X"></A><A HREF = "qality_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "0840_X"></A><A HREF = "qality_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdpsd.htm">PSD</A> Physical sample description               C   10        |||
+<A NAME = "0850_X"></A><A HREF = "qality_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdsps.htm">SPS</A> Sampling parameters for summary                         |||
+              statistics                             C   10        |||
+<A NAME = "0860_X"></A><A HREF = "qality_c.htm#0860">0860</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10        |||
+<A NAME = "0870_X"></A><A HREF = "qality_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10        |||
+                                                                   |||
+<A NAME = "0880_X"></A><A HREF = "qality_c.htm#0880">0880</A>       ----- Segment group 23 ------------------ C   10-------+|||
+<A NAME = "0890_X"></A><A HREF = "qality_c.htm#0890">0890</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "0900_X"></A><A HREF = "qality_c.htm#0900">0900</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2--------+|||
+                                                                   |||
+<A NAME = "0910_X"></A><A HREF = "qality_c.htm#0910">0910</A>       ----- Segment group 24 ------------------ C   999------+|||
+<A NAME = "0920_X"></A><A HREF = "qality_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME = "0930_X"></A><A HREF = "qality_c.htm#0930">0930</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "0940_X"></A><A HREF = "qality_c.htm#0940">0940</A>       ----- Segment group 25 ------------------ C   10------+||||
+<A NAME = "0950_X"></A><A HREF = "qality_c.htm#0950">0950</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "0960_X"></A><A HREF = "qality_c.htm#0960">0960</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------++|||
+                                                                   |||
+<A NAME = "0970_X"></A><A HREF = "qality_c.htm#0970">0970</A>       ----- Segment group 26 ------------------ C   100------+|||
+<A NAME = "0980_X"></A><A HREF = "qality_c.htm#0980">0980</A>   <A HREF = "../trsd/trsdsta.htm">STA</A> Statistics                                M   1        ||||
+<A NAME = "0990_X"></A><A HREF = "qality_c.htm#0990">0990</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "1000_X"></A><A HREF = "qality_c.htm#1000">1000</A>       ----- Segment group 27 ------------------ C   10------+||||
+<A NAME = "1010_X"></A><A HREF = "qality_c.htm#1010">1010</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "1020_X"></A><A HREF = "qality_c.htm#1020">1020</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------++|||
+                                                                   |||
+<A NAME = "1030_X"></A><A HREF = "qality_c.htm#1030">1030</A>       ----- Segment group 28 ------------------ C   100------+|||
+<A NAME = "1040_X"></A><A HREF = "qality_c.htm#1040">1040</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               M   1        ||||
+<A NAME = "1050_X"></A><A HREF = "qality_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   100      ||||
+<A NAME = "1060_X"></A><A HREF = "qality_c.htm#1060">1060</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "1070_X"></A><A HREF = "qality_c.htm#1070">1070</A>       ----- Segment group 29 ------------------ C   10------+||||
+<A NAME = "1080_X"></A><A HREF = "qality_c.htm#1080">1080</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "1090_X"></A><A HREF = "qality_c.htm#1090">1090</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------++++|
+                                                                     |
+<A NAME = "1100_X"></A><A HREF = "qality_c.htm#1100">1100</A>       ----- Segment group 30 ------------------ C   100--------+|
+<A NAME = "1110_X"></A><A HREF = "qality_c.htm#1110">1110</A>   <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification                    M   1          ||
+                                                                    ||
+<A NAME = "1120_X"></A><A HREF = "qality_c.htm#1120">1120</A>       ----- Segment group 31 ------------------ C   10--------+||
+<A NAME = "1130_X"></A><A HREF = "qality_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME = "1140_X"></A><A HREF = "qality_c.htm#1140">1140</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5---------+||
+                                                                    ||
+<A NAME = "1150_X"></A><A HREF = "qality_c.htm#1150">1150</A>       ----- Segment group 32 ------------------ C   200-------+||
+<A NAME = "1160_X"></A><A HREF = "qality_c.htm#1160">1160</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "1170_X"></A><A HREF = "qality_c.htm#1170">1170</A>   <A HREF = "../trsd/trsdpsd.htm">PSD</A> Physical sample description               C   10        |||
+<A NAME = "1180_X"></A><A HREF = "qality_c.htm#1180">1180</A>   <A HREF = "../trsd/trsdsps.htm">SPS</A> Sampling parameters for summary                         |||
+              statistics                             C   10        |||
+<A NAME = "1190_X"></A><A HREF = "qality_c.htm#1190">1190</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10        |||
+<A NAME = "1200_X"></A><A HREF = "qality_c.htm#1200">1200</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10        |||
+                                                                   |||
+<A NAME = "1210_X"></A><A HREF = "qality_c.htm#1210">1210</A>       ----- Segment group 33 ------------------ C   10-------+|||
+<A NAME = "1220_X"></A><A HREF = "qality_c.htm#1220">1220</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1        ||||
+<A NAME = "1230_X"></A><A HREF = "qality_c.htm#1230">1230</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2--------+|||
+                                                                   |||
+<A NAME = "1240_X"></A><A HREF = "qality_c.htm#1240">1240</A>       ----- Segment group 34 ------------------ C   999------+|||
+<A NAME = "1250_X"></A><A HREF = "qality_c.htm#1250">1250</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              M   1        ||||
+<A NAME = "1260_X"></A><A HREF = "qality_c.htm#1260">1260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "1270_X"></A><A HREF = "qality_c.htm#1270">1270</A>       ----- Segment group 35 ------------------ C   10------+||||
+<A NAME = "1280_X"></A><A HREF = "qality_c.htm#1280">1280</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "1290_X"></A><A HREF = "qality_c.htm#1290">1290</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------++|||
+                                                                   |||
+<A NAME = "1300_X"></A><A HREF = "qality_c.htm#1300">1300</A>       ----- Segment group 36 ------------------ C   100------+|||
+<A NAME = "1310_X"></A><A HREF = "qality_c.htm#1310">1310</A>   <A HREF = "../trsd/trsdsta.htm">STA</A> Statistics                                M   1        ||||
+<A NAME = "1320_X"></A><A HREF = "qality_c.htm#1320">1320</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "1330_X"></A><A HREF = "qality_c.htm#1330">1330</A>       ----- Segment group 37 ------------------ C   10------+||||
+<A NAME = "1340_X"></A><A HREF = "qality_c.htm#1340">1340</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "1350_X"></A><A HREF = "qality_c.htm#1350">1350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------++|||
+                                                                   |||
+<A NAME = "1360_X"></A><A HREF = "qality_c.htm#1360">1360</A>       ----- Segment group 38 ------------------ C   100------+|||
+<A NAME = "1370_X"></A><A HREF = "qality_c.htm#1370">1370</A>   <A HREF = "../trsd/trsdtem.htm">TEM</A> Test method                               M   1        ||||
+<A NAME = "1380_X"></A><A HREF = "qality_c.htm#1380">1380</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   100      ||||
+<A NAME = "1390_X"></A><A HREF = "qality_c.htm#1390">1390</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   10       ||||
+                                                                  ||||
+<A NAME = "1400_X"></A><A HREF = "qality_c.htm#1400">1400</A>       ----- Segment group 39 ------------------ C   10------+||||
+<A NAME = "1410_X"></A><A HREF = "qality_c.htm#1410">1410</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1       |||||
+<A NAME = "1420_X"></A><A HREF = "qality_c.htm#1420">1420</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2-------+++++
+<A NAME = "1430_X"></A><A HREF = "qality_c.htm#1430">1430</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

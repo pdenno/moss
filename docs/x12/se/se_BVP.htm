@@ -1,0 +1,78 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>BVP </font><font size=+1>Beginning Segment for Vehicle Shipping Order</font><blockquote>To indicate the beginning of the Vehicle Shipping Order Transaction Set</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/120.htm">120</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1056.htm">1056</a></td>
+<td width=300><a href="../de/1056.htm">Vehicle Production Status</a></td>
+<td></td>
+<td>M</td><td>AN</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>2/80</td></tr>
+<tr><td>04</td>
+<td><a href="../de/66.htm">  66</a></td>
+<td width=300><a href="../de/66.htm">Identification Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/67.htm">  67</a></td>
+<td width=300><a href="../de/67.htm">Identification Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>2/80</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1062.htm">1062</a></td>
+<td width=300><a href="../de/1062.htm">Vehicle Service Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/4</td></tr>
+<tr><td>07</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/4</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1094.htm">1094</a></td>
+<td width=300><a href="../de/1094.htm">Vehicle Status</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/2</td></tr>
+<tr><td>09</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>10</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>11</td>
+<td><a href="../de/353.htm"> 353</a></td>
+<td width=300><a href="../de/353.htm">Transaction Set Purpose Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either BVP04 or BVP05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>R0506 - At least one of BVP05 or BVP06 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>BVP03 contains the move origin or service location.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>BVP05 contains the destination of movement.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>BVP09 is the reference number of the shippers document.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>BVP10 is the shippers document date.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

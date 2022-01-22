@@ -1,0 +1,36 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>CSM </font><font size=+1>Cryptographic Service Message Header</font><blockquote>To indicate the beginning of a Cryptographic Service Message (CSM) Transaction Set and to provide both the class or type of the CSM and the cryptographic end parties to the transaction</blockquote>
+<blockquote><b>MANAGEMENT SEGMENT</b></blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/815.htm">815</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/987.htm"> 987</a></td>
+<td width=300><a href="../de/987.htm">Cryptographic Service Message (CSM) Message Class Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/4</td></tr>
+<tr><td>02</td>
+<td><a href="../de/824.htm"> 824</a></td>
+<td width=300><a href="../de/824.htm">Security Originator Name</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/64</td></tr>
+<tr><td>03</td>
+<td><a href="../de/825.htm"> 825</a></td>
+<td width=300><a href="../de/825.htm">Security Recipient Name</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/64</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>The three data elements in this segment contain data extracted from the ANSI X9.17 CSM. The correspondence is as follows. CSM01 is the MCL (message class) of the X9.17 CSM. CSM02 is the ORG (originator) of the X9.17 CSM. CSM03 is the RCV (recipient) of the X9.17 CSM.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>These data elements are separated to allow for the recording (logging) of CSMs sent or received and to allow routing to the appropriate security device. The use of these ANSI X9.17 field tags and associated data here is not repeated in the use of the same tags and data in the CSB segments of the detail area of the transaction.</font></td></tr>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>X12.42 provides strict rules for converting from the ANSI X9.17 CSM to and from the X12.42 CSM and CSB segments. The process is a one-to-one mapping in each direction.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

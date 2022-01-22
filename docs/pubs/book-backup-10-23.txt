@@ -1,0 +1,285 @@
+
+
+Outline
+
+  - Requirements --> SOA
+  - EDI --> ??? [note that the MIG technology has not served industry's best interests.]
+  - Validation and Verification ???
+  - Interoperability testing and semantics
+  - MOSS Architecture
+
+
+;;;;;;;;;;;;;
+
+<li><strong>SYSTEMS INTEGRATION</strong> -  Enabling the communications that allow 
+systems to work jointly toward a goal. 
+
+<li><strong>SEMANTIC INTEGRATION</strong> - That part of systems integration 
+that concerns whether or not messages, correctly received and [disassembled,]
+in fact serve to direct the recipient to perform the desired behavior.
+
+<li><strong>SYSTEMS ENGINEERING</strong> - 
+any methodical approach to the synthesis of an entire system that 
+(1) defines views of that system that help elicit and elaborate requirements, and; 
+(2) manages the relationship of requirements to performance measures, constraints, 
+risk, components, and discipline-specific system views</li>
+
+;;;========================
+
+[Definitions of interoperability and semantic interoperability]
+
+This chapter reports on experience investigating issues of semantic interoperability 
+through three related research projects. The common thread throughout our work has been the central
+role that system engineering process and its formalization and automation, play in providing 
+semantic interoperability. 
+
+[Now drop this or define systems engineering: Consistent with the use of the term in systems 
+engineering, *requirements* are statements of the social need that the system must fulfill. ]
+
+System components act jointly for the purpose of achieving a shared goal. 
+Their joint work is coordinated through their communication with each other. This is 
+as true for wholly mechanical systems as it is for information systems and agencies
+with human components. With respect to information systems particularly, the content of the 
+communication is a 'message,' and consists of whatever information is necessary for the 
+component to fulfill its role in the system. 
+
+The requirements of a component are not necessarily a subset of the system requirements. 
+The component may have been designed for use with another system, or without knowledge
+of what systems it would interact. What is necessary is only that when provided with an 
+appropriate message, the component's behavior must suffice to serve the intended system 
+requirement.  Whereas system interoperability is the ability to do the joint work generally, 
+*semantic* interoperability concerns what is meant by "intended" and "appropriate" here. 
+Semantic interoperability concerns the relationship between the intended immediate goal of 
+the sender and the understanding of the relationship, encoded in the sender, between 
+message structures that may be sent to the recipient and the behaivors those messages elicit.
+The message is tailored by the sender based on its immediate goal, and its understanding 
+of this relationship. See figure xyz. 
+
+This view of semantic interoperability, with structures "on one end" and behaviors on the other,  
+admits a broader set of concerns than a view based purely on mathematical logic -- the
+latter would have "structures on both ends." A view that admits behavior into its concerns is more 
+compatible with the goals of systems engineering as it enables recognition of quality of service 
+issues i.e., that the response is timely and accurate to a degree defined by a requirement. Indeed, 
+quality of service requirements may be included in what is communicated to the message recipient. 
+Secondly, behaviors, not just their structural payloads, are the building blocks of every 
+engineering endeavor, where aspects of behaviors are recognized as sufficing certain requirements 
+and may be harnessed to serve system goals. It is the recognition of the sufficiency, 
+inconsequentialiality, or antagonistism of behaviors that motivates the engineer's choice of design. 
+
+As important as is understanding what must be included in the message is understanding what need not. 
+To someone unfamiliar with the workings of the system, the content of communications may appear 
+starkly insufficient for the purpose of coordinating joint work. For example, an information system 
+supporting a manufacturing supply chain may issue an order fulfillment request message containing little 
+more than an order reference number, industrial code terms identifying the parties involved, and a list 
+of part numbers and their quantities. The message might omit, for example, details describing the transport 
+of the goods. This is possible because messages are not the sole source of information enabling 
+the components to function. Messages serve to trigger a system function and to identify the
+individuals that are to participate in this occurrence of a process. But the pattern of activity
+that is the process, and the properties associated with the types of the individuals, can be encoded into
+system components and elsewhere. 
+
+To the reader familiar with Service Oriented Architecture, (SOA) a casual reading of the above,
+its mention of stark message content and static process flows, may appear antagonistic to SOA's goals --
+that it entails opaque and idiosyncratic interfaces that are costly to establish and to evolve
+as requirements change. This is not the case.  SOA and methods that seek to mechanize
+semantic interoperability operate by exposing knowledge critical to systems integration to
+an infrastructure that can use it to dynamically build system solutions. For a class of problems,
+service descriptions and protocol capability information, the system integration knowledge 
+of SOA, is sufficient. For other classes of problems, other systems integration may be
+more pertinent. For example, there may be a need to estimate a "risk profile" for the composition 
+of services (a plan) toward some high-level task. Knowledge of the risk of the plan, 
+assessed in its social context, would determine its viability. In another class of
+problems, ontology matching and meditation might be critical. What SOA and these other examples 
+share is that they select among the totality of systems intergration concerns those
+that are to be mechanized in the infrastructure. Characteristics such as stark message content and 
+static processes flows are entailments of some selection, and might be completely appropriate
+for the problem at hand. In those cases, concerns not mechanized in the infrastructed
+can be formalized outside it to perform systems integration through semi-automated tools. 
+
+
+
+
+To automate tasks of systems integration, it is helpful to know what these tasks are. Unfortunately, 
+what we might call the "systems integration body of knowledge" (SIBOK) is relatively 
+unexplored terrain. It encompasses some of the software engineering body of knowledge (SWEBOK) [ref]
+and some of the systems engineering body of knowledge (SEBOK) [ref] and some elements not
+part of either of these. [An expressive formal encoding of the SIBOK would make ... this NEEDS WORK!]
+
+More general than the need to mechanize a selection of system engineering capabiliteis into an SOA
+is the need to identify the SIBOK's scope and the circumstances where elements of it are relevant. 
+Ultimately, the selection of 
+
+
+
+
+
+SOA, in its current incarnation
+
+
+where the risks of leaving out certain SIBOK is acceptable for the risk profile 
+[Footnote, the "risk profile" is yet another aspect of the SIBOK that might be included 
+in a SOA. An intelligent SOA would know the parameters and contour of its feasible usage. ]
+
+Elements of the SIBOK, business object and process modeling, descriptions of interfaces
+and exchange structures are just emerging, and have not been organized into a coherent
+whole for the purpose of 
+
+... and the wider SEBOK....
+
+
+
+we explore where else the SIBOK can be inserted in the systems integration process, and
+what need be expressed (about interface requirements, about business entities and processes)
+in order to 
+
+
+
+
+
+[Opaqueness to traceability  -- it is only a matter of where you put the traceability --
+In SOA you choose to put it in the message (identifying the protocol) and in the service descriptions, 
+but it does as well in a ontology of ....AMIS, and it is only a matter of how much of the
+systems engineering job that you can reliably (risk assessment) leave as system function.
+...an ontology of systems engineering. Where do you place the systems engineering? Is systems
+engineering a role in the 
+
+We should expect a differing risk profile for, say, a flight control system than a 
+system that finds driving direction to a restaurant serving a particular dish. And the difference
+is in how much [systems engineering thought] we are able to express and exploit. 
+The entailment of the SE BoK is the [ephemeral / static] system structure that emerges and endures
+only for the 
+
+
+
+
+TRACEABILITY [do this after SOA, it leads into discussion of NIST work directly, whereas
+the SOA discussion is just more background. ]
+
+
+A premise of the NIST work is that the body of systems engineering knowledge that would enable 
+automated systems integration over a 
+Whether or not portions of this body are incorporated in the next increment of SOA is of lesser concern. 
+
+
+
+
+;;;================================
+;;;
+;;;================================
+
+
+[SOA idea that you expose broad expanse of the ontology, and particularly SE concerns, 
+is wrong-headed ]
+
+
+
+
+=====> To a reader familiar with SOA .....
+
+[It is too easy for] some readers, particularly some practioners of service-oriented architecture (SOA) 
+and semantic web, may [[mis]interpret ... work on this] the perspective we have presented 
+above as .... ,that ["starkness"] entails the design of opaque, idiosyncratic system 
+interfaces that are an impediment to SOA or cost-effective system integration by whatever means.
+
+
+The ["starkness"] of the content is not necessarily a weakness of the component's design, 
+indeed, it is often a characteristic of an effective solution. The question of whether
+a [stark interface] ... cannot be answered without consideration of additional factors
+such as the existence of formal characterization of it, which [resolves the starkness]
+and [makes the unfamiliar familiar].
+
+[The systems engineering contours of resource discovery versus system reliability 
+ and risk are questions that must be analyzed in the context of the problem --
+ there will be no categorical acceptance until the intricacies of the systems 
+ engineers rationale can be automated. ]
+
+[starkness brings us back to requirements, and to the formalization of requirements....]
+
+
+
+
+[this is because much of the knowledge of the system isn't embedded in it 
+communications.]
+
+
+The interaction of components is coordinated through their inter-communication -- 
+they communicate for the purpose of 
+
+[The [actions of a SOA in action] establishes a pathway and protocol to a set of
+ [discovered] component for what is then  nothing more than a conventional system 
+ (albeit an emergent one). ]
+
+
+
+
+[Discussion of 'minimal interface' and general nature of interface -- 
+systems integration whether the components are business activities or hardware. ]
+
+[Definition of systems engineering]
+
+Indeed the role requirements play in engineering distinguish the discipline from science --
+whereas science "measures nature" engineering "measures to requirements." 
+
+[perspective: Requirements --> restrictions on usage and interpretation.]
+
+SOA and semantic web is systems engineering automated. It is not the evolution
+of the current practice but a revolution based on the idea that we can 
+automate the systems enginnering that has in the past occurred only in a
+social context [social realm -- needs work] into 
+
+Whereas in the traditional model the information content is intended to
+drive the process, in SOA the information content first drives
+a systems integration process intended to [chart a pathway] that enables
+[raw] components to then act jointly toward a goal for which none of them
+was specifically designed. 
+
+
+;;;==========================
+;;; True Junk
+;;;==========================
+
+
+
+Whereas semantics is sometimes described
+as the relationship between structures, the problem from a systems engineer is the
+relationship between the structure and the behavior, which concerns not just the 
+the structure [returned] but also the quality of service and the fitness of the behavior
+to the purpose 
+
+Just as nature did not design materials.... 
+
+
+
+In those architectures where stark message content and static process
+flows are entailed, tasks that the run-time infrastructure might have performed, such 
+as service composition 
+
+these properties are entailed in the
+run time architecture, information describing interfaces and process flow may be 
+
+was 
+
+ is an approach to system integration that publishes
+some knowledge of services and protocol capabilities 
+
+in system components. By including this
+information, integration tasks ordinarily performed by a human system integrator can occur 
+dynamically. But 
+
+But in some integration scenarios it may be more effective for knowledge of services 
+and protocol capabilities to reside elsewhere, and not 
+
+The selection of what
+systems integration knowledge an SOA makes available defines the scope of its applicability. 
+A future SOA might include, for example, the capability to estimate a "risk profile" for 
+the composition of services (a plan) toward some high-level task. Knowledge of the risk of the plan, 
+assessed in its social context, would determine its viability. Other capabilities 
+a future SOA might possess include ontology matching, [x y, z]. A characteristic shared by all of these 
+examples is that they are tasks traditionally required of systems engineering and systems integration. 
+
+
+Today's SOA exposes certain information for the purpose of performing dynamically and automatically some
+tasks that have traditionally been performed, at a much higher cost, by human systems integrators. 
+Today's SOA is appropriate for a portion of all systems, and with capabilities toward more
+
+

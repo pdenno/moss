@@ -1,0 +1,80 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>OID </font><font size=+1>Order Information Detail</font><blockquote>To specify order information detail</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/163.htm">163</a></font></td><td width=30><font size=-1><a href="../ts/204.htm">204</a></font></td><td width=30><font size=-1><a href="../ts/210.htm">210</a></font></td><td width=30><font size=-1><a href="../ts/211.htm">211</a></font></td><td width=30><font size=-1><a href="../ts/212.htm">212</a></font></td><td width=30><font size=-1><a href="../ts/214.htm">214</a></font></td><td width=30><font size=-1><a href="../ts/223.htm">223</a></font></td><td width=30><font size=-1><a href="../ts/753.htm">753</a></font></td><td width=30><font size=-1><a href="../ts/754.htm">754</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>02</td>
+<td><a href="../de/324.htm"> 324</a></td>
+<td width=300><a href="../de/324.htm">Purchase Order Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/22</td></tr>
+<tr><td>03</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>04</td>
+<td><a href="../de/211.htm"> 211</a></td>
+<td width=300><a href="../de/211.htm">Packaging Form Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/188.htm"> 188</a></td>
+<td width=300><a href="../de/188.htm">Weight Unit Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>08</td>
+<td><a href="../de/184.htm"> 184</a></td>
+<td width=300><a href="../de/184.htm">Volume Unit Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>09</td>
+<td><a href="../de/183.htm"> 183</a></td>
+<td width=300><a href="../de/183.htm">Volume</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/8</td></tr>
+<tr><td>10</td>
+<td><a href="../de/647.htm"> 647</a></td>
+<td width=300><a href="../de/647.htm">Application Error Condition Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/3</td></tr>
+<tr><td>11</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R0102 - At least one of OID01 or OID02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If OID03 is present, then OID02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either OID04 or OID05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P0607 - If either OID06 or OID07 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either OID08 or OID09 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>OID01 is the seller's order identification number.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>OID03 is the number assigned by the consignee to further define the purchase order number.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>OID11 specifies the sorting and/or segregating number for each receiving location (processing area).</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

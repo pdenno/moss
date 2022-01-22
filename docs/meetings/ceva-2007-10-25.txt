@@ -1,0 +1,206 @@
+
+-- Mike Comerford, 
+-- Kevin Wade - works for Dana, 
+-- T.J. Leonard - CEVA, Marysville
+-- Itha Venter - CEVA
+-- Kyle Charell : Project leader, Hond
+-- Anita Saberita :  
+-- Me : 
+-- Dana McBrian - Honda Purchasing and now Logistics
+-- Jeff L. - EDI Integration engineer
+-- Mark Chrencik : 
+
+CEVA's goal: 
+
+- CEVA's goal for the two days: Find out what they'd need to do by end of December.
+
+Honda: Top level BOM is known in Japan (and the other sources) and toplevel s
+GPCS starting in 
+IDPS - N. America Distibution
+
+There is a initiative somewhere for increased uniformity of messages from FFs.
+"Just look at my website...."
+
+This August: 40 Foot trailer from Canada to Mexico, to Herndon Va, because someone put
+the name of the org that does the bonds (GCS) on the Ship To line. 
+
+The eDoc BOL we are using is the Shipper's BOL, not the Ocean BOL -- Not a legal document.
+Shipper's BOL is used for transport within the foreign country and foreign customs.
+The eDoc Invoice, however, IS the Commercial Invoice.
+
+Pat Snack's job now filled by Ron Snipes (GM)
+
+;;;==========================================================================
+;;; Data Table Review
+;;;==========================================================================
+
+- Must have attribute
+
+DESADV must remap to EDIFACT (or else everything else I cross-reference is use less). 
+
+- AIAG 6!!! Are from the AIAG information. 
+- 204, ANSI is using different codes, for example for identifying use of DUNS in a code list. 
+
+- There are some suppliers that don't have DUNS. THough some suppliers don't 
+have a DUNS, Jeff suggests that we strongly recommend the use of DUNS.
+
+GM Plants all have DUNS...though they 
+
+"Ship From" could be a warehouse for deconsolidation.
+
+Jeff: Looking at CEVA Matrix vs. other system, each has its own addresses for a single DUNS.
+
+We don't have a "dock code" but we need it -- no standard to the value, though where
+it belongs in the message could be nailed down.
+
+We will have "Ship To" and "Supplier" parties regardless of whether or not they are the same. 
+
+DUNS is always 9 digits -- don't truncate leading zeros. 
+
+"Ship To" is an "intermediate consignee" 
+Customs 1705 has good definitions of intermediate consignee, etc. 
+
+Manufacturer Code is defined by (but not enumerated) a CBP specification.
+
+Notify Party - notifying location? Person? ...not a communication entity
+
+Contact party can be used in shipping instructions. 
+Jeff : Could have a different contact part for shipper, Customs Broker, customer. 
+
+Jeff: In the references (RFFs) you want to stick with transaction specific element selection.
+
+There are two ways of encoding voyage stuff:
+
+DE 1153 (code -- set to CRN) Conveyance Reference number + 1154  (reference number)
+   ... or ...
+DE 8028 with the value
+
+The IFT* messages use the 8028, whereas the INVOIC uses the 1153. 
+
+Jeff is suggesting that we stick with where they are putting it. It is a matter
+of presentation, after all.
+
+SID : Every ASN/DESADV has (IS) a SID - supplier provides it. Could be anything. 
+In your system, you would concatenate it with something (supplier ID) for a unique key. 
+ - DESADV goes in the header : 020 BGM 020 (c106)
+ - INVOIC goes in 130 RFF (because the INVOIC has its own identifier). 
+
+BOOKING NUMBER : Customs docs need this, get it from the ocean carrier. 
+(might concatenate it with the OC, but not so important as doing so with the MANY suppliers)
+
+EXPORT LICENSE - permission to export some quantity of something over the year.
+EXPORT DECLARATION NUMBER- Not a PoC thing. 
+
+EXPORT REFERENCE NUMBER : We don't know what it is? Export License number? Not used often.
+ - EX1 filed number, In US off AES (export authorization number sometimes).
+
+CONSIGNEE FILE NUMBER : "VLU number" VLU is a CEVA. Not the ultimate consignee,
+transportation number
+
+VLU - XCELs thing, like CEVA's MTI - It could be this is their booking number. 
+
+MTI - CEVA Master Transportation ID - for billing, can see everything inside the container.
+We decide to call these things "Freight Forwarder Reference Number" 
+
+CEVA also has a STI - more like a 1153/SRN, Many use 1153/SRN, CEVA used against 
+many partners, bill against. ... we talk about UCRs. Is this a UCR? What is the
+
+3 MTIs to the consolidation center, gets a new MTI made from STIs from each supplier.
+
+STI - never change, ASN is one-one to STI -- unique reference number at the shipment level.
+
+MTIs are assigned to each SCAC (leg?) MTI is unique at the Container Level
+
+Trip # - for each leg, CEVA's own. 
+
+ORDER REFERENCE NUMBER ...
+
+TRANSPORTATION CHARGES: CEVA doesn't see these. 
+
+Not all transportation is exempt from customs charges - foreign inland is, for example,
+part of the value of the goods.
+
+INCOTERMS - where do they get specified. Purchasing (in both companies) assign them.
+Would be found in the Purchase Order. Found then in INVOIC. 
+
+304 = IFTMIN (transport instructions). 
+309 = CUSCAR 
+
+ISO Container Number - 4 char prefix - 6 digit container number, check digit. 
+Seal Number - can have multiple per container. 
+
+Mike will look into using CUSCAR rather than 309. 
+
+PODeparture feeder vessels - Are we using the last port of departure ("port of exit")...
+changes vessel, making it unlike what we might report for rail stops. 
+...not covered in PoC but 
+
+MOSS should recommended metric, everywhere.
+
+Might recommend putting all measurements in MEA segments, not in GIDs -- This would
+be something I'd have to look out for in processing the tables. 
+
+It's actually MEAs plus EQNs - 
+
+LIN and PIA are both used in DESADV, but we are pushing LIN (and the code on 7143 = BH). 
+
+Marc : For some update messages, the identical message ID is used, with only the
+(e.g. ETA changed). 
+
+Date Time: .... UTC will be the MOSS recommendation, but there is nothing in DTM
+to say that that is what you intend...you need to put it in the 
+ 
+;;;=============================
+;;; Friday
+;;;=============================
+
+We review the CM:
+
+- ULTIMATE CONSIGNEE: We are looking for a definition but are not hopeful.
+It just plain "appears on forms" I decide to use the Consignee type, make "ultimate"
+a boolean property, allowed for one consignee in the population.
+
+- MOSS B/L is non-negotiable (Post-meeting: Check with Mike, but are we generating OBOL?)
+
+- We agree to keep Shipment to Load many-to-many - but what CEVA does in the situation
+that a Shipment covers many loads is to split out each into its own STI (rare). (Recall that
+they have a STI that is 1-1 with an ASN number and they have an MTI which uniquely
+identifies the leg of journey, and STIs are packed into an STI (like packed into a container).
+CEVA asks its Consolidation Centers not to issue an ASN for multiple container Shipments.
+
+- FCLLoad, LCLLoad are NOT subclasses of Load. But I keep these around because they
+have good definitions.
+
+- BOOKING NUMBER - Booking number is for 1 or more Loads and identifies a Leg.
+
+- We dont' discuss "feeder legs" or how they might be represented
+
+- EXPORT REFERENCE NUMBER refers to a AES number or EX1 number - I owe Itha a creative name for
+this thing.
+
+- CONSIGNEE FILE NUMBER - TABLED
+
+- TRANSPORT REFERENCE NUMBER - TABLED (But I'm guessing it is just an ASN number, appear on form
+other than the ASN.).
+
+- INCOTERMS - We put this on Order. It is not always the case that the location is a LOCODE, 
+it could be a DUNS, if we are talking about a Ex Works . DONE.
+
+- TRANSPORTATION CHARGES - Amount / Method of Payment placed on Booking.
+
+- The question of whether PORT OF DISCHARGE = PORT OF ARRIVAL is TABLED
+
+- "Number fo Handling Units" = "Smallest External Packing Unit" -- but what am I doing with this?
+
+
+
+
+
+
+
+
+
+
+
+
+

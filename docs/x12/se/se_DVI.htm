@@ -1,0 +1,100 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>DVI </font><font size=+1>Dynamic Vehicle Information</font><blockquote>To provide dynamic information pertaining to a vehicle</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/124.htm">124</a></font></td><td width=30><font size=-1><a href="../ts/187.htm">187</a></font></td><td width=30><font size=-1><a href="../ts/272.htm">272</a></font></td><td width=30><font size=-1><a href="../ts/284.htm">284</a></font></td><td width=30><font size=-1><a href="../ts/285.htm">285</a></font></td><td width=30><font size=-1><a href="../ts/286.htm">286</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/236.htm"> 236</a></td>
+<td width=300><a href="../de/236.htm">Price Identifier Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/212.htm"> 212</a></td>
+<td width=300><a href="../de/212.htm">Unit Price</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/17</td></tr>
+<tr><td>03</td>
+<td><a href="../de/100.htm"> 100</a></td>
+<td width=300><a href="../de/100.htm">Currency Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>06</td>
+<td><a href="../de/93.htm">  93</a></td>
+<td width=300><a href="../de/93.htm">Name</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/60</td></tr>
+<tr><td>07</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>08</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>09</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/3</td></tr>
+<tr><td>11</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>12</td>
+<td><a href="../de/1423.htm">1423</a></td>
+<td width=300><a href="../de/1423.htm">License Plate Type</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/26.htm">  26</a></td>
+<td width=300><a href="../de/26.htm">Country Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>C0102 - If DVI01 is present, then DVI02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either DVI04 or DVI05 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>P1011 - If either DVI10 or DVI11 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>C1409 - If DVI14 is present, then DVI09 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>DVI05 specifies the purchase date.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>DVI06 specifies the place of purchase.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>DVI07 specifies the current mileage.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>DVI08 specifies the license plate number of the vehicle.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>DVI09 specifies the license plate state.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>DVI11 specifies the year of the license plate.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>DVI12 specifies the type of license plate.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>DVI13 indicates if the vehicle is still driveable. A "Y" indicates the vehicle is still driveable; an "N" indicates it is not driveable.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>DVI14 is used to specify the country of the state or province cited in DVI09.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

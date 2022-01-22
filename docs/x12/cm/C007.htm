@@ -1,0 +1,75 @@
+<html><head><title>X12 Workbook: Composite Data Structures</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>C007 </font><font size=+1>Amount Qualifying Description</font><blockquote>To qualify an amount</blockquote>
+<p><b>SEGMENTS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../se/se_ASO.htm">ASO</a></font></td><td width=30><font size=-1><a href="../se/se_AWD.htm">AWD</a></font></td></tr>
+</table>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/113.htm">113</a></font></td><td width=30><font size=-1><a href="../ts/155.htm">155</a></font></td><td width=30><font size=-1><a href="../ts/259.htm">259</a></font></td><td width=30><font size=-1><a href="../ts/814.htm">814</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/522.htm"> 522</a></td>
+<td><a href="../de/522.htm">Amount Qualifier Code</a></td>
+<td>M/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/522.htm"> 522</a></td>
+<td><a href="../de/522.htm">Amount Qualifier Code</a></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1638.htm">1638</a></td>
+<td><a href="../de/1638.htm">Value Detail Code</a></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>04</td>
+<td><a href="../de/935.htm"> 935</a></td>
+<td><a href="../de/935.htm">Measurement Significance Code</a></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/344.htm"> 344</a></td>
+<td><a href="../de/344.htm">Unit of Time Period or Interval</a></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1637.htm">1637</a></td>
+<td><a href="../de/1637.htm">Net/Gross Code</a></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/935.htm"> 935</a></td>
+<td><a href="../de/935.htm">Measurement Significance Code</a></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td><a href="../de/352.htm">Description</a></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1271.htm">1271</a></td>
+<td><a href="../de/1271.htm">Industry Code</a></td>
+<td>X/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>10</td>
+<td><a href="../de/1270.htm">1270</a></td>
+<td><a href="../de/1270.htm">Code List Qualifier Code</a></td>
+<td>X</td><td>ID</td><td>1/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either C00709 or C00710 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>C007-01 is the primary Amount Qualifier Code.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>C007-02 is used when a compound Amount Qualifier Code is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C007-03 qualifies the Amount Qualifier Code referenced in C007-01 and C007-02.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C007-04 qualifies the Amount Qualifier Code referenced in C007-01 and C007-02.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C007-05 defines the time period of the Amount Qualifier Code referenced in C007-01 and C007-02.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C007-06 specifies whether the Amount Qualifier Code referenced in C007-01 and C007-02 is net or gross.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C007-07 qualifies the amount when an exact amount is not available.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C007-08 is used for free-form description of an amount.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C007-09 is an industry code from the code list identified in C007-10 that further provides additional information related to the Amount Qualifier Code referenced in C007-01 and C007-02.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>This composite data element can be used to break apart the Amount Qualifier Code into its individual components. See Appendix (Composite Data Structure Figures) for usage examples of C007.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C007-08 is only used when C007-01 is "FK" (other).</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

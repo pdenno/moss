@@ -1,0 +1,1045 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  PRODAT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : PRODAT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 8
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                         Product data message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Product data
+       message (PRODAT) to be used in Electronic Data Interchange
+       (EDI) between trading partners involved in administration,
+       commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message to submit master data - a set of data that is rarely
+       changed - to identify and describe products a supplier offers
+       to his (potential) customer or buyer. This information of long
+       validity includes technical and functional product description
+       but not commercial terms and conditions. This message can be
+       used as well to update the information on a previously sent
+       PRODAT message.
+
+1.2    Field of application
+
+       The Product data message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       This message provides product identification and description on
+       the full or partial range of deliverable goods a supplier
+       offers to his customers. It might be offered to a single
+       customer, a multitude of customers and to agents as well.
+       
+       The information enables customers to select goods according to
+       appropriate needs. To achieve this the subsequent details may
+       be provided on specified goods:
+       
+       + products characteristics
+       + technical data
+       + utilisation description
+       + utilisation requirements
+       + handling information
+       
+       The information may be provided either structured or in free
+       format.
+       
+       This message provides capability to identify technical
+       information being mandatory for ordering.
+       Descriptive and, or identifying parts of this message can be
+       copied into orders as required.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates and/or times should be in the format
+       'ccyymmdd' or 'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format.
+       
+       Periods should be specified as whole numbers representing the
+       required period as indicated in the date or time or period
+       format (weeks, months, etc.).
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments does not conflict with the segment qualifier of the
+       trigger segment of the group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "prodat_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Product data message is PRODAT.
+
+       Note: Product data messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 PRODAT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "prodat_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the
+       Product Data Message by means of its name and number and when
+       necessary its function. Data element 1225 may be used to
+       identify updates to a previously sent PRODAT message.
+
+<A NAME = "0030"></A><A HREF = "prodat_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The segment must be specified at
+       least once to identify the Product Data Message date. The
+       Date/time/period segment within other Segment groups should be
+       used whenever the date/time/period requires to be logically
+       related to another specified data item, for example the
+       availability date for a specified line item (DTM following
+       LIN).
+
+<A NAME = "0040"></A><A HREF = "prodat_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+       A segment indicating country of origin.
+
+<A NAME = "0050"></A><A HREF = "prodat_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+       A segment providing the product family name commonly used with
+       all products identified within the message in free format and
+       when necessary identifying the language used. It may be
+       repeated as well to provide the name in other languages.
+
+<A NAME = "0060"></A><A HREF = "prodat_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used when additional information is needed relevant for all
+       products described in the actual message but cannot be
+       accommodated within other segments. In computer to computer
+       exchanges such text will normally require the receiver to
+       process this segment manually.
+
+<A NAME = "0070"></A><A HREF = "prodat_c.htm#0070_X">0070</A>   <A HREF = "../trsd/trsdpgi.htm">PGI</A>, Product group information
+       A segment to identify a product group, price group or tariff
+       group which is applicable to the whole message.
+
+<A NAME = "0080"></A><A HREF = "prodat_c.htm#0080_X">0080</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment to specify currencies and relevant details for the
+       rate of exchange.
+
+
+<A NAME = "0090"></A><A HREF = "prodat_c.htm#0090_X">0090</A>   Segment group 1:  TRU-DTM
+       A group of segments to identify technical rules applicable for
+       all products contained in the message and the rules' issue
+       dates.
+
+<A NAME = "0100"></A><A HREF = "prodat_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdtru.htm">TRU</A>, Technical rules
+          A segment identifying technical rules and conditions
+          relevant for the whole message.
+
+<A NAME = "0110"></A><A HREF = "prodat_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the technical rules' issue date.
+
+
+<A NAME = "0120"></A><A HREF = "prodat_c.htm#0120_X">0120</A>   Segment group 2:  RCS-PIA
+       A group of segments to identify governmental or legal trade
+       restrictions and relevant commodities.
+
+<A NAME = "0130"></A><A HREF = "prodat_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+          A segment indicating that and which governmental or legal
+          trade restrictions apply to all products described in the
+          actual message.
+
+<A NAME = "0140"></A><A HREF = "prodat_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment to identify the commodities relevant for the
+          identified trade restrictions.
+
+
+<A NAME = "0150"></A><A HREF = "prodat_c.htm#0150_X">0150</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and where necessary,
+       their dates, relating to the whole message.
+
+<A NAME = "0160"></A><A HREF = "prodat_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying a reference by its type and number.
+
+<A NAME = "0170"></A><A HREF = "prodat_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and, or related to the
+          reference.
+
+
+<A NAME = "0180"></A><A HREF = "prodat_c.htm#0180_X">0180</A>   Segment group 4:  NAD-SG5-SG6
+       A group of segments identifying the parties with associated
+       information relevant to the whole message.
+
+<A NAME = "0190"></A><A HREF = "prodat_c.htm#0190_X">0190</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying names and addresses of the parties, in
+          coded or clear form, and their functions relevant to the
+          message. At least one NAD-segment should be provided, for
+          example the manufacturer, the supplier or message generator.
+          It is recommended that, if possible, only the coded form of
+          the party ID should be specified.
+
+
+<A NAME = "0200"></A><A HREF = "prodat_c.htm#0200_X">0200</A>      Segment group 5:  CTA-COM
+          A group of segments giving contact details of a specific
+          person and, or department within the party identified in the
+          NAD segment.
+
+<A NAME = "0210"></A><A HREF = "prodat_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person and, or department, and
+             their function, to whom communications should be
+             directed.
+
+<A NAME = "0220"></A><A HREF = "prodat_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication type and number for
+             the contact specified in the CTA segment.
+
+
+<A NAME = "0230"></A><A HREF = "prodat_c.htm#0230_X">0230</A>      Segment group 6:  RFF-DTM
+          A group of segments used to provide references and where
+          necessary, their dates, related to the party identified in
+          the NAD segment.
+
+<A NAME = "0240"></A><A HREF = "prodat_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying a reference by its type and number.
+
+<A NAME = "0250"></A><A HREF = "prodat_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and, or time related to the
+             reference.
+
+
+<A NAME = "0260"></A><A HREF = "prodat_c.htm#0260_X">0260</A>   Segment group 7:  CCI-CAV-MEA
+       A group of segments providing common product characteristic and
+       common characteristic details.
+
+<A NAME = "0270"></A><A HREF = "prodat_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+          A segment to identify common product characteristic and, or
+          the characteristic name and characteristic relevance for the
+          business process.
+
+<A NAME = "0280"></A><A HREF = "prodat_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+          A segment to specify common product characteristic by value
+          in either coded form or in free format.
+
+<A NAME = "0290"></A><A HREF = "prodat_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment indicating characteristic values being physical
+          measurements (including measurable quantities and
+          percentages) related to specified product family or group
+          characteristics (for example voltage, percentage of material
+          contained) and where relevant measurement ranges. The MEA-
+          segment is repeatable to allow the indication of a number of
+          applicable measurable values, for example one electric
+          appliance may be switchable for different voltages: 110V,
+          220V, 240V and 380V.
+
+
+<A NAME = "0300"></A><A HREF = "prodat_c.htm#0300_X">0300</A>   Segment group 8:  EFI-CED-COM-RFF-DTM-QTY
+       A group of segments that refers through an external file
+       identification to each of the external files and giving
+       additional information about each of the files.
+
+<A NAME = "0310"></A><A HREF = "prodat_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdefi.htm">EFI</A>, External file link identification
+          This segment will identify the external files by indicating
+          the file name, file number and its sequence number in an
+          exchange.
+
+<A NAME = "0320"></A><A HREF = "prodat_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdced.htm">CED</A>, Computer environment details
+          To give precise definitions of all necessary elements
+          belonging to the configuration of a computer system, e.g.
+          hardware, firmware, operating system, communication and
+          application software.
+
+<A NAME = "0330"></A><A HREF = "prodat_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+          To identify a communication number of a department or a
+          person to whom communication should be directed.
+
+<A NAME = "0340"></A><A HREF = "prodat_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment giving reference related to the file identified by
+          a previous external file link identification segment.
+
+<A NAME = "0350"></A><A HREF = "prodat_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          This segment will convey the date/time details of the
+          external file.
+
+<A NAME = "0360"></A><A HREF = "prodat_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          The size/volume of the external file identified in the
+          previous external file link identification segment.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0370"></A><A HREF = "prodat_c.htm#0370_X">0370</A>   Segment group 9:  LIN-PIA-DTM-MEA-HAN-DOC-FTX-PGI-SG10-SG11-
+                         SG12-SG13-SG14-SG15-SG16-SG17-SG18-SG20-SG21-
+                         SG23-SG28
+       A group of segments providing details of a single product. This
+       segment group may be repeated to give subline details.
+
+<A NAME = "0380"></A><A HREF = "prodat_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying the line item by the line item number
+          and the product by its item number. Detailed product
+          description can be specified using the following segment
+          group: IMD-FTX. Data element 1229 may be used to identify
+          the current line item updating the correspondent line item
+          of a previously sent PRODAT message.
+
+<A NAME = "0390"></A><A HREF = "prodat_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment providing either additional identification of the
+          product specified in the LIN segment or any substitute
+          product identification.
+
+<A NAME = "0400"></A><A HREF = "prodat_c.htm#0400_X">0400</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date and, or time or period details
+          relating to the line item only, for example the date of
+          first or last availability of specified product.
+
+<A NAME = "0410"></A><A HREF = "prodat_c.htm#0410_X">0410</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment enabling the physical measurements of the item to
+          be specified where this is required for full identification
+          of the product. Any measurements must refer to the product
+          in its unpacked form, for example thickness of plastic film,
+          length, weight, etc. Note: Measurement related to product
+          characteristics are to be given by MEA within the item
+          characteristic group.
+
+<A NAME = "0420"></A><A HREF = "prodat_c.htm#0420_X">0420</A>      <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+          A segment providing information on required handling of the
+          actual line item's product and additionally, if required,
+          notifying hazardous materials.
+
+<A NAME = "0430"></A><A HREF = "prodat_c.htm#0430_X">0430</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment to identify documents required with the identified
+          product, for example the SAFHAZ message.
+
+<A NAME = "0440"></A><A HREF = "prodat_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information on the actual product
+          is needed but cannot be accommodated within other segments.
+          The main purpose for using this FTX segment is to provide
+          free format product description. In computer to computer
+          exchanges such text will normally require the receiver to
+          process this segment manually.
+
+<A NAME = "0450"></A><A HREF = "prodat_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdpgi.htm">PGI</A>, Product group information
+          A segment to identify a product group, price group or tariff
+          group which is applicable to the current line item only.
+
+
+<A NAME = "0460"></A><A HREF = "prodat_c.htm#0460_X">0460</A>      Segment group 10: IMD-FTX
+          A group of segments for naming, identification and short
+          description of the product specified within the PRODAT
+          message line item. This group may be repeated to provide
+          name and, or description in one or more other languages.
+
+<A NAME = "0470"></A><A HREF = "prodat_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+             Segment providing the given product name in free format
+             and when necessary identifying the language used. It may
+             be repeated as well to provide name in one more other
+             languages.
+
+<A NAME = "0480"></A><A HREF = "prodat_c.htm#0480_X">0480</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in clear form, to
+             describe the named product and when necessary identifying
+             the language used. In computer to computer exchanges such
+             text will normally require the receiver to process this
+             segment manually.
+
+
+<A NAME = "0490"></A><A HREF = "prodat_c.htm#0490_X">0490</A>      Segment group 11: TRU-DTM
+          A group of segments to identify technical rules applicable
+          for the actual product and the rules' issue dates.
+
+<A NAME = "0500"></A><A HREF = "prodat_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdtru.htm">TRU</A>, Technical rules
+             A segment identifying technical rules and conditions
+             relevant for the whole message.
+
+<A NAME = "0510"></A><A HREF = "prodat_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the technical rules' issue date.
+
+
+<A NAME = "0520"></A><A HREF = "prodat_c.htm#0520_X">0520</A>      Segment group 12: RCS-PIA
+          A group of segments to identify governmental or legal trade
+          restrictions and relevant commodities.
+
+<A NAME = "0530"></A><A HREF = "prodat_c.htm#0530_X">0530</A>         <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+             A segment indicating that and which governmental or legal
+             trade restrictions apply to the actual product.
+
+<A NAME = "0540"></A><A HREF = "prodat_c.htm#0540_X">0540</A>         <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment to identify the commodities relevant for the
+             identified trade restrictions.
+
+
+<A NAME = "0550"></A><A HREF = "prodat_c.htm#0550_X">0550</A>      Segment group 13: QTY-DTM-STS
+          A group of segments to provide quantity for the specified
+          product and where relevant related date and time information
+          for example minimum delivery batch, indication of
+          manufacturer's capacity within a given period.
+
+<A NAME = "0560"></A><A HREF = "prodat_c.htm#0560_X">0560</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to specify quantities related to the product.
+
+<A NAME = "0570"></A><A HREF = "prodat_c.htm#0570_X">0570</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment indicating that date or time details relate to
+             the quantity, for example number of time units needed to
+             manufacture the specified product quantity.
+
+<A NAME = "0580"></A><A HREF = "prodat_c.htm#0580_X">0580</A>         <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+             A segment giving a status for the quantity, e.g. metered,
+             estimated or corrected.
+
+
+<A NAME = "0590"></A><A HREF = "prodat_c.htm#0590_X">0590</A>      Segment group 14: PRI-CUX-RNG
+          A segment group to specify the estimated value of an item
+          only for budgetary purposes. This segment group may specify
+          values over a given quantity range and for a current
+          currency.
+
+<A NAME = "0600"></A><A HREF = "prodat_c.htm#0600_X">0600</A>         <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+             A segment to specify the estimated value of an item for
+             information purposes only.
+
+<A NAME = "0610"></A><A HREF = "prodat_c.htm#0610_X">0610</A>         <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+             A segment to specify the currency of the value.
+
+<A NAME = "0620"></A><A HREF = "prodat_c.htm#0620_X">0620</A>         <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+             A segment to specify the quantity range where the
+             estimated value is applicable.
+
+
+<A NAME = "0630"></A><A HREF = "prodat_c.htm#0630_X">0630</A>      Segment group 15: CCI-CAV-MEA
+          A group of segments providing product characteristic and-
+          product characteristic details.
+
+<A NAME = "0640"></A><A HREF = "prodat_c.htm#0640_X">0640</A>         <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+             A segment to identify product characteristic and, or the
+             characteristic name and characteristic relevance for the
+             business process.
+
+<A NAME = "0650"></A><A HREF = "prodat_c.htm#0650_X">0650</A>         <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+             A segment to specify common product characteristic by
+             value in either coded form or in free format.
+
+<A NAME = "0660"></A><A HREF = "prodat_c.htm#0660_X">0660</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment indicating characteristic values being physical
+             measurements (including measurable quantities and
+             percentages) related to specified product characteristics
+             (for example voltage, percentage of material contained)
+             and where relevant measurement ranges. The MEA-segment is
+             repeatable to allow the indication of a number of
+             applicable measurable values, for example one electric
+             appliance may be switchable for different voltages: 110V,
+             220V, 240V and 380V.
+
+
+<A NAME = "0670"></A><A HREF = "prodat_c.htm#0670_X">0670</A>      Segment group 16: ALI-PCD
+          A group of segments providing information on origin and, or
+          special conditions applicable to the product and - if
+          required - relevant percentages.
+
+<A NAME = "0680"></A><A HREF = "prodat_c.htm#0680_X">0680</A>         <A HREF = "../trsd/trsdali.htm">ALI</A>, Additional information
+             A segment indicating that the product is subject to
+             special conditions owing to origin, customs preference or
+             commercial factors.
+
+<A NAME = "0690"></A><A HREF = "prodat_c.htm#0690_X">0690</A>         <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+             A segment providing a percentage and percentage basis
+             related to the additional information.
+
+
+<A NAME = "0700"></A><A HREF = "prodat_c.htm#0700_X">0700</A>      Segment group 17: RFF-DTM
+          A group of segments giving references related to the product
+          specified in the LIN segment.
+
+<A NAME = "0710"></A><A HREF = "prodat_c.htm#0710_X">0710</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying the reference related to the
+             product by its number and type and where appropriate a
+             line within a document.
+
+<A NAME = "0720"></A><A HREF = "prodat_c.htm#0720_X">0720</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and, or time related to the
+             reference.
+
+
+<A NAME = "0730"></A><A HREF = "prodat_c.htm#0730_X">0730</A>      Segment group 18: NAD-RFF-QTY-SG19
+          A group of segments identifying the parties with associated
+          information.
+
+<A NAME = "0740"></A><A HREF = "prodat_c.htm#0740_X">0740</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying names and addresses of the parties
+             related to the identified product, in coded or clear
+             form, and their functions for example supplier,
+             warehouse, service. It is recommended that, if possible,
+             only the coded form of the party ID should be specified.
+
+<A NAME = "0750"></A><A HREF = "prodat_c.htm#0750_X">0750</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying a reference related to the party
+             described in the preceding NAD segment.
+
+<A NAME = "0760"></A><A HREF = "prodat_c.htm#0760_X">0760</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment enabling the specification of quantities
+             required to satisfy the specified level of service for a
+             specific party.
+
+
+<A NAME = "0770"></A><A HREF = "prodat_c.htm#0770_X">0770</A>         Segment group 19: CTA-COM
+             A group of segments giving contact details of a specific
+             person and, or department within the party identified in
+             the NAD segment.
+
+<A NAME = "0780"></A><A HREF = "prodat_c.htm#0780_X">0780</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person and, or department, and
+                their function, to whom communications should be
+                directed.
+
+<A NAME = "0790"></A><A HREF = "prodat_c.htm#0790_X">0790</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communication type and number
+                for the contact specified in the CTA segment.
+
+
+<A NAME = "0800"></A><A HREF = "prodat_c.htm#0800_X">0800</A>      Segment group 20: DGS-QTY-FTX
+          A group of segments containing information about dangerous
+          goods.
+
+<A NAME = "0810"></A><A HREF = "prodat_c.htm#0810_X">0810</A>         <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment providing dangerous goods information by using
+             relevant dangerous goods identification.
+
+<A NAME = "0820"></A><A HREF = "prodat_c.htm#0820_X">0820</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to specify quantity for the given dangerous
+             goods.
+
+<A NAME = "0830"></A><A HREF = "prodat_c.htm#0830_X">0830</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in clear form, to
+             identify dangerous goods. In computer to computer
+             exchanges such text will normally require the receiver
+             process this segment manually.
+
+
+<A NAME = "0840"></A><A HREF = "prodat_c.htm#0840_X">0840</A>      Segment group 21: PAC-MEA-QTY-HAN-PCI-SG22
+          A group of segments identifying product specific packaging
+          of the goods identified in the line item, its physical
+          dimensions and marks (for example special packaging relevant
+          for the product).
+
+<A NAME = "0850"></A><A HREF = "prodat_c.htm#0850_X">0850</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment specifying the number of packages and the
+             physical type of packaging for the product, for example,
+             package type.
+
+<A NAME = "0860"></A><A HREF = "prodat_c.htm#0860_X">0860</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment specifying physical measurements of packages
+             described in the PAC segment,-for example cube or gross
+             weight, stack factor.
+
+<A NAME = "0870"></A><A HREF = "prodat_c.htm#0870_X">0870</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment identifying the type of quantity and the
+             quantity related to the package, for example quantity of
+             products packed into the package.
+
+<A NAME = "0880"></A><A HREF = "prodat_c.htm#0880_X">0880</A>         <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment providing information on required handling of
+             the actual line item's product depending on packaging and
+             additionally, if required, notifying hazardous materials.
+
+<A NAME = "0890"></A><A HREF = "prodat_c.htm#0890_X">0890</A>         <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+             A segment specifying markings and labels used on
+             individual physical units (packages) described in the PAC
+             segment, for example item number of packaging unit.
+
+
+<A NAME = "0900"></A><A HREF = "prodat_c.htm#0900_X">0900</A>         Segment group 22: COD-MEA-QTY-PCD
+             A group of segments to indicate the ingredients of the
+             packaging used to pack a product and to provide the
+             quantity of material used in this actual packaging. This
+             group needs to be repeated for the ingredients as
+             relevant.
+
+<A NAME = "0910"></A><A HREF = "prodat_c.htm#0910_X">0910</A>            <A HREF = "../trsd/trsdcod.htm">COD</A>, Component details
+                A segment to identify the ingredients used for
+                packaging.
+
+<A NAME = "0920"></A><A HREF = "prodat_c.htm#0920_X">0920</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment to give the measurements of the identified
+                ingredient as used for packaging.
+
+<A NAME = "0930"></A><A HREF = "prodat_c.htm#0930_X">0930</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment to give the quantity of the identified
+                ingredient as used for packaging.
+
+<A NAME = "0940"></A><A HREF = "prodat_c.htm#0940_X">0940</A>            <A HREF = "../trsd/trsdpcd.htm">PCD</A>, Percentage details
+                A segment to give the percentage of the ingredient
+                within the packaging.
+
+
+<A NAME = "0950"></A><A HREF = "prodat_c.htm#0950_X">0950</A>      Segment group 23: HYN-PIA-QTY-FTX-SG24-SG25-SG26
+          A group of segments to specify hierarchical connections from
+          the given product to higher or lower leveled products.
+
+<A NAME = "0960"></A><A HREF = "prodat_c.htm#0960_X">0960</A>         <A HREF = "../trsd/trsdhyn.htm">HYN</A>, Hierarchy information
+             A segment to identify hierarchical connections from the
+             given product to higher or lower leveled products and its
+             function within the logistic chain. Data element 1229 may
+             be used to identify the current line item's hierarchical
+             structure updating the correspondent line item's
+             hierarchical structure of a previously sent PRODAT
+             message.
+
+<A NAME = "0970"></A><A HREF = "prodat_c.htm#0970_X">0970</A>         <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment providing either additional identification of
+             the product specified in the HYN segment or any
+             substitute product identification.
+
+<A NAME = "0980"></A><A HREF = "prodat_c.htm#0980_X">0980</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment identifying the child product's quantity
+             contained within the identified parent product.
+
+<A NAME = "0990"></A><A HREF = "prodat_c.htm#0990_X">0990</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information on the actual
+             product and its hierarchical connections.
+
+
+<A NAME = "1000"></A><A HREF = "prodat_c.htm#1000_X">1000</A>         Segment group 24: RFF-DTM
+             A group of segments to provide references linked to the
+             hierarchical item and where necessary the reference date.
+
+<A NAME = "1010"></A><A HREF = "prodat_c.htm#1010_X">1010</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment identifying the reference linked to the
+                hierarchical item, for example the drawing number on a
+                wiring diagram.
+
+<A NAME = "1020"></A><A HREF = "prodat_c.htm#1020_X">1020</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and, or time related to
+                the reference.
+
+
+<A NAME = "1030"></A><A HREF = "prodat_c.htm#1030_X">1030</A>         Segment group 25: CCI-CAV-MEA
+             A group of segments to identify characteristics depending
+             on the product's use within the specified hierarchy.
+
+<A NAME = "1040"></A><A HREF = "prodat_c.htm#1040_X">1040</A>            <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                A segment to identify product characteristic and, or
+                the characteristic name and characteristic relevance
+                for the business process.
+
+<A NAME = "1050"></A><A HREF = "prodat_c.htm#1050_X">1050</A>            <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                A segment to specify product characteristic by value
+                in either coded form or in free format.
+
+<A NAME = "1060"></A><A HREF = "prodat_c.htm#1060_X">1060</A>            <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                A segment indicating characteristic values being
+                physical measurements (including measurable quantities
+                and percentages) related to specified product
+                characteristics (for example voltage, percentage of
+                material contained) and where relevant measurement
+                ranges. The MEA-segment is repeatable to allow the
+                indication of a number of applicable measurable
+                values, for example one electric appliance may be
+                switchable for different voltages: 110V, 220V, 240V
+                and 380V.
+
+
+<A NAME = "1070"></A><A HREF = "prodat_c.htm#1070_X">1070</A>         Segment group 26: NAD-PIA-QTY-SG27
+             A segment group to specify party dependent information
+             for the actual product in the given hierarchy.
+
+<A NAME = "1080"></A><A HREF = "prodat_c.htm#1080_X">1080</A>            <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+                A segment identifying a party preferably in coded form
+                to which specific product and hierarchical item
+                characteristics apply.
+
+<A NAME = "1090"></A><A HREF = "prodat_c.htm#1090_X">1090</A>            <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+                A segment providing additional identification(s) of
+                the hierarchically linked product that are specific to
+                the identified party, for example an additional number
+                from another origin to identify the higher or lower
+                leveled product relevant to the identified party.
+
+<A NAME = "1100"></A><A HREF = "prodat_c.htm#1100_X">1100</A>            <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+                A segment identifying the child product's quantity
+                contained within the identified parent product if
+                specially defined by the named party.
+
+
+<A NAME = "1110"></A><A HREF = "prodat_c.htm#1110_X">1110</A>            Segment group 27: CCI-CAV-MEA
+                A group of segments to identify characteristics
+                depending on the product's use within the hierarchy
+                specific to the identified party.
+
+<A NAME = "1120"></A><A HREF = "prodat_c.htm#1120_X">1120</A>               <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+                   A segment to identify product characteristic and,
+                   or the characteristic name and characteristic
+                   relevance for the business process.
+
+<A NAME = "1130"></A><A HREF = "prodat_c.htm#1130_X">1130</A>               <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+                   A segment to specify product-characteristic by
+                   value in either coded form or in free format.
+
+<A NAME = "1140"></A><A HREF = "prodat_c.htm#1140_X">1140</A>               <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+                   A segment indicating characteristic values being
+                   physical measurements (including measurable
+                   quantities and percentages) related to specified
+                   product characteristics (for example voltage,
+                   percentage of material contained) and where
+                   relevant measurement ranges. The MEA-segment is
+                   repeatable to allow the indication of a number of
+                   applicable measurable values, for example one
+                   electric appliance may be switchable for different
+                   voltages: 110V, 220V, 240V and 380V.
+
+
+<A NAME = "1150"></A><A HREF = "prodat_c.htm#1150_X">1150</A>      Segment group 28: EFI-CED-COM-RFF-DTM-QTY
+          A group of segments that refers through an external file
+          identification to each of the external files and giving
+          additional information about each of the files.
+
+<A NAME = "1160"></A><A HREF = "prodat_c.htm#1160_X">1160</A>         <A HREF = "../trsd/trsdefi.htm">EFI</A>, External file link identification
+             This segment will identify the external files by
+             indicating the file name, file number and its sequence
+             number in an exchange.
+
+<A NAME = "1170"></A><A HREF = "prodat_c.htm#1170_X">1170</A>         <A HREF = "../trsd/trsdced.htm">CED</A>, Computer environment details
+             To give precise definitions of all necessary elements
+             belonging to the configuration of a computer system like
+             hardware, firmware, operating system, communication and
+             application software.
+
+<A NAME = "1180"></A><A HREF = "prodat_c.htm#1180_X">1180</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             To identify a communication number of a department or a
+             person to whom communication should be directed.
+
+<A NAME = "1190"></A><A HREF = "prodat_c.htm#1190_X">1190</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment giving reference related to the file,
+             identified by a previous external file link
+             identification segment.
+
+<A NAME = "1200"></A><A HREF = "prodat_c.htm#1200_X">1200</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             This segment will convey the date/time details of the
+             external file.
+
+<A NAME = "1210"></A><A HREF = "prodat_c.htm#1210_X">1210</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             The size/volume of the external file identified in the
+             previous external file link identification segment.
+
+<A NAME = "1220"></A><A HREF = "prodat_c.htm#1220_X">1220</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details
+          <A HREF = "../trsd/trsdcod.htm">COD</A> Component details
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdefi.htm">EFI</A> External file link identification
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpgi.htm">PGI</A> Product group information
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdtru.htm">TRU</A> Technical rules
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "prodat_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "prodat_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "prodat_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   10    
+<A NAME = "0040_X"></A><A HREF = "prodat_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    C   5     
+<A NAME = "0050_X"></A><A HREF = "prodat_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10    
+<A NAME = "0060_X"></A><A HREF = "prodat_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5     
+<A NAME = "0070_X"></A><A HREF = "prodat_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdpgi.htm">PGI</A> Product group information                 C   10    
+<A NAME = "0080_X"></A><A HREF = "prodat_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   9     
+
+<A NAME = "0090_X"></A><A HREF = "prodat_c.htm#0090">0090</A>       ----- Segment group 1  ------------------ C   10----------+
+<A NAME = "0100_X"></A><A HREF = "prodat_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdtru.htm">TRU</A> Technical rules                           M   1           |
+<A NAME = "0110_X"></A><A HREF = "prodat_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1-----------+
+
+<A NAME = "0120_X"></A><A HREF = "prodat_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ C   10----------+
+<A NAME = "0130_X"></A><A HREF = "prodat_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1           |
+<A NAME = "0140_X"></A><A HREF = "prodat_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   5-----------+
+
+<A NAME = "0150_X"></A><A HREF = "prodat_c.htm#0150">0150</A>       ----- Segment group 3  ------------------ C   99----------+
+<A NAME = "0160_X"></A><A HREF = "prodat_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0170_X"></A><A HREF = "prodat_c.htm#0170">0170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0180_X"></A><A HREF = "prodat_c.htm#0180">0180</A>       ----- Segment group 4  ------------------ C   99----------+
+<A NAME = "0190_X"></A><A HREF = "prodat_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0200_X"></A><A HREF = "prodat_c.htm#0200">0200</A>       ----- Segment group 5  ------------------ C   5----------+|
+<A NAME = "0210_X"></A><A HREF = "prodat_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0220_X"></A><A HREF = "prodat_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   10---------+|
+                                                                     |
+<A NAME = "0230_X"></A><A HREF = "prodat_c.htm#0230">0230</A>       ----- Segment group 6  ------------------ C   5----------+|
+<A NAME = "0240_X"></A><A HREF = "prodat_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0250_X"></A><A HREF = "prodat_c.htm#0250">0250</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------++
+
+<A NAME = "0260_X"></A><A HREF = "prodat_c.htm#0260">0260</A>       ----- Segment group 7  ------------------ C   999---------+
+<A NAME = "0270_X"></A><A HREF = "prodat_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1           |
+<A NAME = "0280_X"></A><A HREF = "prodat_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10          |
+<A NAME = "0290_X"></A><A HREF = "prodat_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10----------+
+
+<A NAME = "0300_X"></A><A HREF = "prodat_c.htm#0300">0300</A>       ----- Segment group 8  ------------------ C   99----------+
+<A NAME = "0310_X"></A><A HREF = "prodat_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdefi.htm">EFI</A> External file link identification         M   1           |
+<A NAME = "0320_X"></A><A HREF = "prodat_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details              C   99          |
+<A NAME = "0330_X"></A><A HREF = "prodat_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9           |
+<A NAME = "0340_X"></A><A HREF = "prodat_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0350_X"></A><A HREF = "prodat_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0360_X"></A><A HREF = "prodat_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0370_X"></A><A HREF = "prodat_c.htm#0370">0370</A>       ----- Segment group 9  ------------------ C   999999------+
+<A NAME = "0380_X"></A><A HREF = "prodat_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0390_X"></A><A HREF = "prodat_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10          |
+<A NAME = "0400_X"></A><A HREF = "prodat_c.htm#0400">0400</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99          |
+<A NAME = "0410_X"></A><A HREF = "prodat_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10          |
+<A NAME = "0420_X"></A><A HREF = "prodat_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   5           |
+<A NAME = "0430_X"></A><A HREF = "prodat_c.htm#0430">0430</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   99          |
+<A NAME = "0440_X"></A><A HREF = "prodat_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+<A NAME = "0450_X"></A><A HREF = "prodat_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdpgi.htm">PGI</A> Product group information                 C   10          |
+                                                                     |
+<A NAME = "0460_X"></A><A HREF = "prodat_c.htm#0460">0460</A>       ----- Segment group 10 ------------------ C   10---------+|
+<A NAME = "0470_X"></A><A HREF = "prodat_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          M   1          ||
+<A NAME = "0480_X"></A><A HREF = "prodat_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99---------+|
+                                                                     |
+<A NAME = "0490_X"></A><A HREF = "prodat_c.htm#0490">0490</A>       ----- Segment group 11 ------------------ C   10---------+|
+<A NAME = "0500_X"></A><A HREF = "prodat_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdtru.htm">TRU</A> Technical rules                           M   1          ||
+<A NAME = "0510_X"></A><A HREF = "prodat_c.htm#0510">0510</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0520_X"></A><A HREF = "prodat_c.htm#0520">0520</A>       ----- Segment group 12 ------------------ C   10---------+|
+<A NAME = "0530_X"></A><A HREF = "prodat_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1          ||
+<A NAME = "0540_X"></A><A HREF = "prodat_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   5----------+|
+                                                                     |
+<A NAME = "0550_X"></A><A HREF = "prodat_c.htm#0550">0550</A>       ----- Segment group 13 ------------------ C   10---------+|
+<A NAME = "0560_X"></A><A HREF = "prodat_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  M   1          ||
+<A NAME = "0570_X"></A><A HREF = "prodat_c.htm#0570">0570</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0580_X"></A><A HREF = "prodat_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   5----------+|
+                                                                     |
+<A NAME = "0590_X"></A><A HREF = "prodat_c.htm#0590">0590</A>       ----- Segment group 14 ------------------ C   5----------+|
+<A NAME = "0600_X"></A><A HREF = "prodat_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             M   1          ||
+<A NAME = "0610_X"></A><A HREF = "prodat_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1          ||
+<A NAME = "0620_X"></A><A HREF = "prodat_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1----------+|
+                                                                     |
+<A NAME = "0630_X"></A><A HREF = "prodat_c.htm#0630">0630</A>       ----- Segment group 15 ------------------ C   99999------+|
+<A NAME = "0640_X"></A><A HREF = "prodat_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1          ||
+<A NAME = "0650_X"></A><A HREF = "prodat_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10         ||
+<A NAME = "0660_X"></A><A HREF = "prodat_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10---------+|
+                                                                     |
+<A NAME = "0670_X"></A><A HREF = "prodat_c.htm#0670">0670</A>       ----- Segment group 16 ------------------ C   999--------+|
+<A NAME = "0680_X"></A><A HREF = "prodat_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdali.htm">ALI</A> Additional information                    M   1          ||
+<A NAME = "0690_X"></A><A HREF = "prodat_c.htm#0690">0690</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   5----------+|
+                                                                     |
+<A NAME = "0700_X"></A><A HREF = "prodat_c.htm#0700">0700</A>       ----- Segment group 17 ------------------ C   99---------+|
+<A NAME = "0710_X"></A><A HREF = "prodat_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0720_X"></A><A HREF = "prodat_c.htm#0720">0720</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "0730_X"></A><A HREF = "prodat_c.htm#0730">0730</A>       ----- Segment group 18 ------------------ C   99---------+|
+<A NAME = "0740_X"></A><A HREF = "prodat_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1          ||
+<A NAME = "0750_X"></A><A HREF = "prodat_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99         ||
+<A NAME = "0760_X"></A><A HREF = "prodat_c.htm#0760">0760</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5          ||
+                                                                    ||
+<A NAME = "0770_X"></A><A HREF = "prodat_c.htm#0770">0770</A>       ----- Segment group 19 ------------------ C   5---------+||
+<A NAME = "0780_X"></A><A HREF = "prodat_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0790_X"></A><A HREF = "prodat_c.htm#0790">0790</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   10--------++|
+                                                                     |
+<A NAME = "0800_X"></A><A HREF = "prodat_c.htm#0800">0800</A>       ----- Segment group 20 ------------------ C   10---------+|
+<A NAME = "0810_X"></A><A HREF = "prodat_c.htm#0810">0810</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME = "0820_X"></A><A HREF = "prodat_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1          ||
+<A NAME = "0830_X"></A><A HREF = "prodat_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5----------+|
+                                                                     |
+<A NAME = "0840_X"></A><A HREF = "prodat_c.htm#0840">0840</A>       ----- Segment group 21 ------------------ C   5----------+|
+<A NAME = "0850_X"></A><A HREF = "prodat_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+<A NAME = "0860_X"></A><A HREF = "prodat_c.htm#0860">0860</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10         ||
+<A NAME = "0870_X"></A><A HREF = "prodat_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5          ||
+<A NAME = "0880_X"></A><A HREF = "prodat_c.htm#0880">0880</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     C   5          ||
+<A NAME = "0890_X"></A><A HREF = "prodat_c.htm#0890">0890</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   5          ||
+                                                                    ||
+<A NAME = "0900_X"></A><A HREF = "prodat_c.htm#0900">0900</A>       ----- Segment group 22 ------------------ C   99--------+||
+<A NAME = "0910_X"></A><A HREF = "prodat_c.htm#0910">0910</A>   <A HREF = "../trsd/trsdcod.htm">COD</A> Component details                         M   1         |||
+<A NAME = "0920_X"></A><A HREF = "prodat_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9         |||
+<A NAME = "0930_X"></A><A HREF = "prodat_c.htm#0930">0930</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9         |||
+<A NAME = "0940_X"></A><A HREF = "prodat_c.htm#0940">0940</A>   <A HREF = "../trsd/trsdpcd.htm">PCD</A> Percentage details                        C   9---------++|
+                                                                     |
+<A NAME = "0950_X"></A><A HREF = "prodat_c.htm#0950">0950</A>       ----- Segment group 23 ------------------ C   999999-----+|
+<A NAME = "0960_X"></A><A HREF = "prodat_c.htm#0960">0960</A>   <A HREF = "../trsd/trsdhyn.htm">HYN</A> Hierarchy information                     M   1          ||
+<A NAME = "0970_X"></A><A HREF = "prodat_c.htm#0970">0970</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10         ||
+<A NAME = "0980_X"></A><A HREF = "prodat_c.htm#0980">0980</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5          ||
+<A NAME = "0990_X"></A><A HREF = "prodat_c.htm#0990">0990</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "1000_X"></A><A HREF = "prodat_c.htm#1000">1000</A>       ----- Segment group 24 ------------------ C   999-------+||
+<A NAME = "1010_X"></A><A HREF = "prodat_c.htm#1010">1010</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "1020_X"></A><A HREF = "prodat_c.htm#1020">1020</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5---------+||
+                                                                    ||
+<A NAME = "1030_X"></A><A HREF = "prodat_c.htm#1030">1030</A>       ----- Segment group 25 ------------------ C   99--------+||
+<A NAME = "1040_X"></A><A HREF = "prodat_c.htm#1040">1040</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1         |||
+<A NAME = "1050_X"></A><A HREF = "prodat_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10        |||
+<A NAME = "1060_X"></A><A HREF = "prodat_c.htm#1060">1060</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10--------+||
+                                                                    ||
+<A NAME = "1070_X"></A><A HREF = "prodat_c.htm#1070">1070</A>       ----- Segment group 26 ------------------ C   99--------+||
+<A NAME = "1080_X"></A><A HREF = "prodat_c.htm#1080">1080</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1         |||
+<A NAME = "1090_X"></A><A HREF = "prodat_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10        |||
+<A NAME = "1100_X"></A><A HREF = "prodat_c.htm#1100">1100</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5         |||
+                                                                   |||
+<A NAME = "1110_X"></A><A HREF = "prodat_c.htm#1110">1110</A>       ----- Segment group 27 ------------------ C   99-------+|||
+<A NAME = "1120_X"></A><A HREF = "prodat_c.htm#1120">1120</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1        ||||
+<A NAME = "1130_X"></A><A HREF = "prodat_c.htm#1130">1130</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   99       ||||
+<A NAME = "1140_X"></A><A HREF = "prodat_c.htm#1140">1140</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10-------+++|
+                                                                     |
+<A NAME = "1150_X"></A><A HREF = "prodat_c.htm#1150">1150</A>       ----- Segment group 28 ------------------ C   99---------+|
+<A NAME = "1160_X"></A><A HREF = "prodat_c.htm#1160">1160</A>   <A HREF = "../trsd/trsdefi.htm">EFI</A> External file link identification         M   1          ||
+<A NAME = "1170_X"></A><A HREF = "prodat_c.htm#1170">1170</A>   <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details              C   99         ||
+<A NAME = "1180_X"></A><A HREF = "prodat_c.htm#1180">1180</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9          ||
+<A NAME = "1190_X"></A><A HREF = "prodat_c.htm#1190">1190</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "1200_X"></A><A HREF = "prodat_c.htm#1200">1200</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "1210_X"></A><A HREF = "prodat_c.htm#1210">1210</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9----------++
+<A NAME = "1220_X"></A><A HREF = "prodat_c.htm#1220">1220</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

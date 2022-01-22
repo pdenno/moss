@@ -1,0 +1,479 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  JINFDE Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : JINFDE
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG11 Social Security, Employment and Education
+
+
+
+                               CONTENTS
+
+                    Job information demand message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Job
+       information demand message (JINFDE) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message sent by a governmental agency to an employer in
+       response to a work grant request. This message asks for
+       specific additional information (e.g. visa) for further
+       processing of the work grant request.
+
+1.2    Field of application
+
+       The Job information demand message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The message is designed to request additional information about
+       a person and/or a job (e.g. specific documents) for further
+       processing of a work grant or permit request.
+       
+       A Job Information Demand Message is transmitted from a
+       governmental agency to an employer.
+       
+       A Job Information Demand Message may contain detailed
+       information about a person and/or the required missing
+       documents.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates and times should be in the format 'yymmdd'
+       or 'hhmm' unless all parties involved in the transaction agree
+       that there is a functional requirement for an alternative
+       format. Periods should be specified as whole numbers
+       representing the required period as indicated in the format
+       qualifier (weeks, months, etc.)
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments does not conflict with the segment qualifier of the
+       trigger segment of a group.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "jinfde_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Job information demand message is
+       JINFDE.
+
+       Note: Job information demand messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 JINFDE
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "jinfde_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the demand
+       of job information by means of its type and number and, when
+       necessary, its function.
+
+<A NAME = "0030"></A><A HREF = "jinfde_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The segment must be specified at
+       least once to identify the document date. The Date/time/period
+       segment within other Segment groups should be used whenever the
+       date or time or period requires to be logically related to
+       another specified data item.
+
+
+<A NAME = "0040"></A><A HREF = "jinfde_c.htm#0040_X">0040</A>   Segment group 1:  PNA-ADR-LOC-DTM-SG2
+       A group of segments identifying the parties with associated
+       information.
+
+<A NAME = "0050"></A><A HREF = "jinfde_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying names of the parties, in coded or
+          clear form, and their functions relevant to the Job
+          Information Demand Message. Identification of the enterprise
+          and the job administration parties is mandatory for the Job
+          Information Demand Message. It is recommended that, where
+          possible, only the coded form of the party identification
+          should be specified, e.g. where the enterprise and the job
+          administration are known to each other, thus only the coded
+          identification is required, but a job center or a job
+          application address (interview) may vary and would have to
+          be clearly specified, preferably in structured format.
+
+<A NAME = "0060"></A><A HREF = "jinfde_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment identifying the address of the relevant party.
+
+<A NAME = "0070"></A><A HREF = "jinfde_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific location information of the
+          party specified in the ADR segment, e.g. internal site or
+          building number.
+
+<A NAME = "0080"></A><A HREF = "jinfde_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the relevant date or time.
+
+
+<A NAME = "0090"></A><A HREF = "jinfde_c.htm#0090_X">0090</A>      Segment group 2:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the PNA
+          segment.
+
+<A NAME = "0100"></A><A HREF = "jinfde_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0110"></A><A HREF = "jinfde_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment, e.g.
+             telephone-number, fax-number, telex-number.
+
+
+<A NAME = "0120"></A><A HREF = "jinfde_c.htm#0120_X">0120</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and, where necessary,
+       their dates, relating to the whole message.
+
+<A NAME = "0130"></A><A HREF = "jinfde_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number related to
+          the whole message.
+
+<A NAME = "0140"></A><A HREF = "jinfde_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date or time related to the
+          reference.
+
+
+<A NAME = "0150"></A><A HREF = "jinfde_c.htm#0150_X">0150</A>   Segment group 4:  GEI-FTX
+       A group of segments specifying general processing indicators
+       and, when necessary, additional textual information, relevant
+       for the whole message.
+
+<A NAME = "0160"></A><A HREF = "jinfde_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment specifying general indicators for the whole
+          message.
+
+<A NAME = "0170"></A><A HREF = "jinfde_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0180"></A><A HREF = "jinfde_c.htm#0180_X">0180</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A mandatory service segment placed before the first user
+       segment in the detail section to avoid segment collision.
+
+
+<A NAME = "0190"></A><A HREF = "jinfde_c.htm#0190_X">0190</A>   Segment group 5:  RFF-SG6-SG8-FTX-SG9
+       A group of segments providing details of the demand for job
+       information. There must be at least one occurrence of Segment
+       group 5 within an Job Information Demand Message. This Segment
+       group may be repeated to give information about demands for job
+       information of several other persons. The Segment group 5 gives
+       information about the person and the required documents for
+       further processing.
+
+<A NAME = "0200"></A><A HREF = "jinfde_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the administrative operation by a
+          number given by the employment agency, e.g. work grant
+          number of a foreign person.
+
+
+<A NAME = "0210"></A><A HREF = "jinfde_c.htm#0210_X">0210</A>      Segment group 6:  PNA-ADR-LOC-DTM-NAT-PDI-DOC-SG7
+          A group of segments specifying identity and related
+          information regarding the person designated in a work grant
+          or permit request and those involved with the processing of
+          job information.
+
+<A NAME = "0220"></A><A HREF = "jinfde_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment giving the identity in coded or clear form of
+             the person as designated in the related work grant or
+             permit request. It provides also name of the party
+             involved with the processing of job information.
+
+<A NAME = "0230"></A><A HREF = "jinfde_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment giving address(es) of the person identified in
+             the previous PNA segment.
+
+<A NAME = "0240"></A><A HREF = "jinfde_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment giving more specific location information of
+             the party specified in the ADR segment, e.g.
+             administrative location of a person.
+
+<A NAME = "0250"></A><A HREF = "jinfde_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying date and, when relevant, time
+             relating to the demand of job information. Examples of
+             the use of this DTM segment are: date or time of work
+             grant request.
+
+<A NAME = "0260"></A><A HREF = "jinfde_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+             A segment indicating nationality (or nationalities) of
+             the person identified in the previous PNA segment.
+
+<A NAME = "0270"></A><A HREF = "jinfde_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+             A segment providing personal information about the
+             concerned person: i.e. gender, marital status.
+
+<A NAME = "0280"></A><A HREF = "jinfde_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment indicating the list of documents the concerned
+             person has in his possession.
+
+
+<A NAME = "0290"></A><A HREF = "jinfde_c.htm#0290_X">0290</A>         Segment group 7:  CTA-COM
+             A group of segments giving contact details of the
+             specific person or department within the party identified
+             in the PNA segment, e.g. person in a job center.
+
+<A NAME = "0300"></A><A HREF = "jinfde_c.htm#0300_X">0300</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department and their
+                function, to whom communications should be directed.
+
+<A NAME = "0310"></A><A HREF = "jinfde_c.htm#0310_X">0310</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communications type and number
+                for the contact specified in the CTA segment, e.g.
+                telephone-number, fax-number, telex-number.
+
+
+<A NAME = "0320"></A><A HREF = "jinfde_c.htm#0320_X">0320</A>      Segment group 8:  RFF-DTM
+          A group of segments for giving references and, where
+          necessary, their dates, relevant to the demand of job
+          information.
+
+<A NAME = "0330"></A><A HREF = "jinfde_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for specifying references related to the demand
+             of job information, e.g. social insurance number of a
+             person.
+
+<A NAME = "0340"></A><A HREF = "jinfde_c.htm#0340_X">0340</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date or time related to the
+             reference.
+
+<A NAME = "0350"></A><A HREF = "jinfde_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information for the required
+          documents or job information, in coded or clear form. In
+          computer to computer exchanges such text will normally
+          require the receiver to process this segment manually.
+
+
+<A NAME = "0360"></A><A HREF = "jinfde_c.htm#0360_X">0360</A>      Segment group 9:  GEI-FTX
+          A group of segments specifying general processing indicators
+          and, when necessary, additional textual information relevant
+          to the demand of job information.
+
+<A NAME = "0370"></A><A HREF = "jinfde_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment specifying general indicators related to the
+             required information or documents.
+
+<A NAME = "0380"></A><A HREF = "jinfde_c.htm#0380_X">0380</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information for the required
+             documents or other information, in coded or clear form,
+             used when additional information is needed but cannot be
+             accommodated within other segments. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+<A NAME = "0390"></A><A HREF = "jinfde_c.htm#0390_X">0390</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "jinfde_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "jinfde_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "jinfde_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   2     
+
+<A NAME = "0040_X"></A><A HREF = "jinfde_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ M   9-----------+
+<A NAME = "0050_X"></A><A HREF = "jinfde_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0060_X"></A><A HREF = "jinfde_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+<A NAME = "0070_X"></A><A HREF = "jinfde_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+<A NAME = "0080_X"></A><A HREF = "jinfde_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+                                                                     |
+<A NAME = "0090_X"></A><A HREF = "jinfde_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   5----------+|
+<A NAME = "0100_X"></A><A HREF = "jinfde_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0110_X"></A><A HREF = "jinfde_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0120_X"></A><A HREF = "jinfde_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   5-----------+
+<A NAME = "0130_X"></A><A HREF = "jinfde_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0140_X"></A><A HREF = "jinfde_c.htm#0140">0140</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0150_X"></A><A HREF = "jinfde_c.htm#0150">0150</A>       ----- Segment group 4  ------------------ C   5-----------+
+<A NAME = "0160_X"></A><A HREF = "jinfde_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0170_X"></A><A HREF = "jinfde_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0180_X"></A><A HREF = "jinfde_c.htm#0180">0180</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0190_X"></A><A HREF = "jinfde_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ M   999---------+
+<A NAME = "0200_X"></A><A HREF = "jinfde_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+                                                                     |
+<A NAME = "0210_X"></A><A HREF = "jinfde_c.htm#0210">0210</A>       ----- Segment group 6  ------------------ M   999--------+|
+<A NAME = "0220_X"></A><A HREF = "jinfde_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0230_X"></A><A HREF = "jinfde_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1          ||
+<A NAME = "0240_X"></A><A HREF = "jinfde_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2          ||
+<A NAME = "0250_X"></A><A HREF = "jinfde_c.htm#0250">0250</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0260_X"></A><A HREF = "jinfde_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9          ||
+<A NAME = "0270_X"></A><A HREF = "jinfde_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1          ||
+<A NAME = "0280_X"></A><A HREF = "jinfde_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9          ||
+                                                                    ||
+<A NAME = "0290_X"></A><A HREF = "jinfde_c.htm#0290">0290</A>       ----- Segment group 7  ------------------ C   5---------+||
+<A NAME = "0300_X"></A><A HREF = "jinfde_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0310_X"></A><A HREF = "jinfde_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------++|
+                                                                     |
+<A NAME = "0320_X"></A><A HREF = "jinfde_c.htm#0320">0320</A>       ----- Segment group 8  ------------------ C   5----------+|
+<A NAME = "0330_X"></A><A HREF = "jinfde_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0340_X"></A><A HREF = "jinfde_c.htm#0340">0340</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+<A NAME = "0350_X"></A><A HREF = "jinfde_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 M   30          |
+                                                                     |
+<A NAME = "0360_X"></A><A HREF = "jinfde_c.htm#0360">0360</A>       ----- Segment group 9  ------------------ C   30---------+|
+<A NAME = "0370_X"></A><A HREF = "jinfde_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0380_X"></A><A HREF = "jinfde_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1----------++
+<A NAME = "0390_X"></A><A HREF = "jinfde_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

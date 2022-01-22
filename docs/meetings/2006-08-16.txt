@@ -1,0 +1,71 @@
+
+Subcommittee Meeting in AIAG, Southfield, MI.
+
+Michael Comerford, Bill Nolle and I 
+
+We review Activities Concerning Inland Foreign Transportation -
+ - Changes ae out of scope, we are just documenting what happens
+ - Mike states that as much as 15% is refused or put into pending status (in US? Europe?) - DON'T QUOTE THIS.
+ - Problem - No visibility of goods refused at Port of Departure -- But who would send the message?
+ - Mike has been working with EXEL (a European logistics provider). 
+ - CAST Hapeg-Lloyd, 
+ - Add COARR/322, IFTSTA/315 to my tool
+ - Mike believes that our data matrix is the key to everything
+    -- I think maybe I could write an algorithm to identify from the matrix and
+       the activity diagrams something that identifies what is created. 
+
+ - These definitions are "process-based" , depends on implemention guide. 
+OPTIONAL - gov't perspective: 
+           (a field in a message in which a trader can put something and we do  nothing with it). 
+
+CONDITIONAL - "conditional" means mandatory in some situations, not in others. 
+              gov't perspective : Example WCO element 8 is conditional not all countries use it 
+                                  ALSO is conditional in US because it might be classified
+                                  by Wassenaar agreement (dual use thing).
+
+              Another example Split consignment : 
+                  WCO conditional becasue some countries don't care, also only used in split shipment.
+                  
+MANDATORY - 
+
+Mohammed : BODs & guidelines determine details but optional and conditional might mean the same
+thing!
+
+Example P and Q - Q is an implementation guide of P which is a message. 
+
+When you talk about the tool, think about what really should be in the 
+"MOSS usage comment" section of the WCO view"
+
+Some things are not factored correctly: WCO element 42 (Exporter coded) could be
+WCO 153 Party Name using UNTDED 3035,3036,etc.
+
+Mohammed discusses WebSphere offer from Larry Corvalo. They would get out of it
+a shell of business processes. 
+
+DESADV is a kind of ASN - 
+Status 0 when created by supplier, Status 1 in CC. 
+
+Regarding 325 IFCSUM - Forwarding and Consolidation Summary Message
+ 
+Mike says Chrysler visibility website is interesting. 
+
+309 = CUSCAR
+
+Bill presents idea that export and import declarants (documents) contain
+identical information and there is initiative to communicate that between
+importing and exporting government single-window systems. ...     EX1 and CUSCAR 
+
+"Beer: shipped pallet, sold by the case , reported for tarrif purposes by the litre"
+
+HTS Number/Quantity - Harmonized Tarrif system
+
+Unique Consignment Reference number (UCR). 
+
+Mike will tell Bill what ought to be on CUSRES, Bill to communicate it in standards forum. 
+
+Cross-refernce UNTDED element to where-used in EDIFACT messages.
+
+Bill : Consider using INVOIC to generate CUSDEC. 
+
+Can't assume that seller and consignor are same person: Bill's example,
+buy train tickets (rr owned by Belgium) from San Antonio consignor. 

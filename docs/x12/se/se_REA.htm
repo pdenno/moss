@@ -1,0 +1,103 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>REA </font><font size=+1>Real Estate Property Information</font><blockquote>To provide a description of real estate or general property information</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/201.htm">201</a></font></td><td width=30><font size=-1><a href="../ts/202.htm">202</a></font></td><td width=30><font size=-1><a href="../ts/206.htm">206</a></font></td><td width=30><font size=-1><a href="../ts/261.htm">261</a></font></td><td width=30><font size=-1><a href="../ts/262.htm">262</a></font></td><td width=30><font size=-1><a href="../ts/833.htm">833</a></font></td><td width=30><font size=-1><a href="../ts/872.htm">872</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../cm/C047.htm">C047</a></td>
+<td width=300><a href="../cm/C047.htm">Composite Type of Real Estate Asset Code</a></td>
+<td></td>
+<td>M/Z</td><td>
+<tr><td>02</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>03</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1078.htm">1078</a></td>
+<td width=300><a href="../de/1078.htm">Property Ownership Rights Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>05</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1075.htm">1075</a></td>
+<td width=300><a href="../de/1075.htm">Status of Plans for Real Estate Asset Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/1250.htm">1250</a></td>
+<td width=300><a href="../de/1250.htm">Date Time Period Format Qualifier</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/1251.htm">1251</a></td>
+<td width=300><a href="../de/1251.htm">Date Time Period</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/35</td></tr>
+<tr><td>09</td>
+<td><a href="../cm/C001.htm">C001</a></td>
+<td width=300><a href="../cm/C001.htm">Composite Unit of Measure</a></td>
+<td></td>
+<td>X/Z</td><td>
+<tr><td>10</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>11</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>12</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>13</td>
+<td><a href="../de/1070.htm">1070</a></td>
+<td width=300><a href="../de/1070.htm">Type of Residence Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>14</td>
+<td><a href="../de/1321.htm">1321</a></td>
+<td width=300><a href="../de/1321.htm">Condition Indicator</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>P0708 - If either REA07 or REA08 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>P0910 - If either REA09 or REA10 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>REA01 defines the type of real estate referenced.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>REA02 is the number of living units.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>REA03 is the date the property was acquired.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>REA04 defines the property ownership (fee simple, leasehold).</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>REA05 is the leasehold expiration date.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>REA07 defines the date format in REA08.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>REA08 is the date the property was built.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>REA09 is the unit of measure for property area.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>REA10 is the value of the area measure.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>REA11 further defines the location of the real estate asset defined in REA01.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>REA12 is used to identify an internal control number.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>REA14 defines the physical status of the property structure.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>If REA04 is "L" (Leasehold) then REA05 is the leasehold expiration date.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

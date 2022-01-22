@@ -1,0 +1,19 @@
+Mike,
+
+The attached illustrates what I mean by "conceptual model." This one page (there would be at least a dozen in the supply chain domain) illustrates some relationships among some domain concepts (Item, ConsignmentItem, CustomsItem etc.) Here is how to read it:
+
+- a plain line between two boxes is describes a relationship. You can read these as sentences. For example "A Tariff Schedule classifies 1 or more Customes Item"   The "one or more" is because there is a 1..* on the "classifies" side of the line. Another example: "A Commercial Invoice describes 1 or more Consignments." -- That's an example of something that I'd need to clarify with you. Is it true? Or does a Commercial Invoice only concern one Consignment?
+
+- The lines with arrow heads show a class / subclass relationship. "A Consignment Item is a kind of Item."
+
+- I added the dotted lines (not part of UML Class diagrams) to depict that a Customs Items is just another view of a Constignment Item. (The Customs view). 
+
+- The black diamond on between Consignment Item and Consignment signifies that a Consignment Item is "contained in" a Consignment. It has no meaning outside of a consignment. 
+
+- Certain properties (called "attributes") (things that are strings or numbers) of classes of objects (the things in boxes, the lines are relationships) can be described inside the box. A Party has a name. A Consignment has a ConsignmentNumber. The attributes could be made to reference UNTDED elements.
+
+In addition to the diagram, we'd have English definitions for each object.
+
+
+
+  

@@ -1,0 +1,73 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>RC </font><font size=+1>Root Cause</font><blockquote>To specify the specific part responsible for a customer complaint in a request for service of a product and/or to describe the particular failure mechanism in a failing part or assembly</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/141.htm">141</a></font></td><td width=30><font size=-1><a href="../ts/142.htm">142</a></font></td><td width=30><font size=-1><a href="../ts/842.htm">842</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/235.htm"> 235</a></td>
+<td width=300><a href="../de/235.htm">Product/Service ID Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/234.htm"> 234</a></td>
+<td width=300><a href="../de/234.htm">Product/Service ID</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/48</td></tr>
+<tr><td>03</td>
+<td><a href="../de/93.htm">  93</a></td>
+<td width=300><a href="../de/93.htm">Name</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/60</td></tr>
+<tr><td>04</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/1228.htm">1228</a></td>
+<td width=300><a href="../de/1228.htm">Causal Part Condition Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/3</td></tr>
+<tr><td>07</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/80</td></tr>
+<tr><td>08</td>
+<td><a href="../de/933.htm"> 933</a></td>
+<td width=300><a href="../de/933.htm">Free-form Message Text*</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/264</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>P0102 - If either RC01 or RC02 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0406 - If RC04 is present, then RC06 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0504 - If RC05 is present, then RC04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>R0607 - At least one of RC06 or RC07 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>RC02 contains the part number of the assembly or part that is the fundamental cause of the customer complaint.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>RC03 contains the name or identify code of the manufacturer that supplied the part.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>RC04 identifies the source of the codes in RC05 and RC06.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>RC05 refers to a specific table belonging to the agency specified by RC04.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>RC06 or RC07 describes the condition of the part or assembly that is the root cause of the problem being reported or repaired.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>RC08 can be used to describe a root cause condition. It may only be used in conjunction with either RC06 or RC07.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>RC09 refers to whether a part was repaired or replaced. A "Y" indicates it was repaired; an "N" indicates it was replaced.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

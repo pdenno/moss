@@ -1,0 +1,56 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>XH </font><font size=+1>Pro Forma - B13 Information</font><blockquote>This segment is used to specify a pro forma invoice and B13 Canadian Customs Export Declaration information, required by U.S. and Canadian customs</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/417.htm">417</a></font></td><td width=30><font size=-1><a href="../ts/858.htm">858</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/100.htm"> 100</a></td>
+<td width=300><a href="../de/100.htm">Currency Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>3/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/645.htm"> 645</a></td>
+<td width=300><a href="../de/645.htm">Related Company Indication Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/150.htm"> 150</a></td>
+<td width=300><a href="../de/150.htm">Special Charge or Allowance Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>04</td>
+<td><a href="../de/610.htm"> 610</a></td>
+<td width=300><a href="../de/610.htm">Amount</a></td>
+<td></td>
+<td>O/Z</td><td>N2</td><td>1/15</td></tr>
+<tr><td>05</td>
+<td><a href="../de/503.htm"> 503</a></td>
+<td width=300><a href="../de/503.htm">Block 20 Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/504.htm"> 504</a></td>
+<td width=300><a href="../de/504.htm">Chemical Analysis Percentage</a></td>
+<td></td>
+<td>O/Z</td><td>N2</td><td>2/9</td></tr>
+<tr><td>07</td>
+<td><a href="../de/212.htm"> 212</a></td>
+<td width=300><a href="../de/212.htm">Unit Price</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/17</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>XH04 for a line item: is the freight or special charge; for the total invoice: the total charges -- expressed in the standard monetary denomination for the currency specified.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>XH06 will contain percentage of a component of a product which is required by customs to be reported.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>XH07 will contain unit price of the item being shipped.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>This segment is to be used for shipments originating in Canada only.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

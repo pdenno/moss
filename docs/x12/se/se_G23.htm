@@ -1,0 +1,102 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>G23 </font><font size=+1>Terms of Sale</font><blockquote>To specify the terms of sale</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/875.htm">875</a></font></td><td width=30><font size=-1><a href="../ts/876.htm">876</a></font></td><td width=30><font size=-1><a href="../ts/880.htm">880</a></font></td><td width=30><font size=-1><a href="../ts/882.htm">882</a></font></td><td width=30><font size=-1><a href="../ts/888.htm">888</a></font></td><td width=30><font size=-1><a href="../ts/889.htm">889</a></font></td><td width=30><font size=-1><a href="../ts/894.htm">894</a></font></td><td width=30><font size=-1><a href="../ts/895.htm">895</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/336.htm"> 336</a></td>
+<td width=300><a href="../de/336.htm">Terms Type Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/333.htm"> 333</a></td>
+<td width=300><a href="../de/333.htm">Terms Basis Date Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/282.htm"> 282</a></td>
+<td width=300><a href="../de/282.htm">Terms Start Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>04</td>
+<td><a href="../de/283.htm"> 283</a></td>
+<td width=300><a href="../de/283.htm">Terms Due Date Qualifier</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/338.htm"> 338</a></td>
+<td width=300><a href="../de/338.htm">Terms Discount Percent</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/6</td></tr>
+<tr><td>06</td>
+<td><a href="../de/370.htm"> 370</a></td>
+<td width=300><a href="../de/370.htm">Terms Discount Due Date</a></td>
+<td></td>
+<td>O</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/351.htm"> 351</a></td>
+<td width=300><a href="../de/351.htm">Terms Discount Days Due</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/446.htm"> 446</a></td>
+<td width=300><a href="../de/446.htm">Terms Net Due Date</a></td>
+<td></td>
+<td>X</td><td>DT</td><td>8/8</td></tr>
+<tr><td>09</td>
+<td><a href="../de/386.htm"> 386</a></td>
+<td width=300><a href="../de/386.htm">Terms Net Days</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>1/3</td></tr>
+<tr><td>10</td>
+<td><a href="../de/362.htm"> 362</a></td>
+<td width=300><a href="../de/362.htm">Terms Discount Amount</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>1/10</td></tr>
+<tr><td>11</td>
+<td><a href="../de/391.htm"> 391</a></td>
+<td width=300><a href="../de/391.htm">Discounted Amount Due</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>1/10</td></tr>
+<tr><td>12</td>
+<td><a href="../de/390.htm"> 390</a></td>
+<td width=300><a href="../de/390.htm">Amount Subject to Terms Discount</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>1/10</td></tr>
+<tr><td>13</td>
+<td><a href="../de/343.htm"> 343</a></td>
+<td width=300><a href="../de/343.htm">Installment Total Invoice Amount Due</a></td>
+<td></td>
+<td>O</td><td>N2</td><td>1/10</td></tr>
+<tr><td>14</td>
+<td><a href="../de/342.htm"> 342</a></td>
+<td width=300><a href="../de/342.htm">Percent of Invoice Payable</a></td>
+<td></td>
+<td>O</td><td>R</td><td>1/5</td></tr>
+<tr><td>15</td>
+<td><a href="../de/3.htm">   3</a></td>
+<td width=300><a href="../de/3.htm">Free-form Message</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/60</td></tr>
+<tr><td>16</td>
+<td><a href="../de/713.htm"> 713</a></td>
+<td width=300><a href="../de/713.htm">Installment Group Indicator</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>2/2</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>R0809 - At least one of G2308 or G2309 is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>00</font></td><td><font size=-2>The G23 segment may be used for the detail or the total transaction set level. Refer to the transaction set assumptions for details on proper usage.</font></td></tr>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>If G2301 equals "04" (deferred or installment) then either G2313 or G2314 is required and the data in the segment pertains only to the portion of the invoice described in G2313 or G2314. If G2301 equals "11" (elective) then G2304 is required. If G2301 is not equal to "05"' (discount not applicable) then (G2305 or G2310) and (G2306 or G2307) is required. If G2301 equals "ZZ" (other) then G2315 is required. Multiple use of this segment when G2301 equals "04" (deferred or installment) always implies an "AND" relationship. When G2301 equals "06" (mixed) or "11" (elective) an "OR" relationship is always implied.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>G2310 is a memo figure requiring specific payment performance and therefore should not be negative.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>When elective terms are offered in a deferred or installment situation, G2316 (Installment Group Indicator - DE 713) must be used to properly group the terms within each installment.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

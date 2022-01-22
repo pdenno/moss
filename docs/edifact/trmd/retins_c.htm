@@ -1,0 +1,797 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  RETINS Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : RETINS
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                    Instruction for returns message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+             4.1.3 Summary section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Instruction
+       for returns message (RETINS) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message by which a party informs another party whether and
+       how goods shall be returned.
+
+1.2    Field of application
+
+       The Instruction for returns message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The sender of an instruction for returns message will normally
+       have previously been informed by the recipient of the intention
+       to return goods by means of the Announcement for Returns
+       message.
+       
+       The instruction for returns message can be used to inform the
+       receiving party on:
+       
+       - whether the goods shall be returned, repaired, destroyed, or
+       disposed of;
+       
+       - which transport means and mode shall be used;
+       
+       - on or by which date the return shall take place;
+       
+       - which party is responsible for initialising transportation;
+       
+       - which party is responsible for the transportation costs;
+       
+       - any additional costs related to the return;
+       
+       - the carrier who shall carry out the transportation;
+       
+       - the address to which the returned goods should be sent;
+       
+       - any associated documents which will be raised in conjunction
+       with the instruction for return, e.g. credit note.
+       
+       - fixed returns instructions for items which are returned on a
+       scheduled basis, e.g. the collection of unsold newspapers will
+       take place at a fixed time each week.
+       
+       The instruction for returns may also be used to specify
+       additional information regarding the return of goods such as
+       handling instructions or hazardous material information.
+       
+       The instruction for returns may be used to inform a party if
+       the sender refuses, or does not require, return of the goods.
+       It must in this case indicate what action the message recipient
+       should carry out (e.g. disposal, destroy).
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates/times should be in the format 'ccyymmdd' /
+       'hhmm' unless all parties involved in the transaction agree
+       that there is a functional requirement for an alternative
+       format. Periods should be specified as whole numbers
+       representing the required period as indicated in the format
+       qualifier (weeks, months, etc.).
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+       
+       Free text information within the message should be avoided as
+       this inhibits automatic processing. It is only used when
+       additional information that cannot be accommodated within the
+       other segments is required.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "retins_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Instruction for returns message
+       is RETINS.
+
+       Note: Instruction for returns messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 RETINS
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "retins_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the
+       Instruction for Returns.
+
+<A NAME = "0030"></A><A HREF = "retins_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the dates, and when relevant, the times
+       related to the whole message, e.g. pick up date, message date.
+       The segment must be specified at least once to specify the
+       message date as allocated by the sender.
+
+<A NAME = "0040"></A><A HREF = "retins_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used when additional information is needed but cannot be
+       accommodated within other segments. In computer to computer
+       exchanges such text will normally require the receiver to
+       process this segment manually.
+
+<A NAME = "0050"></A><A HREF = "retins_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment to specify currencies and relevant details for the
+       rate of exchange.
+
+
+<A NAME = "0060"></A><A HREF = "retins_c.htm#0060_X">0060</A>   Segment group 1:  DOC-DTM
+       A group of segments by which the sender of the message
+       indicates to the receiver what type of document or message will
+       accompany or follow the instruction for returns message, e.g.,
+       a credit note.
+
+<A NAME = "0070"></A><A HREF = "retins_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment by which the sender of the message indicates to
+          the receiver what type of document or message will accompany
+          or follow (e.g. credit note) the instruction for returns
+          message.
+
+<A NAME = "0080"></A><A HREF = "retins_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and where necessary the time
+          related to the current document. This may be used to
+          indicate required document receipt dates, times, or periods.
+
+
+<A NAME = "0090"></A><A HREF = "retins_c.htm#0090_X">0090</A>   Segment group 2:  RFF-DTM
+       A group of segments providing references and any associated
+       dates related to the current message, e.g. announcement for
+       returns number, invoice, etc.
+
+<A NAME = "0100"></A><A HREF = "retins_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for providing references related to the whole
+          instruction for returns message.
+
+<A NAME = "0110"></A><A HREF = "retins_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and where necessary the time
+          of the reference.
+
+
+<A NAME = "0120"></A><A HREF = "retins_c.htm#0120_X">0120</A>   Segment group 3:  NAD-LOC-SG4-SG5
+       A group of segments identifying the parties involved in the
+       instruction to return message and any associated information.
+
+<A NAME = "0130"></A><A HREF = "retins_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment to identify a party name and address, either by
+          coded identification or in clear form. It is recommended
+          that where possible only the coded form of the party
+          identification should be specified, e.g. the Buyer and
+          Seller are known to each other, thus only the coded
+          identification is required.
+
+<A NAME = "0140"></A><A HREF = "retins_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to allow the identification of locations related
+          to the current party, e.g. the location of the goods for
+          returns.
+
+
+<A NAME = "0150"></A><A HREF = "retins_c.htm#0150_X">0150</A>      Segment group 4:  RFF-DTM
+          A group of segments for specifying any references relating
+          to the current party.
+
+<A NAME = "0160"></A><A HREF = "retins_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for the inclusion of any references related to
+             the current party.
+
+<A NAME = "0170"></A><A HREF = "retins_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time of the reference.
+
+
+<A NAME = "0180"></A><A HREF = "retins_c.htm#0180_X">0180</A>      Segment group 5:  CTA-COM
+          A group of segments identifying the contact person or
+          department for the current party and if required specifying
+          the communication channel and number.
+
+<A NAME = "0190"></A><A HREF = "retins_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0200"></A><A HREF = "retins_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment specifying the communication channel and number
+             for the specified contact.
+
+
+<A NAME = "0210"></A><A HREF = "retins_c.htm#0210_X">0210</A>   Segment group 6:  CDI-INP-DTM-FTX-SG7
+       A group of segments identifying any states, instructions, dates
+       or additional references related to the complete instruction
+       for return message.
+
+<A NAME = "0220"></A><A HREF = "retins_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsdcdi.htm">CDI</A>, Physical or logical state
+          A segment to enable return states to be specified.
+
+<A NAME = "0230"></A><A HREF = "retins_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+          A segment to enable return instructions to be specified.
+
+<A NAME = "0240"></A><A HREF = "retins_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and or time related to the
+          return state.
+
+<A NAME = "0250"></A><A HREF = "retins_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+
+<A NAME = "0260"></A><A HREF = "retins_c.htm#0260_X">0260</A>      Segment group 7:  RFF-DTM
+          A group of segments for specifying any references, and if
+          required any dates, related to the and conditions.
+
+<A NAME = "0270"></A><A HREF = "retins_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for the inclusion of any references related to
+             the conditions.
+
+<A NAME = "0280"></A><A HREF = "retins_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time of the reference.
+
+
+<A NAME = "0290"></A><A HREF = "retins_c.htm#0290_X">0290</A>   Segment group 8:  TOD-LOC
+       A group of segments indicating the terms of delivery for the
+       whole instruction for returns.
+
+<A NAME = "0300"></A><A HREF = "retins_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsdtod.htm">TOD</A>, Terms of delivery or transport
+          A segment identifying the delivery terms used, e.g.
+          INCOTERMS, a code could be used to specify the delivery
+          terms.
+
+<A NAME = "0310"></A><A HREF = "retins_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying locations relevant to the delivery
+          terms.
+
+
+<A NAME = "0320"></A><A HREF = "retins_c.htm#0320_X">0320</A>   Segment group 9:  TDT-LOC-DTM
+       A group of segments identifying the mode and means of
+       transport, location and relevant dates and times for
+       transportation, relating to the whole instruction for returns.
+
+<A NAME = "0330"></A><A HREF = "retins_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment specifying the mode, means and identification of
+          the transport for the goods on which instructions for
+          returns are being provided.
+
+<A NAME = "0340"></A><A HREF = "retins_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying locations relevant to the transport
+          details.
+
+<A NAME = "0350"></A><A HREF = "retins_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying any dates associated with the
+          transport details.
+
+
+<A NAME = "0360"></A><A HREF = "retins_c.htm#0360_X">0360</A>   Segment group 10: EQD-MEA-FTX
+       A group of segments to specify equipment in which goods will be
+       transported.
+
+<A NAME = "0370"></A><A HREF = "retins_c.htm#0370_X">0370</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment to specify equipment, equipment size and type used
+          in the transport.
+
+<A NAME = "0380"></A><A HREF = "retins_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment to specify measurements associated with the
+          equipment, such as size.
+
+<A NAME = "0390"></A><A HREF = "retins_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify processable supplementary information
+          associated with the equipment.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0400"></A><A HREF = "retins_c.htm#0400_X">0400</A>   Segment group 11: LIN-PIA-IMD-MEA-DTM-QTY-FTX-LOC-MOA-SG12-
+                         SG13-SG14-SG15-SG16-SG18-SG20-SG21
+       A group of segments providing details of the individual items
+       for which instruction for returns are being provided. There
+       must be at least one occurrence of this group within an
+       instruction for returns.
+
+<A NAME = "0410"></A><A HREF = "retins_c.htm#0410_X">0410</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying a line item by the line item number
+          and configuration level, and additionally, identifying the
+          product for return. Other product identification numbers,
+          e.g. supplier product number etc., can be specified within
+          the following PIA segment.
+
+<A NAME = "0420"></A><A HREF = "retins_c.htm#0420_X">0420</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment providing additional identification to the product
+          specified in the LIN segment (e.g. Harmonized System
+          number).
+
+<A NAME = "0430"></A><A HREF = "retins_c.htm#0430_X">0430</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment for describing the current line item as well as
+          product characteristic. This segment should be used for
+          products that cannot be fully identified by an article
+          number.
+
+<A NAME = "0440"></A><A HREF = "retins_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment enabling the physical measurements of the current
+          item to be specified where this is required for full
+          identification of the product.
+
+<A NAME = "0450"></A><A HREF = "retins_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date and or time, or period details
+          relating to the current line item only, e.g. collection
+          date.
+
+<A NAME = "0460"></A><A HREF = "retins_c.htm#0460_X">0460</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment identifying the product quantities, e.g. return
+          quantity.
+
+<A NAME = "0470"></A><A HREF = "retins_c.htm#0470_X">0470</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+<A NAME = "0480"></A><A HREF = "retins_c.htm#0480_X">0480</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment to allow the further identification of locations
+          related to the current line item.
+
+<A NAME = "0490"></A><A HREF = "retins_c.htm#0490_X">0490</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment specifying any monetary amounts relating to the
+          product, e.g. credit note amount.
+
+
+<A NAME = "0500"></A><A HREF = "retins_c.htm#0500_X">0500</A>      Segment group 12: DOC-DTM
+          A group of segments by which the sender of the message
+          indicates to the receiver what type of document or message
+          will accompany or follow the instruction for returns
+          message, e.g., a credit note, for the current line item.
+
+<A NAME = "0510"></A><A HREF = "retins_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment by which the sender of the message indicates to
+             the receiver what type of document or message will
+             accompany or follow the return (e.g. credit note) for the
+             current line item.
+
+<A NAME = "0520"></A><A HREF = "retins_c.htm#0520_X">0520</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time related to the document. This may be used to
+             indicate required document receipt dates, times, or
+             periods.
+
+
+<A NAME = "0530"></A><A HREF = "retins_c.htm#0530_X">0530</A>      Segment group 13: RFF-DTM
+          A group of segments for specifying any references relating
+          to the current line item only, e.g. invoice number, etc.
+
+<A NAME = "0540"></A><A HREF = "retins_c.htm#0540_X">0540</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for the inclusion of any references related to
+             the current line item.
+
+<A NAME = "0550"></A><A HREF = "retins_c.htm#0550_X">0550</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and where necessary the
+             time of the reference.
+
+
+<A NAME = "0560"></A><A HREF = "retins_c.htm#0560_X">0560</A>      Segment group 14: DGS-QTY-FTX
+          A group of segments giving information about dangerous
+          goods.
+
+<A NAME = "0570"></A><A HREF = "retins_c.htm#0570_X">0570</A>         <A HREF = "../trsd/trsddgs.htm">DGS</A>, Dangerous goods
+             A segment to indicate the class of dangerous goods.
+
+<A NAME = "0580"></A><A HREF = "retins_c.htm#0580_X">0580</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment to specify quantity of the given dangerous
+             goods.
+
+<A NAME = "0590"></A><A HREF = "retins_c.htm#0590_X">0590</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to describe dangerous goods.
+
+
+<A NAME = "0600"></A><A HREF = "retins_c.htm#0600_X">0600</A>      Segment group 15: HAN-FTX
+          A group of segments identifying handling instructions
+          relevant to the current line item only.
+
+<A NAME = "0610"></A><A HREF = "retins_c.htm#0610_X">0610</A>         <A HREF = "../trsd/trsdhan.htm">HAN</A>, Handling instructions
+             A segment providing information on required handling and
+             notification of hazardous materials relevant to the
+             current line item only.
+
+<A NAME = "0620"></A><A HREF = "retins_c.htm#0620_X">0620</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information relevant to the
+             handling instructions, in coded or clear form, used when
+             additional handling information is needed. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0630"></A><A HREF = "retins_c.htm#0630_X">0630</A>      Segment group 16: PAC-SG17
+          A group of segments identifying packaging, marks and
+          numbers, date and time information about packing for the
+          product for which an instruction for returns is provided.
+
+<A NAME = "0640"></A><A HREF = "retins_c.htm#0640_X">0640</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment specifying the number and type of the
+             packages/physical units and the physical type of
+             packaging for the current line item.
+
+
+<A NAME = "0650"></A><A HREF = "retins_c.htm#0650_X">0650</A>         Segment group 17: PCI-DTM-GIN
+             A group of segments specifying markings, labels, and
+             packing numbers.
+
+<A NAME = "0660"></A><A HREF = "retins_c.htm#0660_X">0660</A>            <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+                A segment specifying markings and or labels used on
+                the package described in the PAC segment.
+
+<A NAME = "0670"></A><A HREF = "retins_c.htm#0670_X">0670</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment for specifying date and or time, or period
+                related to the package.
+
+<A NAME = "0680"></A><A HREF = "retins_c.htm#0680_X">0680</A>            <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+                A segment providing the identity numbers related to
+                the current package.
+
+
+<A NAME = "0690"></A><A HREF = "retins_c.htm#0690_X">0690</A>      Segment group 18: CDI-INP-DTM-FTX-SG19
+          A group of segments identifying any states, instructions,
+          dates or additional references related to the return of the
+          current line item.
+
+<A NAME = "0700"></A><A HREF = "retins_c.htm#0700_X">0700</A>         <A HREF = "../trsd/trsdcdi.htm">CDI</A>, Physical or logical state
+             A segment to enable return states to be specified.
+
+<A NAME = "0710"></A><A HREF = "retins_c.htm#0710_X">0710</A>         <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+             A segment to enable return instructions to be specified.
+
+<A NAME = "0720"></A><A HREF = "retins_c.htm#0720_X">0720</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and or time related to the
+             return state.
+
+<A NAME = "0730"></A><A HREF = "retins_c.htm#0730_X">0730</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0740"></A><A HREF = "retins_c.htm#0740_X">0740</A>         Segment group 19: RFF-DTM
+             A group of segments for specifying any references, and if
+             required any dates, related to the states for the current
+             line item.
+
+<A NAME = "0750"></A><A HREF = "retins_c.htm#0750_X">0750</A>            <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+                A segment for the inclusion of any references related
+                to the conditions.
+
+<A NAME = "0760"></A><A HREF = "retins_c.htm#0760_X">0760</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment specifying the date and where necessary the
+                time of the reference.
+
+
+<A NAME = "0770"></A><A HREF = "retins_c.htm#0770_X">0770</A>      Segment group 20: TDT-LOC-DTM
+          A group of segments identifying the mode and means of
+          transport, location and relevant dates and times for
+          transportation, relating to the current line item.
+
+<A NAME = "0780"></A><A HREF = "retins_c.htm#0780_X">0780</A>         <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+             A segment specifying the mode, means and identification
+             of the transport for the current line item.
+
+<A NAME = "0790"></A><A HREF = "retins_c.htm#0790_X">0790</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying locations relevant to the
+             transport, e.g. place of collection.
+
+<A NAME = "0800"></A><A HREF = "retins_c.htm#0800_X">0800</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying any dates associated with the
+             transport details.
+
+
+<A NAME = "0810"></A><A HREF = "retins_c.htm#0810_X">0810</A>      Segment group 21: EQD-MEA-FTX
+          A group of segments to specify equipment related to the
+          transport of the current line item.
+
+<A NAME = "0820"></A><A HREF = "retins_c.htm#0820_X">0820</A>         <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+             A segment to specify equipment, equipment size and type
+             used in the transport.
+
+<A NAME = "0830"></A><A HREF = "retins_c.htm#0830_X">0830</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment to specify measurements, other than dimensions,
+             associated with the equipment, such as weight.
+
+<A NAME = "0840"></A><A HREF = "retins_c.htm#0840_X">0840</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify processable supplementary
+             information associated with the equipment.
+
+4.1.3  Summary section
+
+       Information to be provided in the Summary section:
+
+<A NAME = "0850"></A><A HREF = "retins_c.htm#0850_X">0850</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment by which control totals may be provided by the sender
+       for checking by the receiver.
+
+<A NAME = "0860"></A><A HREF = "retins_c.htm#0860_X">0860</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcdi.htm">CDI</A> Physical or logical state
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "retins_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "retins_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "retins_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9     
+<A NAME = "0040_X"></A><A HREF = "retins_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9     
+<A NAME = "0050_X"></A><A HREF = "retins_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   9     
+
+<A NAME = "0060_X"></A><A HREF = "retins_c.htm#0060">0060</A>       ----- Segment group 1  ------------------ C   9-----------+
+<A NAME = "0070_X"></A><A HREF = "retins_c.htm#0070">0070</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0080_X"></A><A HREF = "retins_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0090_X"></A><A HREF = "retins_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   9-----------+
+<A NAME = "0100_X"></A><A HREF = "retins_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0110_X"></A><A HREF = "retins_c.htm#0110">0110</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0120_X"></A><A HREF = "retins_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   9-----------+
+<A NAME = "0130_X"></A><A HREF = "retins_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0140_X"></A><A HREF = "retins_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+                                                                     |
+<A NAME = "0150_X"></A><A HREF = "retins_c.htm#0150">0150</A>       ----- Segment group 4  ------------------ C   9----------+|
+<A NAME = "0160_X"></A><A HREF = "retins_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0170_X"></A><A HREF = "retins_c.htm#0170">0170</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0180_X"></A><A HREF = "retins_c.htm#0180">0180</A>       ----- Segment group 5  ------------------ C   9----------+|
+<A NAME = "0190_X"></A><A HREF = "retins_c.htm#0190">0190</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0200_X"></A><A HREF = "retins_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0210_X"></A><A HREF = "retins_c.htm#0210">0210</A>       ----- Segment group 6  ------------------ C   99----------+
+<A NAME = "0220_X"></A><A HREF = "retins_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcdi.htm">CDI</A> Physical or logical state                 M   1           |
+<A NAME = "0230_X"></A><A HREF = "retins_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   C   9           |
+<A NAME = "0240_X"></A><A HREF = "retins_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0250_X"></A><A HREF = "retins_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+                                                                     |
+<A NAME = "0260_X"></A><A HREF = "retins_c.htm#0260">0260</A>       ----- Segment group 7  ------------------ C   9----------+|
+<A NAME = "0270_X"></A><A HREF = "retins_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0280_X"></A><A HREF = "retins_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------++
+
+<A NAME = "0290_X"></A><A HREF = "retins_c.htm#0290">0290</A>       ----- Segment group 8  ------------------ C   9-----------+
+<A NAME = "0300_X"></A><A HREF = "retins_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdtod.htm">TOD</A> Terms of delivery or transport            M   1           |
+<A NAME = "0310_X"></A><A HREF = "retins_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9-----------+
+
+<A NAME = "0320_X"></A><A HREF = "retins_c.htm#0320">0320</A>       ----- Segment group 9  ------------------ C   9-----------+
+<A NAME = "0330_X"></A><A HREF = "retins_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0340_X"></A><A HREF = "retins_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0350_X"></A><A HREF = "retins_c.htm#0350">0350</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+<A NAME = "0360_X"></A><A HREF = "retins_c.htm#0360">0360</A>       ----- Segment group 10 ------------------ C   9-----------+
+<A NAME = "0370_X"></A><A HREF = "retins_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0380_X"></A><A HREF = "retins_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0390_X"></A><A HREF = "retins_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0400_X"></A><A HREF = "retins_c.htm#0400">0400</A>       ----- Segment group 11 ------------------ M   9999--------+
+<A NAME = "0410_X"></A><A HREF = "retins_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0420_X"></A><A HREF = "retins_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   9           |
+<A NAME = "0430_X"></A><A HREF = "retins_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9           |
+<A NAME = "0440_X"></A><A HREF = "retins_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0450_X"></A><A HREF = "retins_c.htm#0450">0450</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0460_X"></A><A HREF = "retins_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9           |
+<A NAME = "0470_X"></A><A HREF = "retins_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0480_X"></A><A HREF = "retins_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0490_X"></A><A HREF = "retins_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+                                                                     |
+<A NAME = "0500_X"></A><A HREF = "retins_c.htm#0500">0500</A>       ----- Segment group 12 ------------------ C   9----------+|
+<A NAME = "0510_X"></A><A HREF = "retins_c.htm#0510">0510</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME = "0520_X"></A><A HREF = "retins_c.htm#0520">0520</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0530_X"></A><A HREF = "retins_c.htm#0530">0530</A>       ----- Segment group 13 ------------------ C   9----------+|
+<A NAME = "0540_X"></A><A HREF = "retins_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0550_X"></A><A HREF = "retins_c.htm#0550">0550</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0560_X"></A><A HREF = "retins_c.htm#0560">0560</A>       ----- Segment group 14 ------------------ C   9----------+|
+<A NAME = "0570_X"></A><A HREF = "retins_c.htm#0570">0570</A>   <A HREF = "../trsd/trsddgs.htm">DGS</A> Dangerous goods                           M   1          ||
+<A NAME = "0580_X"></A><A HREF = "retins_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9          ||
+<A NAME = "0590_X"></A><A HREF = "retins_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME = "0600_X"></A><A HREF = "retins_c.htm#0600">0600</A>       ----- Segment group 15 ------------------ C   9----------+|
+<A NAME = "0610_X"></A><A HREF = "retins_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdhan.htm">HAN</A> Handling instructions                     M   1          ||
+<A NAME = "0620_X"></A><A HREF = "retins_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------+|
+                                                                     |
+<A NAME = "0630_X"></A><A HREF = "retins_c.htm#0630">0630</A>       ----- Segment group 16 ------------------ C   9----------+|
+<A NAME = "0640_X"></A><A HREF = "retins_c.htm#0640">0640</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+                                                                    ||
+<A NAME = "0650_X"></A><A HREF = "retins_c.htm#0650">0650</A>       ----- Segment group 17 ------------------ C   9---------+||
+<A NAME = "0660_X"></A><A HREF = "retins_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    M   1         |||
+<A NAME = "0670_X"></A><A HREF = "retins_c.htm#0670">0670</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0680_X"></A><A HREF = "retins_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9---------++|
+                                                                     |
+<A NAME = "0690_X"></A><A HREF = "retins_c.htm#0690">0690</A>       ----- Segment group 18 ------------------ C   99---------+|
+<A NAME = "0700_X"></A><A HREF = "retins_c.htm#0700">0700</A>   <A HREF = "../trsd/trsdcdi.htm">CDI</A> Physical or logical state                 M   1          ||
+<A NAME = "0710_X"></A><A HREF = "retins_c.htm#0710">0710</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   C   9          ||
+<A NAME = "0720_X"></A><A HREF = "retins_c.htm#0720">0720</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0730_X"></A><A HREF = "retins_c.htm#0730">0730</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9          ||
+                                                                    ||
+<A NAME = "0740_X"></A><A HREF = "retins_c.htm#0740">0740</A>       ----- Segment group 19 ------------------ C   9---------+||
+<A NAME = "0750_X"></A><A HREF = "retins_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1         |||
+<A NAME = "0760_X"></A><A HREF = "retins_c.htm#0760">0760</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9---------++|
+                                                                     |
+<A NAME = "0770_X"></A><A HREF = "retins_c.htm#0770">0770</A>       ----- Segment group 20 ------------------ C   9----------+|
+<A NAME = "0780_X"></A><A HREF = "retins_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1          ||
+<A NAME = "0790_X"></A><A HREF = "retins_c.htm#0790">0790</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME = "0800_X"></A><A HREF = "retins_c.htm#0800">0800</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9----------+|
+                                                                     |
+<A NAME = "0810_X"></A><A HREF = "retins_c.htm#0810">0810</A>       ----- Segment group 21 ------------------ C   9----------+|
+<A NAME = "0820_X"></A><A HREF = "retins_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1          ||
+<A NAME = "0830_X"></A><A HREF = "retins_c.htm#0830">0830</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+<A NAME = "0840_X"></A><A HREF = "retins_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9----------++
+
+           SUMMARY SECTION
+
+<A NAME = "0850_X"></A><A HREF = "retins_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+<A NAME = "0860_X"></A><A HREF = "retins_c.htm#0860">0860</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

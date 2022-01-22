@@ -1,0 +1,97 @@
+
+
+2007-06-11: 
+
+;;;======================
+I need to check whether the OAGIS invoice has these problems too!
+
+...looking... 
+ - There isn't an "OAGIS invoice." There is a ShowInvoice, UpdateInvoice etc. 
+ - There is lots here to relate the document to other documents by means of the messaging
+ infrastructure.
+
+Let's take it segment group by segment group of the INVOIC:
+ - Segment Group 1 - whole message, miscellaneous (plenty of opportunity for free text chaos)
+    - arbitrary RFF and its date
+    - arbitrary identification numbers
+    - location related to arbitrary RFF
+    - units of measure, related
+    - quantity units code
+    - "A segment specifying a rate associated with the element being referenced. 
+       For example, the resulting coefficient of a referenced formula."
+ - Segment Group 2 Parties - COVERED
+   - Segment Group 3 References for Parties - PROBABLY NOT COVERED
+   - Segment Group 4 Documentary requirements of Party - PROBABLY NOT COVERED
+   - Segment Group 5 Contact person in party - COVERED 
+ - Segment Group 6 Tax Related
+   - duty/tax/fee type information
+   - duty/tax/fee account information
+   - duty/tax/fee detail information
+
+
+
+;;;======================
+
+Problems with TDED element 1154:
+  - It is "reference number" paired with a very large code list (1153) which gives 
+    meaning to the 1154.  
+  - It is used in segment RFF, which is used all over INVOIC, for example. 13 places
+
+Summarizing these they are reference to:
+ - the whole message
+ - only relevant to the specified party
+ - transport details
+ - markings and labels on individual units
+ - allowances or charges
+ - rules, laws or regulations the supplier must comply with 
+ - line item
+ - individual physical units (of line item)
+ - a specfied party (of line item)
+ - rules, laws or regulaitons the supplier must comply with (on line item)
+ - amounts prepaid
+
+IN SEGMENT GROUP 1: A group of segments for giving references and where necessary, their dates,  
+related identification numbers, locations, measurements, quantities, free text and monetary
+amounts, relating to the whole message, e.g. contract information, import or export license
+information, despatch advice information.
+
+IN SEGMENT GROUP 3:  A group of segment for giving references only relevant to the specified party
+rather than the whole invoice.
+
+IN SEGMENT GROUP 11:  A segment giving reference to transport details.
+
+IN SEGMENT GROUP 15: A group of segments specifying the markings and labels on 
+individual physical units.
+
+IN SEGMENT GROUP 17: A group of segment for giving references and where necessary, their dates
+relating to the allowances or charges. 
+
+IN SEGMENT GROUP 23: A group of segments identifying any rules, laws or regulations with which the
+supplier must comply to meet requirements e.g. building regulations, safety requirements, etc 
+
+IN SEGMENT GROUP 30: A group giving references and where necessary, their dates, relating to the
+line item. 
+
+IN SEGMENT GROUP 32: Nested in Segment Groups 26,31.
+A group of segments specifying the markings and labels on individual physical units.
+
+IN SEGMENT GROUP 36:
+Nested in Segment Groups 26,35.
+A group of segment for giving references only relevant to the specified party rather than the whole
+line item. 
+
+IN SEGMENT GROUP 48:
+Nested in Segment Group 26.
+A group of segments identifying for the line item - where this is different to or not specified
+within the Heading section - any rules, laws or regulations with which the supplier must comply to
+meet requirements. e.g. building regulations, safety requirements etc. 
+
+IN SEGMENT GROUP 51:
+Nested in Segment Group 50.
+A group of segments for giving references and where necessary, their dates, relating e.g. amounts
+prepaid number. 
+
+
+
+
+

@@ -1,0 +1,2412 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<SDBSystem Type="SDBSystem">
+  <Version>15</Version>
+  <ElementId>101ac61d-9c61-4dda-9ef8-d51d473146cf</ElementId>
+  <Name>Sample Diagrams</Name>
+  <HasSeparateFile>true</HasSeparateFile>
+  <Children>
+    <SystemElement Type="SDBClassifier">
+      <ElementId>67263492-5fcb-4211-8432-3e93dc417be5</ElementId>
+      <Name>WebServer</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Namespace />
+      <Description />
+      <IsClassClassifier>false</IsClassClassifier>
+      <MessagesLocked>false</MessagesLocked>
+      <MessageAttributesLocked>false</MessageAttributesLocked>
+      <StatesLocked>false</StatesLocked>
+      <ActionsLocked>false</ActionsLocked>
+      <BlocksLocked>false</BlocksLocked>
+      <TimersLocked>false</TimersLocked>
+      <IgnoreParameters>true</IgnoreParameters>
+      <IgnoreCase>true</IgnoreCase>
+      <Messages>
+        <Entry>Request Home Page</Entry>
+        <Entry>Request Registration Page</Entry>
+        <Entry>return</Entry>
+        <Entry>Postback Registration Page</Entry>
+      </Messages>
+      <FromMessageMap />
+      <MessageAttributes />
+      <FromMessageAttributeMap />
+      <States />
+      <Actions />
+      <Blocks>
+        <Entry>if (Student not logged in)</Entry>
+      </Blocks>
+      <Timers />
+    </SystemElement>
+    <SystemElement Type="SDBClassifier">
+      <ElementId>f2d69850-722c-4ad1-8388-513f35937a31</ElementId>
+      <Name>RegistrationPage</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Namespace />
+      <Description />
+      <IsClassClassifier>true</IsClassClassifier>
+      <MessagesLocked>false</MessagesLocked>
+      <MessageAttributesLocked>false</MessageAttributesLocked>
+      <StatesLocked>false</StatesLocked>
+      <ActionsLocked>false</ActionsLocked>
+      <BlocksLocked>false</BlocksLocked>
+      <TimersLocked>false</TimersLocked>
+      <IgnoreParameters>true</IgnoreParameters>
+      <IgnoreCase>true</IgnoreCase>
+      <Messages>
+        <Entry>new()</Entry>
+        <Entry>Prepare()</Entry>
+        <Entry>Initialize()</Entry>
+        <Entry>return(registrationData)</Entry>
+        <Entry>Postback()</Entry>
+      </Messages>
+      <MessageAttributes />
+      <States />
+      <Actions>
+        <Entry>Render Page</Entry>
+        <Entry>Render Course Full Message</Entry>
+        <Entry>Render Registration Confirm Page</Entry>
+      </Actions>
+      <Blocks />
+      <Timers />
+    </SystemElement>
+    <SystemElement Type="SDBClassifier">
+      <ElementId>33aa4fc7-d21d-4507-9c88-65d4c65ddb22</ElementId>
+      <Name>Student</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Namespace />
+      <Description />
+      <IsClassClassifier>true</IsClassClassifier>
+      <MessagesLocked>false</MessagesLocked>
+      <MessageAttributesLocked>false</MessageAttributesLocked>
+      <StatesLocked>false</StatesLocked>
+      <ActionsLocked>false</ActionsLocked>
+      <BlocksLocked>false</BlocksLocked>
+      <TimersLocked>false</TimersLocked>
+      <IgnoreParameters>true</IgnoreParameters>
+      <IgnoreCase>true</IgnoreCase>
+      <Messages>
+        <Entry>new (studentId)</Entry>
+        <Entry>GetRegistrationInfo()</Entry>
+        <Entry>return (data)</Entry>
+      </Messages>
+      <MessageAttributes />
+      <States />
+      <Actions />
+      <Blocks />
+      <Timers />
+    </SystemElement>
+    <SystemElement Type="SDBClassifier">
+      <ElementId>37262779-52db-4e39-babc-6f48c9df72fc</ElementId>
+      <Name>Course</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Namespace />
+      <Description />
+      <IsClassClassifier>true</IsClassClassifier>
+      <MessagesLocked>false</MessagesLocked>
+      <MessageAttributesLocked>false</MessageAttributesLocked>
+      <StatesLocked>false</StatesLocked>
+      <ActionsLocked>false</ActionsLocked>
+      <BlocksLocked>false</BlocksLocked>
+      <TimersLocked>false</TimersLocked>
+      <IgnoreParameters>true</IgnoreParameters>
+      <IgnoreCase>true</IgnoreCase>
+      <Messages>
+        <Entry>new (courseId)</Entry>
+        <Entry>CheckStatus()</Entry>
+        <Entry>RegisterStudent(aStudent)</Entry>
+      </Messages>
+      <MessageAttributes />
+      <States />
+      <Actions />
+      <Blocks />
+      <Timers />
+    </SystemElement>
+    <SystemElement Type="SDBClassifier">
+      <ElementId>1ecc88b9-992e-482c-bc86-b719248e982a</ElementId>
+      <Name>DB</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Namespace />
+      <Description />
+      <IsClassClassifier>true</IsClassClassifier>
+      <MessagesLocked>false</MessagesLocked>
+      <MessageAttributesLocked>false</MessageAttributesLocked>
+      <StatesLocked>false</StatesLocked>
+      <ActionsLocked>false</ActionsLocked>
+      <BlocksLocked>false</BlocksLocked>
+      <TimersLocked>false</TimersLocked>
+      <IgnoreParameters>true</IgnoreParameters>
+      <IgnoreCase>true</IgnoreCase>
+      <Messages>
+        <Entry>GetStudentRegistration(studentId)</Entry>
+      </Messages>
+      <MessageAttributes />
+      <States />
+      <Actions />
+      <Blocks />
+      <Timers />
+    </SystemElement>
+    <SystemElement Type="SDBFolder">
+      <ElementId>1db8c521-a5ad-4805-894f-435e54396c76</ElementId>
+      <Name>Samples</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children>
+        <SystemElement Type="SequenceDiagramProxy">
+          <ElementId>7f9b43f1-193f-4fc9-a8e9-54b083996c1a</ElementId>
+          <Name>Register for Class</Name>
+          <HasSeparateFile>false</HasSeparateFile>
+          <Children />
+          <Diagram Type="SequenceDiagram">
+            <Version>1.0</Version>
+            <Title>Register for Class</Title>
+            <ShowTitle>true</ShowTitle>
+            <Description>A student registers for a class through the web interface. Both course full and course open scenarios are shown.</Description>
+            <ShowDescription>true</ShowDescription>
+            <ElementDocumentationDisplay>Default</ElementDocumentationDisplay>
+            <FlowNoteDisplayLevel>Default</FlowNoteDisplayLevel>
+            <FreeNoteDisplayLevel>Default</FreeNoteDisplayLevel>
+            <LifelineWidthMultiplier>1</LifelineWidthMultiplier>
+            <Header Type="SequenceHeader">
+              <HeaderElements>
+                <HeaderElement Type="SequenceHeaderActor">
+                  <Name>Student</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>false</DisplayClassifier>
+                  <Documentation>Represents a typical student using the Automated Registration System</Documentation>
+                  <ElementId>3735268c-c1d6-413c-a741-f33a7bb479fd</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderObject">
+                  <Name>Browser</Name>
+                  <Stereotype>&lt;&lt;UI&gt;&gt;</Stereotype>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation>Represents the web browser used to interface with the registration system</Documentation>
+                  <ElementId>532fd609-b87d-4a1a-8fda-e5f1c83117d1</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderSeparator">
+                  <Text>Internet</Text>
+                  <Documentation />
+                  <ElementId>7af6333c-32af-4cf1-90aa-2106f9973dc3</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderGroup">
+                  <Text>Web Server</Text>
+                  <GroupElements>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>WebServer</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>67263492-5fcb-4211-8432-3e93dc417be5</Classifier>
+                      <Documentation />
+                      <ElementId>43e58e48-caa1-473b-b9b6-f1ead1dba36d</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>Registration Page</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>f2d69850-722c-4ad1-8388-513f35937a31</Classifier>
+                      <Documentation />
+                      <ElementId>d21291c5-a970-4608-afca-c3c7b45ae5d3</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>aStudent</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>33aa4fc7-d21d-4507-9c88-65d4c65ddb22</Classifier>
+                      <Documentation>Object representing the student in the registration system</Documentation>
+                      <ElementId>8f8a32c4-b305-4694-92be-833949c7d49b</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>aCourse</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>37262779-52db-4e39-babc-6f48c9df72fc</Classifier>
+                      <Documentation>Object representing the course in which the student is attempting to register</Documentation>
+                      <ElementId>6bd02872-5ea3-4a90-9f15-92fe1b9ebac4</ElementId>
+                    </GroupElement>
+                  </GroupElements>
+                  <Documentation />
+                  <ElementId>4ef4d5db-058a-47f8-9704-61c30700e8e4</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>DB</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>false</DisplayClassifier>
+                  <Classifier>1ecc88b9-992e-482c-bc86-b719248e982a</Classifier>
+                  <Documentation />
+                  <ElementId>db47259c-07e0-4701-9f17-cc99e591c029</ElementId>
+                </HeaderElement>
+              </HeaderElements>
+            </Header>
+            <Body Type="SequenceBody">
+              <BodyElements>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Browse to Home Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation>The student browses to the Automated Registration System home page</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>64f01a6f-f4e5-47fe-957d-0e6fc58259ad</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Request Home Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>The browser requests the home page from the web server</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9d35bb57-0caf-42e4-a05a-214a3f959046</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Home Page]</Attributes>
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server responds with the home page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>f43aa8b0-561f-4f85-a122-717f5286e5ad</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Select Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation>The student clicks on the Registration link in the home page</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>1cc85c9e-9a66-4f1c-bc5d-f53d06190293</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Request Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>Browser requests the registration page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>df0dd09c-207b-4785-ae8f-3d94f6b3bbac</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>if (Student not logged in)</Text>
+                  <UseLifelineGutter>false</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>false</BraceOnLeft>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server checks to see if the student is properly logged in</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>40e1d60a-f7aa-4d10-a31c-7431dbb3afed</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceSubDiagram">
+                  <Text>User Login</Text>
+                  <TextLink />
+                  <ShowLink>true</ShowLink>
+                  <Embedded>false</Embedded>
+                  <Documentation>Perform user login procedure</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>b08f363a-d7c2-40ee-8d73-017ef12dd166</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>dacee051-4cb8-4ae0-96a1-e4323be0a93b</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>page</ReturnText>
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server creates a new instance of the registration page class</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>252c004c-3958-406f-8261-19856ab167f1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Prepare()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server invokes the Prepare method on the registration page, which renders the page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>712b1818-29db-4a72-b1d3-2da09e45e78c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Initialize()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>void</ReturnText>
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Initialize the registration page before it is prepared for rendering</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>61c96d4c-9e44-4a55-923c-b07ca32e4a3c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new (studentId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>aStudent</ReturnText>
+                  <Destination>aStudent</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>f4e0ebf2-1168-435c-9eaa-7e2fa0caa38a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>GetRegistrationInfo()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText>Registration Data</ReturnText>
+                  <Destination>aStudent</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The registration page obtains the existing registration information from the student</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>92e55b9e-a50b-40d8-a109-2188e9a981a5</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>GetStudentRegistration(studentId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>DB</Destination>
+                  <Source>aStudent</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>8489134f-b92b-41ee-b103-87bde063812d</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return (data)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>aStudent</Destination>
+                  <Source>DB</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>388e177f-ba49-46b1-85ad-1f8159a0e327</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return(registrationData)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>aStudent</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>a073592c-f791-4ec8-868b-43ceb26348da</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Page</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation>Registration Page renders the page for the student based on existing registration data</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>047828b6-ae95-4cf6-98c5-afd01db572c1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>3045f2db-94b9-4001-8e08-68067cfcb84e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9fcc0a97-cb77-401e-a940-de6608396d5d</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequencePageBreak">
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>6d458788-8b38-4da6-8632-aac02afda1df</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Select Desired Course</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Student</Source>
+                  <Documentation>The student selects the course in which they want to register</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>cf972ef4-3d1b-4aaf-95e8-0fc8c098179d</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Submit</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <Documentation>Once the desired course is selected, the student submits the page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b0910666-f81f-4bf3-91ae-c8356ac15d64</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Postback Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>The browser performs a postback on the registration page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>7c8019db-0cac-4d90-ab54-faf9d8c676fb</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Postback()</Name>
+                  <Attributes />
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>The webserver informs the page of the postback</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>360d625f-ba52-4835-a727-3eefe5650a5c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new (courseId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>aCourse</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The page creates a course object based on the selected course</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>569fff29-d453-45e2-bb7d-47287280df64</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>CheckStatus()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>Course status</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The page checks the status of the course</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>92c2d793-e2f2-4110-bada-ce696e675544</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioStart">
+                  <Text>Depending on the course status</Text>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>6f5a7cce-4a3b-41af-bfe0-6180e59fe1cd</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioCase">
+                  <Text>Course Full</Text>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b1e34f36-9178-4ab9-8679-8d4eacff2347</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFlowNote">
+                  <Text>The course status indicates that the course is full</Text>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>0c63ee17-f223-4a02-b1e9-7cc68f890786</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <TextBoxAppearance Type="TextBoxAppearance">
+                      <HAlign>Center</HAlign>
+                    </TextBoxAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Course Full Message</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>58a1f66b-63d3-48c4-b525-08fb6f4422e9</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>7cf3a9ee-8db6-45da-89d3-fdb935c87b31</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>The registration page shows the course full message</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>15166ef4-2ead-4ee7-8dc8-9735a52b5371</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioCase">
+                  <Text>Course Open</Text>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9cfe2e53-3434-4f64-98f6-170085489e6e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFlowNote">
+                  <Text>The course status indicates that it is still open</Text>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>b31b6a05-3bff-4815-8963-a07da0786f1c</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <TextBoxAppearance Type="TextBoxAppearance">
+                      <HAlign>Center</HAlign>
+                    </TextBoxAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>RegisterStudent(aStudent)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>confirmationNumber</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>7e42d6c0-df00-4226-81d5-2d350280c8d9</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Registration Confirm Page</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>aa23924f-ebf8-4914-bf5d-82167a6d12c8</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>3ad1ed98-c7aa-45d8-add5-1a419d452cb2</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>90ac8d4a-c6b4-4e8a-bdf2-8c8f63bc42ce</ElementId>
+                </BodyElement>
+              </BodyElements>
+            </Body>
+            <Version>15</Version>
+            <DiagramId>7f9b43f1-193f-4fc9-a8e9-54b083996c1a</DiagramId>
+            <Author />
+            <Keywords />
+            <Version>1.0</Version>
+            <ScalingFactor>
+              <Width>1</Width>
+              <Height>1</Height>
+            </ScalingFactor>
+            <DefaultFontName>Arial</DefaultFontName>
+            <DefaultFontSize>8</DefaultFontSize>
+            <OverrideFooterDefaults>false</OverrideFooterDefaults>
+            <FooterTextLeft />
+            <FooterTextCenter />
+            <FooterTextRight />
+            <ModificationTimeTicks>632979703599932816</ModificationTimeTicks>
+            <PageSettings>
+              <Color>false</Color>
+              <Landscape>false</Landscape>
+              <Margins>
+                <Bottom>100</Bottom>
+                <Top>100</Top>
+                <Left>125</Left>
+                <Right>125</Right>
+              </Margins>
+              <PaperSize>
+                <Kind>Letter</Kind>
+              </PaperSize>
+              <PaperSource>
+                <Kind>AutomaticFeed</Kind>
+              </PaperSource>
+              <PrinterResolution>
+                <Kind>Custom</Kind>
+                <X>600</X>
+                <Y>600</Y>
+              </PrinterResolution>
+            </PageSettings>
+          </Diagram>
+        </SystemElement>
+        <SystemElement Type="SequenceDiagramProxy">
+          <ElementId>92b572a2-791b-4d7f-9464-2313462a91e8</ElementId>
+          <Name>NoGuidelines</Name>
+          <HasSeparateFile>false</HasSeparateFile>
+          <Children />
+          <Diagram Type="SequenceDiagram">
+            <Version>1.0</Version>
+            <Title>Register for Class</Title>
+            <ShowTitle>true</ShowTitle>
+            <Description>A student registers for a class through the web interface. Both course full and course open scenarios are shown.</Description>
+            <ShowDescription>true</ShowDescription>
+            <ElementDocumentationDisplay>Default</ElementDocumentationDisplay>
+            <FlowNoteDisplayLevel>Default</FlowNoteDisplayLevel>
+            <FreeNoteDisplayLevel>Default</FreeNoteDisplayLevel>
+            <LifelineWidthMultiplier>1</LifelineWidthMultiplier>
+            <Header Type="SequenceHeader">
+              <HeaderElements>
+                <HeaderElement Type="SequenceHeaderActor">
+                  <Name>Student</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>false</DisplayClassifier>
+                  <Documentation>Represents a typical student using the Automated Registration System</Documentation>
+                  <ElementId>f2b376d3-b944-4631-92bc-230edf8ecbd4</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderObject">
+                  <Name>Browser</Name>
+                  <Stereotype>&lt;&lt;UI&gt;&gt;</Stereotype>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation>Represents the web browser used to interface with the registration system</Documentation>
+                  <ElementId>a3fe6f87-d477-425f-ba97-0a90bd14c8df</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderSeparator">
+                  <Text>Internet</Text>
+                  <Documentation />
+                  <ElementId>5eb7f3f0-eaa1-4eeb-82c0-e51f97959a2d</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderGroup">
+                  <Text>Web Server</Text>
+                  <GroupElements>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>WebServer</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>67263492-5fcb-4211-8432-3e93dc417be5</Classifier>
+                      <Documentation />
+                      <ElementId>aacad36d-9b85-462b-b402-334cf3d9fb85</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>Registration Page</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>f2d69850-722c-4ad1-8388-513f35937a31</Classifier>
+                      <Documentation />
+                      <ElementId>51a3a59e-79f5-4918-9b2f-11d195abe9e9</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>aStudent</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>33aa4fc7-d21d-4507-9c88-65d4c65ddb22</Classifier>
+                      <Documentation>Object representing the student in the registration system</Documentation>
+                      <ElementId>a2995cce-b1bf-441b-b889-64f4e27eb470</ElementId>
+                    </GroupElement>
+                    <GroupElement Type="SequenceHeaderObject">
+                      <Name>aCourse</Name>
+                      <DisplayName>true</DisplayName>
+                      <DisplayClassifier>false</DisplayClassifier>
+                      <Classifier>37262779-52db-4e39-babc-6f48c9df72fc</Classifier>
+                      <Documentation>Object representing the course in which the student is attempting to register</Documentation>
+                      <ElementId>fbbc6084-a27d-4636-9a2d-ed8f476d4efe</ElementId>
+                    </GroupElement>
+                  </GroupElements>
+                  <Documentation />
+                  <ElementId>41d8c74f-e2da-4d37-bb79-e0120dac2738</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>DB</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>false</DisplayClassifier>
+                  <Classifier>1ecc88b9-992e-482c-bc86-b719248e982a</Classifier>
+                  <Documentation />
+                  <ElementId>e587ab7c-44d1-412a-8480-5f3e4be76d1a</ElementId>
+                </HeaderElement>
+              </HeaderElements>
+            </Header>
+            <Body Type="SequenceBody">
+              <ShowHorizontalGuidelines>false</ShowHorizontalGuidelines>
+              <ShowLineNumbers>false</ShowLineNumbers>
+              <BodyElements>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Browse to Home Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation>The student browses to the Automated Registration System home page</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>28e447ed-a7cb-49fe-b7eb-93f4b544680e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Request Home Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>The browser requests the home page from the web server</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>700f534b-e24f-447e-9294-6fe73fa52d13</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Home Page]</Attributes>
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server responds with the home page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>1a04c0f7-8b71-41f5-8f3b-627ce03fa995</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Select Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation>The student clicks on the Registration link in the home page</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>3593fcfb-bf71-4af5-b728-d24ba2e04262</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Request Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>Browser requests the registration page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>ba100bd0-c314-4429-96a8-5534472c0f4e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>if (Student not logged in)</Text>
+                  <UseLifelineGutter>false</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>false</BraceOnLeft>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server checks to see if the student is properly logged in</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>c441d9ae-dd85-4eba-a296-440fd87e961b</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceSubDiagram">
+                  <Text>User Login</Text>
+                  <TextLink />
+                  <ShowLink>true</ShowLink>
+                  <Embedded>false</Embedded>
+                  <Documentation>Perform user login procedure</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>7ecea8fd-4725-4721-b7a5-d4c042f313f1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>8317c9ef-a9db-4833-be1a-7c9fad3dd31e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>page</ReturnText>
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server creates a new instance of the registration page class</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>09e63a1f-21d7-428b-9475-a7e1ec3385af</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Prepare()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Web server invokes the Prepare method on the registration page, which renders the page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>5eb84828-ef6b-401c-949f-dd88e19d619a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>Initialize()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>void</ReturnText>
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>Initialize the registration page before it is prepared for rendering</Documentation>
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>bf4bd54d-4b90-4e91-b3f4-a7c885ad3824</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new (studentId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>aStudent</ReturnText>
+                  <Destination>aStudent</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>eaf023ed-bc49-4775-9d6b-16666ee7a830</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>GetRegistrationInfo()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText>Registration Data</ReturnText>
+                  <Destination>aStudent</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The registration page obtains the existing registration information from the student</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>29289c45-fea7-4d47-8d5b-f156c561f2e4</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>GetStudentRegistration(studentId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>DB</Destination>
+                  <Source>aStudent</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>13c3da08-1cf2-489d-a591-1834ae69f82d</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return (data)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>aStudent</Destination>
+                  <Source>DB</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>9198884b-7db9-4323-b230-c9bcf8075016</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return(registrationData)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>aStudent</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>3da2162e-bb96-45b7-9a0e-fcf1c2e547db</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Page</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation>Registration Page renders the page for the student based on existing registration data</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>3cd5d2a0-273d-4197-b8bd-0845a5bb1283</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>25e805f9-7023-4930-8043-bc337b62067d</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>22e9174c-7a9c-4f87-8f66-88fc800340fa</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequencePageBreak">
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>dc0fa02c-55a9-476b-8c84-8dbe1aad91f9</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Select Desired Course</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Student</Source>
+                  <Documentation>The student selects the course in which they want to register</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>080c5bef-371b-4bb5-ab2d-a534ff528816</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Submit</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>Student</Source>
+                  <Documentation>Once the desired course is selected, the student submits the page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>70e4f4b2-e70e-40cd-b648-a9a47a6edc8c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Postback Registration Page</Name>
+                  <Attributes />
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Browser</Source>
+                  <Documentation>The browser performs a postback on the registration page</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>20fc2f34-0608-47c4-a89c-8ddc87cfa49f</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Postback()</Name>
+                  <Attributes />
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Registration Page</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>The webserver informs the page of the postback</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>eba682db-515a-4eb8-9dd0-1bd0658c6edb</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>new (courseId)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>aCourse</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The page creates a course object based on the selected course</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>2761911f-7967-42fe-95fe-0e6624f8a0c0</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceCreateMessage">
+                  <Name>CheckStatus()</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>Course status</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation>The page checks the status of the course</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>098d8e74-f744-4dbd-af4e-546e82c7a2a7</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioStart">
+                  <Text>Depending on the course status</Text>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>296c4324-ac77-4ecd-890e-108e9fa27c01</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioCase">
+                  <Text>Course Full</Text>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9bd9239c-6610-4360-ac70-fd075057202e</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFlowNote">
+                  <Text>The course status indicates that the course is full</Text>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>8c4920d9-8975-43ea-ab26-223adb8f208e</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <TextBoxAppearance Type="TextBoxAppearance">
+                      <HAlign>Center</HAlign>
+                    </TextBoxAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Course Full Message</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>4b050f59-5b29-40d5-a067-16f7278e0497</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9ef01846-1767-4215-b0c7-dcd287d79afa</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation>The registration page shows the course full message</Documentation>
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b65aff03-9dd4-4014-b52f-695d76873cfb</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceScenarioCase">
+                  <Text>Course Open</Text>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b5808a33-1c04-4105-9c5f-5bd568822152</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFlowNote">
+                  <Text>The course status indicates that it is still open</Text>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>73352f56-c7d9-462d-b220-ed30e3eaecbc</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <TextBoxAppearance Type="TextBoxAppearance">
+                      <HAlign>Center</HAlign>
+                    </TextBoxAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceCallMessage">
+                  <Name>RegisterStudent(aStudent)</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>true</EmbeddedReturn>
+                  <ReturnText>confirmationNumber</ReturnText>
+                  <Destination>aCourse</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>24b5434a-c907-4e1d-a2b3-f3cb259306b4</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Render Registration Confirm Page</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9a1a5c45-8d75-4c1c-873f-54cfc05fc2da</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>return</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>WebServer</Destination>
+                  <Source>Registration Page</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>868c33df-c686-447f-bbd0-e65e5c6564a2</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Response</Name>
+                  <Attributes>[Registration Page]</Attributes>
+                  <ShareGuideline>true</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Browser</Destination>
+                  <Source>WebServer</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>d4dd32d7-16c5-4bd7-8f34-739fda956915</ElementId>
+                </BodyElement>
+              </BodyElements>
+            </Body>
+            <Version>15</Version>
+            <DiagramId>92b572a2-791b-4d7f-9464-2313462a91e8</DiagramId>
+            <Author />
+            <Keywords />
+            <Version>1.0</Version>
+            <ScalingFactor>
+              <Width>1</Width>
+              <Height>1</Height>
+            </ScalingFactor>
+            <DefaultFontName>Arial</DefaultFontName>
+            <DefaultFontSize>8</DefaultFontSize>
+            <OverrideFooterDefaults>false</OverrideFooterDefaults>
+            <FooterTextLeft />
+            <FooterTextCenter />
+            <FooterTextRight />
+            <ModificationTimeTicks>632979703605440736</ModificationTimeTicks>
+            <PageSettings>
+              <Color>false</Color>
+              <Landscape>false</Landscape>
+              <Margins>
+                <Bottom>100</Bottom>
+                <Top>100</Top>
+                <Left>125</Left>
+                <Right>125</Right>
+              </Margins>
+              <PaperSize>
+                <Kind>Letter</Kind>
+              </PaperSize>
+              <PaperSource>
+                <Kind>AutomaticFeed</Kind>
+              </PaperSource>
+              <PrinterResolution>
+                <Kind>Custom</Kind>
+                <X>600</X>
+                <Y>600</Y>
+              </PrinterResolution>
+            </PageSettings>
+          </Diagram>
+        </SystemElement>
+      </Children>
+    </SystemElement>
+    <SystemElement Type="SDBFolder">
+      <ElementId>7de86d94-f2b3-4dc1-9712-368693c6ecee</ElementId>
+      <Name>Tutorial</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children>
+        <SystemElement Type="SequenceDiagramProxy">
+          <ElementId>4ac74cb7-8f77-41ff-b60b-3f77777a10d2</ElementId>
+          <Name>Sequence11</Name>
+          <HasSeparateFile>false</HasSeparateFile>
+          <Children />
+          <Diagram Type="SequenceDiagram">
+            <Version>1.0</Version>
+            <ShowTitle>true</ShowTitle>
+            <ShowDescription>true</ShowDescription>
+            <ElementDocumentationDisplay>Default</ElementDocumentationDisplay>
+            <FlowNoteDisplayLevel>Default</FlowNoteDisplayLevel>
+            <FreeNoteDisplayLevel>Default</FreeNoteDisplayLevel>
+            <LifelineWidthMultiplier>1</LifelineWidthMultiplier>
+            <Header Type="SequenceHeader">
+              <HeaderElements>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>Supplier</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation />
+                  <ElementId>74f7d3c8-3679-4b4c-b2f0-e17625364668</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>3PL</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation />
+                  <ElementId>cbda153a-d209-4ff1-aa0b-522dc6acb5fb</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>Freight Forwarder</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation />
+                  <ElementId>c1a05981-e9ab-49c2-8da6-11394d9d997f</ElementId>
+                </HeaderElement>
+                <HeaderElement Type="SequenceHeaderUnit">
+                  <Name>Export Customs</Name>
+                  <DisplayName>true</DisplayName>
+                  <DisplayClassifier>true</DisplayClassifier>
+                  <Documentation />
+                  <ElementId>b3790e97-4c08-4af2-8218-cd6bf74395b6</ElementId>
+                </HeaderElement>
+              </HeaderElements>
+            </Header>
+            <Body Type="SequenceBody">
+              <BodyElements>
+                <BodyElement Type="SequenceAction">
+                  <Name>Prepare goods for delivery</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>ffb9bd3d-c6b5-4b98-bf74-fd0d8e3fd49b</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Shipment is LCL</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>2169e005-d20f-4e34-9140-446178fc9ca3</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>0.5</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Prepare transportation request LCL</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>db0e375c-9028-4e9e-a50f-b55375ac1445</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>LCL Transportation Request</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>3PL</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>c1c2c895-4e52-4034-9316-8f72761a0f96</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Check Order # and QTY</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>949319ed-892c-4e05-be9b-189f304fcf85</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Wrong Information</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b23b12d9-9a02-4b39-88bd-9a2357ebf97e</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>2.5</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Request Revision</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Supplier</Destination>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>1bcce18d-79d9-4d87-b1bb-965d2e5ddf06</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Correct transportation request</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>5d50363b-3c3e-4b1a-a5d7-dfdfc3ba1b82</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Transportation Request</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>3PL</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>be7978ac-d380-4e90-ad92-9f7fba44707a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>0fe489c4-0471-442f-aff7-d63a5b1696f5</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Correct Information</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>24086049-1866-4a01-9318-70b379caf412</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Issues 204 Load Tender - A1</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b5c3c577-d9c7-4f73-b3f1-319927dd3ce7</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Authorizes / Coordinate FCL Movement w FF</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>b01b48c4-96b5-4062-9563-e31f5023dd4f</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>LCL Transportation Request</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Freight Forwarder</Destination>
+                  <Source>3PL</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>5dd29c32-72a2-4072-87b2-bd9f161a17c9</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>e0a38933-79bf-4bbf-9c39-a3e94a73d663</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>70ffbda8-b42a-459f-99d5-c91b7ea30d04</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>No contract present</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>c951f7af-0991-4cd7-9561-5b5298ffe672</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Prepare e-DOCS Bill of Lading</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>7bec6cf3-c740-42c6-8447-039bcc7d14b0</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>d5318d57-3002-49a2-93d2-46b58692d7e8</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Shipment is FCL</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>fbd50880-b71c-45b2-9f30-2f44ef39e60b</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Prepare transportation request FCL</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>269bd45b-07d6-4638-b453-69b3825a1fa3</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>FCL Transportation Request</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Freight Forwarder</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>82e00868-c667-40dc-bbdd-3366c48e4273</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>0897ec09-b920-4b16-b800-68ce5a611ae1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Create country specific export declaration EX1, EX2</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>5e88b42e-ebfa-4430-ae9e-a4f94e0aaa7a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Prepare EX1, EX2 Declaration</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Export Customs</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>eadd1561-656e-4b1e-b97a-28eb06df1914</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Create Commercial Invoice INVOIC - A3</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>43c55917-5504-4e26-bf39-b507fc757cd4</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Prepare e-Docs INVOIC</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Freight Forwarder</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>f8678f33-366d-4751-8904-876157eea2b8</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Check docs</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>af83da30-4195-4101-a5d6-39cfd19e22a6</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Wrong Information</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>5dd2726e-4efb-4777-bf75-c41d0fee096c</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>4</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Request Revision</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Supplier</Destination>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>e67d024f-c234-4219-ae2f-510a6a13b680</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Revise Commercial Invoice INVOIC</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>9ebba958-b1eb-4abe-914d-3281a3620093</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Prepare e-Docs INVOIC</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Freight Forwarder</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>79b76dc4-0cbb-420e-980d-608e855c42e3</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Check docs</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>e8dd58e5-2ef7-4c01-8e9d-c7cfe8c9bd7c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>09c6de6a-97c0-4d9a-9e7a-3e3ac4a5e9d0</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Correct Information</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>1ae24341-9e2b-4bbc-98eb-d4d7caddaee1</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>0.5</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Customs Declaration Required</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>12f9b463-30a7-478e-a51d-7f830c1a4d49</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>0.5</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceMessage">
+                  <Name>Authorization Request</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Export Customs</Destination>
+                  <Source>Freight Forwarder</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>f7466658-07a2-46d3-bdd3-673126985f95</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Check Authorization</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>3fed899c-8383-403d-b86c-325203fb1fa0</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Deny Authorization</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>33086738-edb2-40bc-86b0-1f78832da88a</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>5.5</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceReturnMessage">
+                  <Name>Request Revision</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>false</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Supplier</Destination>
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>0f394ecf-d09d-4faa-9acf-538390932310</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Revise Country specific export declaration EX1, EX2</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>7cf07ec0-09ad-498a-a710-bbc876dfc196</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Prepare EX1, EX2 Declaration</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>Export Customs</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>6b9c260e-53cf-452b-81e7-499acfbd6ba2</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Check Authorization</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>58c76189-2b05-49a9-8c9b-fa78a2b62ca4</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>658bc5f8-70ea-4df5-8c49-7103d151724c</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Grant Authorization</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>2f864280-0e27-4186-a108-9007cf825e64</ElementId>
+                  <ElementAppearance Type="SequenceBodyElementApperance">
+                    <BraceAppearance Type="BraceAppearance">
+                      <Width Type="DiagramMeasurement">
+                        <Value>2.75</Value>
+                        <Units>Inches</Units>
+                      </Width>
+                    </BraceAppearance>
+                  </ElementAppearance>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Makes Booking with Ocean Carrier</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>316710e8-c264-433c-b72b-1797a85930bf</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Issues 204 Load Tender - B1</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>669e1d51-45cb-4ab6-93c1-27afbf0ddf95</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name />
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>d7f5cfd0-67db-47a4-bcd7-1144bcb443c1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Export Customs</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>10e89b5c-79fd-4f3e-8a44-cd9de1539d54</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>85ee92ec-b6b5-4378-bf1b-66b7aeef4e41</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Customs Declaration Not Required</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>6e648382-cae8-40ef-889f-265e6ce8259a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Makes Booking with Ocean Carrier</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>befe39b5-add4-47eb-b28e-563900cb6d77</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Issues 204 Load Tender - B1</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>c401daef-b495-4811-9ac3-6bedf11dc168</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name />
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>04773e83-d40c-4508-a3f8-726b580a53ff</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>0fdf5d39-90a9-4140-892c-422c891f9d49</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Freight Forwarder</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>62c5e4a7-b735-4764-a9aa-f6d5f0df6633</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Create Customs Invoice CUSDEC - B</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>306a3e60-585c-4859-8a46-ee52363fdaf3</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Loads goods into inland foreign carrier container or truck and tot to inland foreign carrier - A2</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>85628d0a-b201-4cb9-93f5-7fc62bf3bbff</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Supplier is not EDI capable</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>ab2ebb2c-4749-4b5e-93d3-dceb09bea197</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Notify 3PL goods shipped</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>df1c1577-f880-4abc-b141-332f1e84cbff</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAsynchronousMessage">
+                  <Name>Notification</Name>
+                  <Attributes />
+                  <ShareGuideline>false</ShareGuideline>
+                  <IsReturnable>true</IsReturnable>
+                  <EmbeddedReturn>false</EmbeddedReturn>
+                  <ReturnText />
+                  <Destination>3PL</Destination>
+                  <Source>Supplier</Source>
+                  <GuidelineAppearance Type="SequenceBodyElementApperance" />
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>76f94442-f547-45a0-ae38-b4e89634a0c3</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Creates DESADV/856</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>8ff55090-3fac-4e6c-8cc3-8f720cb0064a</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Notify customer goods shipped</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>3PL</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>00a764e9-7bd0-4a04-9559-51bad6313ef7</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>3c6d1063-1958-4fb0-9532-7d477e17e4e1</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockElement">
+                  <Text>Supplier is EDI capable</Text>
+                  <UseLifelineGutter>true</UseLifelineGutter>
+                  <ConnectToLifeline>true</ConnectToLifeline>
+                  <ExtraBracePadding Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ExtraBracePadding>
+                  <BraceOnLeft>true</BraceOnLeft>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>c26bb86d-1f02-408f-a904-abedc15e74f0</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceAction">
+                  <Name>Creates DESADV/856 - A4</Name>
+                  <ShareGuideline>true</ShareGuideline>
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>false</ShowDocumentation>
+                  <ElementId>d545c5da-38d2-4fdc-9583-5fe57bcde203</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceBlockEnd">
+                  <Name />
+                  <Text />
+                  <Source>Supplier</Source>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>1f99cd9d-b324-4f65-8b72-a0f5d8e58b11</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFreeNote">
+                  <Text>J</Text>
+                  <AnchorElementId>d7f5cfd0-67db-47a4-bcd7-1144bcb443c1</AnchorElementId>
+                  <NoteLayout>FixedRelative</NoteLayout>
+                  <HasConnector>true</HasConnector>
+                  <NoteOffsetX Type="DiagramMeasurement">
+                    <Value>0.41</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetX>
+                  <NoteOffsetY Type="DiagramMeasurement">
+                    <Value>-0.03</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetY>
+                  <ConnectorOffsetX Type="DiagramMeasurement">
+                    <Value>-0.4</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetX>
+                  <ConnectorOffsetY Type="DiagramMeasurement">
+                    <Value>-0.01</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetY>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>6eaf7d26-efce-4130-8e30-516dd1bdd190</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFreeNote">
+                  <Text>A3</Text>
+                  <AnchorElementId>949319ed-892c-4e05-be9b-189f304fcf85</AnchorElementId>
+                  <NoteLayout>FixedRelative</NoteLayout>
+                  <HasConnector>true</HasConnector>
+                  <NoteOffsetX Type="DiagramMeasurement">
+                    <Value>1.05</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetX>
+                  <NoteOffsetY Type="DiagramMeasurement">
+                    <Value>0.01</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetY>
+                  <ConnectorOffsetX Type="DiagramMeasurement">
+                    <Value>-0.37</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetX>
+                  <ConnectorOffsetY Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetY>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>cd733c4d-643a-4fa3-acb5-f616770a00dc</ElementId>
+                </BodyElement>
+                <BodyElement Type="SequenceFreeNote">
+                  <Text>J</Text>
+                  <AnchorElementId>669e1d51-45cb-4ab6-93c1-27afbf0ddf95</AnchorElementId>
+                  <NoteLayout>FixedRelative</NoteLayout>
+                  <HasConnector>true</HasConnector>
+                  <NoteOffsetX Type="DiagramMeasurement">
+                    <Value>0.34</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetX>
+                  <NoteOffsetY Type="DiagramMeasurement">
+                    <Value>1.7</Value>
+                    <Units>Inches</Units>
+                  </NoteOffsetY>
+                  <ConnectorOffsetX Type="DiagramMeasurement">
+                    <Value>-0.32</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetX>
+                  <ConnectorOffsetY Type="DiagramMeasurement">
+                    <Value>0</Value>
+                    <Units>Inches</Units>
+                  </ConnectorOffsetY>
+                  <Documentation />
+                  <ShowDocumentation>true</ShowDocumentation>
+                  <ElementId>7b90f3f3-b17a-4e98-bc2f-5677e36ca656</ElementId>
+                </BodyElement>
+              </BodyElements>
+            </Body>
+            <Version>15</Version>
+            <DiagramId>4ac74cb7-8f77-41ff-b60b-3f77777a10d2</DiagramId>
+            <Author />
+            <Keywords />
+            <Version>1.0</Version>
+            <ScalingFactor>
+              <Width>1</Width>
+              <Height>1</Height>
+            </ScalingFactor>
+            <DefaultFontName>Arial</DefaultFontName>
+            <DefaultFontSize>8</DefaultFontSize>
+            <OverrideFooterDefaults>false</OverrideFooterDefaults>
+            <FooterTextLeft />
+            <FooterTextCenter />
+            <FooterTextRight />
+            <ModificationTimeTicks>632984258088165264</ModificationTimeTicks>
+          </Diagram>
+        </SystemElement>
+      </Children>
+    </SystemElement>
+    <SystemElement Type="SequenceDiagramProxy">
+      <ElementId>6d64cc21-517c-4be5-b7dc-f3e3d1d2d0c3</ElementId>
+      <Name>Welcome</Name>
+      <HasSeparateFile>false</HasSeparateFile>
+      <Children />
+      <Diagram Type="SequenceDiagram">
+        <Version>1.0</Version>
+        <Title>Welcome to Sequence Diagram Editor</Title>
+        <ShowTitle>true</ShowTitle>
+        <Description>This tutorial introduces some of the basic concepts in Sequence Diagram Editor.
+
+To get started, click on any of the diagram links below, or double-click on the diagram samples you wish to view in the Diagram Explorer tree.  Feel free to save a copy of this file with your changes. Just use the "Save System As..." command in the File menu since this file is read-only.
+
+To create your own diagrams, use the "File-&gt;New-&gt;Blank System" command in the File menu.</Description>
+        <ShowDescription>true</ShowDescription>
+        <ElementDocumentationDisplay>Default</ElementDocumentationDisplay>
+        <FlowNoteDisplayLevel>Default</FlowNoteDisplayLevel>
+        <FreeNoteDisplayLevel>Default</FreeNoteDisplayLevel>
+        <LifelineWidthMultiplier>1</LifelineWidthMultiplier>
+        <Header Type="SequenceHeader">
+          <HeaderElements>
+            <HeaderElement Type="SequenceHeaderUnit">
+              <Name>Welcome</Name>
+              <Text>` </Text>
+              <DisplayName>true</DisplayName>
+              <DisplayClassifier>false</DisplayClassifier>
+              <Documentation />
+              <ElementId>642e5a9f-b35f-44dd-9ac8-76d0b5b63793</ElementId>
+              <ElementAppearance Type="SequenceHeaderElementAppearance">
+                <RightPadding Type="DiagramMeasurement">
+                  <Value>2</Value>
+                  <Units>Inches</Units>
+                </RightPadding>
+              </ElementAppearance>
+            </HeaderElement>
+            <HeaderElement Type="SequenceHeaderUnit">
+              <Name>Sequence Diagram Editor</Name>
+              <Text>` </Text>
+              <DisplayName>true</DisplayName>
+              <DisplayClassifier>false</DisplayClassifier>
+              <Documentation />
+              <ElementId>7789c947-32bc-4256-a8df-fe66739d3f1d</ElementId>
+              <ElementAppearance Type="SequenceHeaderElementAppearance">
+                <LeftPadding Type="DiagramMeasurement">
+                  <Value>3</Value>
+                  <Units>Inches</Units>
+                </LeftPadding>
+              </ElementAppearance>
+            </HeaderElement>
+          </HeaderElements>
+        </Header>
+        <Body Type="SequenceBody">
+          <ShowHorizontalGuidelines>false</ShowHorizontalGuidelines>
+          <ShowLineNumbers>false</ShowLineNumbers>
+          <BodyElements>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial One - Adding Header Elements</Text>
+              <StrongLink>5054f3f5-8087-48e4-baaa-8a29546e44cd</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>8e6f7cd2-46bd-4f21-9af2-bf3392d54895</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>e3c67959-c0a4-4218-a18c-8c17a3959aff</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Two - Grouping Header Elements</Text>
+              <StrongLink>3bf12dc2-8daf-44b7-ab3a-5e14c409590c</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>b359a86f-d6ea-4398-a75c-2587e3e01e6b</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>93ffc372-067f-454f-a134-f80b1080100f</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Three - Moving Header Elements</Text>
+              <StrongLink>d8c6bb59-eca6-431b-87e0-8d9ca5bbe047</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>1ac73794-9a4d-40a2-9c1a-22e483abe95e</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>ffc06103-2e06-4949-949d-fe4ebc396fad</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Four - Adding Body Elements</Text>
+              <StrongLink>4a331879-2261-4247-a8e2-ae92fea2d71e</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>d2a2ee6f-9a19-4adf-b3c0-aef5b3e6af05</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>35a06372-8adc-4e4f-91dd-488e8eb2cd01</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Five - Body Element Gallery</Text>
+              <StrongLink>9d15f58c-578b-4d95-93ba-5527f393154b</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>965182e0-677e-4219-ad59-2f9460647da1</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>7010346a-0ddb-4575-8090-777ba32bf22e</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Six - Diagram Title and Description</Text>
+              <StrongLink>880fa43f-c8ac-4506-b574-74f2e01824ed</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>74277993-e072-4a61-a50d-5950b796fed2</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceFlowNote">
+              <Text>`
+</Text>
+              <Documentation />
+              <ShowDocumentation>true</ShowDocumentation>
+              <ElementId>e34ca2e2-b15a-4179-9abc-de4769feb0ff</ElementId>
+            </BodyElement>
+            <BodyElement Type="SequenceSubDiagram">
+              <Text>Tutorial Seven - Page Setup &amp; Diagram Scaling</Text>
+              <StrongLink>6ad3bb6d-334a-44a7-93c7-8d125a6b2310</StrongLink>
+              <TextLink />
+              <ShowLink>true</ShowLink>
+              <Embedded>false</Embedded>
+              <Documentation />
+              <ShowDocumentation>false</ShowDocumentation>
+              <ElementId>2aea8c38-11cd-4c33-b868-dc4887417e3d</ElementId>
+            </BodyElement>
+          </BodyElements>
+        </Body>
+        <Version>15</Version>
+        <DiagramId>6d64cc21-517c-4be5-b7dc-f3e3d1d2d0c3</DiagramId>
+        <Author />
+        <Keywords />
+        <Version>1.0</Version>
+        <ScalingFactor>
+          <Width>1</Width>
+          <Height>1</Height>
+        </ScalingFactor>
+        <DefaultFontName>Verdana</DefaultFontName>
+        <DefaultFontSize>10</DefaultFontSize>
+        <OverrideFooterDefaults>false</OverrideFooterDefaults>
+        <FooterTextLeft />
+        <FooterTextCenter />
+        <FooterTextRight />
+        <ModificationTimeTicks>632979703617658304</ModificationTimeTicks>
+        <PageSettings>
+          <Color>false</Color>
+          <Landscape>false</Landscape>
+          <Margins>
+            <Bottom>100</Bottom>
+            <Top>100</Top>
+            <Left>75</Left>
+            <Right>75</Right>
+          </Margins>
+          <PaperSize>
+            <Kind>Letter</Kind>
+          </PaperSize>
+          <PaperSource>
+            <Kind>AutomaticFeed</Kind>
+          </PaperSource>
+          <PrinterResolution>
+            <Kind>Custom</Kind>
+            <X>600</X>
+            <Y>600</Y>
+          </PrinterResolution>
+        </PageSettings>
+      </Diagram>
+    </SystemElement>
+  </Children>
+  <FooterTextLeft />
+  <FooterTextCenter>Page [Page#] of [TotalPages]</FooterTextCenter>
+  <FooterTextRight />
+  <SDSVersion />
+  <Preferences>COxo+7mmPQNHl8TTma1lw1cKAAAAABoAAQAmEeMNls+pSpM8jm8NZm5qAQAAAwADS2V5Dg5TdWJQcmVmZXJlbmNlczoGVmFsdWVzOgEAABoDADoEAgABAgACAAIADgUDAAZFeHBvcnQaAQEABAAADgIDAAA6BAUAAQIAAwACAA4FBgALSW1hZ2VFeHBvcnQaAQEABwAADgIGAAA6BAgAAQIAAAACAAA6BAkAAQIAAgACAA4FCgAORXhwb3J0RGlhZ3JhbXMaAAIAeL03Vh7bF0+udOKDvPiSzQEAAAMABE5hbWUOCFR5cGVDb2RlCgVWYWx1ZRoLAAAOBQwADkV4cG9ydERpYWdyYW1zABUAAAAAGgADAPHfcjmoMlxNkQkXbACPdeEAAAENAAEABERhdGE6ADoEDgAAAQAIbKT8djSvcEah8XZZ9l8jJw4FDwAORXhwb3J0TG9jYXRpb24aAQIAEAAADgIPAAAOAAAAAA4FEQCNAUM6K0FGdy1Eb2N1bWVudHMgYW5kIFNldHRpbmdzK0FGdy1Sb2RnZXIrQUZ3LU15IERvY3VtZW50cytBRnctV29yaytBRnctU1dQcm9qZWN0cytBRnctU2VxdWVuY2VEaWFncmFtRWRpdG9yK0FGdy1kb2MrQUZ3LVNhbXBsZXMrQUZ3LUNlbGxQaG9uZQ4FEgAJUlRGRXhwb3J0GgEBABMAAA4CEgAAOgQUAAECAAAAAgAAOgQVAAECAAIAAgAOBRYADkV4cG9ydERpYWdyYW1zGgECABcAAA4FGAAORXhwb3J0RGlhZ3JhbXMAFQAAAAAaAQMAGQABAAREYXRhOgA6BBoAAAEACPFDm38/GclPqOlUsIOZbBoOBRsADkV4cG9ydExvY2F0aW9uGgECABwAAA4FHQAORXhwb3J0TG9jYXRpb24ADgAAAAAOBR4AvQFDOitBRnctRG9jdW1lbnRzIGFuZCBTZXR0aW5ncytBRnctUm9kZ2VyK0FGdy1NeSBEb2N1bWVudHMrQUZ3LVdvcmsrQUZ3LVNXUHJvamVjdHMrQUZ3LVNlcXVlbmNlRGlhZ3JhbUVkaXRvcitBRnctZG9jK0FGdy1TYW1wbGVzK0FGdy1BdXRvbWF0ZWRSZWdpc3RyYXRpb24rQUZ3LUF1dG9tYXRlZFJlZ2lzdHJhdGlvblN5c3RlbS5ydGYOBR8ACVBERkV4cG9ydBoBAQAgAAAOAh8AADoEIQABAgAAAAIAADoEIgABAgACAAIADgUjAA5FeHBvcnREaWFncmFtcxoBAgAkAAAOBSUADkV4cG9ydERpYWdyYW1zABUAAAAAGgEDACYAAQAERGF0YToAOgQnAAABAAhspPx2NK9wRqHxdln2XyMnDgUoAA5FeHBvcnRMb2NhdGlvbhoBAgApAAAOAigAAA4AAAAADgUqAKsBQzorQUZ3LURvY3VtZW50cyBhbmQgU2V0dGluZ3MrQUZ3LVJvZGdlcitBRnctTXkgRG9jdW1lbnRzK0FGdy1Xb3JrK0FGdy1TV1Byb2plY3RzK0FGdy1TZXF1ZW5jZURpYWdyYW1FZGl0b3IrQUZ3LWRvYytBRnctU2FtcGxlcytBRnctQ2VsbFBob25lK0FGdy1BY3F1aXJlU2VydmljZVBvd2VyVXAucGRmADoEKwABAgAAAAIADgUsAAhNYWluRm9ybRoBAQAtAAAOAiwAADoELgABAgABAAIADgUvAAZMYXlvdXQaAQEAMAAADgIvAAA6BDEAAQIAAAACAAA6BDIAAQIAAgACAA4FMwABMBoBAgA0AAAOBTUAATAAFQAAAAAaAAQACqp6dxfIcUWMrnZe/w1WuQAAATYACAAGRm9ybUlkCgAAAAAABFNpemUXAFgDAABMAgAACkN1c3RvbURhdGEaABoDC1ZhbGlkQm91bmRzAAABC1dpbmRvd1N0YXRlCgACAAAACExvY2F0aW9uEwBYAAAAUAAAAA5Gb3JtTGF5b3V0RGF0YRoAGgAFAIXaO98MxgtHgeTPdwIchQ0AAAABAAREYXRhGjcAABoBAQA4AAAaAwA6BDkAAQIAAAACAAA6BDoAAQIAAwACAA4FOwAgQ2xhc3NpZmllckV4cGxvcmVyRXhwYW5zaW9uU3RhdGUaAQIAPAAADgI7AAAVAAAAABoABgAHxP4d1+6MTZGOuals+Q55AAABPQABAAREYXRhOgA6BD4AAQIACAACAA4FPwAkN2RlODZkOTQtZjJiMy00ZGMxLTk3MTItMzY4NjkzYzZlY2VlAAAOBUAAJDEwMWFjNjFkLTljNjEtNGRkYS05ZWY4LWQ1MWQ0NzMxNDZjZgABDgVBACQzM2FhNGZjNy1kMjFkLTQ1MDctOWM4OC02NWQ0YzY1ZGRiMjIAAA4FQgAkZjJkNjk4NTAtNzIyYy00YWQxLTgzODgtNTEzZjM1OTM3YTMxAAAOBUMAJDFlY2M4OGI5LTk5MmUtNDgyYy1iYzg2LWI3MTkyNDhlOTgyYQAADgVEACQxZGI4YzUyMS1hNWFkLTQ4MDUtODk0Zi00MzVlNTQzOTZjNzYAAA4FRQAkMzcyNjI3NzktNTJkYi00ZTM5LWJhYmMtNmY0OGM5ZGY3MmZjAAAOBUYAJDY3MjYzNDkyLTVmY2ItNDIxMS04NDMyLTNlOTNkYzQxN2JlNQAADgVHAA5Eb2NrTGF5b3V0RGF0YRoBAgBIAAAOAkcAAA4AAAAADgVJALMrQUFFQUFBRC8vLy8vQVFBQUFBQUFBQUFNQWdBQUFDSkpibVp5WVdkcGMzUnBZM011VjJsdUxsVnNkSEpoVjJsdVJHOWpheTUyTlM0eUJRRUFBQUF1U1c1bWNtRm5hWE4wYVdOekxsZHBiaTVWYkhSeVlWZHBia1J2WTJzdVZXeDBjbUZFYjJOclRXRnVZV2RsY2dZQUFBQU1RMjl1ZEhKdmJGQmhibVZ6Q1VSdlkydEJjbVZoY3hOVmJuQnBibTVsWkZSaFlrbHVabTlNWldaMEVsVnVjR2x1Ym1Wa1ZHRmlTVzVtYjFSdmNCVlZibkJwYm01bFpGUmhZa2x1Wm05Q2IzUjBiMjBVVlc1d2FXNXVaV1JVWVdKSmJtWnZVbWxuYUhRRUJBUUVCQVE4U1c1bWNtRm5hWE4wYVdOekxsZHBiaTVWYkhSeVlWZHBia1J2WTJzdVJHOWphMkZpYkdWRGIyNTBjbTlzVUdGdVpYTkRiMnhzWldOMGFXOXVBZ0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NUViMk5yUVhKbFlYTkRiMnhzWldOMGFXOXVBZ0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NVZibkJwYm01bFpGUmhZa0Z5WldGSmJtWnZBZ0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NVZibkJwYm01bFpGUmhZa0Z5WldGSmJtWnZBZ0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NVZibkJwYm01bFpGUmhZa0Z5WldGSmJtWnZBZ0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NVZibkJwYm01bFpGUmhZa0Z5WldGSmJtWnZBZ0FBQUFJQUFBQUpBd0FBQUFrRUFBQUFDUVVBQUFBSkJnQUFBQWtIQUFBQUNRZ0FBQUFGQXdBQUFEeEpibVp5WVdkcGMzUnBZM011VjJsdUxsVnNkSEpoVjJsdVJHOWpheTVFYjJOcllXSnNaVU52Ym5SeWIyeFFZVzVsYzBOdmJHeGxZM1JwYjI0QkFBQUFCVU52ZFc1MEFBZ0NBQUFBQWdBQUFBVUVBQUFBTVVsdVpuSmhaMmx6ZEdsamN5NVhhVzR1Vld4MGNtRlhhVzVFYjJOckxrUnZZMnRCY21WaGMwTnZiR3hsWTNScGIyNENBQUFBQlVOdmRXNTBBVEFBQkFncVNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmtSdlkyc3VSRzlqYTBGeVpXRlFZVzVsQWdBQUFBSUFBQUFCQUFBQUNRa0FBQUFGQlFBQUFERkpibVp5WVdkcGMzUnBZM011VjJsdUxsVnNkSEpoVjJsdVJHOWpheTVWYm5CcGJtNWxaRlJoWWtGeVpXRkpibVp2QWdBQUFBbDBZV0pIY205MWNITUxkR0ZpUVhKbFlWTnBaR1VFQkRSSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1Ukc5amF5NVZibkJwYm01bFpGUmhZa2R5YjNWd1NXNW1iMXRkQWdBQUFDaEpibVp5WVdkcGMzUnBZM011VjJsdUxsVnNkSEpoVjJsdVJHOWpheTVFYjJOclpXUlRhV1JsQWdBQUFBSUFBQUFKQ2dBQUFBWDEvLy8vS0VsdVpuSmhaMmx6ZEdsamN5NVhhVzR1Vld4MGNtRlhhVzVFYjJOckxrUnZZMnRsWkZOcFpHVUJBQUFBQjNaaGJIVmxYMThBQ0FJQUFBQUFBQUFBQVFZQUFBQUZBQUFBQ1F3QUFBQUI4Ly8vLy9YLy8vOEJBQUFBQVFjQUFBQUZBQUFBQ1E0QUFBQUI4Zi8vLy9YLy8vOENBQUFBQVFnQUFBQUZBQUFBQ1JBQUFBQUI3Ly8vLy9YLy8vOERBQUFBREJJQUFBQU9VM2x6ZEdWdExrUnlZWGRwYm1jRkNRQUFBQ3BKYm1aeVlXZHBjM1JwWTNNdVYybHVMbFZzZEhKaFYybHVSRzlqYXk1RWIyTnJRWEpsWVZCaGJtVUlBQUFBQkZOcGVtVUNTV1FPUkc5amEyVmtVR0Z5Wlc1MFNXUVFSbXh2WVhScGJtZFFZWEpsYm5SSlpBVlFZVzVsY3c1RGFHbHNaRkJoYm1WVGRIbHNaUkJUWld4bFkzUmxaRlJoWWtsdVpHVjREa1J2WTJ0bFpFeHZZMkYwYVc5dUJBTURBd1FBQUFBVFUzbHpkR1Z0TGtSeVlYZHBibWN1VTJsNlpSSUFBQUFMVTNsemRHVnRMa2QxYVdRTFUzbHpkR1Z0TGtkMWFXUUxVM2x6ZEdWdExrZDFhV1ExU1c1bWNtRm5hWE4wYVdOekxsZHBiaTVWYkhSeVlWZHBia1J2WTJzdVJHOWphMkZpYkdWUVlXNWxjME52Ykd4bFkzUnBiMjRDQUFBQUNBZ0lBZ0FBQUFYdC8vLy9FMU41YzNSbGJTNUVjbUYzYVc1bkxsTnBlbVVDQUFBQUJYZHBaSFJvQm1obGFXZG9kQUFBQ0FnU0FBQUFzUUFBQUcwQ0FBQUU3UC8vL3d0VGVYTjBaVzB1UjNWcFpBc0FBQUFDWDJFQ1gySUNYMk1DWDJRQ1gyVUNYMllDWDJjQ1gyZ0NYMmtDWDJvQ1gyc0FBQUFBQUFBQUFBQUFBQWdIQndJQ0FnSUNBZ0lDZDZKMnlvVkpnVWFrcWZXa0x3MWExZ0hyLy8vLzdQLy8vd0FBQUFBQUFBQUFBQUFBQUFBQUFBQUI2di8vLystei8vLzhBQUFBQUFBQUFBQUFBQUFBQUFBQUFDUmNBQUFBQ0FBQUFBQUFBQUFFQUFBQUhDZ0FBQUFBQkFBQUFBQUFBQUFReVNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmtSdlkyc3VWVzV3YVc1dVpXUlVZV0pIY205MWNFbHVabThDQUFBQUJ3d0FBQUFBQVFBQUFBQUFBQUFFTWtsdVpuSmhaMmx6ZEdsamN5NVhhVzR1Vld4MGNtRlhhVzVFYjJOckxsVnVjR2x1Ym1Wa1ZHRmlSM0p2ZFhCSmJtWnZBZ0FBQUFjT0FBQUFBQUVBQUFBQUFBQUFCREpKYm1aeVlXZHBjM1JwWTNNdVYybHVMbFZzZEhKaFYybHVSRzlqYXk1VmJuQnBibTVsWkZSaFlrZHliM1Z3U1c1bWJ3SUFBQUFIRUFBQUFBQUJBQUFBQUFBQUFBUXlTVzVtY21GbmFYTjBhV056TGxkcGJpNVZiSFJ5WVZkcGJrUnZZMnN1Vlc1d2FXNXVaV1JVWVdKSGNtOTFjRWx1Wm04Q0FBQUFCUmNBQUFBMVNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmtSdlkyc3VSRzlqYTJGaWJHVlFZVzVsYzBOdmJHeGxZM1JwYjI0REFBQUFCVU52ZFc1MEFUQUJNUUFFQkFneFNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmtSdlkyc3VSRzlqYTJGaWJHVkRiMjUwY205c1VHRnVaUUlBQUFBeFNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmtSdlkyc3VSRzlqYTJGaWJHVkRiMjUwY205c1VHRnVaUUlBQUFBQ0FBQUFBZ0FBQUFrWUFBQUFDUmtBQUFBRkdBQUFBREZKYm1aeVlXZHBjM1JwWTNNdVYybHVMbFZzZEhKaFYybHVSRzlqYXk1RWIyTnJZV0pzWlVOdmJuUnliMnhRWVc1bENnQUFBQWhUWlhSMGFXNW5jd1JVWlhoMEJGTnBlbVVDU1dRT1JHOWphMlZrVUdGeVpXNTBTV1FRUm14dllYUnBibWRRWVhKbGJuUkpaQU5MWlhrTFEyOXVkSEp2YkU1aGJXVVZUM0pwWjJsdVlXeERiMjUwY205c1FtOTFibVJ6RUVOdmJuUnliMnhRWVc1bFNXNWtaWGdFQVFRREF3TUJBUVFBS2tsdVpuSmhaMmx6ZEdsamN5NVhhVzR1Vld4MGNtRlhhVzVFYjJOckxsQmhibVZUWlhSMGFXNW5jd0lBQUFBVFUzbHpkR1Z0TGtSeVlYZHBibWN1VTJsNlpSSUFBQUFMVTNsemRHVnRMa2QxYVdRTFUzbHpkR1Z0TGtkMWFXUUxVM2x6ZEdWdExrZDFhV1FZVTNsemRHVnRMa1J5WVhkcGJtY3VVbVZqZEdGdVoyeGxFZ0FBQUFnQ0FBQUFDUm9BQUFBR0d3QUFBQkJFYVdGbmNtRnRJRVY0Y0d4dmNtVnlBZVQvLy8vdC8vLy9zd0FBQU1ZQ0FBQUI0Ly8vLystei8vLzhieFYrLW1NTkt0Ukk0QjQzNXN3SkpuQWVMLy8vL3MvLy8vZDZKMnlvVkpnVWFrcWZXa0x3MWExZ0hoLy8vLzdQLy8vd0FBQUFBQUFBQUFBQUFBQUFBQUFBQUdJQUFBQUJORWFXRm5jbUZ0Ulhod2JHOXlaWEpRWVc1bEJpRUFBQUFRYlVScFlXZHlZVzFGZUhCc2IzSmxjZ1hlLy8vL0dGTjVjM1JsYlM1RWNtRjNhVzVuTGxKbFkzUmhibWRzWlFRQUFBQUJlQUY1QlhkcFpIUm9CbWhsYVdkb2RBQUFBQUFJQ0FnSUVnQUFBRUFBQUFESUFBQUFlUUFBQUdFQUFBQUFBQUFBQVJrQUFBQVlBQUFBQ1NNQUFBQUdKQUFBQUJORGJHRnpjMmxtYVdWeUlFVjRjR3h2Y21WeUFkdi8vLy90Ly8vL3N3QUFBTVlDQUFBQjJ2Ly8vKy16Ly8vOTIyZHlpOElNMlNyS25ybndTNHJnWUFkbi8vLy9zLy8vL2Q2SjJ5b1ZKZ1Vha3FmV2tMdzFhMWdIWS8vLy83UC8vL3dBQUFBQUFBQUFBQUFBQUFBQUFBQUFHS1FBQUFCWkRiR0Z6YzJsbWFXVnlSWGh3Ykc5eVpYSlFZVzVsQmlvQUFBQVRiVU5zWVhOemFXWnBaWEpGZUhCc2IzSmxjZ0hWLy8vLzN2Ly8vN2dCQUFDb0FBQUFlUUFBQUdFQUFBQUJBQUFBREN3QUFBQVZTVzVtY21GbmFYTjBhV056TGxkcGJpNTJOUzR5QlJvQUFBQXFTVzVtY21GbmFYTjBhV056TGxkcGJpNVZiSFJ5WVZkcGJrUnZZMnN1VUdGdVpWTmxkSFJwYm1kekFRQUFBQTFVWVdKQmNIQmxZWEpoYm1ObEJDRkpibVp5WVdkcGMzUnBZM011VjJsdUxrRndjR1ZoY21GdVkyVkliMnhrWlhJc0FBQUFBZ0FBQUFrdEFBQUFBU01BQUFBYUFBQUFDUzRBQUFBRkxRQUFBQ0ZKYm1aeVlXZHBjM1JwWTNNdVYybHVMa0Z3Y0dWaGNtRnVZMlZJYjJ4a1pYSUJBQUFBQ2tGd2NHVmhjbUZ1WTJVRUcwbHVabkpoWjJsemRHbGpjeTVYYVc0dVFYQndaV0Z5WVc1alpTd0FBQUFzQUFBQUNTOEFBQUFCTGdBQUFDMEFBQUFKTUFBQUFBd3hBQUFBR0VsdVpuSmhaMmx6ZEdsamN5NVRhR0Z5WldRdWRqVXVNZ1V2QUFBQUcwbHVabkpoWjJsemRHbGpjeTVYYVc0dVFYQndaV0Z5WVc1alpRSUFBQUFGU1cxaFoyVUNTV1FFQUM5SmJtWnlZV2RwYzNScFkzTXVVMmhoY21Wa0xsTmxjbWxoYkdsNllYUnBiMjR1VDJKcVpXTjBWM0poY0hCbGNqRUFBQUFJTEFBQUFBWE8vLy8vTDBsdVpuSmhaMmx6ZEdsamN5NVRhR0Z5WldRdVUyVnlhV0ZzYVhwaGRHbHZiaTVQWW1wbFkzUlhjbUZ3Y0dWeUFRQUFBQXR2WW1wbFkzUldZV3gxWlFRVlUzbHpkR1Z0TGtSeVlYZHBibWN1UW1sMGJXRndFZ0FBQURFQUFBQUpNd0FBQUFBQUFBQUJNQUFBQUM4QUFBQUJ6UC8vLzg3Ly8vOEpOUUFBQUFBQUFBQUZNd0FBQUJWVGVYTjBaVzB1UkhKaGQybHVaeTVDYVhSdFlYQUJBQUFBQkVSaGRHRUhBaElBQUFBSk5nQUFBQUUxQUFBQU13QUFBQWszQUFBQUR6WUFBQUFpQVFBQUFvbFFUa2NOQ2hvS0FBQUFEVWxJUkZJQUFBQVFBQUFBRUFnR0FBQUFIL1AvWVFBQUFBRnpVa2RDQUs3T0hPa0FBQUFFWjBGTlFRQUFzWThML0dFRkFBQUFJR05JVWswQUFIb21BQUNBaEFBQSstZ0FBQUlEb0FBQjFNQUFBNm1BQUFEcVlBQUFYY0p5NlVUd0FBQUFKY0VoWmN3QUFFRXdBQUJCTUFiWEw0d1FBQUFDTFNVUkJWRGhQclpPTERjQWdDRVIxYzBkek04cXBOSDRRTFNrTlNXUGtBUWZHRUJJRnQ2WElvUUI0bmNOenp1UXh4SlhDQmNDL09CamNBcXNBamlaeHdNUTBlRHNiSzVnQnlOSXlFZGMyZnJYYXV4Wkt0aE1BNWU0RXZXckJBdlJpU3BKRnhCNWdUZVFJRU5GNEhNeXNEcUFJYWdLc3NjMDdvYmJ3WlNOZmdLSHdzcG5LWGZjei9DL3dBWm1UQm1VWHlsZTdBQUFBQUVsRlRrU3VRbUNDRHpjQUFBQkNBUUFBQW9sUVRrY05DaG9LQUFBQURVbElSRklBQUFBU0FBQUFFQWdHQUFBQUd3WXZYQUFBQUFGelVrZENBSzdPSE9rQUFBQUVaMEZOUVFBQXNZOEwvR0VGQUFBQUlHTklVazBBQUhvbUFBQ0FoQUFBKy1nQUFBSURvQUFCMU1BQUE2bUFBQURxWUFBQVhjSnk2VVR3QUFBQUpjRWhaY3dBQUVFd0FBQkJNQWJYTDR3UUFBQUNyU1VSQlZEaFBwWlFMRW9BZ0NFVHI1aHpObTVVTHJTSnBIM1dHeVpGOHJpeTFiMlhJVWVkL1o3SzdIUUROaHNPa2xJNDRjdnEyRmhld3I5RWZRUWJaOE5JUWh0d2ppQkNBUmpDOEkxb0tQYXdPS29vUWtid2hoMWRHaUNqTWNvVjBTVlFGak44UTBLSWlEMEhPaHlreUphODFpdGRCeGIwaHZPcEgxMXJEZWkzeUN1cDVQcVZvQktJcGFrbXZScGVGdFBMNUNZamtIa0xFUHZyNG1WcHpMRUo0MXBLU0tQajJ5emtCKy1kRUM4Y2YxdldNQUFBQUFTVVZPUks1Q1lJSUwOBUoAHURpYWdyYW1FeHBsb3JlckV4cGFuc2lvblN0YXRlGgECAEsAAA4CSgAAFQAAAAAaAQYATAABAAREYXRhOgA6BE0AAQIABwACAA4FTgAkN2Y5YjQzZjEtMTkzZi00ZmM5LWE4ZTktNTRiMDgzOTk2YzFhAAEOBU8AJDkyYjU3MmEyLTc5MWItNGQ3Zi05NDY0LTIzMTM0NjJhOTFlOAAADgVQACQxMDFhYzYxZC05YzYxLTRkZGEtOWVmOC1kNTFkNDczMTQ2Y2YAAQ4FUQAkNGFjNzRjYjctOGY3Ny00MWZmLWI2MGItM2Y3Nzc3N2ExMGQyAAAOBVIAJDFkYjhjNTIxLWE1YWQtNDgwNS04OTRmLTQzNWU1NDM5NmM3NgABDgVTACQ2ZDY0Y2MyMS01MTdjLTRiZTUtYjdkYy1mM2UzZDFkMmQwYzMAAA4FVAAkN2RlODZkOTQtZjJiMy00ZGMxLTk3MTItMzY4NjkzYzZlY2VlAAEPQ2hpbGRMYXlvdXREYXRhGgAaAQUAVQAAGgEBAFYAABoDADoEVwABAgAAAAIAADoEWAABAgABAAIADgVZAA9UYWJiZWRNZGlMYXlvdXQaAQIAWgAADgJZAAAOAAAAAA4FWwDNE0FBRUFBQUQvLy8vL0FRQUFBQUFBQUFBTUFnQUFBQ0pKYm1aeVlXZHBjM1JwWTNNdVYybHVMbFZzZEhKaFYybHVWR0ZpWW1Wa1RXUnBEQU1BQUFBblNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmxSaFltSmxaRTFrYVM1Mk5TNHlCUUVBQUFBd1NXNW1jbUZuYVhOMGFXTnpMbE5vWVhKbFpDNVRaWEpwWVd4cGVtRjBhVzl1TGs5aWFtVmpkRk4wY21WaGJXVnlCZ0FBQUJwUFltcGxZM1JUZEhKbFlXMWxja0Z6YzJWdFlteDVUbUZ0WlJOQlkzUnBkbVZVWVdKSGNtOTFjRWx1WkdWNENWWnBaWGRUZEhsc1pSQlVZV0pIY205MWNGTmxkSFJwYm1kekNWUmhZa2R5YjNWd2N3dFVZV0pUWlhSMGFXNW5jd0VBQUFRRUJBZ0lOa2x1Wm5KaFoybHpkR2xqY3k1WGFXNHVWV3gwY21GWGFXNVVZV0ppWldSTlpHa3VUV1JwVkdGaVIzSnZkWEJUWlhSMGFXNW5jd01BQUFBNVNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmxSaFltSmxaRTFrYVM1TlpHbFVZV0pIY205MWNITkRiMnhzWldOMGFXOXVBd0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1VkdGaVltVmtUV1JwTGsxa2FWUmhZbE5sZEhScGJtZHpBd0FBQUFJQUFBQUdCQUFBQUNKSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1VkdGaVltVmtUV1JwQUFBQUFBSUFBQUFKQlFBQUFBa0dBQUFBQ1FjQUFBQUZCUUFBQURaSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1VkdGaVltVmtUV1JwTGsxa2FWUmhZa2R5YjNWd1UyVjBkR2x1WjNNQkFBQUFDRlJoWWxOMGVXeGxBQWdEQUFBQUNRQUFBQVVHQUFBQU9VbHVabkpoWjJsemRHbGpjeTVYYVc0dVZXeDBjbUZYYVc1VVlXSmlaV1JOWkdrdVRXUnBWR0ZpUjNKdmRYQnpRMjlzYkdWamRHbHZiZ0lBQUFBRlEyOTFiblFCTUFBRUNDNUpibVp5WVdkcGMzUnBZM011VjJsdUxsVnNkSEpoVjJsdVZHRmlZbVZrVFdScExrMWthVlJoWWtkeWIzVndBd0FBQUFNQUFBQUJBQUFBQ1FnQUFBQU1DUUFBQUJWSmJtWnlZV2RwYzNScFkzTXVWMmx1TG5ZMUxqSUZCd0FBQURGSmJtWnlZV2RwYzNScFkzTXVWMmx1TGxWc2RISmhWMmx1VkdGaVltVmtUV1JwTGsxa2FWUmhZbE5sZEhScGJtZHpBZ0FBQUJOQlkzUnBkbVZVWVdKQmNIQmxZWEpoYm1ObEZWTmxiR1ZqZEdWa1ZHRmlRWEJ3WldGeVlXNWpaUVFFSVVsdVpuSmhaMmx6ZEdsamN5NVhhVzR1UVhCd1pXRnlZVzVqWlVodmJHUmxjZ2tBQUFBaFNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1QmNIQmxZWEpoYm1ObFNHOXNaR1Z5Q1FBQUFBTUFBQUFKQ2dBQUFBa0xBQUFBQlFnQUFBQXVTVzVtY21GbmFYTjBhV056TGxkcGJpNVZiSFJ5WVZkcGJsUmhZbUpsWkUxa2FTNU5aR2xVWVdKSGNtOTFjQVFBQUFBRVZHRmljd1pGZUhSbGJuUVVSbWx5YzNSRWFYTndiR0Y1VkdGaVNXNWtaWGdRVTJWc1pXTjBaV1JVWVdKSmJtUmxlQVFBQUFBMFNXNW1jbUZuYVhOMGFXTnpMbGRwYmk1VmJIUnlZVmRwYmxSaFltSmxaRTFrYVM1TlpHbFVZV0p6UTI5c2JHVmpkR2x2YmdNQUFBQUlDQWdEQUFBQUNRd0FBQUJyQWdBQUFBQUFBQUFBQUFBRkNnQUFBQ0ZKYm1aeVlXZHBjM1JwWTNNdVYybHVMa0Z3Y0dWaGNtRnVZMlZJYjJ4a1pYSUJBQUFBQ2tGd2NHVmhjbUZ1WTJVRUcwbHVabkpoWjJsemRHbGpjeTVYYVc0dVFYQndaV0Z5WVc1alpRa0FBQUFKQUFBQUNRMEFBQUFCQ3dBQUFBb0FBQUFKRGdBQUFBVU1BQUFBTkVsdVpuSmhaMmx6ZEdsamN5NVhhVzR1Vld4MGNtRlhhVzVVWVdKaVpXUk5aR2t1VFdScFZHRmljME52Ykd4bFkzUnBiMjRDQUFBQUJVTnZkVzUwQVRBQUJBZ3BTVzVtY21GbmFYTjBhV056TGxkcGJpNVZiSFJ5WVZkcGJsUmhZbUpsWkUxa2FTNU5aR2xVWVdJREFBQUFBd0FBQUFFQUFBQUpEd0FBQUFVTkFBQUFHMGx1Wm5KaFoybHpkR2xqY3k1WGFXNHVRWEJ3WldGeVlXNWpaUUlBQUFBSVJtOXVkRVJoZEdFQ1NXUUVBQmxKYm1aeVlXZHBjM1JwWTNNdVYybHVMa1p2Ym5SRVlYUmhDUUFBQUFnSkFBQUFDUkFBQUFBQUFBQUFBUTRBQUFBTkFBQUFDUkVBQUFBQUFBQUFEQklBQUFBWVNXNW1jbUZuYVhOMGFXTnpMbE5vWVhKbFpDNTJOUzR5QlE4QUFBQXBTVzVtY21GbmFYTjBhV056TGxkcGJpNVZiSFJ5WVZkcGJsUmhZbUpsWkUxa2FTNU5aR2xVWVdJQkFBQUFEVkJsY25OcGMzUmxaRWx1Wm04RUwwbHVabkpoWjJsemRHbGpjeTVUYUdGeVpXUXVVMlZ5YVdGc2FYcGhkR2x2Ymk1UFltcGxZM1JYY21Gd2NHVnlFZ0FBQUFNQUFBQUY3Zi8vL3k5SmJtWnlZV2RwYzNScFkzTXVVMmhoY21Wa0xsTmxjbWxoYkdsNllYUnBiMjR1VDJKcVpXTjBWM0poY0hCbGNnRUFBQUFMYjJKcVpXTjBWbUZzZFdVQ0VnQUFBQWtVQUFBQUJSQUFBQUFaU1c1bWNtRm5hWE4wYVdOekxsZHBiaTVHYjI1MFJHRjBZUUVBQUFBRVFtOXNaQUFJQ1FBQUFBRUFBQUFCRVFBQUFCQUFBQUFCQUFBQUR4UUFBQUJQQUFBQUFob0FBUURSaVVnVm8xKy1kUW9oMkZnZUg0QmJNQUFBQUF3QUxRMjl1ZEdGcGJtVnlTV1FhQkVSaGRHRWFDRWx6UVdOMGFYWmxBQUVBQUFpM1RNZEtkNC8vUWJZTFAzZDNlaERTQUJvREFBRUwOBVwAB1ZlcnNpb24aAQIAXQAADgVeAAdWZXJzaW9uAAoAAAAACkAGAAAAOgRfAAECAAAAAgAAOgRgAAECAAAAAgA=</Preferences>
+  <AppearanceStyleManager Type="AppearanceStyleManager">
+    <Styles />
+    <Themes />
+    <DefaultTheme Type="AppearanceStyle">
+      <StyleId>00000000-0000-0000-0000-000000000000</StyleId>
+      <Name />
+      <Appearances Type="AppearanceManager">
+        <Entries />
+      </Appearances>
+    </DefaultTheme>
+  </AppearanceStyleManager>
+</SDBSystem>

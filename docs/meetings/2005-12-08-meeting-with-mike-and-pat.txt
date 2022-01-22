@@ -1,0 +1,145 @@
+
+
+EPC Global RFID meeting - 
+
+Help from Kevin of AMR 
+(That's Kevin Mixer right? Kevin Wade is Honda). 
+
+Here is how we might break down the interview process:
+
+ - Customs Brokers : -
+ - FF : - 
+ - Ocean Carrier : - 
+ - Rail  : Rail Inc - use these guys in Canada, Burlington Northern, AAofRR (American Assoc of RR)
+ - Truck : - 
+ - Suppliers : - 
+ - OEM/Customer : - 
+
+;;;===================================
+(3rd deliverable)
+ - List of all data elements
+
+
+A sequence diagram depicts the communication of messages between actors.
+The actors are shown at the top of the diagram.
+Actors are either the originator or recipient of messages. 
+The messages are ordered by time of occurrence from top of the diagram
+to the bottom. 
+
+Now these diagrams are used predominantly in modeling software-intensive
+systems. In software-intensive systems the messages are, well, messages --
+The diagram doesn't natually distinguish paper documents from electronic
+message (and for that matter certainly doesn't distinguish copies of a 
+document from the original. 
+
+The point of the yellow, blue and green boxes are to highlight the
+fact that there is a single message content being communicated. The
+Yellow box, concerns the content of an ASN, the Blue box the content of a
+Despatch Advice - C, The Green box the transmission of an EX1/T1
+
+We talk about Lori Tostige's diagrams (still not available to off-site viewers).
+
+862 - Ship schedule - 
+204 - Rick: load tender, instructs carrier on the route (it's a route plan) It comes from
+      the MM, (its X12 document, the EDIFACT 
+
+   Process 856/ASN, can add packing slips and parts. ASN supplier quantity should be
+   ok, if the part doesn't exist, they just add it. 
+   Penske does not update the ASN information ---- So how does it show up -- it shows
+   up physically, but nothing in the system ??? The records synch up Penske systems
+   with the OEM's system. GM: It isn't in our ASN, so it shows up physically at the
+   plant, they file a 'non-shipment record'. Penske: With vendor management, ASNs take
+   on a whole new meaning. 
+
+   Packing slips are basically the "orders" - shipment orders per O/D-pair  (freight origin / freigt destination)
+   Supplier/Plant one shipment order inside the system. If it goes to a dock...
+   freight origin could be plant or dock on the plant....something about "cross dock moves"
+   ODP Shipping 
+ -  Orders are generated into routes. 
+
+ - Penske builds optimized routes, weekly routing changes for flexibility "MasterSchedule" proprietery
+   orders and routes, turns into schedule to order, turns into routes. 
+
+- Route planning - 
+
+- A3 route planning team used on a quarterly basis - optimize cross dock routes, 
+  builds a route template, every thursday night read template, built transportation plan, 
+  "schedule to order" also generates 
+
+862 - daily  
+830 - weekly
+
+Orders back to routes shows order is linked O/D means, each order is associated at 
+a pickup stop and disassociated at a delivery. 
+
+150 trucks a day full of racks out of Mexico every day. CSR - Carrier Status Reporting (back-up
+system to EDI, and for the 
+
+Many carriers receive EDI but do their 214 updates using CSR. 
+
+Every one was getting their own ETA information, now using Fords eHub, and web-methods
+so that they ... check calls every 4 hours, reformat it into Ford eHub and send it through.
+Late ETA monitors, as well as late delivery / late pickup. 
+
+824 not like 997 (which is only reciept) - identifies whether transaction was successful. Not
+an ack but proof of process - error in 214 found, they should respond with a corrected 214. 
+214 process does the checking 824 expresses the error. If no 824, it processed successfully. 
+
+861 RECADV - has quantity
+
+Creates a route pick up plan (204), based on Forecast schedule (36 weeks), (Ship Schedule 8 days) - 
+   They run a reschedule every night based on changes of quantity. 
+
+We need to determine LTL, Truckload, - each is a different scenario?
+A 204 is not for LTL? 
+
+AAEI - Jan 23 Amer Assoc Exporters and Importers - Toyota, Honda, Nissan
+and others 
+
+AIAG will bring on a full-time data modeller. BOD development. It is in the 
+budget. 
+
+
+We talk about my stuff and the need for Customers to send ASNs to other parties
+My stuff doesn't show ANY ASN from the Customer - flexibility requires this 
+and it might need more information than is in the current ASN (e.g. description
+and country of origin 
+
+Really good Glossary now! Done by Cindy. 
+
+PAT ON USE CASE DIAGRAMS, AND ACTIVITY DIAGRAMS
+
+AIAG has put together templates that need to be completed as evidence of documenting 
+the AS-IS process. 
+
+What evidence do I have that I shipped a container - what consistently goes with 
+that from a customers perspective? 
+
+Group like-activities (e.g. customs activities, 
+      - How different does rail, ocean and truck need to be. 
+
+ Need volunteers for interviews - use subject matter experts efficiently. 
+
+    Gil is the guy who had interesting comments about liability, ASN, changing ASN
+
+We form a team (Larry ?X, Mike, Me, ?Y Meyers) someone else .
+
+We go through the AMR survey again. 
+  216 respondence, very representative by size, 
+
+
+-  National Customs Brokers & FF Assoc Meeting: April 23-27 in DC  ... could we get something
+ on the agenda?
+
+-  IATA (International Air Transport Association) - Subgroup Cargo business process panel - 
+procedures and standards for these guys.
+
+Gil : CUstoms Security electronic advisory ... (CSEC) various carriers (ocean, rail... 
+how they deal with customs). ... They volunteered to be part of our work (before we had work).
+Chair: Mary Ann Young, Peggy Rutledge (Hapeg- Loydd) 
+
+Meetings:
+  - January 10 & 24
+    February 14 & 28
+    March 14 & 28
+    April 11 and 25

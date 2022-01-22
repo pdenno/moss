@@ -1,0 +1,916 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  SANCRT Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : SANCRT
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 5
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG4 Customs
+
+
+
+                               CONTENTS
+
+    International movement of goods governmental regulatory message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the International
+       movement of goods governmental regulatory message (SANCRT) to
+       be used in Electronic Data Interchange (EDI) between trading
+       partners involved in administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The SANCRT message permits a commercial operator to apply to a
+       national agency for the issue of a certificate, permit,
+       authorization etc. in respect of products to be imported or
+       exported. It further permits the issuing authority to transmit
+       to the applicant and to the exporting or importing country's
+       relevant national authority, (e.g. Customs, Agriculture etc.)
+       the details of the certificate, permit or authorization in
+       respect of those products thus facilitating the import/export
+       clearance of the consignment whilst ensuring that all
+       certificate, permit, authorization requirements are met.
+
+1.2    Field of application
+
+       The International movement of goods governmental regulatory
+       message may be used for both national and international
+       applications. It is based on universal practice related to
+       administration, commerce and transport, and is not dependent on
+       the type of business or industry.
+
+1.3    Principles
+
+       This message may be used nationally and internationally by
+       government authorities and commercial entities requesting,
+       issuing or verifying permits, certificates, authorizations,
+       licences, etc. in respect of imported and exported goods.
+       Typically the message would be used:
+       
+       a) by an importer or exporter to request an issuing authority
+       to issue a certificate, permit, etc.;
+       
+       b) by an issuing authority to inform the applicant that a
+       certificate, permit, etc. has been issued;
+       
+       c) by an issuing authority to inform the national Customs
+       authority of the details of the consignment that has been
+       certified, licensed, etc.;
+       
+       d) by an issuing authority to inform an overseas authority
+       (e.g. Food and Drug, Agriculture etc.) of the details of a
+       consignment that has been certified, licensed, etc.
+       
+       The message is intended to cover a wide range of products
+       requiring authorization, certification, etc. for a wide variety
+       of reasons (e.g. sanitary/phytosanitary certification,
+       certificate of origin, certificate of authenticity, import and
+       export permits or licenses for various goods).
+       
+       - The message may be used for either imported or exported
+       products. In both cases a single message is used for a product
+       type consigned from a single consignor to a single consignee.
+       
+       - A certificate may cover several product items. A certificate
+       should however be limited to product items of the same type or
+       category.
+       
+       - All products covered by a certificate are transported
+       together on the same transport vehicle or vehicle set at the
+       same time. Transport can however occur over more than one
+       stage.
+       
+       - The product may be in zero, one or more containers.
+       
+       - Inclusion of standard endorsements or generic textual
+       declarations in the certificate is discouraged. It is
+       recommended that these and other certification protocol
+       requirements be accounted for outside the certificate in
+       individual trading partner agreements.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "sancrt_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the International movement of goods
+       governmental regulatory message is SANCRT.
+
+       Note: International movement of goods governmental regulatory
+       messages conforming to this document must contain the following
+       data in segment UNH, composite S009:
+
+       Data element  0065 SANCRT
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "sancrt_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment uniquely identifying the type of document (e.g.
+       certificate of origin, export licence, application for
+       licence), its function and the document reference number.
+
+<A NAME = "0030"></A><A HREF = "sancrt_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment identifying dates relevant to the document specified
+       in the above BGM (e.g. date of issue, the validity period, the
+       date on which licence is available for inspection, the date
+       goods are available for inspection, the authentication date,
+       time of the document).
+
+<A NAME = "0040"></A><A HREF = "sancrt_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdsts.htm">STS</A>, Status
+       A segment specifying status information relevant to the entire
+       message (e.g. the status of a request or operational process
+       relating to the certificate, permit, etc.).
+
+<A NAME = "0050"></A><A HREF = "sancrt_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+       A segment identifying a location relevant to the entire message
+       (e.g. country of origin, country of ultimate destination,
+       country of destination, present location of goods,
+       identification of transit countries, country of export, region
+       of export).
+
+<A NAME = "0060"></A><A HREF = "sancrt_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+       A segment identifying references related to the entire message
+       (e.g. Customs declaration number, exporters textile control
+       registration number, form A reference number, certificate
+       number, slaughter plant licence number, processing plant
+       licence number).
+
+<A NAME = "0070"></A><A HREF = "sancrt_c.htm#0070_X">0070</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment specifying textual information in code or clear form,
+       to give further clarification where required to the entire
+       message (e.g. special comments, certification statements, goods
+       description).
+
+<A NAME = "0080"></A><A HREF = "sancrt_c.htm#0080_X">0080</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+       A segment identifying measurements relevant to the products
+       covered by the entire message (e.g. net weights of goods,
+       quantity of goods, quantity covered by quota).
+
+<A NAME = "0090"></A><A HREF = "sancrt_c.htm#0090_X">0090</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+       A segment identifying monetary amounts related to the whole
+       message (e.g. invoice value, special handling charges,
+       transport charges, customs value).
+
+<A NAME = "0100"></A><A HREF = "sancrt_c.htm#0100_X">0100</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+       A segment identifying how processing of the message is to be
+       qualified.
+
+<A NAME = "0110"></A><A HREF = "sancrt_c.htm#0110_X">0110</A>   <A HREF = "../trsd/trsdcst.htm">CST</A>, Customs status of goods
+       A segment identifying the Commodity code which relates to the
+       whole message.
+
+
+<A NAME = "0120"></A><A HREF = "sancrt_c.htm#0120_X">0120</A>   Segment group 1:  DOC-DTM-LOC
+       A group of segments identifying documentary requirements where
+       they are needed as supporting information for the entire
+       message.
+
+<A NAME = "0130"></A><A HREF = "sancrt_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment identifying a specific document required as
+          supporting information for the entire message.
+
+<A NAME = "0140"></A><A HREF = "sancrt_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date related to the document
+          specified in the above DOC (e.g. date of issue of the
+          document or the presentation period within which the
+          document must be presented).
+
+<A NAME = "0150"></A><A HREF = "sancrt_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying locations related to a document (e.g.
+          the place of issue of document identified in the above DOC).
+
+
+<A NAME = "0160"></A><A HREF = "sancrt_c.htm#0160_X">0160</A>   Segment group 2:  PNA-ADR-SG3
+       A group of segments identifying parties relevant to the entire
+       certificate, with any related contacts and communication
+       numbers.
+
+<A NAME = "0170"></A><A HREF = "sancrt_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying the name or other references of a
+          party associated with the message (e.g. importer, consignor,
+          consignee, exporter, applicant, transport company,
+          manufacturer, company to which product is to be transferred,
+          certificate issuing authority, authenticating party).
+
+<A NAME = "0180"></A><A HREF = "sancrt_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment identifying the address of a party associated with
+          the message (e.g. importer, consignor, consignee, exporter,
+          applicant, transport company, manufacturer, company to which
+          product is to be transferred, certificate issuing authority,
+          authenticating party).
+
+
+<A NAME = "0190"></A><A HREF = "sancrt_c.htm#0190_X">0190</A>      Segment group 3:  CTA-COM
+          A group of segments identifying a contact and communication
+          numbers for the party specified in the above PNA.
+
+<A NAME = "0200"></A><A HREF = "sancrt_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment giving additional contact information for the
+             person or department specified as a relevant party, to
+             whom communication should be directed.
+
+<A NAME = "0210"></A><A HREF = "sancrt_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment identifying the phone number, fax number or
+             other communications number of the contact specified for
+             the relevant party.
+
+
+<A NAME = "0220"></A><A HREF = "sancrt_c.htm#0220_X">0220</A>   Segment group 4:  TDT-DTM-LOC-RFF
+       A group of segments specifying how products described on the
+       message are transported, possibly in multiple stages.
+
+<A NAME = "0230"></A><A HREF = "sancrt_c.htm#0230_X">0230</A>      <A HREF = "../trsd/trsdtdt.htm">TDT</A>, Transport information
+          A segment identifying the mode and means of transport, and
+          the transport vehicle used (e.g. vessel voyage number or
+          aircraft flight number, vessel or aircraft name, vessel or
+          aircraft registration number).
+
+<A NAME = "0240"></A><A HREF = "sancrt_c.htm#0240_X">0240</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date related to the transport of
+          product (e.g. date of departure and date of arrival of each
+          transport stage).
+
+<A NAME = "0250"></A><A HREF = "sancrt_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying a location relevant to a transport
+          stage.
+
+<A NAME = "0260"></A><A HREF = "sancrt_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying an additional document or regulatory
+          references relevant to a transport stage.
+
+
+<A NAME = "0270"></A><A HREF = "sancrt_c.htm#0270_X">0270</A>   Segment group 5:  PAC-PCI-MEA
+       A group of segments specifying the number, characteristics, and
+       identification markings of packaging relevant to the entire
+       message.
+
+<A NAME = "0280"></A><A HREF = "sancrt_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+          A segment identifying the number and type of packages
+          relevant to the entire message.
+
+<A NAME = "0290"></A><A HREF = "sancrt_c.htm#0290_X">0290</A>      <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+          A segment identifying markings and labels on packages
+          relevant to the entire message.
+
+<A NAME = "0300"></A><A HREF = "sancrt_c.htm#0300_X">0300</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment identifying measurements relevant to packaging of
+          the product covered by the entire message (e.g. weights of
+          inner and outer packages).
+
+
+<A NAME = "0310"></A><A HREF = "sancrt_c.htm#0310_X">0310</A>   Segment group 6:  EQD-TMP-SG7
+       A group of segments identifying equipment used to transport of
+       product covered by the entire message.
+
+<A NAME = "0320"></A><A HREF = "sancrt_c.htm#0320_X">0320</A>      <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+          A segment identifying a unit of equipment used to transport
+          the product covered by the entire message (e.g. container or
+          ships hold).
+
+<A NAME = "0330"></A><A HREF = "sancrt_c.htm#0330_X">0330</A>      <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+          A segment to identify temperature details related to the
+          equipment unit specified in EQD.
+
+
+<A NAME = "0340"></A><A HREF = "sancrt_c.htm#0340_X">0340</A>      Segment group 7:  SEL-DTM-LOC
+          A group of segments identifying seals applied a unit of
+          equipment used to transport the product covered by the
+          entire message.
+
+<A NAME = "0350"></A><A HREF = "sancrt_c.htm#0350_X">0350</A>         <A HREF = "../trsd/trsdsel.htm">SEL</A>, Seal number
+             A segment identifying a seal and the seal issuer for the
+             unit of equipment.
+
+<A NAME = "0360"></A><A HREF = "sancrt_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying a date relevant to the sealing of
+             the unit of equipment.
+
+<A NAME = "0370"></A><A HREF = "sancrt_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying a location relevant to the sealing
+             of the unit of equipment (e.g. place where seal applied).
+
+
+<A NAME = "0380"></A><A HREF = "sancrt_c.htm#0380_X">0380</A>   Segment group 8:  PRC-IMD-MEA-DTM-LOC-DOC-RFF-TMP-GEI-FTX-SG9
+       A group of segments identifying a process applied to the
+       product, packaging or transport equipment covered by the entire
+       message, and related names, addresses, dates, measurements,
+       references, processing indicators and textual information.
+
+<A NAME = "0390"></A><A HREF = "sancrt_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdprc.htm">PRC</A>, Process identification
+          A segment identifying a process relevant to the entire
+          message (e.g. pest treatment, slaughtering, packing,
+          storage, testing, preservation and materials such as
+          chemicals associated with the process).
+
+<A NAME = "0400"></A><A HREF = "sancrt_c.htm#0400_X">0400</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment used to indicate chemicals, active ingredients
+          etc. used in processing.
+
+<A NAME = "0410"></A><A HREF = "sancrt_c.htm#0410_X">0410</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment identifying various measurement factors for the
+          process (e.g. temperature during storage or chemical
+          concentrations during treatment).
+
+<A NAME = "0420"></A><A HREF = "sancrt_c.htm#0420_X">0420</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date and or time relevant to the
+          process (e.g. duration of a specific process).
+
+<A NAME = "0430"></A><A HREF = "sancrt_c.htm#0430_X">0430</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying a location relevant to the process.
+
+<A NAME = "0440"></A><A HREF = "sancrt_c.htm#0440_X">0440</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          A segment identifying a specific document required as
+          supporting information for the process.
+
+<A NAME = "0450"></A><A HREF = "sancrt_c.htm#0450_X">0450</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying an additional reference or regulation
+          relevant to the process.
+
+<A NAME = "0460"></A><A HREF = "sancrt_c.htm#0460_X">0460</A>      <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+          A segment to identify temperature details related to the
+          process.
+
+<A NAME = "0470"></A><A HREF = "sancrt_c.htm#0470_X">0470</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment to specify processing indicators related to the
+          process.
+
+<A NAME = "0480"></A><A HREF = "sancrt_c.htm#0480_X">0480</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment to specify textual information in code or clear
+          form, related to the process.
+
+
+<A NAME = "0490"></A><A HREF = "sancrt_c.htm#0490_X">0490</A>      Segment group 9:  PNA-ADR-SG10
+          A group of segments identifying a party relevant to a
+          process applied to all product, packaging or transport
+          equipment covered by the entire message, together with any
+          related addresses, contacts and communication numbers.
+
+<A NAME = "0500"></A><A HREF = "sancrt_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the name or other reference to a
+             party associated with a process applied to product or
+             associated equipment (e.g. the identifier of a treatment,
+             packing, storage, inspection or testing organisation).
+
+<A NAME = "0510"></A><A HREF = "sancrt_c.htm#0510_X">0510</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment identifying the address of a party associated
+             with a process applied to a product or associated
+             equipment (e.g. the address of a treatment, packing,
+             storage, inspection or testing organisation).
+
+
+<A NAME = "0520"></A><A HREF = "sancrt_c.htm#0520_X">0520</A>         Segment group 10: CTA-COM
+             A group of segments identifying contact and communication
+             numbers for the party specified in the above PNA.
+
+<A NAME = "0530"></A><A HREF = "sancrt_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment giving additional contact information for
+                the person or department specified as a relevant
+                party, to whom communication should be directed.
+
+<A NAME = "0540"></A><A HREF = "sancrt_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment identifying the phone number, fax number or
+                other communications number of the contact specified
+                as relevant party.
+
+
+<A NAME = "0550"></A><A HREF = "sancrt_c.htm#0550_X">0550</A>   Segment group 11: LIN-CST-MEA-PIA-IMD-GIN-RFF-ATT-DTM-LOC-FTX-
+                         QTY-MOA-SG12-SG13-SG15-SG16-SG18
+       A group of segments identifying line item details for a
+       certificate, permit, authorization, etc.
+
+<A NAME = "0560"></A><A HREF = "sancrt_c.htm#0560_X">0560</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment identifying product item details for a line on the
+          message.
+
+<A NAME = "0570"></A><A HREF = "sancrt_c.htm#0570_X">0570</A>      <A HREF = "../trsd/trsdcst.htm">CST</A>, Customs status of goods
+          A segment identifying the Commodity code at item level.
+
+<A NAME = "0580"></A><A HREF = "sancrt_c.htm#0580_X">0580</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          A segment identifying measurements relevant to the product
+          item (e.g. net and gross weights, number of items or age).
+
+<A NAME = "0590"></A><A HREF = "sancrt_c.htm#0590_X">0590</A>      <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+          A segment specifying additional or substitutional product
+          item identifiers. The segment should be used for example to
+          specify any tariff classification relevant to the product
+          item.
+
+<A NAME = "0600"></A><A HREF = "sancrt_c.htm#0600_X">0600</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          A segment describing the product item in an industry or free
+          format. The segment could also be used to describe
+          attributes such as species or breed.
+
+<A NAME = "0610"></A><A HREF = "sancrt_c.htm#0610_X">0610</A>      <A HREF = "../trsd/trsdgin.htm">GIN</A>, Goods identity number
+          A segment specifying additional identifiers related to the
+          product item (e.g. animal tag numbers).
+
+<A NAME = "0620"></A><A HREF = "sancrt_c.htm#0620_X">0620</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying references related to the product item
+          (e.g. quota reference number, export authorization number,
+          permit holder reference number, product serial number).
+
+<A NAME = "0630"></A><A HREF = "sancrt_c.htm#0630_X">0630</A>      <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+          A segment further identifying attributes of the product item
+          (e.g. product sex).
+
+<A NAME = "0640"></A><A HREF = "sancrt_c.htm#0640_X">0640</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date relevant to the product item
+          (e.g. the use by date).
+
+<A NAME = "0650"></A><A HREF = "sancrt_c.htm#0650_X">0650</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment identifying a location relevant to the product
+          item (e.g. country of origin where different to country of
+          export).
+
+<A NAME = "0660"></A><A HREF = "sancrt_c.htm#0660_X">0660</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment specifying textual information in code or clear
+          form, to give further clarification where required for the
+          product item (e.g. scientific name of the product item, any
+          declarations or comments specific to the product item, and
+          the names of product contaminates).
+
+<A NAME = "0670"></A><A HREF = "sancrt_c.htm#0670_X">0670</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          A segment identifying quantity details relevant to the
+          product item (e.g. quantity manufactured, quantity in
+          commercial units, quantity in control units, quantity in
+          quota units, quantity shipped).
+
+<A NAME = "0680"></A><A HREF = "sancrt_c.htm#0680_X">0680</A>      <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+          A segment identifying monetary amounts related to the
+          product item (e.g. customs value, item price).
+
+
+<A NAME = "0690"></A><A HREF = "sancrt_c.htm#0690_X">0690</A>      Segment group 12: DOC-DTM-LOC
+          A group of segments identifying related documents specific
+          to a licence, certificate, permit, etc. line.
+
+<A NAME = "0700"></A><A HREF = "sancrt_c.htm#0700_X">0700</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment identifying a specific document required as
+             supporting information for a certificate, permit,
+             authorization line.
+
+<A NAME = "0710"></A><A HREF = "sancrt_c.htm#0710_X">0710</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying a date related to the document
+             (e.g. date of issue of the document, the presentation
+             period within which the document must be presented).
+
+<A NAME = "0720"></A><A HREF = "sancrt_c.htm#0720_X">0720</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying a location related to the document
+             (e.g. place of issue of the document).
+
+
+<A NAME = "0730"></A><A HREF = "sancrt_c.htm#0730_X">0730</A>      Segment group 13: PNA-ADR-SG14
+          A group of segments identifying a party relevant to a line
+          item, together with any related addresses, contacts and
+          communication numbers.
+
+<A NAME = "0740"></A><A HREF = "sancrt_c.htm#0740_X">0740</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying the name or other reference to a
+             party relevant to a line item.
+
+<A NAME = "0750"></A><A HREF = "sancrt_c.htm#0750_X">0750</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment identifying the address of a party relevant to
+             a line item.
+
+
+<A NAME = "0760"></A><A HREF = "sancrt_c.htm#0760_X">0760</A>         Segment group 14: CTA-COM
+             A group of segments identifying contact and communication
+             numbers for the party specified in the above PNA.
+
+<A NAME = "0770"></A><A HREF = "sancrt_c.htm#0770_X">0770</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment giving additional contact information for
+                the person or department specified as a relevant party
+                to whom communication should be directed.
+
+<A NAME = "0780"></A><A HREF = "sancrt_c.htm#0780_X">0780</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment identifying the phone number, fax number or
+                other communications number of the contact specified
+                as the relevant party.
+
+
+<A NAME = "0790"></A><A HREF = "sancrt_c.htm#0790_X">0790</A>      Segment group 15: PAC-PCI-MEA
+          A group of segments specifying the number, characteristics,
+          and identification markings of individual packages.
+
+<A NAME = "0800"></A><A HREF = "sancrt_c.htm#0800_X">0800</A>         <A HREF = "../trsd/trsdpac.htm">PAC</A>, Package
+             A segment identifying the number and type of packages
+             relevant to the product item.
+
+<A NAME = "0810"></A><A HREF = "sancrt_c.htm#0810_X">0810</A>         <A HREF = "../trsd/trsdpci.htm">PCI</A>, Package identification
+             A segment identifying markings and labels on packages
+             relevant to the product item.
+
+<A NAME = "0820"></A><A HREF = "sancrt_c.htm#0820_X">0820</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment identifying measurements relevant to packaging
+             of the product item (e.g. weights of inner and outer
+             packages).
+
+
+<A NAME = "0830"></A><A HREF = "sancrt_c.htm#0830_X">0830</A>      Segment group 16: EQD-TMP-SG17
+          A group of segments identifying equipment used to transport
+          the product item.
+
+<A NAME = "0840"></A><A HREF = "sancrt_c.htm#0840_X">0840</A>         <A HREF = "../trsd/trsdeqd.htm">EQD</A>, Equipment details
+             A segment identifying a unit of equipment used to
+             transport the product item (e.g. container or ships
+             hold).
+
+<A NAME = "0850"></A><A HREF = "sancrt_c.htm#0850_X">0850</A>         <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to identify temperature details related to the
+             equipment.
+
+
+<A NAME = "0860"></A><A HREF = "sancrt_c.htm#0860_X">0860</A>         Segment group 17: SEL-DTM-LOC
+             A group of segments identifying seals applied a unit of
+             equipment used to transport the product item.
+
+<A NAME = "0870"></A><A HREF = "sancrt_c.htm#0870_X">0870</A>            <A HREF = "../trsd/trsdsel.htm">SEL</A>, Seal number
+                A segment identifying a seal and the seal issuer for
+                the unit of equipment.
+
+<A NAME = "0880"></A><A HREF = "sancrt_c.htm#0880_X">0880</A>            <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+                A segment identifying a date relevant to the sealing
+                of the unit of equipment.
+
+<A NAME = "0890"></A><A HREF = "sancrt_c.htm#0890_X">0890</A>            <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+                A segment identifying a location relevant to the
+                sealing of the unit of equipment.
+
+
+<A NAME = "0900"></A><A HREF = "sancrt_c.htm#0900_X">0900</A>      Segment group 18: PRC-IMD-MEA-DTM-LOC-DOC-RFF-TMP-GEI-FTX-
+                            SG19
+          A group of segments identifying a process applied to a
+          product item, and related names, addresses, dates,
+          measurements, references, processing indicators and textual
+          information.
+
+<A NAME = "0910"></A><A HREF = "sancrt_c.htm#0910_X">0910</A>         <A HREF = "../trsd/trsdprc.htm">PRC</A>, Process identification
+             A segment identifying a process relevant to the product
+             item (e.g. pest treatment, slaughtering, packing,
+             storage, testing, reservation and materials such as
+             chemicals associated with the process).
+
+<A NAME = "0920"></A><A HREF = "sancrt_c.htm#0920_X">0920</A>         <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment used to indicate chemicals, active ingredients
+             etc. used in processing.
+
+<A NAME = "0930"></A><A HREF = "sancrt_c.htm#0930_X">0930</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment identifying various measurement factors for the
+             process.
+
+<A NAME = "0940"></A><A HREF = "sancrt_c.htm#0940_X">0940</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying a date relevant to the process
+             (e.g. duration of a specific process).
+
+<A NAME = "0950"></A><A HREF = "sancrt_c.htm#0950_X">0950</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment identifying a location relevant to the process.
+
+<A NAME = "0960"></A><A HREF = "sancrt_c.htm#0960_X">0960</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment identifying a specific document required as
+             supporting information for the process.
+
+<A NAME = "0970"></A><A HREF = "sancrt_c.htm#0970_X">0970</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment identifying an additional reference or
+             regulation relevant to the process.
+
+<A NAME = "0980"></A><A HREF = "sancrt_c.htm#0980_X">0980</A>         <A HREF = "../trsd/trsdtmp.htm">TMP</A>, Temperature
+             A segment to identify temperature details related to the
+             process.
+
+<A NAME = "0990"></A><A HREF = "sancrt_c.htm#0990_X">0990</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment to specify processing indicators related to the
+             process.
+
+<A NAME = "1000"></A><A HREF = "sancrt_c.htm#1000_X">1000</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment to specify textual information in code or clear
+             form, related to the process.
+
+
+<A NAME = "1010"></A><A HREF = "sancrt_c.htm#1010_X">1010</A>         Segment group 19: PNA-ADR-SG20
+             A group of segments identifying a party relevant to a
+             product item process, together with any related
+             addresses, contacts and communication numbers.
+
+<A NAME = "1020"></A><A HREF = "sancrt_c.htm#1020_X">1020</A>            <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+                A segment identifying the name or other reference to a
+                party relevant to a product item process.
+
+<A NAME = "1030"></A><A HREF = "sancrt_c.htm#1030_X">1030</A>            <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+                A segment identifying the address of a party relevant
+                to a product item process.
+
+
+<A NAME = "1040"></A><A HREF = "sancrt_c.htm#1040_X">1040</A>            Segment group 20: CTA-COM
+                A group of segments identifying contact and
+                communication numbers for the party specified in the
+                above PNA.
+
+<A NAME = "1050"></A><A HREF = "sancrt_c.htm#1050_X">1050</A>               <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                   A segment giving additional contact information for
+                   the person or department specified as a relevant
+                   party to whom communication should be directed.
+
+<A NAME = "1060"></A><A HREF = "sancrt_c.htm#1060_X">1060</A>               <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                   A segment identifying the phone number, fax number
+                   or other communication number of the contact
+                   specified as the relevant party.
+
+<A NAME = "1070"></A><A HREF = "sancrt_c.htm#1070_X">1070</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A>, Control total
+       A segment to provide message control totals as required (e.g.
+       total number of line items, total number of containers, total
+       quantity shipped).
+
+
+<A NAME = "1080"></A><A HREF = "sancrt_c.htm#1080_X">1080</A>   Segment group 21: AUT-DTM
+       A group of segments permitting the verification of the
+       authenticity of the sender and the integrity of the data.
+
+<A NAME = "1090"></A><A HREF = "sancrt_c.htm#1090_X">1090</A>      <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+          A segment containing the result of the algorithm permitting
+          the verification of the authenticity of the sender and the
+          integrity of the data.
+
+<A NAME = "1100"></A><A HREF = "sancrt_c.htm#1100_X">1100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment identifying a date associated with the preceding
+          AUT.
+
+<A NAME = "1110"></A><A HREF = "sancrt_c.htm#1110_X">1110</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcst.htm">CST</A> Customs status of goods
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdpac.htm">PAC</A> Package
+          <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number
+          <A HREF = "../trsd/trsdsts.htm">STS</A> Status
+          <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information
+          <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "sancrt_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "sancrt_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "sancrt_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99    
+<A NAME = "0040_X"></A><A HREF = "sancrt_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdsts.htm">STS</A> Status                                    C   99    
+<A NAME = "0050_X"></A><A HREF = "sancrt_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99    
+<A NAME = "0060_X"></A><A HREF = "sancrt_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   99    
+<A NAME = "0070_X"></A><A HREF = "sancrt_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99    
+<A NAME = "0080_X"></A><A HREF = "sancrt_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   99    
+<A NAME = "0090_X"></A><A HREF = "sancrt_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   99    
+<A NAME = "0100_X"></A><A HREF = "sancrt_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   99    
+<A NAME = "0110_X"></A><A HREF = "sancrt_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcst.htm">CST</A> Customs status of goods                   C   1     
+
+<A NAME = "0120_X"></A><A HREF = "sancrt_c.htm#0120">0120</A>       ----- Segment group 1  ------------------ C   99----------+
+<A NAME = "0130_X"></A><A HREF = "sancrt_c.htm#0130">0130</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0140_X"></A><A HREF = "sancrt_c.htm#0140">0140</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0150_X"></A><A HREF = "sancrt_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9-----------+
+
+<A NAME = "0160_X"></A><A HREF = "sancrt_c.htm#0160">0160</A>       ----- Segment group 2  ------------------ C   99----------+
+<A NAME = "0170_X"></A><A HREF = "sancrt_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0180_X"></A><A HREF = "sancrt_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9           |
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "sancrt_c.htm#0190">0190</A>       ----- Segment group 3  ------------------ C   9----------+|
+<A NAME = "0200_X"></A><A HREF = "sancrt_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0210_X"></A><A HREF = "sancrt_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0220_X"></A><A HREF = "sancrt_c.htm#0220">0220</A>       ----- Segment group 4  ------------------ C   99----------+
+<A NAME = "0230_X"></A><A HREF = "sancrt_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdtdt.htm">TDT</A> Transport information                     M   1           |
+<A NAME = "0240_X"></A><A HREF = "sancrt_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0250_X"></A><A HREF = "sancrt_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0260_X"></A><A HREF = "sancrt_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9-----------+
+
+<A NAME = "0270_X"></A><A HREF = "sancrt_c.htm#0270">0270</A>       ----- Segment group 5  ------------------ C   99----------+
+<A NAME = "0280_X"></A><A HREF = "sancrt_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1           |
+<A NAME = "0290_X"></A><A HREF = "sancrt_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   9           |
+<A NAME = "0300_X"></A><A HREF = "sancrt_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9-----------+
+
+<A NAME = "0310_X"></A><A HREF = "sancrt_c.htm#0310">0310</A>       ----- Segment group 6  ------------------ C   99----------+
+<A NAME = "0320_X"></A><A HREF = "sancrt_c.htm#0320">0320</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1           |
+<A NAME = "0330_X"></A><A HREF = "sancrt_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               C   9           |
+                                                                     |
+<A NAME = "0340_X"></A><A HREF = "sancrt_c.htm#0340">0340</A>       ----- Segment group 7  ------------------ C   99---------+|
+<A NAME = "0350_X"></A><A HREF = "sancrt_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number                               M   1          ||
+<A NAME = "0360_X"></A><A HREF = "sancrt_c.htm#0360">0360</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0370_X"></A><A HREF = "sancrt_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9----------++
+
+<A NAME = "0380_X"></A><A HREF = "sancrt_c.htm#0380">0380</A>       ----- Segment group 8  ------------------ C   99----------+
+<A NAME = "0390_X"></A><A HREF = "sancrt_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification                    M   1           |
+<A NAME = "0400_X"></A><A HREF = "sancrt_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9           |
+<A NAME = "0410_X"></A><A HREF = "sancrt_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0420_X"></A><A HREF = "sancrt_c.htm#0420">0420</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0430_X"></A><A HREF = "sancrt_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0440_X"></A><A HREF = "sancrt_c.htm#0440">0440</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9           |
+<A NAME = "0450_X"></A><A HREF = "sancrt_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0460_X"></A><A HREF = "sancrt_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               C   9           |
+<A NAME = "0470_X"></A><A HREF = "sancrt_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   99          |
+<A NAME = "0480_X"></A><A HREF = "sancrt_c.htm#0480">0480</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99          |
+                                                                     |
+<A NAME = "0490_X"></A><A HREF = "sancrt_c.htm#0490">0490</A>       ----- Segment group 9  ------------------ C   99---------+|
+<A NAME = "0500_X"></A><A HREF = "sancrt_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0510_X"></A><A HREF = "sancrt_c.htm#0510">0510</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9          ||
+                                                                    ||
+<A NAME = "0520_X"></A><A HREF = "sancrt_c.htm#0520">0520</A>       ----- Segment group 10 ------------------ C   9---------+||
+<A NAME = "0530_X"></A><A HREF = "sancrt_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0540_X"></A><A HREF = "sancrt_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------+++
+
+<A NAME = "0550_X"></A><A HREF = "sancrt_c.htm#0550">0550</A>       ----- Segment group 11 ------------------ C   9999--------+
+<A NAME = "0560_X"></A><A HREF = "sancrt_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+<A NAME = "0570_X"></A><A HREF = "sancrt_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdcst.htm">CST</A> Customs status of goods                   C   9           |
+<A NAME = "0580_X"></A><A HREF = "sancrt_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9           |
+<A NAME = "0590_X"></A><A HREF = "sancrt_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   9           |
+<A NAME = "0600_X"></A><A HREF = "sancrt_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9           |
+<A NAME = "0610_X"></A><A HREF = "sancrt_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdgin.htm">GIN</A> Goods identity number                     C   9999        |
+<A NAME = "0620_X"></A><A HREF = "sancrt_c.htm#0620">0620</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9           |
+<A NAME = "0630_X"></A><A HREF = "sancrt_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 C   9           |
+<A NAME = "0640_X"></A><A HREF = "sancrt_c.htm#0640">0640</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9           |
+<A NAME = "0650_X"></A><A HREF = "sancrt_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9           |
+<A NAME = "0660_X"></A><A HREF = "sancrt_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   9           |
+<A NAME = "0670_X"></A><A HREF = "sancrt_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   9           |
+<A NAME = "0680_X"></A><A HREF = "sancrt_c.htm#0680">0680</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           C   9           |
+                                                                     |
+<A NAME = "0690_X"></A><A HREF = "sancrt_c.htm#0690">0690</A>       ----- Segment group 12 ------------------ C   99---------+|
+<A NAME = "0700_X"></A><A HREF = "sancrt_c.htm#0700">0700</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1          ||
+<A NAME = "0710_X"></A><A HREF = "sancrt_c.htm#0710">0710</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0720_X"></A><A HREF = "sancrt_c.htm#0720">0720</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9----------+|
+                                                                     |
+<A NAME = "0730_X"></A><A HREF = "sancrt_c.htm#0730">0730</A>       ----- Segment group 13 ------------------ C   99---------+|
+<A NAME = "0740_X"></A><A HREF = "sancrt_c.htm#0740">0740</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0750_X"></A><A HREF = "sancrt_c.htm#0750">0750</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9          ||
+                                                                    ||
+<A NAME = "0760_X"></A><A HREF = "sancrt_c.htm#0760">0760</A>       ----- Segment group 14 ------------------ C   9---------+||
+<A NAME = "0770_X"></A><A HREF = "sancrt_c.htm#0770">0770</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0780_X"></A><A HREF = "sancrt_c.htm#0780">0780</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9---------++|
+                                                                     |
+<A NAME = "0790_X"></A><A HREF = "sancrt_c.htm#0790">0790</A>       ----- Segment group 15 ------------------ C   99---------+|
+<A NAME = "0800_X"></A><A HREF = "sancrt_c.htm#0800">0800</A>   <A HREF = "../trsd/trsdpac.htm">PAC</A> Package                                   M   1          ||
+<A NAME = "0810_X"></A><A HREF = "sancrt_c.htm#0810">0810</A>   <A HREF = "../trsd/trsdpci.htm">PCI</A> Package identification                    C   9          ||
+<A NAME = "0820_X"></A><A HREF = "sancrt_c.htm#0820">0820</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9----------+|
+                                                                     |
+<A NAME = "0830_X"></A><A HREF = "sancrt_c.htm#0830">0830</A>       ----- Segment group 16 ------------------ C   99---------+|
+<A NAME = "0840_X"></A><A HREF = "sancrt_c.htm#0840">0840</A>   <A HREF = "../trsd/trsdeqd.htm">EQD</A> Equipment details                         M   1          ||
+<A NAME = "0850_X"></A><A HREF = "sancrt_c.htm#0850">0850</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               C   9          ||
+                                                                    ||
+<A NAME = "0860_X"></A><A HREF = "sancrt_c.htm#0860">0860</A>       ----- Segment group 17 ------------------ C   99--------+||
+<A NAME = "0870_X"></A><A HREF = "sancrt_c.htm#0870">0870</A>   <A HREF = "../trsd/trsdsel.htm">SEL</A> Seal number                               M   1         |||
+<A NAME = "0880_X"></A><A HREF = "sancrt_c.htm#0880">0880</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9         |||
+<A NAME = "0890_X"></A><A HREF = "sancrt_c.htm#0890">0890</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9---------++|
+                                                                     |
+<A NAME = "0900_X"></A><A HREF = "sancrt_c.htm#0900">0900</A>       ----- Segment group 18 ------------------ C   99---------+|
+<A NAME = "0910_X"></A><A HREF = "sancrt_c.htm#0910">0910</A>   <A HREF = "../trsd/trsdprc.htm">PRC</A> Process identification                    M   1          ||
+<A NAME = "0920_X"></A><A HREF = "sancrt_c.htm#0920">0920</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   9          ||
+<A NAME = "0930_X"></A><A HREF = "sancrt_c.htm#0930">0930</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   9          ||
+<A NAME = "0940_X"></A><A HREF = "sancrt_c.htm#0940">0940</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9          ||
+<A NAME = "0950_X"></A><A HREF = "sancrt_c.htm#0950">0950</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME = "0960_X"></A><A HREF = "sancrt_c.htm#0960">0960</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9          ||
+<A NAME = "0970_X"></A><A HREF = "sancrt_c.htm#0970">0970</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   9          ||
+<A NAME = "0980_X"></A><A HREF = "sancrt_c.htm#0980">0980</A>   <A HREF = "../trsd/trsdtmp.htm">TMP</A> Temperature                               C   9          ||
+<A NAME = "0990_X"></A><A HREF = "sancrt_c.htm#0990">0990</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   99         ||
+<A NAME = "1000_X"></A><A HREF = "sancrt_c.htm#1000">1000</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99         ||
+                                                                    ||
+<A NAME = "1010_X"></A><A HREF = "sancrt_c.htm#1010">1010</A>       ----- Segment group 19 ------------------ C   99--------+||
+<A NAME = "1020_X"></A><A HREF = "sancrt_c.htm#1020">1020</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1         |||
+<A NAME = "1030_X"></A><A HREF = "sancrt_c.htm#1030">1030</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9         |||
+                                                                   |||
+<A NAME = "1040_X"></A><A HREF = "sancrt_c.htm#1040">1040</A>       ----- Segment group 20 ------------------ C   9--------+|||
+<A NAME = "1050_X"></A><A HREF = "sancrt_c.htm#1050">1050</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1        ||||
+<A NAME = "1060_X"></A><A HREF = "sancrt_c.htm#1060">1060</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9--------++++
+<A NAME = "1070_X"></A><A HREF = "sancrt_c.htm#1070">1070</A>   <A HREF = "../trsd/trsdcnt.htm">CNT</A> Control total                             C   9     
+
+<A NAME = "1080_X"></A><A HREF = "sancrt_c.htm#1080">1080</A>       ----- Segment group 21 ------------------ C   99----------+
+<A NAME = "1090_X"></A><A HREF = "sancrt_c.htm#1090">1090</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     M   1           |
+<A NAME = "1100_X"></A><A HREF = "sancrt_c.htm#1100">1100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+<A NAME = "1110_X"></A><A HREF = "sancrt_c.htm#1110">1110</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

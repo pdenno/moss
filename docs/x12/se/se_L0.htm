@@ -1,0 +1,103 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>L0 </font><font size=+1>Line Item - Quantity and Weight</font><blockquote>To specify quantity, weight, volume, and type of service for a line item including applicable "quantity/rate-as" data</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/104.htm">104</a></font></td><td width=30><font size=-1><a href="../ts/110.htm">110</a></font></td><td width=30><font size=-1><a href="../ts/210.htm">210</a></font></td><td width=30><font size=-1><a href="../ts/300.htm">300</a></font></td><td width=30><font size=-1><a href="../ts/301.htm">301</a></font></td><td width=30><font size=-1><a href="../ts/304.htm">304</a></font></td><td width=30><font size=-1><a href="../ts/310.htm">310</a></font></td><td width=30><font size=-1><a href="../ts/311.htm">311</a></font></td><td width=30><font size=-1><a href="../ts/312.htm">312</a></font></td><td width=30><font size=-1><a href="../ts/317.htm">317</a></font></td><td width=30><font size=-1><a href="../ts/322.htm">322</a></font></td><td width=30><font size=-1><a href="../ts/404.htm">404</a></font></td><td width=30><font size=-1><a href="../ts/410.htm">410</a></font></td><td width=30><font size=-1><a href="../ts/417.htm">417</a></font></td><td width=30><font size=-1><a href="../ts/426.htm">426</a></font></td><td width=30><font size=-1><a href="../ts/858.htm">858</a></font></td><td width=30><font size=-1><a href="../ts/859.htm">859</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/213.htm"> 213</a></td>
+<td width=300><a href="../de/213.htm">Lading Line Item Number</a></td>
+<td></td>
+<td>O</td><td>N0</td><td>1/3</td></tr>
+<tr><td>02</td>
+<td><a href="../de/220.htm"> 220</a></td>
+<td width=300><a href="../de/220.htm">Billed/Rated-as Quantity</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/11</td></tr>
+<tr><td>03</td>
+<td><a href="../de/221.htm"> 221</a></td>
+<td width=300><a href="../de/221.htm">Billed/Rated-as Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/81.htm">  81</a></td>
+<td width=300><a href="../de/81.htm">Weight</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/10</td></tr>
+<tr><td>05</td>
+<td><a href="../de/187.htm"> 187</a></td>
+<td width=300><a href="../de/187.htm">Weight Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>06</td>
+<td><a href="../de/183.htm"> 183</a></td>
+<td width=300><a href="../de/183.htm">Volume</a></td>
+<td></td>
+<td>X</td><td>R</td><td>1/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/184.htm"> 184</a></td>
+<td width=300><a href="../de/184.htm">Volume Unit Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>08</td>
+<td><a href="../de/80.htm">  80</a></td>
+<td width=300><a href="../de/80.htm">Lading Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>N0</td><td>1/7</td></tr>
+<tr><td>09</td>
+<td><a href="../de/211.htm"> 211</a></td>
+<td width=300><a href="../de/211.htm">Packaging Form Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>3/3</td></tr>
+<tr><td>10</td>
+<td><a href="../de/458.htm"> 458</a></td>
+<td width=300><a href="../de/458.htm">Dunnage Description</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/25</td></tr>
+<tr><td>11</td>
+<td><a href="../de/188.htm"> 188</a></td>
+<td width=300><a href="../de/188.htm">Weight Unit Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>12</td>
+<td><a href="../de/56.htm">  56</a></td>
+<td width=300><a href="../de/56.htm">Type of Service Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/380.htm"> 380</a></td>
+<td width=300><a href="../de/380.htm">Quantity</a></td>
+<td></td>
+<td>X/Z</td><td>R</td><td>1/15</td></tr>
+<tr><td>14</td>
+<td><a href="../de/211.htm"> 211</a></td>
+<td width=300><a href="../de/211.htm">Packaging Form Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>15</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/1</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>P0203 - If either L002 or L003 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>P0405 - If either L004 or L005 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P0607 - If either L006 or L007 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>P0809 - If either L008 or L009 is present, then the other is required.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>C1104 - If L011 is present, then L004 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>P1315 - If either L013 or L015 is present, then the other is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>L008 is the number of handling units of the line item tendered to the carrier.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>L013 can only be used if the code in L009 is PLT, SKD, or SLP.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>L015 designates whether the carrier will be required to verify the number of units contained on a pallet, slip sheet or skid. Code "Y" indicates that the carrier will be required to verify. Code "N" indicates that the carrier will not be required to verify.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>L013 is used to convey the total number of boxes, cartons, or pieces contained on a pallet, skid, or slip sheet for the line item.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

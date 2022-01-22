@@ -1,0 +1,682 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  WKGRRE Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : WKGRRE
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG11 Social Security, Employment and Education
+
+
+
+                               CONTENTS
+
+                      Work grant request message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Work grant
+       request message (WKGRRE) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message specifying details of requests to a governmental
+       authority from an employer for workers who need a work grant or
+       permit.
+
+1.2    Field of application
+
+       The Work grant request message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+
+1.3    Principles
+
+       The message is to provide detailed information of one or more
+       requests.
+       
+       A Work grant request message is transmitted from an employer to
+       a governmental agency.
+       
+       A Work grant request message may contain requested detailed
+       information about a person (i.e.: the address, the profession,
+       the location of the job and the remuneration).
+       
+       A Work grant request message may also be used for a
+       modification or an extension of an existing work grant request.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       All specified dates and times should be in the format 'yymmdd'
+       or 'hhmm' unless all parties involved in the transaction agree
+       that there is a functional requirement for an alternative
+       format. Periods should be specified as whole numbers
+       representing the required period as indicated in the format
+       qualifier (weeks, months, etc.)
+       
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       Conditional data that is not required in the message should not
+       be included.
+       
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "wkgrre_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Work grant request message is
+       WKGRRE.
+
+       Note: Work grant request messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 WKGRRE
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "wkgrre_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the work
+       grant request by means of its type and number and, when
+       necessary, its function.
+
+<A NAME = "0030"></A><A HREF = "wkgrre_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The segment must be specified at
+       least once to identify the document date.
+       The Date/time/period segment within other Segment groups should
+       be used whenever the date or time or period requires to be
+       logically related to another specified data item.
+
+<A NAME = "0040"></A><A HREF = "wkgrre_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+       A segment identifying the quantity of employees of an
+       enterprise, divided into workers and remunerated staff and each
+       group further divided into foreigners and natives.
+
+
+<A NAME = "0050"></A><A HREF = "wkgrre_c.htm#0050_X">0050</A>   Segment group 1:  PNA-ADR-LOC-DTM-SG2
+       A group of segments identifying the parties with associated
+       information.
+
+<A NAME = "0060"></A><A HREF = "wkgrre_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying names of the parties, in coded or
+          clear form, and their functions relevant to the Work Grant
+          Request Message. Identification of the enterprise and the
+          job administration parties is mandatory for the Work Grant
+          Request Message. It is recommended that, where possible,
+          only the coded form of the party identification should be
+          specified, e.g. where the enterprise and the job
+          administration are known to each other, thus only the coded
+          identification is required, but a job center or a job
+          application address (interview) may vary and would have to
+          be clearly specified, preferably in structured format.
+
+<A NAME = "0070"></A><A HREF = "wkgrre_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment specifying the address of the relevant party.
+
+<A NAME = "0080"></A><A HREF = "wkgrre_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific location information of the
+          party specified in the ADR segment, e.g. internal site or
+          building number.
+
+<A NAME = "0090"></A><A HREF = "wkgrre_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the relevant date or time.
+
+
+<A NAME = "0100"></A><A HREF = "wkgrre_c.htm#0100_X">0100</A>      Segment group 2:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the PNA
+          segment.
+
+<A NAME = "0110"></A><A HREF = "wkgrre_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0120"></A><A HREF = "wkgrre_c.htm#0120_X">0120</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment, e.g.
+             telephone-number, fax-number, telex-number.
+
+
+<A NAME = "0130"></A><A HREF = "wkgrre_c.htm#0130_X">0130</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and, where necessary,
+       their dates, relating to the whole message.
+
+<A NAME = "0140"></A><A HREF = "wkgrre_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number related to
+          the whole message.
+
+<A NAME = "0150"></A><A HREF = "wkgrre_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date or time related to the
+          reference.
+
+
+<A NAME = "0160"></A><A HREF = "wkgrre_c.htm#0160_X">0160</A>   Segment group 4:  GEI-FTX
+       A group of segments specifying general processing indicators
+       and, when necessary, additional textual information, relevant
+       for the whole message.
+
+<A NAME = "0170"></A><A HREF = "wkgrre_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment specifying general indicators for the whole
+          message.
+
+<A NAME = "0180"></A><A HREF = "wkgrre_c.htm#0180_X">0180</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0190"></A><A HREF = "wkgrre_c.htm#0190_X">0190</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A mandatory service segment placed before the first user
+       segment in the detail section to avoid segment collision.
+
+
+<A NAME = "0200"></A><A HREF = "wkgrre_c.htm#0200_X">0200</A>   Segment group 5:  RFF-DTM-SG6-FTX-SG7-SG8-SG9-SG11-SG15
+       A group of segments providing details of the individual worker
+       and information related to the work grant request. There must
+       be at least one occurrence of Segment group 5 within a Work
+       Grant Request Message. This Segment group may be repeated to
+       give information about several other foreigners and work grant
+       requests. The Segment group 5 gives information about the
+       person, the profession, the location of the executed job and
+       may give additional information of the job, the remuneration
+       and, when necessary, the address of the related job center.
+
+<A NAME = "0210"></A><A HREF = "wkgrre_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the administrative operation of the
+          work grant request by a number given by employment agency.
+
+<A NAME = "0220"></A><A HREF = "wkgrre_c.htm#0220_X">0220</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date and, when relevant, time relating
+          to the work grant request.
+          Examples of the use of this DTM segment are: starting date
+          of social insurance.
+
+
+<A NAME = "0230"></A><A HREF = "wkgrre_c.htm#0230_X">0230</A>      Segment group 6:  PNA-ADR-DTM-LOC-NAT-PDI-DOC
+          A group of segments specifying identity and related
+          information regarding a person expected to be employed.
+
+<A NAME = "0240"></A><A HREF = "wkgrre_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment giving the identity, in coded and/or clear
+             form, of the person expected to be employed.
+
+<A NAME = "0250"></A><A HREF = "wkgrre_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment identifying the address of a person and its
+             function relevant to the Work grant request message.
+
+<A NAME = "0260"></A><A HREF = "wkgrre_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment indicating the date of birth of the person
+             concerned by the work grant or permit.
+
+<A NAME = "0270"></A><A HREF = "wkgrre_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment giving more specific location information of
+             the party specified in the ADR segment, e.g.
+             administrative location of a person.
+
+<A NAME = "0280"></A><A HREF = "wkgrre_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+             A segment indicating nationality of the person expected
+             to be employed.
+
+<A NAME = "0290"></A><A HREF = "wkgrre_c.htm#0290_X">0290</A>         <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+             A segment indicating some addition information relating
+             to the person expected for an employment i.e. gender,
+             marital status...
+
+<A NAME = "0300"></A><A HREF = "wkgrre_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment giving the list of documents the person may
+             produce.
+
+<A NAME = "0310"></A><A HREF = "wkgrre_c.htm#0310_X">0310</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment giving, in coded or free format, any additional
+          information regarding the identity and status of the person:
+          i.e. new national administrative requirements not yet solved
+          by the message.
+
+
+<A NAME = "0320"></A><A HREF = "wkgrre_c.htm#0320_X">0320</A>      Segment group 7:  GEI-FTX
+          A group of segments specifying general processing indicators
+          and, when necessary, additional textual information,
+          relevant for a work grant request.
+
+<A NAME = "0330"></A><A HREF = "wkgrre_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment specifying general indicators related to a work
+             grant request, e.g. indicator for a new work grant
+             request, indicator for an extension of an existing work
+             grant request.
+
+<A NAME = "0340"></A><A HREF = "wkgrre_c.htm#0340_X">0340</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0350"></A><A HREF = "wkgrre_c.htm#0350_X">0350</A>      Segment group 8:  RFF-DTM
+          A group of segments for giving references and, where
+          necessary, their dates, relevant to a work grant request.
+
+<A NAME = "0360"></A><A HREF = "wkgrre_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             A segment for specifying references relevant to a work
+             grant request, e.g. social insurance number of the
+             foreigner.
+
+<A NAME = "0370"></A><A HREF = "wkgrre_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date or time related to the
+             reference.
+
+
+<A NAME = "0380"></A><A HREF = "wkgrre_c.htm#0380_X">0380</A>      Segment group 9:  EMP-LOC-SG10
+          A group of segments identifying the profession for a job and
+          attributes, such as education and experience for this job.
+
+<A NAME = "0390"></A><A HREF = "wkgrre_c.htm#0390_X">0390</A>         <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+             A segment to identify the related area or sector of a
+             qualification and the qualification, in coded or clear
+             form, related to a job.
+
+<A NAME = "0400"></A><A HREF = "wkgrre_c.htm#0400_X">0400</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating the location, where the job should
+             be performed regarding work grant request.
+
+
+<A NAME = "0410"></A><A HREF = "wkgrre_c.htm#0410_X">0410</A>         Segment group 10: ATT-FTX
+             A group of segments giving coded information about the
+             requirements of a profession or job regarding educational
+             qualifications and experience and, when necessary,
+             additional textual information.
+
+<A NAME = "0420"></A><A HREF = "wkgrre_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment identifying the attributes of a job or
+                profession. The codes are related to education, job
+                experience, special knowledge and required
+                qualifications.
+
+<A NAME = "0430"></A><A HREF = "wkgrre_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, used when additional information is needed
+                but cannot be accommodated within other segments. In
+                computer to computer exchanges such text will normally
+                require the receiver to process this segment manually.
+
+
+<A NAME = "0440"></A><A HREF = "wkgrre_c.htm#0440_X">0440</A>      Segment group 11: SAL-FTX-DTM-SG12-SG13-SG14
+          A group of segments giving information about the type of the
+          remuneration and the basic conditions of the remuneration.
+          It may contain the remuneration amount or a remuneration
+          range and additional remuneration benefits.
+
+<A NAME = "0450"></A><A HREF = "wkgrre_c.htm#0450_X">0450</A>         <A HREF = "../trsd/trsdsal.htm">SAL</A>, Remuneration type identification
+             A segment identifying the type of the remuneration and,
+             if required, the name of the remuneration type or
+             contract.
+
+<A NAME = "0460"></A><A HREF = "wkgrre_c.htm#0460_X">0460</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information for the remuneration
+             type or contract, in coded or clear form, used when
+             additional information is needed but cannot be
+             accommodated within other segments. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+<A NAME = "0470"></A><A HREF = "wkgrre_c.htm#0470_X">0470</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the dates and/or times related to
+             the remuneration.
+
+
+<A NAME = "0480"></A><A HREF = "wkgrre_c.htm#0480_X">0480</A>         Segment group 12: ATT-FTX
+             A group of segments giving attribute information, in
+             coded form, for the remuneration and, where necessary,
+             additional textual information.
+
+<A NAME = "0490"></A><A HREF = "wkgrre_c.htm#0490_X">0490</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment identifying in coded form additional
+                remuneration information and other benefits. The codes
+                are related working conditions, working time,
+                employment contract, piece of work and remuneration
+                benefits.
+
+<A NAME = "0500"></A><A HREF = "wkgrre_c.htm#0500_X">0500</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information for additional
+                remuneration benefits, in coded or clear form, used
+                when additional information is needed but cannot be
+                accommodated within other segments. In computer to
+                computer exchanges such text will normally require the
+                receiver to process this segment manually.
+
+
+<A NAME = "0510"></A><A HREF = "wkgrre_c.htm#0510_X">0510</A>         Segment group 13: GEI-FTX
+             A group of segments specifying general processing
+             indicators and, when necessary, additional textual
+             information, relevant for the remuneration.
+
+<A NAME = "0520"></A><A HREF = "wkgrre_c.htm#0520_X">0520</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment specifying general indicators related to the
+                remuneration.
+
+<A NAME = "0530"></A><A HREF = "wkgrre_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, used when additional information is needed
+                but cannot be accommodated within other segments. In
+                computer to computer exchanges such text will normally
+                require the receiver to process this segment manually.
+
+
+<A NAME = "0540"></A><A HREF = "wkgrre_c.htm#0540_X">0540</A>         Segment group 14: MOA-RNG-FTX
+             A group of segments specifying the type and the amount of
+             the remuneration or a remuneration range.
+
+<A NAME = "0550"></A><A HREF = "wkgrre_c.htm#0550_X">0550</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving information about the type and the
+                amount of the remuneration.
+
+<A NAME = "0560"></A><A HREF = "wkgrre_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment to identify a remuneration range, when an
+                exact remuneration amount in the MOA segment is not
+                available. The remuneration range is related to the
+                type of remuneration in the MOA segment.
+
+<A NAME = "0570"></A><A HREF = "wkgrre_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, used when additional information is needed
+                but cannot be accommodated within other segments. In
+                computer to computer exchanges such text will normally
+                require the receiver to process this segment manually.
+
+
+<A NAME = "0580"></A><A HREF = "wkgrre_c.htm#0580_X">0580</A>      Segment group 15: PNA-ADR-LOC-DTM-FTX-SG16
+          A group of segments identifying the parties involved with
+          the work grant request with associated information.
+
+<A NAME = "0590"></A><A HREF = "wkgrre_c.htm#0590_X">0590</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment identifying names of the parties, in coded or
+             clear form, and their functions relevant to the work
+             grant request, e.g. a related job center involved with
+             the work grant request. It is recommended that, where
+             possible, only the coded form of the party identification
+             should be specified, e.g. where the enterprise and the
+             job administration are known to each other, only the
+             coded identification is required, but a job center or a
+             job application or interview address may vary and would
+             have to be clearly specified, preferably in structured
+             format.
+
+<A NAME = "0600"></A><A HREF = "wkgrre_c.htm#0600_X">0600</A>         <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+             A segment giving the address of the relevant party.
+
+<A NAME = "0610"></A><A HREF = "wkgrre_c.htm#0610_X">0610</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment giving more specific location information of
+             the party specified in the ADR segment, e.g. internal
+             site or building number.
+
+<A NAME = "0620"></A><A HREF = "wkgrre_c.htm#0620_X">0620</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date or time related to the
+             party given in the PNA segment.
+
+<A NAME = "0630"></A><A HREF = "wkgrre_c.htm#0630_X">0630</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0640"></A><A HREF = "wkgrre_c.htm#0640_X">0640</A>         Segment group 16: CTA-COM
+             A group of segments giving contact details of the
+             specific person or department within the party identified
+             in the PNA segment, e.g. person in the job center
+             department.
+
+<A NAME = "0650"></A><A HREF = "wkgrre_c.htm#0650_X">0650</A>            <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+                A segment to identify a person or department and their
+                function, to whom communications should be directed.
+
+<A NAME = "0660"></A><A HREF = "wkgrre_c.htm#0660_X">0660</A>            <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+                A segment to identify a communications type and number
+                for the contact specified in the CTA segment, e.g.
+                telephone-number, fax-number, telex-number.
+
+<A NAME = "0670"></A><A HREF = "wkgrre_c.htm#0670_X">0670</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdsal.htm">SAL</A> Remuneration type identification
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "wkgrre_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "wkgrre_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "wkgrre_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   2     
+<A NAME = "0040_X"></A><A HREF = "wkgrre_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5     
+
+<A NAME = "0050_X"></A><A HREF = "wkgrre_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ M   3-----------+
+<A NAME = "0060_X"></A><A HREF = "wkgrre_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0070_X"></A><A HREF = "wkgrre_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+<A NAME = "0080_X"></A><A HREF = "wkgrre_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+<A NAME = "0090_X"></A><A HREF = "wkgrre_c.htm#0090">0090</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+                                                                     |
+<A NAME = "0100_X"></A><A HREF = "wkgrre_c.htm#0100">0100</A>       ----- Segment group 2  ------------------ C   5----------+|
+<A NAME = "0110_X"></A><A HREF = "wkgrre_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0120_X"></A><A HREF = "wkgrre_c.htm#0120">0120</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0130_X"></A><A HREF = "wkgrre_c.htm#0130">0130</A>       ----- Segment group 3  ------------------ C   5-----------+
+<A NAME = "0140_X"></A><A HREF = "wkgrre_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0150_X"></A><A HREF = "wkgrre_c.htm#0150">0150</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0160_X"></A><A HREF = "wkgrre_c.htm#0160">0160</A>       ----- Segment group 4  ------------------ C   5-----------+
+<A NAME = "0170_X"></A><A HREF = "wkgrre_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0180_X"></A><A HREF = "wkgrre_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0190_X"></A><A HREF = "wkgrre_c.htm#0190">0190</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0200_X"></A><A HREF = "wkgrre_c.htm#0200">0200</A>       ----- Segment group 5  ------------------ M   200---------+
+<A NAME = "0210_X"></A><A HREF = "wkgrre_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0220_X"></A><A HREF = "wkgrre_c.htm#0220">0220</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   5           |
+                                                                     |
+<A NAME = "0230_X"></A><A HREF = "wkgrre_c.htm#0230">0230</A>       ----- Segment group 6  ------------------ C   1----------+|
+<A NAME = "0240_X"></A><A HREF = "wkgrre_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0250_X"></A><A HREF = "wkgrre_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   9          ||
+<A NAME = "0260_X"></A><A HREF = "wkgrre_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0270_X"></A><A HREF = "wkgrre_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+<A NAME = "0280_X"></A><A HREF = "wkgrre_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9          ||
+<A NAME = "0290_X"></A><A HREF = "wkgrre_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1          ||
+<A NAME = "0300_X"></A><A HREF = "wkgrre_c.htm#0300">0300</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9----------+|
+<A NAME = "0310_X"></A><A HREF = "wkgrre_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1           |
+                                                                     |
+<A NAME = "0320_X"></A><A HREF = "wkgrre_c.htm#0320">0320</A>       ----- Segment group 7  ------------------ M   5----------+|
+<A NAME = "0330_X"></A><A HREF = "wkgrre_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0340_X"></A><A HREF = "wkgrre_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1----------+|
+                                                                     |
+<A NAME = "0350_X"></A><A HREF = "wkgrre_c.htm#0350">0350</A>       ----- Segment group 8  ------------------ M   5----------+|
+<A NAME = "0360_X"></A><A HREF = "wkgrre_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0370_X"></A><A HREF = "wkgrre_c.htm#0370">0370</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------+|
+                                                                     |
+<A NAME = "0380_X"></A><A HREF = "wkgrre_c.htm#0380">0380</A>       ----- Segment group 9  ------------------ M   1----------+|
+<A NAME = "0390_X"></A><A HREF = "wkgrre_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        M   1          ||
+<A NAME = "0400_X"></A><A HREF = "wkgrre_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   10         ||
+                                                                    ||
+<A NAME = "0410_X"></A><A HREF = "wkgrre_c.htm#0410">0410</A>       ----- Segment group 10 ------------------ C   20--------+||
+<A NAME = "0420_X"></A><A HREF = "wkgrre_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0430_X"></A><A HREF = "wkgrre_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------++|
+                                                                     |
+<A NAME = "0440_X"></A><A HREF = "wkgrre_c.htm#0440">0440</A>       ----- Segment group 11 ------------------ M   10---------+|
+<A NAME = "0450_X"></A><A HREF = "wkgrre_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdsal.htm">SAL</A> Remuneration type identification          M   1          ||
+<A NAME = "0460_X"></A><A HREF = "wkgrre_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1          ||
+<A NAME = "0470_X"></A><A HREF = "wkgrre_c.htm#0470">0470</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   2          ||
+                                                                    ||
+<A NAME = "0480_X"></A><A HREF = "wkgrre_c.htm#0480">0480</A>       ----- Segment group 12 ------------------ M   10--------+||
+<A NAME = "0490_X"></A><A HREF = "wkgrre_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0500_X"></A><A HREF = "wkgrre_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0510_X"></A><A HREF = "wkgrre_c.htm#0510">0510</A>       ----- Segment group 13 ------------------ C   2---------+||
+<A NAME = "0520_X"></A><A HREF = "wkgrre_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1         |||
+<A NAME = "0530_X"></A><A HREF = "wkgrre_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0540_X"></A><A HREF = "wkgrre_c.htm#0540">0540</A>       ----- Segment group 14 ------------------ M   5---------+||
+<A NAME = "0550_X"></A><A HREF = "wkgrre_c.htm#0550">0550</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0560_X"></A><A HREF = "wkgrre_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1         |||
+<A NAME = "0570_X"></A><A HREF = "wkgrre_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------++|
+                                                                     |
+<A NAME = "0580_X"></A><A HREF = "wkgrre_c.htm#0580">0580</A>       ----- Segment group 15 ------------------ C   3----------+|
+<A NAME = "0590_X"></A><A HREF = "wkgrre_c.htm#0590">0590</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0600_X"></A><A HREF = "wkgrre_c.htm#0600">0600</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1          ||
+<A NAME = "0610_X"></A><A HREF = "wkgrre_c.htm#0610">0610</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   2          ||
+<A NAME = "0620_X"></A><A HREF = "wkgrre_c.htm#0620">0620</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+<A NAME = "0630_X"></A><A HREF = "wkgrre_c.htm#0630">0630</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1          ||
+                                                                    ||
+<A NAME = "0640_X"></A><A HREF = "wkgrre_c.htm#0640">0640</A>       ----- Segment group 16 ------------------ C   5---------+||
+<A NAME = "0650_X"></A><A HREF = "wkgrre_c.htm#0650">0650</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1         |||
+<A NAME = "0660_X"></A><A HREF = "wkgrre_c.htm#0660">0660</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5---------+++
+<A NAME = "0670_X"></A><A HREF = "wkgrre_c.htm#0670">0670</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

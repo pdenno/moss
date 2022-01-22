@@ -1,0 +1,82 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>STC </font><font size=+1>Status Information</font><blockquote>To report the status, required action, and paid information of a claim or service line</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/248.htm">248</a></font></td><td width=30><font size=-1><a href="../ts/275.htm">275</a></font></td><td width=30><font size=-1><a href="../ts/277.htm">277</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../cm/C043.htm">C043</a></td>
+<td width=300><a href="../cm/C043.htm">Health Care Claim Status</a></td>
+<td></td>
+<td>M</td><td>
+<tr><td>02</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>03</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/2</td></tr>
+<tr><td>04</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>05</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/591.htm"> 591</a></td>
+<td width=300><a href="../de/591.htm">Payment Method Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>08</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>09</td>
+<td><a href="../de/429.htm"> 429</a></td>
+<td width=300><a href="../de/429.htm">Check Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/16</td></tr>
+<tr><td>10</td>
+<td><a href="../cm/C043.htm">C043</a></td>
+<td width=300><a href="../cm/C043.htm">Health Care Claim Status</a></td>
+<td></td>
+<td>O</td><td>
+<tr><td>11</td>
+<td><a href="../cm/C043.htm">C043</a></td>
+<td width=300><a href="../cm/C043.htm">Health Care Claim Status</a></td>
+<td></td>
+<td>O</td><td>
+<tr><td>12</td>
+<td><a href="../de/933.htm"> 933</a></td>
+<td width=300><a href="../de/933.htm">Free-form Message Text*</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/264</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>STC02 is the effective date of the status information.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>STC04 is the amount of original submitted charges.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>STC05 is the amount paid.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>STC06 is the paid date.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>STC08 is the check issue date.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>STC12 allows additional free-form status information.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,39 @@
+<html><head><title>X12 Workbook: Data Elements</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<font size=+2>1434 </font><font size=+1>Domain of Computation of Assurance</font>
+<br><font size=-1>TYPE=</font><font size=+1>ID</font><font size=-1> MIN=</font><font size=+1>1</font>
+<font size=-1> MAX=</font><font size=+1>2</font><br>
+<blockquote>Code specifying the bounds of the text, whether contiguous or not, over which the computation of the Assurance Token is computed using the defined methodology of computation and any relevant Assurance Token parameters<br><br>The "body" is defined as a transaction set, beginning with the first byte of the segment immediately following the ST segment terminator and including all segments up to but not including the "S" in the first SVA segment; DO NOT include any S4A segments<br><br>The "body" can also be defined as a functional group, beginning with the first byte of the segment immediately following the GS segment terminator and including all transaction sets up to but not including the "S" in the first SVA segment at the functional group level; DO NOT include any S3A segments<br><br>"This Assurance" is defined as from the "S" in S3A or S4A up to and including the segment terminator of that segment<br><br>"Previous Assurance(s)" is defined as including the entire S3A or S4A segment and the entire corresponding SVA segment that is associated with the S3A or S4A at the same level</blockquote>
+<blockquote><b>RESTRICTED TO USE IN SECURITY STRUCTURES ONLY</b></blockquote>
+</table>
+</table>
+</table>
+<p><b>SEGMENTS USED IN (AS SIMPLE):</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../se/se_APE.htm">APE</a></font></td><td width=30><font size=-1><a href="../se/se_S3A.htm">S3A</a></font></td><td width=30><font size=-1><a href="../se/se_S4A.htm">S4A</a></font></td></tr>
+</table>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/993.htm">993</a></font></td></tr>
+</table>
+<br><table border=0><tr><th><font size=-1>CODE</font></th><th align=left><font size=-1>DEFINITION & EXPLANATION</font></th></tr>
+<tr><td align=right valign=top><b>A</b></td>
+<td>Body Only</td></tr>
+<tr><td align=right valign=top><b>B</b></td>
+<td>Body Plus This Assurance Header Only</td></tr>
+<tr><td align=right valign=top><b>C</b></td>
+<td>Body Plus All Previous Assurances Plus This Assurance Header</td></tr>
+<tr><td align=right valign=top><b>D</b></td>
+<td>Body plus All Previous Assurances Only</td></tr>
+<tr><td align=right valign=top><b>E</b></td>
+<td>This Assurance Header Only</td></tr>
+<tr><td align=right valign=top><b>F</b></td>
+<td>All Previous Assurances Plus This Assurance Header</td></tr>
+<tr><td align=right valign=top><b>G</b></td>
+<td>Body Plus All Previous Assurances of Referenced Document</td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

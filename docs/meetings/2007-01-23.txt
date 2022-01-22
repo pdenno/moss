@@ -1,0 +1,129 @@
+
+I'm at AIAG for tomorrow's meetings with QAD and TradeBeam,
+but today is the "big group" meeting. 
+
+Steve Rudlik, Mohammad Abidi, Pat Snack, Sheila Manning, 
+Morris Brown, Patsy Schierllmann, Kevin Wade, Michael Comerford.
+
+On Phone: Ken Horn. 
+
+It is the case that we are going to define MIGs for everything.
+I was under the mistaken impression that AIAG had MIGs for nearly all these
+messages, and it would be a small delta over that. Not the case. 
+Even the Invoice thing AIAG did is "global" and had 500 elements where
+probably 45 are necessary.
+
+Next Big Meeting February 2/27. We will have a draft document by 2/27.
+
+;;;================================================
+;;; TradeBeam
+;;;================================================
+
+Lizabeth Chimenti, Al ?x, (TradeBeam), on the phone: Alex Thompson. 
+
+GTM - global trade management 
+Venture Capital, Carlisle Group, San Mateo, collection of dead dot-com companies
+(Commerce One, Supply Solutions, Open Harbor...) President's expertise is in A&M.
+Doesn't sell software, sells services - pick the ones you need.
+170 person company, including 5-10 licensed customs brokers
+Heavy on trade regulations - but doesn't have a "European product" they
+are acquiring a European company. 
+
+800,000 "Chinese Suppliers" - lots of errors in this slide 
+800,000 State-owned entities? Even if so, all wouldn't be "suppliers"
+Supplier for every 1500 Chinese? 
+
+The Renault project seems to be about managing duties (where the customs broker
+comes in ???)
+
+Q: Does the customs broker pass along information from Customs, or does he reformat 
+or rekey it?  A: Can't answer that.
+
+Q: Container is refused at POD. Do you visibility into that problem.
+He says the messages can tell you that. But I think the problem is:
+ who, in this situation, is going to act on your behalf, to notify you. 
+
+"Map out the supplychain (describe it, and its events) "event plan" with expected durations. 
+
+Mike: Many situations where, though there are these messages, in reality they aren't
+sending those messages, they are calling on the phone. 
+
+"Global Invoice" again...Mike talks MOSS recommendatation for an electronic global invoice.
+Alex talks about value of this to do reconciliation (macth invoice against ASN and PO)
+This could make automatic approval possible. Could also "leverage importers....?reputation..."
+so suppliers can get a better rate from banks. 
+
+Kevin: Data receipt methods ... on Mike's model can you describe how you recieve messages. 
+Is it a cc, - (Do I have to tell K-Line to tell Tradebeam? Does Tradebeam send it to me?
+Does K-Line send it to me (Importer). Alex: Have everyone send it to Tradebeam (direct
+connection from transporter etc. 
+Do you direct links into carriers, Port, Customs etc (What has to be set up?) 
+
+Mike: Would TradeBeam be interested in participating in a AIAG-based "test lab" type
+of environment. Alex: Yes (then compares it to DHS program "Safe Commerce"). 
+
+Contracts with WebMethods to translate data to XML. 
+
+How do you merge ASN, PO (has price) File with country of origin, hazardous duty codes,
+etc. Merge to output to the customs broker. (7501 customs declaration ?) 
+Alex doesn't answer with technical detail. (I'd expect that the need is to 
+ensure that a set of information requirements (based on the customs process) are met by 
+the union of source documents). Maybe this gets down to the Barkmeyer & Denno paper 
+(or what that paper should have discussed). 
+
+;;;================================================
+;;; QAD
+;;;================================================
+
+TRW is a big customer (working furiously to finish this for them -- explains
+behavior on ATHENA project?). We will be looking at some stuff related to the 
+TRW project. 
+
+SV - inventory tool
+TMS - transportation management system -- we'll be talking about the
+combination of these. 
+
+Koo.ne.nog.gle Kuehne-Nagle (KN) a 4PL. 
+
+Suppliers don't pay QAD, customer does. 
+
+Events tracked in KN/TRW work (315 for most of these). 
+
+- arrived at KN origin
+- revised transport booking
+- shipped on vessel
+- arrived destination port
+- customs cleared
+- handover to third party - (outgate? 322 or 315) where does this info come from? 241 truck
+- delivered
+
+- user configurable re: events
+
+Mike: Port Authority and Steamship operators are the most sophisticated users
+and are willing to do XML. 
+
+Gil: Is the invoice sufficient to serve customs ?
+Mike : How do you identify each shipment? A: working with KN on this
+(An ASN number? Provided by the supplier. If BOL number or Booking number,
+then the relation is recorded. 
+
+- "Security is built-in to the product"
+- "There is a message for that"
+
+Patsy : KN plays close to the vest, proprietary. 
+
+Gil: Need to record that 20 ASNs are in this container, but the 21st
+didn't make it. 15% error rate ... much of it is happening at CC. 
+
+Gil: "We are not trying to build a Trace and Track system. That is a by-product
+of what we are doing, which is to eliminate the paper."
+
+Gil: KN - expensive and not very good. But if you're buying from Germans,
+they will want you to use them and blame whoever else you are using.
+
+Mike: After Invoice we are most interested in 
+(2) Export documents, 
+(3) ASN used as packing list
+... BOL we hand off responsibility to another AIAG group
+
+Gils FAST compliance went from 82 to 99.9 when they switched from paper.

@@ -1,0 +1,73 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>SCL </font><font size=+1>Rate Basis/Scales</font><blockquote>To identify a scale or rate basis number associated with a particular geographic location or specific set of rates</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/494.htm">494</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/969.htm"> 969</a></td>
+<td width=300><a href="../de/969.htm">Rate Basis Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/119.htm"> 119</a></td>
+<td width=300><a href="../de/119.htm">Rate Basis Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/6</td></tr>
+<tr><td>03</td>
+<td><a href="../de/119.htm"> 119</a></td>
+<td width=300><a href="../de/119.htm">Rate Basis Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/6</td></tr>
+<tr><td>04</td>
+<td><a href="../de/309.htm"> 309</a></td>
+<td width=300><a href="../de/309.htm">Location Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/2</td></tr>
+<tr><td>05</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/30</td></tr>
+<tr><td>06</td>
+<td><a href="../de/310.htm"> 310</a></td>
+<td width=300><a href="../de/310.htm">Location Identifier</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/30</td></tr>
+<tr><td>07</td>
+<td><a href="../de/156.htm"> 156</a></td>
+<td width=300><a href="../de/156.htm">State or Province Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/970.htm"> 970</a></td>
+<td width=300><a href="../de/970.htm">Tariff Add-On Factor</a></td>
+<td></td>
+<td>O</td><td>N</td><td>1/6</td></tr>
+<tr><td>09</td>
+<td><a href="../de/972.htm"> 972</a></td>
+<td width=300><a href="../de/972.htm">Tariff Class Adjustment Reference</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/6</td></tr>
+<tr><td>10</td>
+<td><a href="../de/972.htm"> 972</a></td>
+<td width=300><a href="../de/972.htm">Tariff Class Adjustment Reference</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/6</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If SCL03 is present, then SCL02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>C0504 - If SCL05 is present, then SCL04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>C0605 - If SCL06 is present, then SCL05 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0704 - If SCL07 is present, then SCL04 is required.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>SCL09 is used to point to less than truckload tables.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>SCL10 is used to point to truckload tables.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

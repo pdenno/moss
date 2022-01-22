@@ -1,0 +1,600 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  JOBAPP Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : JOBAPP
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG11 Social Security, Employment and Education
+
+
+
+                               CONTENTS
+
+                   Job application proposal message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Job
+       application proposal message (JOBAPP) to be used in Electronic
+       Data Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message specifying detailed information of proposals for one
+       or more job applicants from an employment agency to an
+       employer. The detailed information is related to profession,
+       occupation, age, education, experiences, salaries, other
+       benefits, requested location of the job, work and contract
+       conditions.
+
+1.2    Field of application
+
+       The Job application proposal message may be used for both
+       national and international applications. It is based on
+       universal practice related to administration, commerce and
+       transport, and is not dependent on the type of business or
+       industry.
+
+1.3    Principles
+
+       The intention of the message is to provide information of
+       proposals for one or more job applicants. A Job Application
+       Proposal Message is transmitted from an employment agency to an
+       employer or an employment agency. A Job Application Proposal
+       Message may contain detailed information, in form of
+       advertisements, of one or more applicants. A Job Application
+       Proposal Message may be related to earlier offered jobs or
+       vacancies by an employer.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       All specified dates and times should be in the format 'yymmdd'
+       or 'hhmm' unless all parties involved in the transaction agree
+       that there is a functional requirement for an alternative
+       format.
+       Periods should be specified as whole numbers representing the
+       required period as indicated in the format qualifier (weeks,
+       months, etc.).
+       Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       Conditional data that is not required in the message should not
+       be included.
+       Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "jobapp_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Job application proposal message
+       is JOBAPP.
+
+       Note: Job application proposal messages conforming to this
+       document must contain the following data in segment UNH,
+       composite S009:
+
+       Data element  0065 JOBAPP
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "jobapp_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the job
+       application proposal by means of its type and number and, when
+       necessary, its function.
+
+<A NAME = "0030"></A><A HREF = "jobapp_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The segment must be specified at
+       least once to identify the document date. The Date/time/period
+       segment within other Segment groups should be used whenever the
+       date or time or period requires to be logically related to
+       another specified data item.
+
+
+<A NAME = "0040"></A><A HREF = "jobapp_c.htm#0040_X">0040</A>   Segment group 1:  PNA-ADR-LOC-DTM-SG2
+       A group of segments identifying the parties with associated
+       information.
+
+<A NAME = "0050"></A><A HREF = "jobapp_c.htm#0050_X">0050</A>      <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+          A segment identifying names of the parties, in coded or
+          clear form, and their functions relevant to the Job
+          Application Proposal Message. Identification of the
+          enterprise and the job administration parties is mandatory
+          for the Job Application Proposal Message. It is recommended
+          that, where possible, only the coded form of the party
+          identification should be specified, e.g. where the
+          enterprise and the job administration are known to each
+          other, thus only the coded identification is required, but a
+          job center or a job application address (interview) may vary
+          and would have to be clearly specified, preferably in
+          structured format.
+
+<A NAME = "0060"></A><A HREF = "jobapp_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdadr.htm">ADR</A>, Address
+          A segment indicating the address of the relevant party.
+
+<A NAME = "0070"></A><A HREF = "jobapp_c.htm#0070_X">0070</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific location information of the
+          party specified in the ADR segment, e.g. internal site or
+          building number.
+
+<A NAME = "0080"></A><A HREF = "jobapp_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date or time.
+
+
+<A NAME = "0090"></A><A HREF = "jobapp_c.htm#0090_X">0090</A>      Segment group 2:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the PNA
+          segment.
+
+<A NAME = "0100"></A><A HREF = "jobapp_c.htm#0100_X">0100</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department and their
+             function, to whom communications should be directed.
+
+<A NAME = "0110"></A><A HREF = "jobapp_c.htm#0110_X">0110</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment, e.g.
+             telephone-number, fax-number, telex-number.
+
+
+<A NAME = "0120"></A><A HREF = "jobapp_c.htm#0120_X">0120</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and, where necessary,
+       their dates, relating to the whole message.
+
+<A NAME = "0130"></A><A HREF = "jobapp_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number related to
+          the whole message.
+
+<A NAME = "0140"></A><A HREF = "jobapp_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date or time related to the
+          reference.
+
+
+<A NAME = "0150"></A><A HREF = "jobapp_c.htm#0150_X">0150</A>   Segment group 4:  GEI-FTX
+       A group of segments specifying general processing indicators
+       and, when necessary, additional textual information, relevant
+       for the whole message.
+
+<A NAME = "0160"></A><A HREF = "jobapp_c.htm#0160_X">0160</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          A segment specifying general indicators for the whole
+          message.
+
+<A NAME = "0170"></A><A HREF = "jobapp_c.htm#0170_X">0170</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment with free text information, in coded or clear
+          form, used when additional information is needed but cannot
+          be accommodated within other segments. In computer to
+          computer exchanges such text will normally require the
+          receiver to process this segment manually.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+<A NAME = "0180"></A><A HREF = "jobapp_c.htm#0180_X">0180</A>   <A HREF = "../trsd/trsduns.htm">UNS</A>, Section control
+       A mandatory service segment placed before the first user
+       segment in the detail section to avoid segment collision.
+
+
+<A NAME = "0190"></A><A HREF = "jobapp_c.htm#0190_X">0190</A>   Segment group 5:  RFF-DTM-SG6-SG7-SG8-SG9-SG13
+       A group of segments providing details of a job application.
+       This Segment group may be repeated to give information about
+       several other job application proposals. The Segment group 5
+       gives detailed information, in coded or textual form, e.g. job
+       advertisement, of one or more applicants. The information may
+       be related to an earlier sent job order of an employer.
+
+<A NAME = "0200"></A><A HREF = "jobapp_c.htm#0200_X">0200</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the administrative operation of a job
+          application by a number given by an employment agency, e.g.
+          order number of an employment agency.
+
+<A NAME = "0210"></A><A HREF = "jobapp_c.htm#0210_X">0210</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying date and, when relevant, time relating
+          to the RFF segment. Examples of the use of this DTM segment
+          are: order date or time of the employment agency.
+
+
+<A NAME = "0220"></A><A HREF = "jobapp_c.htm#0220_X">0220</A>      Segment group 6:  PNA-DTM-LOC-NAT-PDI-DOC
+          A group of segments identifying an applicant and related
+          information for a job requirement.
+
+<A NAME = "0230"></A><A HREF = "jobapp_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdpna.htm">PNA</A>, Party identification
+             A segment giving the identity of the applicant.
+
+<A NAME = "0240"></A><A HREF = "jobapp_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date of birth of the applicant.
+
+<A NAME = "0250"></A><A HREF = "jobapp_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating the place of birth of the applicant.
+             It may also specify requirements regarding the job
+             location.
+
+<A NAME = "0260"></A><A HREF = "jobapp_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsdnat.htm">NAT</A>, Nationality
+             A segment indicating nationality (or nationalities) of
+             the person identified in the previous PNA segment.
+
+<A NAME = "0270"></A><A HREF = "jobapp_c.htm#0270_X">0270</A>         <A HREF = "../trsd/trsdpdi.htm">PDI</A>, Person demographic information
+             A segment providing personal information about the
+             applicant: i.e. gender, marital status.
+
+<A NAME = "0280"></A><A HREF = "jobapp_c.htm#0280_X">0280</A>         <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+             A segment indicating the list of documents the concerned
+             person has in his possession.
+
+
+<A NAME = "0290"></A><A HREF = "jobapp_c.htm#0290_X">0290</A>      Segment group 7:  GEI-FTX
+          A group of segments specifying general processing indicators
+          and, when necessary, additional textual information,
+          relevant for the proposed person.
+
+<A NAME = "0300"></A><A HREF = "jobapp_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+             A segment specifying general indicators related to the
+             proposed person.
+
+<A NAME = "0310"></A><A HREF = "jobapp_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information, in coded or clear
+             form, used when additional information is needed but
+             cannot be accommodated within other segments. In computer
+             to computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0320"></A><A HREF = "jobapp_c.htm#0320_X">0320</A>      Segment group 8:  RCS-FTX
+          A group of segments identifying requirements or conditions
+          of one or more applicants.
+
+<A NAME = "0330"></A><A HREF = "jobapp_c.htm#0330_X">0330</A>         <A HREF = "../trsd/trsdrcs.htm">RCS</A>, Requirements and conditions
+             A segment to give in coded form the requirements for a
+             job application.
+
+<A NAME = "0340"></A><A HREF = "jobapp_c.htm#0340_X">0340</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment with free text information (job qualifications
+             and requirements for individual applicants) related to
+             job advertisement, in coded or clear form, used when
+             additional information is needed but cannot be
+             accommodated within other segments. In computer to
+             computer exchanges such text will normally require the
+             receiver to process this segment manually.
+
+
+<A NAME = "0350"></A><A HREF = "jobapp_c.htm#0350_X">0350</A>      Segment group 9:  SAL-FTX-SG10-SG11-SG12
+          A group of segments giving information about the requesting
+          remuneration and conditions regarding the remuneration.
+
+<A NAME = "0360"></A><A HREF = "jobapp_c.htm#0360_X">0360</A>         <A HREF = "../trsd/trsdsal.htm">SAL</A>, Remuneration type identification
+             A segment identifying the type of the remuneration
+             requested, and if relevant the name of the remuneration
+             type or contract.
+
+<A NAME = "0370"></A><A HREF = "jobapp_c.htm#0370_X">0370</A>         <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+             A segment used when additional information regarding the
+             remuneration type or contract and which cannot be
+             accommodated within other segment.
+
+
+<A NAME = "0380"></A><A HREF = "jobapp_c.htm#0380_X">0380</A>         Segment group 10: ATT-FTX
+             A group of segments giving attribute information, in
+             coded form for the remuneration and, where necessary,
+             additional textual information.
+
+<A NAME = "0390"></A><A HREF = "jobapp_c.htm#0390_X">0390</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment identifying additional remuneration
+                information in coded form. The codes are also related
+                to working condition, working time, employment
+                contract, piece work and remuneration benefits.
+
+<A NAME = "0400"></A><A HREF = "jobapp_c.htm#0400_X">0400</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment specifying in free text form the additional
+                information which cannot be accommodate within other
+                segments.
+
+
+<A NAME = "0410"></A><A HREF = "jobapp_c.htm#0410_X">0410</A>         Segment group 11: GEI-FTX
+             A group of segments specifying processing indicators and,
+             if necessary, additional textual information, relevant to
+             the required remuneration.
+
+<A NAME = "0420"></A><A HREF = "jobapp_c.htm#0420_X">0420</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment specifying general indicator related to the
+                remuneration required.
+
+<A NAME = "0430"></A><A HREF = "jobapp_c.htm#0430_X">0430</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment specifying in free text form a process
+                regarding the required remuneration which cannot be
+                accommodated within another segment.
+
+
+<A NAME = "0440"></A><A HREF = "jobapp_c.htm#0440_X">0440</A>         Segment group 12: MOA-RNG-FTX
+             A group of segments specifying the type and the amount of
+             the remuneration or a remuneration range required.
+
+<A NAME = "0450"></A><A HREF = "jobapp_c.htm#0450_X">0450</A>            <A HREF = "../trsd/trsdmoa.htm">MOA</A>, Monetary amount
+                A segment giving information about the type and the
+                amount of the remuneration required.
+
+<A NAME = "0460"></A><A HREF = "jobapp_c.htm#0460_X">0460</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment to identify a remuneration range when the
+                exact remuneration of the previous MOA segment is not
+                available. The remuneration range is related to the
+                type of remuneration in the MOA segment.
+
+<A NAME = "0470"></A><A HREF = "jobapp_c.htm#0470_X">0470</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment in coded and free text form to specify any
+                other information regarding the remuneration amount.
+
+
+<A NAME = "0480"></A><A HREF = "jobapp_c.htm#0480_X">0480</A>      Segment group 13: EMP-LOC-SG14-SG15
+          A group of segments identifying a profession or occupation
+          of an applicant and attributes of a profession or occupation
+          related to the job advertisement.
+
+<A NAME = "0490"></A><A HREF = "jobapp_c.htm#0490_X">0490</A>         <A HREF = "../trsd/trsdemp.htm">EMP</A>, Employment details
+             A segment to identify the related area or sector of a
+             qualification and a qualification, in coded or clear
+             form, related to the job advertisement.
+
+<A NAME = "0500"></A><A HREF = "jobapp_c.htm#0500_X">0500</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             A segment indicating the location or place, where the
+             qualification or job should be performed.
+
+
+<A NAME = "0510"></A><A HREF = "jobapp_c.htm#0510_X">0510</A>         Segment group 14: ATT-FTX-PTY
+             A group of segments giving coded information about the
+             attributes of a profession relating to education and
+             experience and, when necessary, priority of the
+             information and additional textual information.
+
+<A NAME = "0520"></A><A HREF = "jobapp_c.htm#0520_X">0520</A>            <A HREF = "../trsd/trsdatt.htm">ATT</A>, Attribute
+                A segment identifying, in coded form, the attributes
+                of a profession. The codes are related to education,
+                job experience, special knowledge and qualifications.
+
+<A NAME = "0530"></A><A HREF = "jobapp_c.htm#0530_X">0530</A>            <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+                A segment with free text information, in coded or
+                clear form, used when additional information is needed
+                but cannot be accommodated within other segments. In
+                computer to computer exchanges such text will normally
+                require the receiver to process this segment manually.
+
+<A NAME = "0540"></A><A HREF = "jobapp_c.htm#0540_X">0540</A>            <A HREF = "../trsd/trsdpty.htm">PTY</A>, Priority
+                A segment identifying the priority of requirements for
+                a job offered.
+
+
+<A NAME = "0550"></A><A HREF = "jobapp_c.htm#0550_X">0550</A>         Segment group 15: LAN-GEI
+             A group of segments giving information about languages
+             and experiences of languages.
+
+<A NAME = "0560"></A><A HREF = "jobapp_c.htm#0560_X">0560</A>            <A HREF = "../trsd/trsdlan.htm">LAN</A>, Language
+                A segment specifying a language in coded or clear
+                form.
+
+<A NAME = "0570"></A><A HREF = "jobapp_c.htm#0570_X">0570</A>            <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+                A segment specifying general indicators of the
+                experience of a language.
+
+<A NAME = "0580"></A><A HREF = "jobapp_c.htm#0580_X">0580</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdadr.htm">ADR</A> Address
+          <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdlan.htm">LAN</A> Language
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount
+          <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality
+          <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information
+          <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification
+          <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority
+          <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdsal.htm">SAL</A> Remuneration type identification
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsduns.htm">UNS</A> Section control
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "jobapp_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "jobapp_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "jobapp_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   2     
+
+<A NAME = "0040_X"></A><A HREF = "jobapp_c.htm#0040">0040</A>       ----- Segment group 1  ------------------ M   99----------+
+<A NAME = "0050_X"></A><A HREF = "jobapp_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1           |
+<A NAME = "0060_X"></A><A HREF = "jobapp_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdadr.htm">ADR</A> Address                                   C   1           |
+<A NAME = "0070_X"></A><A HREF = "jobapp_c.htm#0070">0070</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   5           |
+<A NAME = "0080_X"></A><A HREF = "jobapp_c.htm#0080">0080</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5           |
+                                                                     |
+<A NAME = "0090_X"></A><A HREF = "jobapp_c.htm#0090">0090</A>       ----- Segment group 2  ------------------ C   5----------+|
+<A NAME = "0100_X"></A><A HREF = "jobapp_c.htm#0100">0100</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0110_X"></A><A HREF = "jobapp_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5----------++
+
+<A NAME = "0120_X"></A><A HREF = "jobapp_c.htm#0120">0120</A>       ----- Segment group 3  ------------------ C   5-----------+
+<A NAME = "0130_X"></A><A HREF = "jobapp_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0140_X"></A><A HREF = "jobapp_c.htm#0140">0140</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5-----------+
+
+<A NAME = "0150_X"></A><A HREF = "jobapp_c.htm#0150">0150</A>       ----- Segment group 4  ------------------ C   5-----------+
+<A NAME = "0160_X"></A><A HREF = "jobapp_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1           |
+<A NAME = "0170_X"></A><A HREF = "jobapp_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0180_X"></A><A HREF = "jobapp_c.htm#0180">0180</A>   <A HREF = "../trsd/trsduns.htm">UNS</A> Section control                           M   1     
+
+<A NAME = "0190_X"></A><A HREF = "jobapp_c.htm#0190">0190</A>       ----- Segment group 5  ------------------ M   999---------+
+<A NAME = "0200_X"></A><A HREF = "jobapp_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0210_X"></A><A HREF = "jobapp_c.htm#0210">0210</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   99          |
+                                                                     |
+<A NAME = "0220_X"></A><A HREF = "jobapp_c.htm#0220">0220</A>       ----- Segment group 6  ------------------ C   1----------+|
+<A NAME = "0230_X"></A><A HREF = "jobapp_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdpna.htm">PNA</A> Party identification                      M   1          ||
+<A NAME = "0240_X"></A><A HREF = "jobapp_c.htm#0240">0240</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1          ||
+<A NAME = "0250_X"></A><A HREF = "jobapp_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   9          ||
+<A NAME = "0260_X"></A><A HREF = "jobapp_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdnat.htm">NAT</A> Nationality                               C   9          ||
+<A NAME = "0270_X"></A><A HREF = "jobapp_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdpdi.htm">PDI</A> Person demographic information            C   1          ||
+<A NAME = "0280_X"></A><A HREF = "jobapp_c.htm#0280">0280</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   9----------+|
+                                                                     |
+<A NAME = "0290_X"></A><A HREF = "jobapp_c.htm#0290">0290</A>       ----- Segment group 7  ------------------ C   5----------+|
+<A NAME = "0300_X"></A><A HREF = "jobapp_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1          ||
+<A NAME = "0310_X"></A><A HREF = "jobapp_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1----------+|
+                                                                     |
+<A NAME = "0320_X"></A><A HREF = "jobapp_c.htm#0320">0320</A>       ----- Segment group 8  ------------------ M   99---------+|
+<A NAME = "0330_X"></A><A HREF = "jobapp_c.htm#0330">0330</A>   <A HREF = "../trsd/trsdrcs.htm">RCS</A> Requirements and conditions               M   1          ||
+<A NAME = "0340_X"></A><A HREF = "jobapp_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   99---------+|
+                                                                     |
+<A NAME = "0350_X"></A><A HREF = "jobapp_c.htm#0350">0350</A>       ----- Segment group 9  ------------------ C   1----------+|
+<A NAME = "0360_X"></A><A HREF = "jobapp_c.htm#0360">0360</A>   <A HREF = "../trsd/trsdsal.htm">SAL</A> Remuneration type identification          M   1          ||
+<A NAME = "0370_X"></A><A HREF = "jobapp_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1          ||
+                                                                    ||
+<A NAME = "0380_X"></A><A HREF = "jobapp_c.htm#0380">0380</A>       ----- Segment group 10 ------------------ C   10--------+||
+<A NAME = "0390_X"></A><A HREF = "jobapp_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0400_X"></A><A HREF = "jobapp_c.htm#0400">0400</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0410_X"></A><A HREF = "jobapp_c.htm#0410">0410</A>       ----- Segment group 11 ------------------ C   2---------+||
+<A NAME = "0420_X"></A><A HREF = "jobapp_c.htm#0420">0420</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    M   1         |||
+<A NAME = "0430_X"></A><A HREF = "jobapp_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------+||
+                                                                    ||
+<A NAME = "0440_X"></A><A HREF = "jobapp_c.htm#0440">0440</A>       ----- Segment group 12 ------------------ C   5---------+||
+<A NAME = "0450_X"></A><A HREF = "jobapp_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdmoa.htm">MOA</A> Monetary amount                           M   1         |||
+<A NAME = "0460_X"></A><A HREF = "jobapp_c.htm#0460">0460</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1         |||
+<A NAME = "0470_X"></A><A HREF = "jobapp_c.htm#0470">0470</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1---------++|
+                                                                     |
+<A NAME = "0480_X"></A><A HREF = "jobapp_c.htm#0480">0480</A>       ----- Segment group 13 ------------------ M   1----------+|
+<A NAME = "0490_X"></A><A HREF = "jobapp_c.htm#0490">0490</A>   <A HREF = "../trsd/trsdemp.htm">EMP</A> Employment details                        M   1          ||
+<A NAME = "0500_X"></A><A HREF = "jobapp_c.htm#0500">0500</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1          ||
+                                                                    ||
+<A NAME = "0510_X"></A><A HREF = "jobapp_c.htm#0510">0510</A>       ----- Segment group 14 ------------------ C   100-------+||
+<A NAME = "0520_X"></A><A HREF = "jobapp_c.htm#0520">0520</A>   <A HREF = "../trsd/trsdatt.htm">ATT</A> Attribute                                 M   1         |||
+<A NAME = "0530_X"></A><A HREF = "jobapp_c.htm#0530">0530</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   1         |||
+<A NAME = "0540_X"></A><A HREF = "jobapp_c.htm#0540">0540</A>   <A HREF = "../trsd/trsdpty.htm">PTY</A> Priority                                  C   1---------+||
+                                                                    ||
+<A NAME = "0550_X"></A><A HREF = "jobapp_c.htm#0550">0550</A>       ----- Segment group 15 ------------------ C   20--------+||
+<A NAME = "0560_X"></A><A HREF = "jobapp_c.htm#0560">0560</A>   <A HREF = "../trsd/trsdlan.htm">LAN</A> Language                                  M   1         |||
+<A NAME = "0570_X"></A><A HREF = "jobapp_c.htm#0570">0570</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   3---------+++
+<A NAME = "0580_X"></A><A HREF = "jobapp_c.htm#0580">0580</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

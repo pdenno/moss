@@ -1,0 +1,140 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.72 [en] (Win98; I) [Netscape]">
+   <title>X12 Workbook: Data Maintenance Summary</title>
+</head>
+<body>
+
+<center>
+<h2>
+NOT FOR IMPLEMENTATION</h2></center>
+
+<hr>
+<table CELLSPACING=3 >
+<tr>
+<th ALIGN=RIGHT VALIGN=BOTTOM>DM#</th>
+
+<th ALIGN=LEFT><font size=+2>046102&nbsp;</font></th>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Status:</td>
+
+<td>Recommended for Ballot by X12J</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Submitter:</td>
+
+<td>RICHARD LEMBACH</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Company:</td>
+
+<td>MGIC INVESTMENT</td>
+</tr>
+
+<tr>
+<td ALIGN=RIGHT>Subcommittees:</td>
+
+<td>F&nbsp;</td>
+</tr>
+</table>
+
+<hr><b>Reason For Change</b>
+<blockquote>The private mortgage insurance industry has been receiving
+electronic claims for several years (TS 260) and returning a hard copy
+explanation of benefits document. There is now a business need to also
+be able to return an EDI explanation of benefits transaction. The receiver
+will be able to extract key items from the document and store them in their
+data bases. The receiver will also be able to generate the paper document
+if desired.</blockquote>
+
+<hr><b>Action Summary</b>
+<blockquote><font size=-1><b>Transaction Sets
+<hr noshade></b>Creates transaction set 259. <a href="../259busexamp.pdf">SEE
+EXAMPLE</a></font>
+<p><font size=-1><b>Simple Data Elements
+<hr noshade></b>Adds code(s) to simple data elements 128, 143, 374, 522,
+547 and 673. Changes code(s) in simple data element 479.</font>
+<br>&nbsp;</blockquote>
+
+<hr><b>Impact Summary</b>
+<blockquote><b><font size=-1>Transaction Sets:</font></b>
+<hr noshade width=100% align=left>
+<table>
+<tr>
+<td WIDTH="30"><font size=-1><a href="../ts/259.htm">259</a></font></td>
+</tr>
+</table>
+<b><font size=-1>Simple Data Elements:</font></b>
+<hr noshade width=100% align=left>
+<table>
+<tr>
+<td WIDTH="30"><font size=-1><a href="../de/128.htm">128</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/143.htm">143</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/374.htm">374</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/479.htm">479</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/522.htm">522</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/547.htm">547</a></font></td>
+
+<td WIDTH="30"><font size=-1><a href="../de/673.htm">673</a></font></td>
+</tr>
+</table>
+</blockquote>
+<b>Development History</b>
+<blockquote><font size=-1><b>DECEMBER 2001
+<hr noshade></b>TAS COMMENTS</font>
+<p><font size=-1>1. Evaluate the use of the III under the AWD segment in
+the detail to collapse the AWD data for simplification.</font>
+<p><font size=-1>2. Use code 368 'Submittal' under DE 374 instead of the
+proposed code "Submitted'.</font>
+<p><font size=-1>3. Consider using the existing codes 'Requested' and 'Received'
+and specify usage in the implementation guide.</font>
+<p><font size=-1>4. Same is true for existing Code 055 'Confirmed'. It
+is also a generic code that might be used in place of 'Property Sale Confirmation'.
+Evaluate existing codes.</font>
+<p><font size=-1>5. Use a QTY segment instead of adding proposed code in
+DE 1250 for 'Days Expressed in Format DDD'.</font>
+<p><font size=-1>6. Enhance the N9 in the example</font>
+<p><font size=-1>DM 046102 has been referred to X12F.</font>
+<p><font size=-1><b>FEBRUARY 2002
+<hr noshade></b>SC RESPONSES</font>
+<p><font size=-1>1. We agree that there is no need for two AWD loops. We
+have combined the loops into one loop within the FIS Loop at Table 2/1800.</font>
+<p><font size=-1>2. We agree, and have removed our request for a new code
+"submitted"</font>
+<p><font size=-1>3. We have reviewed all of our needs and feel that we
+require the new codes. We will be using the existing codes to indicate
+that a Credit Report was requested or received.</font>
+<p><font size=-1>4. We discussed this within our industry and feel that
+because this is one in a series of dates relating to the property it should
+remain specific.</font>
+<p><font size=-1>5. We agree, the DTP Segment has been replaced by a QTY
+Segment.</font>
+<p><font size=-1>6. We agree, and have updated the N9 Segment in the business
+use example.</font>
+<p><font size=-1>DM 046102 has been approved as modified for February 30-day
+ballot.</font>
+<br>&nbsp;</blockquote>
+
+<hr><font size=-1><a href="dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction
+Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a>-- <a href="../cm/cindex.htm">Composite
+Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code
+Source Index -- </a><a href="../259busexamp.pdf">TS 259 Example</a></font>
+<hr>
+<center>
+<h2>
+<font size=-1>NOT FOR IMPLEMENTATION</font></h2></center>
+
+</body>
+</html>

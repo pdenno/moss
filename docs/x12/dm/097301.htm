@@ -1,0 +1,29 @@
+<html><head><title>X12 Workbook: Data Maintenance Summary</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center><hr>
+<table cellspacing=3><tr><th align=right valign=bottom>DM#</th><th align=left><font size=+2>097301 </font></th></tr>
+<tr><td align=right>Status:</td><td>Recommended for Ballot by X12J</td></tr>
+<tr><td align=right>Submitter:</td><td>JAN ROOT</td></tr>
+<tr><td align=right>Company:</td><td>UTAH HEALTH INFORMATION NETWORK</td></tr>
+<tr><td align=right>Subcommittees:</td><td>J</td></tr>
+</table>
+<hr><b>Reason For Change</b><blockquote>DE 1138 (SBR01) lists the payer responsibility sequence number. This code list only indicates up to the third level of responsibility (Tertiary).<br><br>The X12N/TG2/WG2 837 Health Care Claim has identified a need to handle up to 11 payers in a coordination of benefits (COB) situation.  The only method to indicate the sequence of these payers is to use DE 1138 in SBR01.  The code list needs to be expanded beyond 'Tertiary' in order to indicate the additional payers accurately.<br><br>With the current code set (P - Primary, S - Secondary, T - Tertiary) all payers past the tertiary payer must be designed as "T" - there is no way to order them within the application or the translator software.  There is no other ordering indicator available within the transaction.<br><br>The current situation is this:<br><br>Payer #1 (primary) - P<br>Payer #2 (secondary) - S<br>Payer #3 (tertiary) - T<br>Payer #4 (fourth payer) - T<br>Payer #5 (fifth payer) - T<br>Payer #6 (sixth payer) - T<br>Etc.<br><br>Payers #3, 4, 5, and 6th can only be designated "T".  Providers need a way to inform their translator or application software that payer #4 should be billed after payer #3.  Hence, the request for the additional codes.  We are asking for this:<br><br>Payer #1 (primary) - P<br>Payer #2 (secondary) - S<br>Payer #3 (tertiary) - T<br>Payer #4 (fourth payer) - A<br>Payer #5 (fifth payer) - B<br>Payer #6 (sixth payer) - C<br>Etc.<br><br>Expanding this DE will supply codes that will allow provider systems to tell the application or translator software the order in which to submit claims.</blockquote>
+<hr><b>Action Summary</b><blockquote><font size=-1>
+<b>Simple Data Elements</b><hr noshade>Adds code(s) to simple data element 1138. <br><br>
+</font></blockquote>
+<hr><b>Impact Summary</b><blockquote>
+</table>
+</table>
+<font size=-1><b>Simple Data Elements:</b></font>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../de/1138.htm">1138</a></font></td></tr>
+</table>
+</table>
+</blockquote>
+<b>Development History</b><font size=-1><blockquote>
+<b>AUGUST 2001</b><hr noshade>TAS COMMENT<br><br>Enhance Reason for Change to provide clarity of the business need.<br><br>DM 097301 has been referred to X12N.<br><br>
+<b>FEBRUARY 2002</b><hr noshade>SC RESPONSE<br><br>Done.<br><br>DM 097301 has been approved as modified for February 30-day ballot.<br><br>
+</blockquote>
+<hr><font size=-1><a href="./dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

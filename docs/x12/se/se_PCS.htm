@@ -1,0 +1,87 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PCS </font><font size=+1>Product Claim Status</font><blockquote>To convey the status of a product service claim or claims or to supply adjustment reason codes and amounts as needed for an entire claim or for a particular item within the claim</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/141.htm">141</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1029.htm">1029</a></td>
+<td width=300><a href="../de/1029.htm">Claim Status Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>03</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>04</td>
+<td><a href="../de/1172.htm">1172</a></td>
+<td width=300><a href="../de/1172.htm">Claim Response Reason Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>1/3</td></tr>
+<tr><td>05</td>
+<td><a href="../de/782.htm"> 782</a></td>
+<td width=300><a href="../de/782.htm">Monetary Amount</a></td>
+<td></td>
+<td>O/Z</td><td>R</td><td>1/18</td></tr>
+<tr><td>06</td>
+<td><a href="../de/889.htm"> 889</a></td>
+<td width=300><a href="../de/889.htm">Follow-up Action Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>07</td>
+<td><a href="../de/559.htm"> 559</a></td>
+<td width=300><a href="../de/559.htm">Agency Qualifier Code</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>2/2</td></tr>
+<tr><td>08</td>
+<td><a href="../de/822.htm"> 822</a></td>
+<td width=300><a href="../de/822.htm">Source Subqualifier</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/15</td></tr>
+<tr><td>09</td>
+<td><a href="../de/1225.htm">1225</a></td>
+<td width=300><a href="../de/1225.htm">Disposition Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>3/3</td></tr>
+<tr><td>10</td>
+<td><a href="../de/352.htm"> 352</a></td>
+<td width=300><a href="../de/352.htm">Description</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/80</td></tr>
+<tr><td>11</td>
+<td><a href="../de/553.htm"> 553</a></td>
+<td width=300><a href="../de/553.htm">Authorization Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/4</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>R0104 - At least one of PCS01 or PCS04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>C0204 - If PCS02 is present, then PCS04 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If PCS03 is present, then PCS02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>C0709 - If PCS07 is present, then PCS09 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>C0807 - If PCS08 is present, then PCS07 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>PCS01 will be used principally when the entire claim has been approved and no more detail is required or when there is a question about the claim that has to be decided and the claim response is to inform the claimant that the claim is pending and has not been forgotten.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>PCS02 identifies the source of the code.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PCS03 specifies a particular table of codes maintained by the agency identified in PCS02.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>PCS04 identifies the status of the claim or an individual portion of the claim and the reason for any change in the claimed amount.</font></td></tr>
+<tr><td valign=top><font size=-2>05</font></td><td><font size=-2>PCS05 is the value to be paid after the application of any claim adjustment.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PCS06 provides instructions to the claim submitter as to the next action to be taken when the claim was not approved as submitted.</font></td></tr>
+<tr><td valign=top><font size=-2>08</font></td><td><font size=-2>PCS08 is the source of the code in PCS09. It is a particular table of codes maintained by the organization specified in PCS07 for specifying PCS09.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>PCS09 is the disposition of the part of subassembly.</font></td></tr>
+<tr><td valign=top><font size=-2>10</font></td><td><font size=-2>PCS10 describes why a claim amount was changed when such information cannot be conveyed with a code value.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>PCS11 can apply to an authorization before a repair action took place.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

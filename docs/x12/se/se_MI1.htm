@@ -1,0 +1,35 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>MI1 </font><font size=+1>Mileage Source</font><blockquote>To identify the source of the mileage tables used to request or propose a rate and to indicate the tables version</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/106.htm">106</a></font></td><td width=30><font size=-1><a href="../ts/107.htm">107</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/1661.htm">1661</a></td>
+<td width=300><a href="../de/1661.htm">Mileage Source Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/1073.htm">1073</a></td>
+<td width=300><a href="../de/1073.htm">Yes/No Condition or Response Code</a></td>
+<td></td>
+<td>M/Z</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/1470.htm">1470</a></td>
+<td width=300><a href="../de/1470.htm">Number</a></td>
+<td></td>
+<td>O/Z</td><td>N0</td><td>1/9</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>MI102 indicates whether the current version of the mileage source is being used. A "Y" indicates that the current version of the mileage source is being used; an "N" indicates that a previous version of the mileage source is being used.</font></td></tr>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>MI103 is only used if the code in MI102 is "N".</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>MI103 is the version number of the mileage source if the current version is not being used.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

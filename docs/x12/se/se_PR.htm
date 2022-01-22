@@ -1,0 +1,67 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>PR </font><font size=+1>Product (Commodity)</font><blockquote>To identify the commodity to which the application of a rate docket is restricted</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/106.htm">106</a></font></td><td width=30><font size=-1><a href="../ts/107.htm">107</a></font></td><td width=30><font size=-1><a href="../ts/453.htm">453</a></font></td><td width=30><font size=-1><a href="../ts/460.htm">460</a></font></td><td width=30><font size=-1><a href="../ts/490.htm">490</a></font></td><td width=30><font size=-1><a href="../ts/494.htm">494</a></font></td><td width=30><font size=-1><a href="../ts/602.htm">602</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/699.htm"> 699</a></td>
+<td width=300><a href="../de/699.htm">Commodity/Geographic Logical Connector Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/1</td></tr>
+<tr><td>02</td>
+<td><a href="../de/23.htm">  23</a></td>
+<td width=300><a href="../de/23.htm">Commodity Code Qualifier</a></td>
+<td></td>
+<td>X</td><td>ID</td><td>1/1</td></tr>
+<tr><td>03</td>
+<td><a href="../de/22.htm">  22</a></td>
+<td width=300><a href="../de/22.htm">Commodity Code</a></td>
+<td></td>
+<td>X/Z</td><td>AN</td><td>1/30</td></tr>
+<tr><td>04</td>
+<td><a href="../de/22.htm">  22</a></td>
+<td width=300><a href="../de/22.htm">Commodity Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>1/30</td></tr>
+<tr><td>05</td>
+<td><a href="../de/259.htm"> 259</a></td>
+<td width=300><a href="../de/259.htm">Change Type Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>1/1</td></tr>
+<tr><td>06</td>
+<td><a href="../de/140.htm"> 140</a></td>
+<td width=300><a href="../de/140.htm">Standard Carrier Alpha Code</a></td>
+<td></td>
+<td>X/Z</td><td>ID</td><td>2/4</td></tr>
+<tr><td>07</td>
+<td><a href="../de/697.htm"> 697</a></td>
+<td width=300><a href="../de/697.htm">Docket Control Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/7</td></tr>
+<tr><td>08</td>
+<td><a href="../de/690.htm"> 690</a></td>
+<td width=300><a href="../de/690.htm">Docket Identification</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/11</td></tr>
+<tr><td>09</td>
+<td><a href="../de/260.htm"> 260</a></td>
+<td width=300><a href="../de/260.htm">Group Title</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/30</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>C0302 - If PR03 is present, then PR02 is required.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C040203 - If PR04 is present, then PR02 and PR03 are required.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>P060708 - If either PR06, PR07 or PR08 are present, then the others are required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>PR03 indicates actual commodity code when PR04 is omitted. If PR03 and PR04 are present, PR03 indicates the low value of range and PR04 indicates the high value of range.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>PR06 is the Standard Carrier Alpha Code (SCAC) of the group docket owner.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

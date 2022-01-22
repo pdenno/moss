@@ -1,0 +1,41 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>SSD </font><font size=+1>Shipment Sort Segregate Data</font><blockquote>To supply shipment sort segregate data and related shipment identification numbers</blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/250.htm">250</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>02</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>03</td>
+<td><a href="../de/324.htm"> 324</a></td>
+<td width=300><a href="../de/324.htm">Purchase Order Number</a></td>
+<td></td>
+<td>X</td><td>AN</td><td>1/22</td></tr>
+<tr><td>04</td>
+<td><a href="../de/647.htm"> 647</a></td>
+<td width=300><a href="../de/647.htm">Application Error Condition Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>C0403 - If SSD04 is present, then SSD03 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>01</font></td><td><font size=-2>SSD01 is the PRO number assigned by the carrier.</font></td></tr>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>SSD02 is the sort segregate code assigned by the consignee.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>SSD04 indicates the error associated with the data in SSD03.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

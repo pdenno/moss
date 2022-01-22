@@ -1,0 +1,443 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  PROINQ Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : PROINQ
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG1 Supply Chain
+
+
+
+                               CONTENTS
+
+                        Product inquiry message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+             4.1.1 Header section
+             4.1.2 Detail section
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Product
+       inquiry message (PROINQ) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       A message enabling the sender to inquire on a product or a
+       group of products from a master product catalogue or file
+       according to criteria defined in the message.
+
+1.2    Field of application
+
+       The Product inquiry message may be used for both national and
+       international applications. It is based on universal practice
+       related to administration, commerce and transport, and is not
+       dependent on the type of business or industry.
+
+1.3    Principles
+
+       The message usually relates to a manufacturer and/or a supplier
+       of goods and a buyer, or their respective agents.
+       
+       The buyer may specify in the message the attributes of a
+       product or group of products for which additional information
+       is required. This will allow a manufacturer and/or supplier to
+       send the requester only information for those products the
+       requester is specifically interested in rather than the entire
+       product catalogue.
+       
+       The Product inquiry message may request information in order
+       to:
+       
+       - select a specific group or family or products from a supplier
+       entire product catalogue, e.g. a buyer requesting a supplier of
+       medical equipment all product information related to sterilized
+       products.
+       
+       - select a product or group of products according to attributes
+       or product characteristics as defined by the sender in the
+       message, e.g. a retailer requesting a clothing manufacturer to
+       send product information for all blue, white or stripped men's
+       shirts, sizes medium to extra-large.
+       
+       - determine the availability, lead-time and/or general
+       commercial and/or sales conditions for a specific product.
+       
+       The response to a product inquiry message will be either a
+       Price/sales catalogue (PRICAT) or Product data message
+       (PRODAT).
+       
+       PROINQ shall not be used to request a code.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+       
+       The following guidelines and principles apply to the whole
+       message and are intended to facilitate the understanding and
+       implementation of the message:
+       
+       - All specified dates and/or times should be in the format
+       'ccyymmdd'/'hhmm' unless all parties involved in the
+       transaction agree that there is a functional requirement for an
+       alternative format.
+       
+       - Periods should be specified as whole numbers representing the
+       required period as indicated in the format qualifier (weeks,
+       months, etc.).
+       
+       - Where a choice of code or text is given only the code element
+       should be used wherever possible.
+       
+       - Conditional data that is not required in the message should
+       not be included.
+       
+       - Care must be taken that the segment qualifier in dependent
+       segments do not conflict with the segment qualifier of the
+       trigger segment of a group.
+
+4.1.1  Header section
+
+
+       Information to be provided in the Header section:
+
+<A NAME = "0010"></A><A HREF = "proinq_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Product inquiry message is
+       PROINQ.
+
+       Note: Product inquiry messages conforming to this document must
+       contain the following data in segment UNH, composite S009:
+
+       Data element  0065 PROINQ
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "proinq_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment by which the sender must uniquely identify the
+       Product inquiry message by means of its number.
+
+<A NAME = "0030"></A><A HREF = "proinq_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying general dates and, when relevant, times
+       related to the whole message. The Product Inquiry message
+       preparation date must be specified using this segment.
+
+<A NAME = "0040"></A><A HREF = "proinq_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A>, Currencies
+       A segment identifying the currency in which all product prices
+       are expressed in the Product inquiry message.
+
+
+<A NAME = "0050"></A><A HREF = "proinq_c.htm#0050_X">0050</A>   Segment group 1:  NAD-SG2
+       A group of segments identifying the parties with associated
+       information relevant to the whole Product inquiry message.
+
+<A NAME = "0060"></A><A HREF = "proinq_c.htm#0060_X">0060</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying names and addresses of the parties, in
+          coded or clear form, and their functions relevant to the
+          Product inquiry message. Identification of the requesting
+          party and the party asked for information is mandatory for
+          the Product inquiry message. It is recommended that where
+          possible only the coded form of the party ID should be
+          specified e.g. the sender and receiver of the report are
+          known to each other, thus only the coded ID is required, but
+          when a new address might have to be clearly specified, this
+          should be done preferably in structured format.
+
+
+<A NAME = "0070"></A><A HREF = "proinq_c.htm#0070_X">0070</A>      Segment group 2:  CTA-COM
+          A group of segments giving contact details of the specific
+          person or department within the party identified in NAD
+          segment.
+
+<A NAME = "0080"></A><A HREF = "proinq_c.htm#0080_X">0080</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department, and their
+             function, to whom communications should be directed.
+
+<A NAME = "0090"></A><A HREF = "proinq_c.htm#0090_X">0090</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communications type and number
+             for the contact specified in the CTA segment.
+
+
+<A NAME = "0100"></A><A HREF = "proinq_c.htm#0100_X">0100</A>   Segment group 3:  RFF-DTM
+       A group of segments for giving references and where necessary,
+       their dates, relating to the whole message e.g. contract
+       number.
+
+<A NAME = "0110"></A><A HREF = "proinq_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment identifying the reference by its number and where
+          appropriate a line number within the document.
+
+<A NAME = "0120"></A><A HREF = "proinq_c.htm#0120_X">0120</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          A segment specifying the date and/or time related to the
+          reference.
+
+4.1.2  Detail section
+
+       Information to be provided in the Detail section:
+
+
+<A NAME = "0130"></A><A HREF = "proinq_c.htm#0130_X">0130</A>   Segment group 4:  LIN-SG5-SG6
+       A group of segments identifying the product or attributes of
+       the product for which information is required.
+
+<A NAME = "0140"></A><A HREF = "proinq_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdlin.htm">LIN</A>, Line item
+          A segment specifying the inquiry request line and if
+          available, the identification of the product or service for
+          which the inquiry is being made.
+
+
+<A NAME = "0150"></A><A HREF = "proinq_c.htm#0150_X">0150</A>      Segment group 5:  CCI-CAV-MEA
+          A group of segments providing product characteristics and
+          values or measurements associated with the characteristics.
+          Repeating CCI segments provide additional characteristics
+          e.g. colour, size, pattern (AND linkage).
+          Repeating CCI segments provide a choice of characteristic
+          values (OR linkage).
+
+<A NAME = "0160"></A><A HREF = "proinq_c.htm#0160_X">0160</A>         <A HREF = "../trsd/trsdcci.htm">CCI</A>, Characteristic/class id
+             A segment to identify a product characteristic and/or the
+             characteristic name and characteristic relevance for the
+             business process.
+
+<A NAME = "0170"></A><A HREF = "proinq_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdcav.htm">CAV</A>, Characteristic value
+             A segment to specify product characteristic by value in
+             either coded form or in free format.
+
+<A NAME = "0180"></A><A HREF = "proinq_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment indicating characteristic values being physical
+             measurements (including measurable quantities and
+             percentages) related to specific product characteristic
+             (e.g. voltage, percentage of material contained) and
+             where relevant measurement ranges.
+             The MEA segment is repeatable to allow the indication of
+             a number of applicable measurable values, for example one
+             electric appliance may be suitable for different
+             voltages: 110V, 220V, 240V and 380V.
+
+
+<A NAME = "0190"></A><A HREF = "proinq_c.htm#0190_X">0190</A>      Segment group 6:  IRQ-PIA-IMD-MEA-NAD-PGI-DTM-SG7
+          A group of segments specifying the type of requested
+          information and optionally product identification(s),
+          measurements, parties related to the product, dates and
+          price ranges.
+
+<A NAME = "0200"></A><A HREF = "proinq_c.htm#0200_X">0200</A>         <A HREF = "../trsd/trsdirq.htm">IRQ</A>, Information required
+             A segment specifying the type of information requested by
+             the Product inquiry message, e.g. a price/sales
+             catalogue, allowances and charges information, delivery
+             lead times, etc.
+
+<A NAME = "0210"></A><A HREF = "proinq_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdpia.htm">PIA</A>, Additional product id
+             A segment providing either additional identification to
+             the product specified in the LIN segment or providing a
+             substitute product identification.
+
+<A NAME = "0220"></A><A HREF = "proinq_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+             A segment for describing the product or service inquired.
+             This segment should be used for products that cannot be
+             fully identified by an article number.
+
+<A NAME = "0230"></A><A HREF = "proinq_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             A segment specifying the physical measurements for a
+             product.
+
+<A NAME = "0240"></A><A HREF = "proinq_c.htm#0240_X">0240</A>         <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+             A segment identifying the name and address of a party
+             related to the product for which an inquiry is being
+             made, e.g. supplier, ultimate customer, etc.
+
+<A NAME = "0250"></A><A HREF = "proinq_c.htm#0250_X">0250</A>         <A HREF = "../trsd/trsdpgi.htm">PGI</A>, Product group information
+             A segment specifying product or price group information
+             requested for the current product.
+
+<A NAME = "0260"></A><A HREF = "proinq_c.htm#0260_X">0260</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment identifying relevant dates or periods for a
+             product, e.g. availability date, lead time, delivery
+             date, etc.
+
+
+<A NAME = "0270"></A><A HREF = "proinq_c.htm#0270_X">0270</A>         Segment group 7:  PRI-RNG
+             A group of segments providing pricing information and
+             price ranges for the product identified in the detail
+             section.
+
+<A NAME = "0280"></A><A HREF = "proinq_c.htm#0280_X">0280</A>            <A HREF = "../trsd/trsdpri.htm">PRI</A>, Price details
+                A segment to specify the price type and amount, e.g.
+                proposed purchase price, suggested retail price, etc.
+
+<A NAME = "0290"></A><A HREF = "proinq_c.htm#0290_X">0290</A>            <A HREF = "../trsd/trsdrng.htm">RNG</A>, Range details
+                A segment providing range information related to
+                prices, e.g. price range between 1000 - 1500 BEF.
+
+<A NAME = "0300"></A><A HREF = "proinq_c.htm#0300_X">0300</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value
+          <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required
+          <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdpgi.htm">PGI</A> Product group information
+          <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id
+          <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+           HEADER SECTION
+
+<A NAME = "0010_X"></A><A HREF = "proinq_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "proinq_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "proinq_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   9     
+<A NAME = "0040_X"></A><A HREF = "proinq_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdcux.htm">CUX</A> Currencies                                C   1     
+
+<A NAME = "0050_X"></A><A HREF = "proinq_c.htm#0050">0050</A>       ----- Segment group 1  ------------------ M   99----------+
+<A NAME = "0060_X"></A><A HREF = "proinq_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+                                                                     |
+<A NAME = "0070_X"></A><A HREF = "proinq_c.htm#0070">0070</A>       ----- Segment group 2  ------------------ C   9----------+|
+<A NAME = "0080_X"></A><A HREF = "proinq_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0090_X"></A><A HREF = "proinq_c.htm#0090">0090</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   9----------++
+
+<A NAME = "0100_X"></A><A HREF = "proinq_c.htm#0100">0100</A>       ----- Segment group 3  ------------------ C   9-----------+
+<A NAME = "0110_X"></A><A HREF = "proinq_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0120_X"></A><A HREF = "proinq_c.htm#0120">0120</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   9-----------+
+
+           DETAIL SECTION
+
+<A NAME = "0130_X"></A><A HREF = "proinq_c.htm#0130">0130</A>       ----- Segment group 4  ------------------ M   9999--------+
+<A NAME = "0140_X"></A><A HREF = "proinq_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdlin.htm">LIN</A> Line item                                 M   1           |
+                                                                     |
+<A NAME = "0150_X"></A><A HREF = "proinq_c.htm#0150">0150</A>       ----- Segment group 5  ------------------ C   999--------+|
+<A NAME = "0160_X"></A><A HREF = "proinq_c.htm#0160">0160</A>   <A HREF = "../trsd/trsdcci.htm">CCI</A> Characteristic/class id                   M   1          ||
+<A NAME = "0170_X"></A><A HREF = "proinq_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdcav.htm">CAV</A> Characteristic value                      C   10         ||
+<A NAME = "0180_X"></A><A HREF = "proinq_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10---------+|
+                                                                     |
+<A NAME = "0190_X"></A><A HREF = "proinq_c.htm#0190">0190</A>       ----- Segment group 6  ------------------ C   9999-------+|
+<A NAME = "0200_X"></A><A HREF = "proinq_c.htm#0200">0200</A>   <A HREF = "../trsd/trsdirq.htm">IRQ</A> Information required                      M   1          ||
+<A NAME = "0210_X"></A><A HREF = "proinq_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdpia.htm">PIA</A> Additional product id                     C   10         ||
+<A NAME = "0220_X"></A><A HREF = "proinq_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   10         ||
+<A NAME = "0230_X"></A><A HREF = "proinq_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   10         ||
+<A NAME = "0240_X"></A><A HREF = "proinq_c.htm#0240">0240</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          C   10         ||
+<A NAME = "0250_X"></A><A HREF = "proinq_c.htm#0250">0250</A>   <A HREF = "../trsd/trsdpgi.htm">PGI</A> Product group information                 C   9          ||
+<A NAME = "0260_X"></A><A HREF = "proinq_c.htm#0260">0260</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5          ||
+                                                                    ||
+<A NAME = "0270_X"></A><A HREF = "proinq_c.htm#0270">0270</A>       ----- Segment group 7  ------------------ C   10--------+||
+<A NAME = "0280_X"></A><A HREF = "proinq_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdpri.htm">PRI</A> Price details                             M   1         |||
+<A NAME = "0290_X"></A><A HREF = "proinq_c.htm#0290">0290</A>   <A HREF = "../trsd/trsdrng.htm">RNG</A> Range details                             C   1---------+++
+<A NAME = "0300_X"></A><A HREF = "proinq_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

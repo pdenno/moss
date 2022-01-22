@@ -1,0 +1,118 @@
+<html><head><title>X12 Workbook: Data Segments</title></head><body><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+<font size=+2>OTI </font><font size=+1>Original Transaction Identification</font><blockquote>To identify the edited transaction set and the level at which the results of the edit are reported, and to indicate the accepted, rejected, or accepted-with-change edit result</blockquote>
+<blockquote><b>MANAGEMENT SEGMENT</b></blockquote>
+<p><b>TRANSACTION SETS USED IN:</b>
+<hr noshade width=100% align=left>
+<table>
+<tr><td width=30><font size=-1><a href="../ts/824.htm">824</a></font></td></tr>
+</table>
+<br><table border=0><tr><th width=20><font size=-1>REF</font></th><th width=40><font size=-1>ELE ID</font></th><th width=300><font size=-1>NAME</font></th><th><font size=-1>RPT</font></th><th colspan=3><font size=-1>ATTRIBUTES</font></th></tr>
+<tr><td>01</td>
+<td><a href="../de/110.htm"> 110</a></td>
+<td width=300><a href="../de/110.htm">Application Acknowledgment Code</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>1/2</td></tr>
+<tr><td>02</td>
+<td><a href="../de/128.htm"> 128</a></td>
+<td width=300><a href="../de/128.htm">Reference Identification Qualifier</a></td>
+<td></td>
+<td>M</td><td>ID</td><td>2/3</td></tr>
+<tr><td>03</td>
+<td><a href="../de/127.htm"> 127</a></td>
+<td width=300><a href="../de/127.htm">Reference Identification</a></td>
+<td></td>
+<td>M/Z</td><td>AN</td><td>1/50</td></tr>
+<tr><td>04</td>
+<td><a href="../de/142.htm"> 142</a></td>
+<td width=300><a href="../de/142.htm">Application Sender's Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/15</td></tr>
+<tr><td>05</td>
+<td><a href="../de/124.htm"> 124</a></td>
+<td width=300><a href="../de/124.htm">Application Receiver's Code</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>2/15</td></tr>
+<tr><td>06</td>
+<td><a href="../de/373.htm"> 373</a></td>
+<td width=300><a href="../de/373.htm">Date</a></td>
+<td></td>
+<td>O/Z</td><td>DT</td><td>8/8</td></tr>
+<tr><td>07</td>
+<td><a href="../de/337.htm"> 337</a></td>
+<td width=300><a href="../de/337.htm">Time</a></td>
+<td></td>
+<td>O/Z</td><td>TM</td><td>4/8</td></tr>
+<tr><td>08</td>
+<td><a href="../de/28.htm">  28</a></td>
+<td width=300><a href="../de/28.htm">Group Control Number</a></td>
+<td></td>
+<td>X</td><td>N0</td><td>1/9</td></tr>
+<tr><td>09</td>
+<td><a href="../de/329.htm"> 329</a></td>
+<td width=300><a href="../de/329.htm">Transaction Set Control Number</a></td>
+<td></td>
+<td>O</td><td>AN</td><td>4/9</td></tr>
+<tr><td>10</td>
+<td><a href="../de/143.htm"> 143</a></td>
+<td width=300><a href="../de/143.htm">Transaction Set Identifier Code</a></td>
+<td></td>
+<td>O</td><td>ID</td><td>3/3</td></tr>
+<tr><td>11</td>
+<td><a href="../de/480.htm"> 480</a></td>
+<td width=300><a href="../de/480.htm">Version / Release / Industry Identifier Code</a></td>
+<td></td>
+<td>O/Z</td><td>AN</td><td>1/12</td></tr>
+<tr><td>12</td>
+<td><a href="../de/353.htm"> 353</a></td>
+<td width=300><a href="../de/353.htm">Transaction Set Purpose Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>13</td>
+<td><a href="../de/640.htm"> 640</a></td>
+<td width=300><a href="../de/640.htm">Transaction Type Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>14</td>
+<td><a href="../de/346.htm"> 346</a></td>
+<td width=300><a href="../de/346.htm">Application Type</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>2/2</td></tr>
+<tr><td>15</td>
+<td><a href="../de/306.htm"> 306</a></td>
+<td width=300><a href="../de/306.htm">Action Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>16</td>
+<td><a href="../de/305.htm"> 305</a></td>
+<td width=300><a href="../de/305.htm">Transaction Handling Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>1/2</td></tr>
+<tr><td>17</td>
+<td><a href="../de/641.htm"> 641</a></td>
+<td width=300><a href="../de/641.htm">Status Reason Code</a></td>
+<td></td>
+<td>O/Z</td><td>ID</td><td>3/3</td></tr>
+</table>
+<table border=0 width=75%>
+<tr><td colspan=2><b>Syntax Notes</b></td>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>C0908 - If OTI09 is present, then OTI08 is required.</font></td></tr>
+<tr><td colspan=2><b>Semantic Notes</b></td>
+<tr><td valign=top><font size=-2>03</font></td><td><font size=-2>OTI03 is the primary reference identification or number used to uniquely identify the original transaction set.</font></td></tr>
+<tr><td valign=top><font size=-2>06</font></td><td><font size=-2>OTI06 is the group date.</font></td></tr>
+<tr><td valign=top><font size=-2>07</font></td><td><font size=-2>OTI07 is the group time.</font></td></tr>
+<tr><td valign=top><font size=-2>11</font></td><td><font size=-2>If OTI11 is present, it will contain the version/release under which the original electronic transaction was translated by the receiver.</font></td></tr>
+<tr><td valign=top><font size=-2>12</font></td><td><font size=-2>OTI12 is the purpose of the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td valign=top><font size=-2>13</font></td><td><font size=-2>OTI13 is the type of the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td valign=top><font size=-2>14</font></td><td><font size=-2>OTI14 is the application type of the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td valign=top><font size=-2>15</font></td><td><font size=-2>OTI15 is the type of action indicated or requested by the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td valign=top><font size=-2>16</font></td><td><font size=-2>OTI16 is the action requested by the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td valign=top><font size=-2>17</font></td><td><font size=-2>OTI17 is the status reason of the original transaction set, and is used to assist in its unique identification.</font></td></tr>
+<tr><td colspan=2><b>Comments</b></td>
+<tr><td valign=top><font size=-2>02</font></td><td><font size=-2>OTI02 contains the qualifier identifying the business transaction from the original business application, and OTI03 will contain the original business application identification.</font></td></tr>
+<tr><td valign=top><font size=-2>04</font></td><td><font size=-2>If used, OTI04 through OTI08 will contain values from the original electronic functional group generated by the sender.</font></td></tr>
+<tr><td valign=top><font size=-2>09</font></td><td><font size=-2>If used, OTI09 through OTI10 will contain values from the original electronic transaction set generated by the sender.</font></td></tr>
+</table>
+<hr><font size=-1><a href="../dm/dm_index.htm">DM Index</a> -- <a href="../ts/index.htm">Transaction Set Index</a> -- <a href="../se/sindex.htm">Segment Index
+</a> -- <a href="../cm/cindex.htm">Composite Index</a> -- <a href="../de/index.htm">Data Element Index</a> -- <a href="../cs/index.htm">Code Source Index</a></font>
+<hr><center><h2>NOT FOR IMPLEMENTATION</h2></center>
+</body></html>

@@ -1,0 +1,534 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Author" content="Claudio; Meza, e-Business Team">
+<meta http-equiv="Description" content="United Nations EDIFACT Directories on the WWW">
+<meta http-equiv="Keywords" content="EDI, e-commerce, e-business, UN/EDIFACT, UN/CEFACT UN/ECE, ECE, CEFACT, XML,  United Nations,  Economic Commission for Europe, United Nations Directories for Administration Commerce and Transport">
+<TITLE>UN/EDIFACT Message  CONDRO Release: 05B</TITLE>
+</HEAD>
+<PRE><BODY>
+<table WIDTH="460"border="0" ><tr><td align="center" valign="top">&nbsp;<br>
+    <font SIZE="+1" COLOR="000CC" FACE = "Arial, Helvetica, Geneva, Futura"><b>
+    United Nations Directories <br>for Electronic Data Interchange for<br>
+     Administration, Commerce and Transport</font><br><br>
+<img SRC="../pictures/unlog1.gif"WIDTH="142"HEIGHT="116"BORDER="0"> <br>
+<font SIZE="+5" COLOR="0000CC" FACE="Arial, Helvetica, Geneva, Futura"><b>&nbsp;UN/EDIFACT</b></font></p>
+ </tr></table>
+<P>
+<P>
+
+
+
+
+
+                                           Message Type : CONDRO
+                                           Version      : D
+                                           Release      : 05B
+                                           Contr. Agency: UN
+
+                                           Revision     : 2
+                                           Date         : 2006-01-17
+
+
+
+
+
+
+SOURCE: TBG6 Architecture, Engineering and Construction
+
+
+
+                               CONTENTS
+
+                     Drawing organisation message
+
+0.     INTRODUCTION
+
+1.     SCOPE
+
+       1.1   Functional definition
+
+       1.2   Field of application
+
+       1.3   Principles
+
+2.     REFERENCES
+
+3.     TERMS AND DEFINITIONS
+
+       3.1   Standard terms and definitions
+
+4.     MESSAGE DEFINITION
+
+       4.1   Segment clarification
+
+       4.2   Segment index (alphabetical sequence by tag)
+
+       4.3   Message structure
+             4.3.1 Segment table
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+For general information on UN standard message types see UN Trade Data
+Interchange Directory, UNTDID, Part 4, Section 2.3, UN/ECE UNSM
+General Introduction
+----------------------------------------------------------------------
+
+
+
+0.     INTRODUCTION
+
+       This specification provides the definition of the Drawing
+       organisation message (CONDRO) to be used in Electronic Data
+       Interchange (EDI) between trading partners involved in
+       administration, commerce and transport.
+
+1.     SCOPE
+
+1.1    Functional definition
+
+       The message CONDRO is intended to describe the general
+       (project) organisation and structure, valid for a whole project
+       or environment.
+       
+       The whole process of exchanging engineering or CAD (Computer
+       Aided Design) files between different parties within one
+       project will be supported by EDIFACT messages. The message
+       CONDRO is one of these messages.
+
+1.2    Field of application
+
+       The Drawing organisation message may be used for both national
+       and international applications. It is based on universal
+       practice related to administration, commerce and transport, and
+       is not dependent on the type of business or industry.
+       
+       The following descriptions refer to the exchange of
+       engineering/CAD files, but do not exclude any other type of
+       "native" files, e.g. files originating from software packages
+       and tools like word-processing, spreadsheet, DTP (Desk Top
+       Publishing), graphics and so on.
+
+1.3    Principles
+
+       CONDRO is the EDIFACT message to initiate the future exchange
+       of engineering/CAD files, and does not consist of any
+       engineering or graphical information. Its aim is to acquaint
+       the participant of a project with the existing organisation,
+       the used computer environment, the agreed conventions for
+       structuring/naming the transferred data and in a second
+       application to announce any changes to the above mentioned
+       agreement.
+       The exchange of all engineering and graphical information is
+       administered by the EDIFACT message CONDRA (Drawing
+       Administration).
+       This information will be transferred by existing standard
+       graphical exchange formats or native formats.
+       Changes in the agreements and conventions should be minimised
+       and be made at the beginning of a project or exchange process.
+       Consequently it is not necessary to repeat the description of
+       the files' organisation with every exchange of engineering/CAD
+       files. This means not only a reduction of data volume at each
+       exchange, but also avoiding the exchange of redundant data.
+
+2.     REFERENCES
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 1.
+
+3.     TERMS AND DEFINITIONS
+
+3.1    Standard terms and definitions
+
+       See UNTDID, Part 4, Chapter 2.3 UN/ECE UNSM - General
+       Introduction, Section 2.
+
+4.     MESSAGE DEFINITION
+
+4.1    Segment clarification
+
+       This section should be read in conjunction with the segment
+       table which indicates mandatory, conditional and repeating
+       requirements.
+
+<A NAME = "0010"></A><A HREF = "condro_c.htm#0010_X">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A>, Message header
+       A service segment starting and uniquely identifying a message.
+       The message type code for the Drawing organisation message is
+       CONDRO.
+
+       Note: Drawing organisation messages conforming to this document
+       must contain the following data in segment UNH, composite S009:
+
+       Data element  0065 CONDRO
+                     0052 D
+                     0054 05B
+                     0051 UN
+
+<A NAME = "0020"></A><A HREF = "condro_c.htm#0020_X">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A>, Beginning of message
+       A segment for unique identification of the Drawing organisation
+       name, number and function.
+
+<A NAME = "0030"></A><A HREF = "condro_c.htm#0030_X">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+       A segment specifying the dates relevant to this document; e.g.
+       the date the agreement of the drawing organisation information
+       in this message has been defined or redefined (in case of
+       changes).
+
+<A NAME = "0040"></A><A HREF = "condro_c.htm#0040_X">0040</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A>, Authentication result
+       A segment used to authenticate the message by exchanging a
+       password or some other form of identification agreed between
+       the business partners.
+
+<A NAME = "0050"></A><A HREF = "condro_c.htm#0050_X">0050</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A>, Agreement identification
+       A segment will be used to identify the "type of agreement of
+       the organisation of engineering or CAD files" that apply to the
+       information given by this message.
+
+<A NAME = "0060"></A><A HREF = "condro_c.htm#0060_X">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+       A segment with free text information, in coded or clear form,
+       used for any textual information. In computer to computer
+       exchanges, such text will require the receiver to process this
+       segment manually.
+
+
+<A NAME = "0070"></A><A HREF = "condro_c.htm#0070_X">0070</A>   Segment group 1:  RFF-DOC-DTM-FTX
+       A group of segments used for quoting references and their
+       relevant dates applicable to the message. For the building
+       industry the following recommendation is given: in the first
+       occurrence of this segment group the project references, if
+       relevant, should be given, in order to identify the project to
+       which this message relates. In any later recurrence of this
+       segment group, references to other messages (e.g. the original
+       CONDRO when it is an update) or documents, relevant to this
+       message, may be quoted.
+
+<A NAME = "0080"></A><A HREF = "condro_c.htm#0080_X">0080</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment for quoting the unique references which can be the
+          project number for which this message is relevant, or, in
+          the case of a reference to another message or document, that
+          message or document's unique identifier.
+
+<A NAME = "0090"></A><A HREF = "condro_c.htm#0090_X">0090</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          Document details for the reference quoted in the previous
+          RFF segment.
+
+<A NAME = "0100"></A><A HREF = "condro_c.htm#0100_X">0100</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date of a reference quoted in the previous RFF segment, e.g.
+          project date or message/document date.
+
+<A NAME = "0110"></A><A HREF = "condro_c.htm#0110_X">0110</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          This segment can contain any textual information relevant to
+          the reference quoted in the previous RFF segment, e.g. a
+          small project or message/document description and/or other
+          narrative, for additional information.
+
+
+<A NAME = "0120"></A><A HREF = "condro_c.htm#0120_X">0120</A>   Segment group 2:  NAD-LOC-FTX-SG3-SG4
+       A group of segments identifying all the relevant parties with
+       specific information about them that other business partner
+       should know.
+
+<A NAME = "0130"></A><A HREF = "condro_c.htm#0130_X">0130</A>      <A HREF = "../trsd/trsdnad.htm">NAD</A>, Name and address
+          A segment identifying name and address of a party, in coded
+          or clear form, and its function relevant to the Drawing
+          Organisation Message.
+          This is to identify each partner involved in the future
+          exchange of CAD files. It is recommended that where possible
+          only the coded form of the party ID should be specified.
+
+<A NAME = "0140"></A><A HREF = "condro_c.htm#0140_X">0140</A>      <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+          A segment giving more specific location information of the
+          party specified in the NAD segment e.g. internal
+          site/building number.
+
+<A NAME = "0150"></A><A HREF = "condro_c.htm#0150_X">0150</A>      <A HREF = "../trsd/trsdftx.htm">FTX</A>, Free text
+          A segment giving more specific location information of the
+          party specified in the NAD segment e.g. internal
+          site/building number.
+
+
+<A NAME = "0160"></A><A HREF = "condro_c.htm#0160_X">0160</A>      Segment group 3:  RFF-CED-DTM
+          This segment group has two functions:
+          
+          Firstly, it can be used to quote specific references for
+          each partner for internal use. Examples of references: a
+          partner may require a internal project number or a DP
+          number.
+          
+          Secondly, the main function of this segment group, is to
+          describe for each partner his internal computer environment,
+          from the hardware platform and operating system to the
+          software implemented.
+          For each partner several environments may be described, as,
+          particularly in large organisations, different environments
+          can be in use simultaneously. Each environment will be
+          identified through a unique reference number specific to
+          that partner.
+
+<A NAME = "0170"></A><A HREF = "condro_c.htm#0170_X">0170</A>         <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+             In this segment specific internal references will be
+             quoted, as and if required.
+             When this segment group is used to describe the computer
+             environment, this segment which will specify the unique
+             reference number by which, in future, the following
+             computer environment details for this party can be
+             identified.
+
+<A NAME = "0180"></A><A HREF = "condro_c.htm#0180_X">0180</A>         <A HREF = "../trsd/trsdced.htm">CED</A>, Computer environment details
+             By repeating this segment, it will describe, at each
+             occurrence, one of the party's computer environments,
+             identified in the previous RFF segment. The computer
+             environment details will consist of, for example,
+             hardware platform, operating system, software in use,
+             converter etc.
+
+<A NAME = "0190"></A><A HREF = "condro_c.htm#0190_X">0190</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             A segment specifying the date and/or time details related
+             to the environment details.
+
+
+<A NAME = "0200"></A><A HREF = "condro_c.htm#0200_X">0200</A>      Segment group 4:  CTA-COM-LOC
+          A group of segments giving contact details of the specific
+          person or department within the party identified in the NAD
+          segment.
+
+<A NAME = "0210"></A><A HREF = "condro_c.htm#0210_X">0210</A>         <A HREF = "../trsd/trsdcta.htm">CTA</A>, Contact information
+             A segment to identify a person or department, and their
+             function, to whom communications should be directed.
+
+<A NAME = "0220"></A><A HREF = "condro_c.htm#0220_X">0220</A>         <A HREF = "../trsd/trsdcom.htm">COM</A>, Communication contact
+             A segment to identify a communication type and number for
+             the contact specified in the CTA segment.
+
+<A NAME = "0230"></A><A HREF = "condro_c.htm#0230_X">0230</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             This segment specifies the location of the contact
+             described in the previous CTA segment. In large
+             organisations and construction projects it is possible
+             that persons are not necessarily on the same internal
+             site or construction site specified in the previous LOC
+             segment in segment group 2. This segment also enables the
+             specification of a more accurate internal site location.
+
+
+<A NAME = "0240"></A><A HREF = "condro_c.htm#0240_X">0240</A>   Segment group 5:  DOC-INP-RFF-MEA-SG6
+       In this segment group a "contractual document" can be described
+       that is relevant to a certain project or project phase. A
+       contractual document consists of one or more computer files
+       which be quoted and linked by a file identification to the
+       corresponding contractual document.
+
+<A NAME = "0250"></A><A HREF = "condro_c.htm#0250_X">0250</A>      <A HREF = "../trsd/trsddoc.htm">DOC</A>, Document/message details
+          This segment will give the document details of the
+          contractual document.
+
+<A NAME = "0260"></A><A HREF = "condro_c.htm#0260_X">0260</A>      <A HREF = "../trsd/trsdinp.htm">INP</A>, Parties and instruction
+          This segment conveys for each receiver instructions of what
+          to do with the contractual document.
+
+<A NAME = "0270"></A><A HREF = "condro_c.htm#0270_X">0270</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          A segment to indicate the unique reference number of the
+          contractual document.
+
+<A NAME = "0280"></A><A HREF = "condro_c.htm#0280_X">0280</A>      <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+          This segment will give details about the scale used in the
+          contractual document.
+
+
+<A NAME = "0290"></A><A HREF = "condro_c.htm#0290_X">0290</A>      Segment group 6:  EFI-CED-DTM
+          In this segment group files may be identified which will
+          form part of the previously quoted contractual document.
+          These computer files are external ones which will not
+          necessarily be part of the exchange of the message.
+
+<A NAME = "0300"></A><A HREF = "condro_c.htm#0300_X">0300</A>         <A HREF = "../trsd/trsdefi.htm">EFI</A>, External file link identification
+             This segment will identify each file, that is part of the
+             contractual document, by quoting their name and a number.
+
+<A NAME = "0310"></A><A HREF = "condro_c.htm#0310_X">0310</A>         <A HREF = "../trsd/trsdced.htm">CED</A>, Computer environment details
+             The segment will give additional information about the
+             file identified in the previous EFI segment, like for
+             example, conversion details.
+
+<A NAME = "0320"></A><A HREF = "condro_c.htm#0320_X">0320</A>         <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+             This segment will convey the date/time details of the
+             computer file identified in the previous EFI segment.
+
+
+<A NAME = "0330"></A><A HREF = "condro_c.htm#0330_X">0330</A>   Segment group 7:  BII-GEI-DTM-IMD-RFF-QTY-SG8
+       This segment group can be used to record two types of
+       information:
+       
+       Firstly, information about all kinds of lists (like naming
+       conventions, libraries used etc.) with their object
+       descriptions and other details relevant to the exchanged
+       engineering/CAD files.
+       
+       Secondly, detailed descriptions about the structure of the
+       engineering/CAD files.
+       
+       In both cases, the information is organised hierarchically in
+       several levels. The level will be identified first and will
+       contain its own specific set of information, like technical
+       data, references, etc.
+       This segment group therefore varies depending on the type of
+       information, the application of the segments and whether they
+       will be used or not.
+
+<A NAME = "0340"></A><A HREF = "condro_c.htm#0340_X">0340</A>      <A HREF = "../trsd/trsdbii.htm">BII</A>, Structure identification
+          This segment will, through a structured index code, uniquely
+          identify the set of information following this segment.
+
+<A NAME = "0350"></A><A HREF = "condro_c.htm#0350_X">0350</A>      <A HREF = "../trsd/trsdgei.htm">GEI</A>, Processing information
+          This segment is used to define the type of information
+          (lists or engineering/CAD file structure) appearing in this
+          segment group identified by the previous BII segment.
+
+<A NAME = "0360"></A><A HREF = "condro_c.htm#0360_X">0360</A>      <A HREF = "../trsd/trsddtm.htm">DTM</A>, Date/time/period
+          Date and time details relevant to the set of information
+          identified in the previous BII segment (e.g. list version
+          date).
+
+<A NAME = "0370"></A><A HREF = "condro_c.htm#0370_X">0370</A>      <A HREF = "../trsd/trsdimd.htm">IMD</A>, Item description
+          This segment records the details of the set of information
+          identified in the previous BII segment (e.g. descriptions of
+          the hierarchical levels or objects, part of the lists).
+
+<A NAME = "0380"></A><A HREF = "condro_c.htm#0380_X">0380</A>      <A HREF = "../trsd/trsdrff.htm">RFF</A>, Reference
+          This segment will give a reference to another set of
+          information (e.g. engineering/CAD file structure referring
+          to naming conventions given in a previously-supplied list).
+
+<A NAME = "0390"></A><A HREF = "condro_c.htm#0390_X">0390</A>      <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+          This segment conveys the number of objects within the next
+          higher level of a list.
+
+
+<A NAME = "0400"></A><A HREF = "condro_c.htm#0400_X">0400</A>      Segment group 8:  LOC-DIM-QTY-MEA
+          A group of segments to record the technical data of the set
+          of information identified in the previous BII segment.
+
+<A NAME = "0410"></A><A HREF = "condro_c.htm#0410_X">0410</A>         <A HREF = "../trsd/trsdloc.htm">LOC</A>, Place/location identification
+             This segment will give detailed information of the
+             position in a co-ordinate system in case the structure of
+             an engineering/CAD file is described (e.g. the co-
+             ordinate details of a layer group or a layer in a CAD
+             file).
+
+<A NAME = "0420"></A><A HREF = "condro_c.htm#0420_X">0420</A>         <A HREF = "../trsd/trsddim.htm">DIM</A>, Dimensions
+             Dimensions (like unit of measurements) relevant to an
+             engineering/CAD file can be quoted in this segment.
+
+<A NAME = "0430"></A><A HREF = "condro_c.htm#0430_X">0430</A>         <A HREF = "../trsd/trsdqty.htm">QTY</A>, Quantity
+             A segment identifying the quantities of objects in lists
+             or engineering/CAD files.
+
+<A NAME = "0440"></A><A HREF = "condro_c.htm#0440_X">0440</A>         <A HREF = "../trsd/trsdmea.htm">MEA</A>, Measurements
+             For an engineering/CAD file, the scale used can be quoted
+             in this segment.
+
+<A NAME = "0450"></A><A HREF = "condro_c.htm#0450_X">0450</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A>, Message trailer
+       A service segment ending a message, giving the total number of
+       segments in the message (including the UNH & UNT) and the
+       control reference number of the message.
+
+4.2    Segment index (alphabetical sequence by tag)
+
+          <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification
+          <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result
+          <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message
+          <A HREF = "../trsd/trsdbii.htm">BII</A> Structure identification
+          <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details
+          <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact
+          <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information
+          <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions
+          <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details
+          <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period
+          <A HREF = "../trsd/trsdefi.htm">EFI</A> External file link identification
+          <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text
+          <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information
+          <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description
+          <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction
+          <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification
+          <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements
+          <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address
+          <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity
+          <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference
+          <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header
+          <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer
+
+<P>
+<P>
+4.3    Message structure
+
+4.3.1  Segment table
+
+Pos    Tag Name                                      S   R
+
+<A NAME = "0010_X"></A><A HREF = "condro_c.htm#0010">0010</A>   <A HREF = "../trsd/trsdunh.htm">UNH</A> Message header                            M   1     
+<A NAME = "0020_X"></A><A HREF = "condro_c.htm#0020">0020</A>   <A HREF = "../trsd/trsdbgm.htm">BGM</A> Beginning of message                      M   1     
+<A NAME = "0030_X"></A><A HREF = "condro_c.htm#0030">0030</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          M   5     
+<A NAME = "0040_X"></A><A HREF = "condro_c.htm#0040">0040</A>   <A HREF = "../trsd/trsdaut.htm">AUT</A> Authentication result                     C   2     
+<A NAME = "0050_X"></A><A HREF = "condro_c.htm#0050">0050</A>   <A HREF = "../trsd/trsdagr.htm">AGR</A> Agreement identification                  C   2     
+<A NAME = "0060_X"></A><A HREF = "condro_c.htm#0060">0060</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10    
+
+<A NAME = "0070_X"></A><A HREF = "condro_c.htm#0070">0070</A>       ----- Segment group 1  ------------------ M   5-----------+
+<A NAME = "0080_X"></A><A HREF = "condro_c.htm#0080">0080</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1           |
+<A NAME = "0090_X"></A><A HREF = "condro_c.htm#0090">0090</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  C   1           |
+<A NAME = "0100_X"></A><A HREF = "condro_c.htm#0100">0100</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME = "0110_X"></A><A HREF = "condro_c.htm#0110">0110</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   5-----------+
+
+<A NAME = "0120_X"></A><A HREF = "condro_c.htm#0120">0120</A>       ----- Segment group 2  ------------------ M   999---------+
+<A NAME = "0130_X"></A><A HREF = "condro_c.htm#0130">0130</A>   <A HREF = "../trsd/trsdnad.htm">NAD</A> Name and address                          M   1           |
+<A NAME = "0140_X"></A><A HREF = "condro_c.htm#0140">0140</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   99          |
+<A NAME = "0150_X"></A><A HREF = "condro_c.htm#0150">0150</A>   <A HREF = "../trsd/trsdftx.htm">FTX</A> Free text                                 C   10          |
+                                                                     |
+<A NAME = "0160_X"></A><A HREF = "condro_c.htm#0160">0160</A>       ----- Segment group 3  ------------------ C   10---------+|
+<A NAME = "0170_X"></A><A HREF = "condro_c.htm#0170">0170</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 M   1          ||
+<A NAME = "0180_X"></A><A HREF = "condro_c.htm#0180">0180</A>   <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details              C   10         ||
+<A NAME = "0190_X"></A><A HREF = "condro_c.htm#0190">0190</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1----------+|
+                                                                     |
+<A NAME = "0200_X"></A><A HREF = "condro_c.htm#0200">0200</A>       ----- Segment group 4  ------------------ C   10---------+|
+<A NAME = "0210_X"></A><A HREF = "condro_c.htm#0210">0210</A>   <A HREF = "../trsd/trsdcta.htm">CTA</A> Contact information                       M   1          ||
+<A NAME = "0220_X"></A><A HREF = "condro_c.htm#0220">0220</A>   <A HREF = "../trsd/trsdcom.htm">COM</A> Communication contact                     C   5          ||
+<A NAME = "0230_X"></A><A HREF = "condro_c.htm#0230">0230</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             C   1----------++
+
+<A NAME = "0240_X"></A><A HREF = "condro_c.htm#0240">0240</A>       ----- Segment group 5  ------------------ C   999---------+
+<A NAME = "0250_X"></A><A HREF = "condro_c.htm#0250">0250</A>   <A HREF = "../trsd/trsddoc.htm">DOC</A> Document/message details                  M   1           |
+<A NAME = "0260_X"></A><A HREF = "condro_c.htm#0260">0260</A>   <A HREF = "../trsd/trsdinp.htm">INP</A> Parties and instruction                   C   99          |
+<A NAME = "0270_X"></A><A HREF = "condro_c.htm#0270">0270</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   1           |
+<A NAME = "0280_X"></A><A HREF = "condro_c.htm#0280">0280</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1           |
+                                                                     |
+<A NAME = "0290_X"></A><A HREF = "condro_c.htm#0290">0290</A>       ----- Segment group 6  ------------------ C   99---------+|
+<A NAME = "0300_X"></A><A HREF = "condro_c.htm#0300">0300</A>   <A HREF = "../trsd/trsdefi.htm">EFI</A> External file link identification         M   1          ||
+<A NAME = "0310_X"></A><A HREF = "condro_c.htm#0310">0310</A>   <A HREF = "../trsd/trsdced.htm">CED</A> Computer environment details              C   10         ||
+<A NAME = "0320_X"></A><A HREF = "condro_c.htm#0320">0320</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   5----------++
+
+<A NAME = "0330_X"></A><A HREF = "condro_c.htm#0330">0330</A>       ----- Segment group 7  ------------------ C   100000------+
+<A NAME = "0340_X"></A><A HREF = "condro_c.htm#0340">0340</A>   <A HREF = "../trsd/trsdbii.htm">BII</A> Structure identification                  M   1           |
+<A NAME = "0350_X"></A><A HREF = "condro_c.htm#0350">0350</A>   <A HREF = "../trsd/trsdgei.htm">GEI</A> Processing information                    C   1           |
+<A NAME = "0360_X"></A><A HREF = "condro_c.htm#0360">0360</A>   <A HREF = "../trsd/trsddtm.htm">DTM</A> Date/time/period                          C   1           |
+<A NAME = "0370_X"></A><A HREF = "condro_c.htm#0370">0370</A>   <A HREF = "../trsd/trsdimd.htm">IMD</A> Item description                          C   1           |
+<A NAME = "0380_X"></A><A HREF = "condro_c.htm#0380">0380</A>   <A HREF = "../trsd/trsdrff.htm">RFF</A> Reference                                 C   5           |
+<A NAME = "0390_X"></A><A HREF = "condro_c.htm#0390">0390</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   1           |
+                                                                     |
+<A NAME = "0400_X"></A><A HREF = "condro_c.htm#0400">0400</A>       ----- Segment group 8  ------------------ C   1----------+|
+<A NAME = "0410_X"></A><A HREF = "condro_c.htm#0410">0410</A>   <A HREF = "../trsd/trsdloc.htm">LOC</A> Place/location identification             M   1          ||
+<A NAME = "0420_X"></A><A HREF = "condro_c.htm#0420">0420</A>   <A HREF = "../trsd/trsddim.htm">DIM</A> Dimensions                                C   5          ||
+<A NAME = "0430_X"></A><A HREF = "condro_c.htm#0430">0430</A>   <A HREF = "../trsd/trsdqty.htm">QTY</A> Quantity                                  C   5          ||
+<A NAME = "0440_X"></A><A HREF = "condro_c.htm#0440">0440</A>   <A HREF = "../trsd/trsdmea.htm">MEA</A> Measurements                              C   1----------++
+<A NAME = "0450_X"></A><A HREF = "condro_c.htm#0450">0450</A>   <A HREF = "../trsd/trsdunt.htm">UNT</A> Message trailer                           M   1     
+<P>
+<P>
+    <center><font face="arial, Helvetica" size="-1" color="#0000BD"><A href="http://www.unece.org/ece_legal.htm">Copyright United Nations,</A> all rights reserved <br> &nbsp;<br> <A href="http://www.unece.org"> UN Economic Commission for Europe</A><br> Palais des Nations, CH-1211 Geneva 10, Switzerland <br> Tel: +41-22 917 2773 Fax: +41-22 917 0037  E-mail: <a href="mailto:TradeMaster@unece.org">TradeMaster@unece.org</a><br>&nbsp;<BR><a href="http://www.unece.org/trade/untdid/welcome.htm">UN/EDIFACT Directories</a></font></font></center>
+</BODY>
+</HTML>

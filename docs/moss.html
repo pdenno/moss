@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>MOSSS Notes</title>
+  </head>
+
+  <body>
+    <h1>Notes Supporting AIAG MOSS Project</h1>
+
+<em>To do: Drill down on ASN and DELADV and document the differences.</em>
+<em>To do: State chart of Lori Tostigi's Process Flow model.</em>
+<em>To do: Extend and correct glossary and contact owner: </em>
+
+<ul>
+<li> <strong>consolidation center</strong> : a warehouse that performs materials requirements planning on 
+        the basis of electronic order intakes and continuously monitors the availability of required
+        materials. When bottlenecks arise, agreements are automatically struck with the supplier in
+        order to ensure that the delivery remains on schedule. Performs value-added
+        services such as product resorting, repackaging or complete packaging and labeling, upon
+        the customer's request. On the basis of the actual orders on hand, the commissioning is
+        triggered and loading units are built. Subsequent shipment building takes
+        customer-specified optimization criteria into account such as unit-load sequencing or
+        volume and weight optimization. [Description of service from Schnecker Logistics]
+<li> <strong>shipment identification number</strong> - SID 
+<li> <strong>drayage</strong> - transport of a container from a nearby warehouse to a rail or ocean terminal,
+             or delivery from that terminal to a nearby warehouse.
+
+<li> <strong>advance ship notice</strong> - ASN (refers to an EDI transaction type/business document)
+<li> <strong>EDI Transaction</strong> - What the rest of us call a "message."  See the EDI Transaction types. 
+<li> <strong>VICS</strong> - Voluntary Interindustry Commerce Standard, a subset of X12, a common interpretation
+       of X12 developed predominantly by retailers. PO defined 1987, UCC is the management and administration body. 
+<li> <strong>UCC</strong> - Universal Code Council, UCCNet and RosettaNet are parts.
+<li> <strong>Probill</strong> - a bill of lading document produced by a trucking company and assigned to a shipment 
+<li> <strong>EX1, or T1</strong> - European customs docs. "If you take a large amount of goods through Europe 
+      then you will need a TRANSIT GUARANTEE DOCUMENT, (T1, EX1) which needs to be cancelled at destination. 
+      Only from appointed agent’s can this document be obtained, further more, unless you have a credit facility 
+      with the agent, you will be asked to deposit a cash guarantee with them until confirmation of cancellation 
+      is received, which could take up to eight months. At destination you will again have to appoint an agent 
+      to cancel document."
+<li> <strong>CMR</strong> - Convention on the Contract for the International Carriage of Goods by Roads (1956)
+<li> <strong>TOT</strong> - "turn over to" (Mike C's abbreviation).
+<li> <strong>EDI Transaction types</strong>
+     <ul> 
+         <li> 810/880 - Invoice
+         <li> 850 - Purchase Order
+         <li> 852 - VMI Inventory / Ordering
+         <li> 855 - Purchase Order Acknowledgement
+         <li> 856/857 - Advance Ship Notice - (see also VICS 4010) describes contents of shipment. Receiver can
+              be anyone with interest in the shipment.
+         <li> 860 - Purchase Order Changes
+         <li> 204 - Motor Carrier Load Tender : Sent from a 3PL to a carrier. Carrier responds with a 990.
+         <li> 214 - Shipment Status notice (~ twenty different events can be noted. For Trains:
+                    loaded by customer, departed customer, depart terminal, arrive terminal, 
+                    delivered to connecting carrier, arrived at destination intermodal ramp.).
+         <li> 315 - Appears to be similar to 214, (but particular to ocean-going freight?) 
+                    Has code value for US Customs hold for intensive exam (ditto US Aggriculture).
+         <li> 404 - Bill of Lading Transmitted by customers to CPR, 404's are used to transmit all information 
+              relating to rail-movement, including information required by US and Canada Customs and rating related, 
+              perishable or hazardous material information necessary to meet North American transportation requirements. 
+             Since it is the primary EDI function, most of the available transaction sets are based on 
+             information originating in the 404. 
+     </ul>
+
+
+<li> <strong>EDI Messages - http://www.stylusstudio.com/edifact/D04B/messages.htm </strong>
+     <ul> 
+         <li> D93/D83A - DELJIT - provides the ability for a customer to convey precise delivery sequence and 
+               Just In Time schedule requirements to a supplier, and is intended to supplement the 
+               Delivery Schedule Message (DELFOR). Actually D93-D04 with "A" and "B", and sometimes "C"
+               (Are these codes or transaction types?)
+         <li> DELFOR - compared to DELJIT, it emphasizes forecasting. 
+     </ul> 
+
+
+<li> <strong>Trivia</strong>
+     <ul>
+         <li>Nucor - largest US Steel Producer
+         <li>TNT - large 3PL used by GM
+         <li>Excel Logistics - another 3PL 
+     </ul>
+</ul>
+
+<h3>Questions for Monday Meeting</h3>
+<ul>
+  <li> How does the FF get the EX1 (which he conveys by courier to European Customs)?
+  <li> Is "Ocean Carrier" any different than "SSO" (Steam Ship Operator) ?
+  <li> "CMR Transit DOC" appears in page 6 and 7, but where does it originate, what is its destination?
+  <li> How does the CC become aware of the Port Authority accepting goods -- It sends a 214
+</ul>
+
+<h3>Mike Comerford Suggests the Following Arrangement for Interviews</h3>
+<ul>
+  <li> Customs Brokers
+  <li> Freight Forwarders
+  <li> Ocean Carriers
+  <li> Truckers
+  <li> Rail Carriers
+  <li> Suppliers
+  <li> OEMs
+</ul>
+
+
+
+
+    <hr>
+    <address><a href="mailto:peter.denno@nist.gov">Peter Denno</a></address>
+<!-- Created: Thu Nov  3 11:54:36 EST 2005 -->
+<!-- hhmts start -->
+Last modified: Fri Nov  4 12:12:09 EST 2005
+<!-- hhmts end -->
+  </body>
+</html>
